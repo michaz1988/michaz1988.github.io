@@ -1,3 +1,9 @@
+2026.12.09.5
+- Live-TV: Stopp startet nicht mehr die nächste Quelle, wenn Kodi beim Schließen des Players mehrere Sekunden blockiert (ffmpeg wartet dann auf das nächste Live-Segment). Das Stillstand-Urteil fiel dann während der Blockade; vor dem Wechsel wird jetzt erneut auf das Stopp-Event geprüft.
+- Live-TV: Fällt die Entscheidung für einen Quellenwechsel, wird die Proxy-Session der alten Quelle sofort beendet und nicht erst nach dem Wechseldialog. Kodi wartet beim Stoppen dadurch nicht mehr bis zum nächsten Live-Segment.
+- Live-TV ohne Proxy: Reconnect-Optionen (reconnect, reconnect_streamed, reconnect_delay_max) werden jetzt über die Stream-URL an inputstream.ffmpegdirect übergeben. Die bisherigen ListItem-Properties stream_opts, user_agent und protocol_whitelist hat Kodi nie an ffmpegdirect weitergereicht; sie sind entfernt.
+- Live-TV ohne Proxy: Header, die ffmpegdirect nicht kennt (z. B. X-User-Agent bei Stalker), werden mit "!" markiert und damit tatsächlich gesendet.
+
 2026.12.09.4
 - Live-TV: Stopp startet nicht mehr die nächste Quelle, wenn der Sender schon länger als die Startzeit (Standard 12 s) lief. Die Exception von getTime() beim Schließen des Players wurde dann als Fehlstart gewertet.
 
