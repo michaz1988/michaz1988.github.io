@@ -18,7 +18,7 @@
   </category>
   <category label="VAVOO">
     <setting default="true" id="vavoo" type="bool" label="VAVOO TV verwenden"/>
-    <setting default="true" id="vavoo_hls_proxy" type="bool" label="VAVOO HLS Proxy verwenden (Stabilere Wiedergabe)" visible="eq(-1,true)"/>
+    <setting default="false" id="vavoo_hls_proxy" type="bool" label="VAVOO HLS Proxy verwenden (Stabilere Wiedergabe)" visible="eq(-1,true)"/>
     <setting default="true" id="vavoo_proxy_prefetch" type="bool" label="VAVOO Proxy: Segmente vorausladen (Puffer gegen Aussetzer)" visible="eq(-1,true)"/>
     <setting label="VAVOO Kanalgruppen Auswahl" type="action" visible="eq(-3,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=choose)"/>
   </category>

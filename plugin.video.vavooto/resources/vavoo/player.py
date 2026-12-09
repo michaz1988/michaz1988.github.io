@@ -67,6 +67,10 @@ class cPlayer:
         return xbmcPlayer.streamSuccess
 
 
+# Anlaufzeit nach dem Fortsetzen einer Pause (Sekunden), bevor ein Stillstand zaehlt.
+PAUSE_RESUME_GRACE = 3.0
+
+
 class LivePlayer(player):
     """Watch live playback and distinguish user stops from stream failures."""
 
@@ -226,11 +230,16 @@ class LivePlayer(player):
                                     on_started()
                                 except Exception:
                                     log(format_exc())
-                    elif progressed and self._speed() != 0 and time.time() - last_progress >= stall_seconds:
-                        result = self._confirm_stall(1.0, check)
-                        if result != "stalled" or self.isPlayingVideo():
-                            return result
-                        # Player waehrend der Wartezeit verschwunden -> wie unten behandeln
+                    elif progressed and time.time() - last_progress >= stall_seconds:
+                        if self._speed() == 0:
+                            # Pause: getTime() steht absichtlich. Stillstand-Uhr anhalten
+                            # und nach dem Fortsetzen Anlaufzeit geben, bis wieder Bild kommt.
+                            last_progress = time.time() + PAUSE_RESUME_GRACE
+                        else:
+                            result = self._confirm_stall(1.0, check)
+                            if result != "stalled" or self.isPlayingVideo():
+                                return result
+                            # Player waehrend der Wartezeit verschwunden -> wie unten behandeln
                     elif not progressed and time.time() - started >= startup_seconds:
                         return "startup_failed"
                 except Exception:
