@@ -117,7 +117,7 @@ def a_z_tv(params):
 def show(params):
 	is_catalog_search = params["id"] in ("tmdb.movie", "tmdb.series")
 	data = catalog_list(params)
-	content, next = "seasons", data["next"]
+	content, next = "tvshows", data["next"]
 	data = data["data"]
 	cat = params.get("genre") or ("Suchergebnisse" if is_catalog_search else ("Beliebte Serien" if "popular" in params["id"] else "Angesagte Serien"))
 	if params["id"].startswith("movie") or params["id"] == "tmdb.movie":
@@ -125,16 +125,23 @@ def show(params):
 		content = "movies"
 	set_content(content)
 	set_category(cat)
-	paramslist = [{"action": "get" if e["id"].startswith("movie") else "seasons" ,"id":e["id"], "n":e["name"]} for e in data]
-	with ThreadPoolExecutor(max_workers=min(10, max(len(paramslist), 1))) as executor:
-		future_to_url = {executor.submit(createListItem, urlparams):urlparams for urlparams in paramslist}
-		for future in as_completed(future_to_url):
-			urlparams = future_to_url[future]
-			o = future.result()
-			if o:
-				isFolder = False if o.getProperty("IsPlayable") == "true" else True
-				if not isFolder: o.addContextMenuItems([("Manuelle Stream Auswahl", "RunPlugin(%s&manual=true)" % url_for(urlparams))])
-				add(urlparams, o, isFolder)
+	paramslist = [{"action": "get" if e["id"].startswith("movie") else "seasons", "id": e["id"], "n": e["name"]} for e in data]
+	if extra_infos():
+		# Vollstaendige TMDb-Daten: eine Abfrage pro Eintrag (gecacht).
+		with ThreadPoolExecutor(max_workers=min(10, max(len(paramslist), 1))) as executor:
+			future_to_url = {executor.submit(createListItem, urlparams): urlparams for urlparams in paramslist}
+			items = [(future_to_url[f], f.result()) for f in as_completed(future_to_url)]
+	else:
+		# Direkt aus den Katalogdaten von mhub.mx, ohne Abfrage pro Eintrag.
+		from vavoo import meta
+		items = [(urlparams, meta.catalog_listitem(e, urlparams["action"] == "seasons")) for urlparams, e in zip(paramslist, data)]
+	for urlparams, o in items:
+		if not o:
+			continue
+		isFolder = o.getProperty("IsPlayable") != "true"
+		if not isFolder:
+			o.addContextMenuItems([("Manuelle Stream Auswahl", "RunPlugin(%s&manual=true)" % url_for(urlparams))])
+		add(urlparams, o, isFolder)
 	if next is not None:
 		next_params = dict(params)
 		next_params.update({"action": "show", "cursor": next})
@@ -227,21 +234,65 @@ def genres(params):
 	for genre in genrelist: addDir2(genre["genre"], genre["icon"], "show", id=params["id"], genre=genre["genre"])
 	end()
 
+def extra_infos():
+	"""Einstellung "Extra Infos": vollstaendige TMDb-Daten statt mhub.mx."""
+	return getSetting("extra_infos") == "true"
+
 def seasons(params):
+	if extra_infos():
+		return _seasons_tmdb(params)
+	from vavoo import meta
+	set_content("seasons")
+	set_category("Staffeln")
+	item, _seasons = meta.seasons_of(params["id"])
+	if not _seasons:
+		showFailedNotification("Keine Staffeln gefunden")
+		return
+	if len(_seasons) == 1:
+		params["s"] = str(_seasons[0]["season"])
+		return episodes(params)
+	params["action"] = "episodes"
+	for season in _seasons:
+		params["s"] = str(season["season"])
+		add(params, meta.season_listitem(item, season), True)
+	end()
+
+def episodes(params):
+	if extra_infos():
+		return _episodes_tmdb(params)
+	from vavoo import meta
+	set_content("episodes")
+	set_category("Staffel %s/Episoden" % params["s"])
+	season = int(params["s"])
+	item = meta.mhub_item(params["id"]) or {}
+	_episodes = meta.season_episodes(params["id"], season)
+	if not _episodes:
+		showFailedNotification("Keine Episoden gefunden")
+		return
+	tmdb_episodes = meta.tmdb_season_episodes(params["id"], season)
+	params["action"] = "get"
+	for episode in _episodes:
+		params["e"] = str(episode["episode"])
+		o = meta.episode_listitem(item, episode, tmdb_episodes.get(episode["episode"]))
+		o.addContextMenuItems([("Manuelle Stream Auswahl", "RunPlugin(%s&manual=true)" % url_for(params))])
+		add(params, o)
+	end()
+
+def _seasons_tmdb(params):
 	set_content("seasons")
 	set_category("Staffeln")
 	_seasons = get_meta(params)["seasons"]
 	if len(_seasons) == 1:
 		params["s"] = "1"
-		return episodes(params)
+		return _episodes_tmdb(params)
 	params["action"] = "episodes"
 	for season in _seasons:
 		params["s"] = str(season["season_number"])
 		o = createListItem(params)
 		add(params, o, True)
 	end()
-	
-def episodes(params):
+
+def _episodes_tmdb(params):
 	set_content("episodes")
 	set_category("Staffel %s/Episoden" %params["s"])
 	_episodes = get_meta(params)["infos"]["sortepisode"]
@@ -347,11 +398,15 @@ def _vod_resource_targets(params, resource_prefix):
 	if params.get("e"):
 		return [("%s/tmdb:%s:%s:%s.json" % (resource_prefix, tmdb_id, params["s"], params["e"]), None)]
 	targets = []
-	cacheOk, meta = get_cache({"id": params["id"]})
-	if cacheOk and isinstance(meta, dict):
-		imdb_id = (meta.get("external_ids") or {}).get("imdb_id") or meta.get("imdb_id")
-		if imdb_id:
-			targets.append(("%s/imdb:%s.json" % (resource_prefix, imdb_id), {"ids": "tmdb:%s" % tmdb_id}))
+	imdb_id = None
+	cacheOk, cached = get_cache({"id": params["id"]})
+	if cacheOk and isinstance(cached, dict):
+		imdb_id = (cached.get("external_ids") or {}).get("imdb_id") or cached.get("imdb_id")
+	if not imdb_id:
+		from vavoo import meta
+		imdb_id = meta.imdb_id(params["id"])
+	if imdb_id:
+		targets.append(("%s/imdb:%s.json" % (resource_prefix, imdb_id), {"ids": "tmdb:%s" % tmdb_id}))
 	targets.append(("%s/tmdb:%s.json" % (resource_prefix, tmdb_id), None))
 	return targets
 

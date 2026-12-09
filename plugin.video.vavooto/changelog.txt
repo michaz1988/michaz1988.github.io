@@ -1,3 +1,8 @@
+2026.12.09.8
+- Filme & Serien: Neue Einstellung "Extra Infos" (VIDEO, Standard aus). Aus: Listen kommen direkt aus dem mhub.mx-Katalog ohne Abfrage pro Eintrag, Staffeln aus mhub.mx, Folgen aus dem mhub.mx-Staffelkatalog plus eine TMDb-Abfrage pro Staffel für Inhaltsangaben, Regie und Drehbuch. An: vollständige TMDb-Daten wie bisher (Besetzung, Stimmen, Altersfreigabe, Tagline usw.).
+- Filme & Serien: Die IMDb-ID für Stream- und Untertitelsuche kommt aus dem TMDb-Cache oder, falls dort keine ist, aus mhub.mx.
+- Folgen: Regie umfasst nur noch die Regie selbst, ohne Regieassistenz; doppelte Namen bei Drehbuch entfallen.
+
 2026.12.09.7
 - Live-TV: Nach dem Fortsetzen einer Pause wird nicht mehr sofort zur nächsten Quelle gewechselt. Die Pausendauer zählte bisher als Stillstand; jetzt ruht die Stillstand-Prüfung während der Pause, und nach dem Fortsetzen gibt es 3 s Anlaufzeit.
 - Live-TV: Der VAVOO HLS Proxy ist standardmäßig ausgeschaltet. VAVOO-Streams laufen direkt über inputstream.ffmpegdirect mit Reconnect; der Proxy lässt sich in den Einstellungen wieder einschalten.
