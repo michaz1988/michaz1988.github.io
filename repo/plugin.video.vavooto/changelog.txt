@@ -1,3 +1,22 @@
+2026.12.09.3
+- Filme & Serien: HLS-Header (Referer/User-Agent) werden jetzt auch für die Playlist an inputstream.adaptive übergeben (manifest_headers). Behebt Abbrüche mit HTTP 404 bei filemoon (z. B. Oppenheimer).
+
+2026.12.09.2
+- Filme & Serien: Streams werden jetzt wie in der APK aufgelöst (geil.to/vod/resolve inkl. client-fetch-Kette ohne Cookies, bis zu 32 Schritte); script.module.resolveurl dient nur noch als Fallback und ist optional.
+- Filme & Serien: Hoster, die der APK-Resolver laut urlPatterns unterstützt, werden innerhalb gleicher Qualität bevorzugt.
+- Neue Einstellung "VOD Stream-Auflösung" (Video): APK/MediaHub mit ResolveURL-Fallback, nur APK/MediaHub oder ResolveURL zuerst.
+- Vom Resolver gemeldete HLS-Streams und Untertitel werden an Kodi übergeben.
+
+2026.12.09.1
+- Filme & Serien: Untertitel über /subtitle/subtitle/video/... (bevorzugt Deutsch/Englisch) integriert und bei Wiedergabe an Kodi übergeben.
+- VOD & Untertitel: Bevorzugt imdb:<id>?ids=tmdb:<id>, sofern IMDb-ID im lokalen TMDB-Cache vorliegt (mit Fallback auf tmdb:<id>).
+- Streamtest (checkstream): Prüft ersten Datenchunk auf #EXTM3U / HTML / leere Antwort und nutzt einen Retry bei HLS-Streams.
+
+2026.12.09
+- Migration auf das neue MediaHubMX-v2-Protokoll (geil.to inkl. Mirror-Failover www.geil.to, geil.app, geil.win sowie www.mhub.mx/tmdb).
+- Live-TV: Gruppen, Kanalliste (mit gruppenweisem 2h-Cache) und Stream-Auflösung inkl. Proxy-Re-Resolve auf /live/catalog/live/channels.json und /live/resolve umgestellt.
+- Filme & Serien: Katalog, Suche und Genre-Filter (TMDB-Genre-IDs) auf www.mhub.mx/tmdb umgestellt; VOD-Quellen und Stream-Auflösung inkl. client-fetch auf /vod/source und /vod/resolve migriert.
+
 2026.11.25.1
 - Live-TV: Stopp startet nicht mehr die nächste Quelle, wenn Kodi zum Schließen des Players länger braucht. Die Stillstand-Prüfung wartet das Stopp-Event jetzt auch dann ab, wenn Kodi währenddessen blockiert.
 - Live-TV-Proxy: Anfragen an hängende Quellen brechen nach 6 s ab statt nach 20 s; Kodi schließt den Player dadurch schneller.
