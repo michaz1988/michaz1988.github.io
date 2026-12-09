@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import os, socket, sys, time, xbmc, xbmcplugin, xbmcgui, xbmcaddon, concurrent.futures, urllib3
+import os, re, socket, sys, time, xbmc, xbmcplugin, xbmcgui, xbmcaddon, concurrent.futures, urllib3
 from resources.lib import settings, streamTest
 from resources.lib.streamTest import Cancelled, StreamTimeout
 from resources.lib.xstreamBridge import sourcesFolder
@@ -105,13 +105,13 @@ def showFailedNotification(msg="Keine Streams gefunden"):
 	xbmcplugin.setResolvedUrl(int(sys.argv[1]), False, o)
 
 def cleantitle(title):
-	a = cParser.replace(r"(s\d\de\d\d|staffel \d+-\d+|\((\d{4})\))", "", title.lower())
-	return cParser.replace("( |-|:)", "", a)
+	a = re.sub(r"(s\d\de\d\d|staffel \d+-\d+|\((\d{4})\))", "", title.lower())
+	return re.sub("( |-|:)", "", a)
 
 def _episode_number(result):
 	for key, value in result.items():
 		if "pisode" in key.lower():
-			episode = cParser.replace("[^0-9]", "", str(value))
+			episode = re.sub("[^0-9]", "", str(value))
 			if episode:
 				return episode
 	if result.get("mediaType") == "episode":

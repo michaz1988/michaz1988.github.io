@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Python 3
 
-import xbmc, xbmcgui
+import re, xbmc, xbmcgui
 from resources.lib.tools import cParser
 from resources.lib import settings
 from resources.lib.config import cConfig
@@ -60,7 +60,7 @@ class cGui:
 		if "season" in itemValues and itemValues["season"] and int(itemValues["season"]) > 0:
 			params.setParam("season", itemValues["season"])
 		if "episode" in itemValues and itemValues["episode"] and float(itemValues["episode"]) > 0:
-			params.setParam("episode", str(int(cParser.replace("[^0-9]", "", itemValues["episode"]))))
+			params.setParam("episode", str(int(re.sub("[^0-9]", "", itemValues["episode"]))))
 		# TODO change this, it can cause bugs it influencec the params for the following listitems
 		if oGuiElement._sQuality:
 			params.setParam("quality", oGuiElement._sQuality)
