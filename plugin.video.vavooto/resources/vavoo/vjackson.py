@@ -2,7 +2,36 @@
 from vavoo.utils import *
 
 urllib3.disable_warnings()
-BASEURL = "https://vavoo.to/ccapi/"
+
+_TMDB_GENRE_IDS = {
+	"Abenteuer": "12",
+	"Fantasy": "14",
+	"Animation": "16",
+	"Drama": "18",
+	"Horror": "27",
+	"Action": "28",
+	"Komödie": "35",
+	"Historie": "36",
+	"Western": "37",
+	"Thriller": "53",
+	"Krimi": "80",
+	"Dokumentarfilm": "99",
+	"Science Fiction": "878",
+	"Mystery": "9648",
+	"Musik": "10402",
+	"Liebesfilm": "10749",
+	"Familie": "10751",
+	"Kriegsfilm": "10752",
+	"Action & Adventure": "10759",
+	"Kids": "10762",
+	"News": "10763",
+	"Reality": "10764",
+	"Sci-Fi & Fantasy": "10765",
+	"Soap": "10766",
+	"Talk": "10767",
+	"War & Politics": "10768",
+	"TV-Film": "10770",
+}
 
 def menu(params):
 	set_content("files")
@@ -113,44 +142,24 @@ def show(params):
 	end()
 
 def catalog_list(params):
-	catalog_id = params["id"]
-	request_id = catalog_id
-	sort = ""
-	filters = {}
-	if catalog_id not in ("tmdb.movie", "tmdb.series"):
-		media_type = "series" if catalog_id.startswith("series") else "movie"
-		catalog_id = "tmdb.%s" % media_type
-		request_id = params["id"].replace(".", "/", 1)
-		sort = "trendingDay" if "trending" in params["id"] else "popularity"
+	is_series = params["id"].startswith("series") or params["id"] == "tmdb.series"
+	media_type = "series" if is_series else "movie"
+	path = "/catalog/series/series.json" if is_series else "/catalog/video/movie.json"
+	qparams = {}
+	if params.get("search"):
+		qparams["search"] = params["search"]
+	else:
+		qparams["sort"] = "trendingDay" if "trending" in params["id"] else "popularity"
 	if params.get("genre"):
-		filters["genre"] = [params["genre"]]
+		g = str(params["genre"])
+		gid = g if g.isdigit() else _TMDB_GENRE_IDS.get(g)
+		if gid:
+			qparams["filter[genre]"] = gid
 	cursor = params.get("cursor")
-	if cursor in (None, "", "None"):
-		cursor = None
-	elif isinstance(cursor, str) and cursor.isdigit():
-		cursor = int(cursor)
-	_headers = {
-		"user-agent": "MediaHubMX/2",
-		"accept": "application/json",
-		"content-type": "application/json; charset=utf-8",
-		"accept-encoding": "gzip",
-		"mediahubmx-signature": getAuthSignature()
-	}
-	_data = {
-		"language": "de",
-		"region": "AT",
-		"catalogId": catalog_id,
-		"id": request_id,
-		"adult": False,
-		"search": params.get("search", ""),
-		"sort": sort,
-		"filter": filters,
-		"cursor": cursor,
-		"clientVersion": "3.1.0"
-	}
-	req = request_json("POST", "https://vavoo.to/mediahubmx-catalog.json", json=_data, headers=_headers, timeout=10, retries=1)
+	if cursor not in (None, "", "None"):
+		qparams["cursor"] = str(cursor)
+	req = mhub_tmdb_get(path, params=qparams, timeout=10, retries=1) or {}
 	items = req.get("items", req.get("data", []))
-	media_type = "series" if catalog_id == "tmdb.series" else "movie"
 	result = []
 	for item in items:
 		item = dict(item)
@@ -158,8 +167,8 @@ def catalog_list(params):
 		item_type = item.get("type") or media_type
 		if item_type not in ("movie", "series"):
 			item_type = media_type
-		item_id = str(item.get("id") or ids.get("tmdb_id") or item.get("tmdbId") or item.get("tmdb_id") or "")
-		for prefix in ("tmdb.movie.", "tmdb.series.", "tmdb:movie:", "tmdb:series:"):
+		item_id = str(item.get("id") or ids.get("tmdb") or ids.get("tmdb_id") or item.get("tmdbId") or item.get("tmdb_id") or "")
+		for prefix in ("tmdb.movie.", "tmdb.series.", "tmdb:movie:", "tmdb:series:", "tmdb:", "tmdb."):
 			if item_id.startswith(prefix):
 				item_id = item_id[len(prefix):]
 				break
@@ -245,79 +254,185 @@ def episodes(params):
 		i+=1
 	end()
 
-def resolve(mirror):
-	log(mirror, header="Try to resolve:")
-	try: 
-		resolved = resolveurl.resolve(mirror["url"])
-		if resolved: return resolved
-	except Exception:
-		pass
+def _mirror_url(mirror):
+	return mirror.get("url") if isinstance(mirror, dict) else str(mirror or "")
+
+def _resolve_mhub_vod(mirror):
+	"""Aufloesung wie in der APK: geil.to/vod/resolve inkl. clientFetch-Kette."""
+	url = _mirror_url(mirror)
+	if not url or not vod_can_resolve(url):
+		return None
 	try:
-		_headers={"user-agent": "MediaHubMX/2", "content-type": "application/json; charset=utf-8", "content-length": "102", "accept-encoding": "gzip", "mediahubmx-signature": getAuthSignature()}
-		_data = {"language":"de","region":"AT","url":mirror["url"],"clientVersion":"3.0.2"}
-		url = request_json("POST", "https://vavoo.to/mediahubmx-resolve.json", json=_data, headers=_headers, timeout=10, retries=1)["data"]["url"]
+		res = mhub_geil_get("vod", "/resolve", params={"url": url}, timeout=10, retries=1)
+		if isinstance(res, dict) and res.get("url"):
+			resolved = res["url"]
+			if isinstance(mirror, dict):
+				mirror["resolved_format"] = str(res.get("format") or "").lower()
+				if isinstance(res.get("subtitles"), list):
+					mirror["resolved_subtitles"] = res["subtitles"]
+			raw_headers = res.get("headers") or (mirror.get("headers") if isinstance(mirror, dict) else None)
+			if isinstance(raw_headers, dict) and raw_headers and "|" not in resolved:
+				norm_headers = {}
+				for k, v in raw_headers.items():
+					norm_key = "-".join(p.capitalize() for p in str(k).split("-"))
+					norm_headers[norm_key] = str(v)
+				if "User-Agent" not in norm_headers:
+					norm_headers["User-Agent"] = BROWSER_UA
+				resolved += append_headers(norm_headers)
+			return resolved
+	except Exception:
+		log(format_exc())
+	return None
+
+def _resolve_with_resolveurl(mirror):
+	if resolveurl is None:
+		return None
+	url = _mirror_url(mirror)
+	if not url:
+		return None
+	try:
 		resolved = resolveurl.resolve(url)
 		if resolved: return resolved
 	except Exception:
-		pass
-	try:
-		res = callApi2('open', {'link': mirror["url"]})[-1]
-		headers = res.get('headers', {})
-		resolved = request("GET", res['url'], headers=headers, stream=True, timeout=10, retries=1).url
-		return resolved
-	except Exception:
-		return
+		log(format_exc())
+	return None
+
+def resolve(mirror):
+	log(mirror, header="Try to resolve:")
+	mode = getSetting("vod_resolver") or "0"
+	if mode == "1":
+		return _resolve_mhub_vod(mirror)
+	if mode == "2":
+		return _resolve_with_resolveurl(mirror) or _resolve_mhub_vod(mirror)
+	return _resolve_mhub_vod(mirror) or _resolve_with_resolveurl(mirror)
 
 def checkstream(url):
 	if not url: return
 	log(url, header="Checking Stream:")
+	res = None
 	try:
-		newurl, headers, params = url, {}, {}
+		newurl, headers = url, {}
 		if "|" in newurl:
-			newurl, headers = newurl.split("|")
-			headers = dict(parse_qsl(headers))
-		if "?" in newurl:
-			newurl, params = newurl.split("?")
-			params = dict(parse_qsl(params))
-		res = request("GET", newurl, headers=headers, params=params, stream=True, timeout=10, retries=0)
+			newurl, raw_headers = newurl.split("|", 1)
+			headers = dict(parse_qsl(raw_headers))
+		if not any(k.lower() == "user-agent" for k in headers):
+			headers["User-Agent"] = BROWSER_UA
+		is_hls = ".m3u8" in newurl.lower()
+		res = request("GET", newurl, headers=headers, stream=True, timeout=(4, 6), retries=(1 if is_hls else 0), verify=False)
 		res.raise_for_status()
-		if "text" in res.headers.get("Content-Type","text"): raise Exception("Keine Videodatei")
+		ctype = res.headers.get("Content-Type", "").lower()
+		chunk = next(res.iter_content(2048), b"")
+		if not chunk:
+			raise Exception("Leerer Stream")
+		head = chunk.lstrip()[:15].lower()
+		if head.startswith((b"<!doctype", b"<html", b"<head", b"<body")):
+			raise Exception("HTML statt Videodatei")
+		is_hls_body = b"#EXTM3U" in chunk[:512]
+		if is_hls or "mpegurl" in ctype:
+			if not is_hls_body:
+				raise Exception("Ungueltige HLS-Playlist")
+		elif "text" in ctype and not is_hls_body:
+			raise Exception("Keine Videodatei")
 	except Exception:
 		log(format_exc())
 		return
-	else: return url
+	else:
+		return url
+	finally:
+		if res is not None:
+			res.close()
+
+def _vod_resource_targets(params, resource_prefix):
+	tmdb_id = str(params["id"]).split(".")[1]
+	if params.get("e"):
+		return [("%s/tmdb:%s:%s:%s.json" % (resource_prefix, tmdb_id, params["s"], params["e"]), None)]
+	targets = []
+	cacheOk, meta = get_cache({"id": params["id"]})
+	if cacheOk and isinstance(meta, dict):
+		imdb_id = (meta.get("external_ids") or {}).get("imdb_id") or meta.get("imdb_id")
+		if imdb_id:
+			targets.append(("%s/imdb:%s.json" % (resource_prefix, imdb_id), {"ids": "tmdb:%s" % tmdb_id}))
+	targets.append(("%s/tmdb:%s.json" % (resource_prefix, tmdb_id), None))
+	return targets
+
+def get_subtitles(params):
+	sub_cache_key = {
+		"site": "vavoo_sub",
+		"id": params["id"],
+		"s": str(params.get("s", "")),
+		"e": str(params.get("e", "")),
+	}
+	cacheOk, cached_subs = get_cache(sub_cache_key)
+	if cacheOk and isinstance(cached_subs, list):
+		return cached_subs
+	raw_subs = []
+	for path, extra_params in _vod_resource_targets(params, "/subtitle/video"):
+		try:
+			res = mhub_geil_get("subtitle", path, params=extra_params, timeout=5, retries=0)
+			if isinstance(res, dict) and res.get("subtitles"):
+				raw_subs = res.get("subtitles") or []
+				break
+		except Exception:
+			log("get_subtitles %s fehlgeschlagen:\n%s" % (path, format_exc()))
+	de_urls, en_urls = [], []
+	seen = set()
+	for sub in raw_subs:
+		if not isinstance(sub, dict): continue
+		sub_url = sub.get("url")
+		if not isinstance(sub_url, str) or not sub_url.startswith(("http://", "https://")) or sub_url in seen:
+			continue
+		lang = str(sub.get("language") or "").lower()
+		if lang.startswith(("de", "ger")):
+			seen.add(sub_url)
+			de_urls.append(sub_url)
+		elif lang.startswith("en"):
+			seen.add(sub_url)
+			en_urls.append(sub_url)
+	urls = (de_urls + en_urls)[:15]
+	if urls:
+		set_cache(sub_cache_key, urls, 6)
+	return urls
 
 def get_mirrors(params):
 	"""Sortierte Mirrors des Titels mit deutscher Sprache, None wenn es keine gibt."""
-	params["site"] = "vavoo"
-	cacheOk, mirrors = get_cache(params)
-	_headers={"user-agent": "MediaHubMX/2", "content-type": "application/json; charset=utf-8", "content-length": "1898", "accept-encoding": "gzip", "mediahubmx-signature": getAuthSignature()}
+	cache_params = dict(params)
+	cache_params["site"] = "vavoo"
+	cacheOk, mirrors = get_cache(cache_params)
 	if not cacheOk:
-		name = params.get("n")
-		if not name:
-			b = get_meta(params)
-			if params.get("e"):
-				name = b["infos"]["tvshowtitle"] if params.get("e") else b["infos"]["title"]
-		if params.get("e"):_data={"language":"de","region":"AT","type":"series","ids":{"tmdb_id":params["id"].split(".")[1]},"name":name,"episode":{"season":params["s"],"episode":params["e"]},"clientVersion":"3.0.2"}
-		else: _data={"language":"de","region":"AT","type":"movie","ids":{"tmdb_id":params["id"].split(".")[1]},"name":name,"episode":{},"clientVersion":"3.0.2"}
-		url = "https://vavoo.to/mediahubmx-source.json"
-		mirrors = request_json("POST", url, json=_data, headers=_headers, timeout=10, retries=1)
-		set_cache(params, mirrors, 1)
+		mirrors = []
+		for path, extra_params in _vod_resource_targets(params, "/source/video"):
+			res = mhub_geil_get("vod", path, params=extra_params, timeout=10, retries=1)
+			mirrors = res.get("sources") if isinstance(res, dict) else (res if isinstance(res, list) else [])
+			if mirrors:
+				set_cache(cache_params, mirrors, 1)
+				break
 	if not mirrors: return None
 	newurllist = []
-	for i ,a in enumerate(mirrors, 1):
-		if not "de" in a.get('languages', []): continue
-		a["hoster"] = urlparse(a["url"]).netloc
-		if "streamz" in a["hoster"]: continue # den hoster kann man vergessen
-		quali = a.get("tag", "SD")
-		if quali == "1080p" or quali == "FHD":
-			if int(getSetting("stream_quali") or 0) > 0: continue
-			a["name"], a["weight"] = "%s %s" %(a["hoster"], "1080p"), 1080+random.randint(0, 9)
-		elif quali == "720p" or quali == "HD":
-			if int(getSetting("stream_quali") or 0) > 1: continue
-			a["name"], a["weight"] = "%s %s" %(a["hoster"], "720p"), 720+random.randint(0, 9)
-		else: a["name"], a["weight"] = a["hoster"], random.randint(0, 9)
-		newurllist.append({"name":a["name"], "weight":a["weight"], "hoster": a["hoster"], "url":a["url"]})
+	max_quali = int(getSetting("stream_quali") or 0)
+	resolver_mode = getSetting("vod_resolver") or "0"
+	for a in mirrors:
+		if "de" not in (a.get("languages") or []): continue
+		hoster = urlparse(a.get("url", "")).netloc
+		if not hoster or "streamz" in hoster: continue # den hoster kann man vergessen
+		can_mhub = vod_can_resolve(a.get("url", ""))
+		if resolver_mode == "1" and not can_mhub: continue # ohne ResolveURL nicht aufloesbar
+		raw_q = str(a.get("quality") or a.get("tag") or "SD").strip()
+		q_upper = raw_q.upper()
+		if q_upper in ("2160P", "4K", "UHD"):
+			if max_quali > 0: continue
+			mname, mweight = "%s 2160p" % hoster, 2160 + random.randint(0, 9)
+		elif q_upper in ("1080P", "FHD"):
+			if max_quali > 0: continue
+			mname, mweight = "%s 1080p" % hoster, 1080 + random.randint(0, 9)
+		elif q_upper in ("800P", "720P", "HD"):
+			if max_quali > 1: continue
+			q_label = "800p" if q_upper == "800P" else "720p"
+			q_base = 800 if q_upper == "800P" else 720
+			mname, mweight = "%s %s" % (hoster, q_label), q_base + random.randint(0, 9)
+		else:
+			mname, mweight = hoster, random.randint(0, 9)
+		if can_mhub and resolver_mode != "2": mweight += 10 # APK-Resolver-Hoster innerhalb gleicher Qualitaet zuerst
+		newurllist.append({"name": mname, "weight": mweight, "hoster": hoster, "url": a["url"]})
 	if not newurllist: return None
 	mirrors = list(sorted(newurllist, key=lambda x: x["weight"], reverse=True))
 	for i, a in enumerate(mirrors, 1): a["name"] = "%s. %s" % (i, a["name"])
@@ -339,9 +454,12 @@ def get(params):
 			if index == -1: return
 			if getSetting("auto_try_next_stream") !="true": mirrors = [mirrors[index]]
 			else: mirrors = mirrors[index:]
+		chosen_mirror = None
 		for mirror in mirrors:
 			streamurl = checkstream(resolve(mirror)) if getSetting("stream_check") == "true" else resolve(mirror)
-			if streamurl: break
+			if streamurl:
+				chosen_mirror = mirror
+				break
 		if find and streamurl: return streamurl
 		elif not streamurl:
 			if find: return
@@ -350,59 +468,35 @@ def get(params):
 			log("Spiele :%s" % streamurl)
 			o = ListItem(getInfoLabel("ListItem.Title"))
 			o.setProperty("IsPlayable", "true")
-			if ".m3u8" in streamurl:
+			is_hls = ".m3u8" in streamurl.lower() or (isinstance(chosen_mirror, dict) and chosen_mirror.get("resolved_format") == "hls")
+			if is_hls:
 				o.setProperty("inputstream", "inputstream.adaptive")
 				o.setProperty('inputstream.adaptive.config', '{"ssl_verify_peer":false}')
-				if "|" in streamurl: 
-					streamurl, headers = streamurl.split("|")
-					o.setProperty('inputstream.adaptive.common_headers', headers)
+				if "|" in streamurl:
+					streamurl, headers = streamurl.split("|", 1)
+					# ISA 21.5 kennt nur manifest_headers/stream_headers; ohne manifest_headers
+					# laedt es die Playlist mit Kodi-User-Agent (filemoon-CDN antwortet dann 404)
+					o.setProperty('inputstream.adaptive.manifest_headers', headers)
 					o.setProperty('inputstream.adaptive.stream_headers', headers)
+					o.setProperty('inputstream.adaptive.common_headers', headers)
+			subs = []
+			if isinstance(chosen_mirror, dict):
+				hoster_de, hoster_en = [], []
+				for sub in chosen_mirror.get("resolved_subtitles") or []:
+					if not isinstance(sub, dict): continue
+					sub_url = sub.get("url")
+					if not isinstance(sub_url, str) or not sub_url.startswith(("http://", "https://")): continue
+					lang = str(sub.get("language") or sub.get("lang") or "").lower()
+					if lang.startswith(("de", "ger")): hoster_de.append(sub_url)
+					elif lang.startswith("en"): hoster_en.append(sub_url)
+				subs = hoster_de + hoster_en
+			for sub_url in get_subtitles(params):
+				if sub_url not in subs: subs.append(sub_url)
+			if subs and hasattr(o, "setSubtitles"):
+				o.setSubtitles(subs)
 			o.setPath(streamurl)
 			if int(sys.argv[1]) > 0: set_resolved(o)
 			else:
 				from vavoo.player import cPlayer
 				player().play(streamurl, o)
 				return cPlayer().startPlayer()
-
-def callApi(action, params, method="GET", headers=None, **kwargs):
-	log(params, header="Action:%s params:" % action)
-	if not headers: headers = dict()
-	headers["auth-token"] = getAuthSignature()
-	resp = request(method, (BASEURL + action), params=params, headers=headers, retries=1, timeout=10, **kwargs)
-	resp.raise_for_status()
-	data = resp.json()
-	log(data, header="callApi res:")
-	return data
-
-def callApi2(action, params):
-	res = callApi(action, params, verify=False)
-	while True:
-		if type(res) is not dict or "id" not in res or "data" not in res:
-			return res
-		data = res["data"]
-		if type(data) is dict and data.get("type") == "fetch":
-			fetch_params = data.get("params", {})
-			body = fetch_params.get("body")
-			headers = fetch_params.get("headers")
-			decoded_body = base64.b64decode(body) if body else None
-			try:
-				resp = request(
-					fetch_params.get("method", "GET").upper(),
-					data["url"],
-					headers={k: v[0] if type(v) in (list, tuple) else v for k, v in headers.items()} if headers else None,
-					data=decoded_body,
-					allow_redirects=fetch_params.get("redirect", "follow") == "follow",
-					timeout=10,
-					retries=1
-				)
-			except Exception:
-				log(format_exc())
-				return
-			headers = dict(resp.headers)
-			resData = {"status": resp.status_code, "url": resp.url, "headers": headers, "data": base64.b64encode(resp.content).decode("utf-8").replace("\n", "") if body else None}
-			log(resData)
-			res = callApi("res", {"id": res["id"]}, method="POST", json=resData, verify=False)
-		elif type(data) is dict and data.get("error"):
-			log(data.get("error"))
-			return
-		else: return data

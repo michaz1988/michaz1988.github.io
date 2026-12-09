@@ -1,15 +1,35 @@
 # -*- coding: utf-8 -*-
 from vavoo.utils import *
 
+VAV_CACHE_TTL = 2 * 3600
+
 def vavoo_groups():
 	log("Getting VAVOO groups and md5")
-	groups=[]
-	a = request("GET", "https://vavoo.to/live2/index?output=json", timeout=10, retries=1).text
-	hash = md5(a.encode()).hexdigest()
-	chans = json.loads(a)
-	for c in chans:
-		if c["group"] not in groups: groups.append(c["group"])
-	return sorted(groups), hash
+	groups = []
+	try:
+		req = mhub_geil_get("live", "/catalog/live/channels.json", params={"sort": "name"}, timeout=10, retries=1)
+		if isinstance(req, dict):
+			for flt in req.get("features", {}).get("filter", []):
+				if isinstance(flt, dict) and flt.get("id") == "group":
+					groups = [v["id"] for v in flt.get("values", []) if isinstance(v, dict) and v.get("id")]
+					break
+			if not groups:
+				seen = set()
+				for item in req.get("items", []):
+					for tag in (item.get("tags") or []):
+						if tag and tag not in seen:
+							seen.add(tag)
+							groups.append(tag)
+	except Exception:
+		log("vavoo_groups fehlgeschlagen:\n%s" % format_exc())
+	if groups:
+		groups = sorted(set(groups))
+		set_cache("vav_groups", groups, 6)
+	else:
+		cacheOk, cached = get_cache("vav_groups")
+		if cacheOk and isinstance(cached, list):
+			groups = cached
+	return groups, md5(json.dumps(groups).encode("utf-8")).hexdigest()
 
 def choose():
 	groups, hash = vavoo_groups()
@@ -27,54 +47,66 @@ def choose():
 	set_cache("groups", group)
 	return group
 
-def new_vav_channels(group, signature):
-	_headers={"user-agent": "MediaHubMX/2", "accept": "application/json", "content-type": "application/json; charset=utf-8", "content-length": "1106", "accept-encoding": "gzip", "mediahubmx-signature": signature}
+def new_vav_channels(group, signature=None):
 	items = []
-	cursor = 0
-	while cursor != None: 
+	cursor = None
+	seen_cursors = set()
+	while True:
 		try:
-			_data={"language":"de","region":"AT","catalogId":"iptv","id":"iptv","adult":False,"search":"","sort":"name","filter":{"group":group},"cursor":cursor,"clientVersion":"3.1.0"}
-			req = request_json("POST", "https://vavoo.to/mediahubmx-catalog.json", json=_data, headers=_headers, timeout=10, retries=1)
-			for r in req["items"]:
-				items.append({"url": r["url"], "name": r["name"], "group": r["group"]})
-			cursor = req.get("nextCursor")
+			params = {"sort": "name", "filter[group]": group}
+			if cursor not in (None, ""):
+				params["cursor"] = cursor
+			req = mhub_geil_get("live", "/catalog/live/channels.json", params=params, timeout=10, retries=1)
+			if not isinstance(req, dict):
+				break
+			for r in req.get("items", []):
+				if r.get("url") and r.get("name"):
+					items.append({"url": r["url"], "name": r["name"], "group": group})
+			next_cursor = req.get("nextCursor")
+			if next_cursor in (None, "") or next_cursor in seen_cursors:
+				break
+			seen_cursors.add(next_cursor)
+			cursor = next_cursor
 		except Exception:
 			log(format_exc())
 			break
 	return items
 
-def get_vav_channels(groups = False):
+def get_vav_channels(groups=False):
 	if groups == False: cacheOk, groups = get_cache("groups")
 	if not groups: groups = choose()
 	if not groups:
 		return {}
 	cacheOk, chan = get_cache("vav_channels")
-	try:
-		g, newhash = vavoo_groups()
-	except Exception:
-		log("vavoo_groups fehlgeschlagen, nutze vorhandenen Cache\n%s" % format_exc())
-		g, newhash = [], None
-	have_cache = bool(cacheOk and isinstance(chan, dict) and chan.get("channels"))
-	if have_cache and (newhash is None or chan["hash"] == newhash):
-		channels = chan["channels"]
+	if cacheOk and isinstance(chan, dict) and chan.get("version") == 2 and isinstance(chan.get("by_group"), dict):
+		by_group = dict(chan["by_group"])
 	else:
-		log("Getting new VAVOO Channels")
-		channels = []
-		signature = getAuthSignature()
-		if not signature:
-			log("Keine MediaHubMX-Signatur erhalten")
-			return {}
-		with ThreadPoolExecutor(max_workers=max(len(g), 1)) as executor:
-			for a in executor.map(lambda group: new_vav_channels(group, signature), g):
-				channels += a
-		if newhash is not None:
-			set_cache("vav_channels", {"channels": channels, "hash": newhash})
+		by_group = {}
+	now = time.time()
+	missing = [g for g in groups if g not in by_group or (now - by_group[g].get("ts", 0)) > VAV_CACHE_TTL]
+	if missing:
+		log("Getting new VAVOO Channels for %s" % missing)
+		updated = False
+		with ThreadPoolExecutor(max_workers=min(max(len(missing), 1), 4)) as executor:
+			future_map = {executor.submit(new_vav_channels, g): g for g in missing}
+			for future in as_completed(future_map):
+				g = future_map[future]
+				try:
+					fetched_items = future.result() or []
+				except Exception:
+					log(format_exc())
+					fetched_items = []
+				if fetched_items:
+					by_group[g] = {"ts": now, "items": fetched_items}
+					updated = True
+		if updated:
+			set_cache("vav_channels", {"version": 2, "by_group": by_group})
 	vavchannels = {}
-	for item in channels:
-		if item["group"] not in groups: continue
-		name = filterout(item["name"]).strip()
-		if not name or not name.strip("])"): continue
-		if name not in vavchannels: vavchannels[name] = []
-		if item["url"] not in vavchannels[name]:
-			vavchannels[name].append(item["url"])
+	for group in groups:
+		for item in by_group.get(group, {}).get("items", []):
+			name = filterout(item["name"]).strip()
+			if not name or not name.strip("])"): continue
+			if name not in vavchannels: vavchannels[name] = []
+			if item["url"] not in vavchannels[name]:
+				vavchannels[name].append(item["url"])
 	return vavchannels

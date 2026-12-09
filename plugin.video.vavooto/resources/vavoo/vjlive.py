@@ -17,7 +17,7 @@ def get_stream_source(link):
 			return "2ix2"
 		return "STALKER"
 	elif isinstance(link, str):
-		if "vavoo" in link.lower():
+		if is_vavoo_live_link(link):
 			return "VAVOO"
 		elif "2ix2" in link.lower() or "nydus" in link.lower():
 			return "2ix2"
@@ -242,7 +242,7 @@ def resolve_link(link):
 				log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s" % (channel, source, exc))
 			log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
 			return None, None
-	elif not "vavoo" in str(link):
+	elif not is_vavoo_live_link(link):
 		from vavoo.stalker import StalkerPortal
 		try:
 			channel = link
@@ -258,17 +258,15 @@ def resolve_link(link):
 		log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
 		return None, None
 	else:
-		_headers = {"user-agent": "MediaHubMX/2", "content-type": "application/json; charset=utf-8", "accept-encoding": "gzip", "mediahubmx-signature": getAuthSignature()}
-		_data = {"language": "de", "region": "AT", "url": link, "clientVersion": "3.1.0"}
-		url = "https://vavoo.to/mediahubmx-resolve.json"
 		try:
-			streamurl = request_json("POST", url, json=_data, headers=_headers, timeout=10, retries=1)[0]["url"]
-			if test_m3u8(streamurl, verify=False):
+			streamurl, hdrs = resolve_vavoo_live(link, timeout=10, retries=1)
+			if streamurl and test_m3u8(streamurl, headers=hdrs, verify=False):
 				log("function resolve_link Status: OK")
 				if getSetting("vavoo_hls_proxy") == "true":
 					from vavoo.live_proxy import get_vavoo_proxy_url
 					return get_vavoo_proxy_url(streamurl, link), None
-				return streamurl, None
+				hdr_str = "&".join(["%s=%s" % (k, quote_plus(str(v))) for k, v in hdrs.items()]) if isinstance(hdrs, dict) and hdrs else None
+				return streamurl, hdr_str
 		except Exception as exc:
 			log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s" % (channel, source, exc))
 		log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))

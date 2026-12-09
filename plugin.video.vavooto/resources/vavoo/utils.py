@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 import xbmcgui, xbmcaddon, sys, xbmc, os, time, json, xbmcplugin, requests, re, uuid
-import urllib3, resolveurl, base64, random, string, xbmcvfs
+import urllib3, base64, random, string, xbmcvfs
+try:
+	import resolveurl
+except Exception:
+	resolveurl = None
 import tempfile
 from datetime import datetime
 from hashlib import md5, sha256, sha1
@@ -277,6 +281,290 @@ def getAuthSignature():
 
 def append_headers(headers):
 	return '|%s' % '&'.join(['%s=%s' % (key, quote_plus(headers[key])) for key in headers])
+
+MHUB_GEIL_ENDPOINTS = ("https://geil.to", "https://www.geil.to", "https://geil.app", "https://geil.win")
+MHUB_TMDB_URL = "https://www.mhub.mx/tmdb"
+_MHUB_BASE_PROPERTY = "%s.mhub_geil_base" % addonID
+_MHUB_DISCOVERED_PROPERTY = "%s.mhub_geil_endpoints" % addonID
+
+def _get_geil_endpoints(refresh=False):
+	"""Liefert deduplizierte Basis-URLs fuer die geil.to-Mirror-Endpunkte."""
+	candidates = []
+	def _add(url):
+		if not isinstance(url, str):
+			return
+		clean = url.strip().rstrip("/")
+		if clean.startswith(("http://", "https://")) and clean not in candidates:
+			candidates.append(clean)
+
+	_add(home.getProperty(_MHUB_BASE_PROPERTY))
+	raw_disc = home.getProperty(_MHUB_DISCOVERED_PROPERTY)
+	if raw_disc:
+		try:
+			for u in json.loads(raw_disc):
+				_add(u)
+		except Exception:
+			pass
+	for u in MHUB_GEIL_ENDPOINTS:
+		_add(u)
+
+	if refresh:
+		discovered = []
+		try:
+			r = request("GET", "https://vavoo.to/", allow_redirects=False, timeout=6, retries=0, verify=False)
+			try:
+				loc = r.headers.get("Location") or r.headers.get("location")
+				if loc:
+					p = urlparse(loc)
+					if p.scheme and p.netloc:
+						discovered.append("%s://%s" % (p.scheme, p.netloc))
+			finally:
+				r.close()
+		except Exception:
+			pass
+
+		for base in list(discovered) + list(candidates):
+			try:
+				r = request("GET", "%s/mhub-site.json" % base, headers={"User-Agent": "okhttp/4.11.0", "Accept": "application/json"}, timeout=6, retries=0, verify=False)
+				try:
+					if r.ok:
+						info = r.json()
+						if isinstance(info, dict) and isinstance(info.get("endpoints"), list):
+							for ep in info["endpoints"]:
+								if isinstance(ep, str) and ep.strip():
+									discovered.append(ep.strip().rstrip("/"))
+							break
+				finally:
+					r.close()
+			except Exception:
+				pass
+
+		if discovered:
+			merged = []
+			for u in discovered + candidates:
+				clean = u.strip().rstrip("/")
+				if clean.startswith(("http://", "https://")) and clean not in merged:
+					merged.append(clean)
+			try:
+				home.setProperty(_MHUB_DISCOVERED_PROPERTY, json.dumps(merged))
+			except Exception:
+				pass
+			return merged
+	return candidates
+
+def _mhub_headers():
+	headers = {
+		"User-Agent": "okhttp/4.11.0",
+		"Accept": "application/json",
+		"Accept-Encoding": "gzip",
+		"Cache-Control": "no-cache, no-store",
+		"Pragma": "no-cache",
+	}
+	sig = getAuthSignature()
+	if sig:
+		headers["mediahubmx-signature"] = sig
+	return headers
+
+def _mhub_build_params(params=None):
+	out = {"language": "de", "region": "DE"}
+	if isinstance(params, dict):
+		for k, v in params.items():
+			if v is None or v == "":
+				continue
+			if k == "filter" and isinstance(v, dict):
+				for fk, fv in v.items():
+					if fv is not None and fv != "":
+						out["filter[%s]" % fk] = fv
+			else:
+				out[k] = v
+	return out
+
+def _mhub_execute_addon_get(addon_url, path, params=None, headers=None, timeout=10, retries=1):
+	"""Fuehrt einen MediaHubMX-v2-GET inkl. optionaler clientFetch-Kette auf demselben Host aus."""
+	base = addon_url.rstrip("/")
+	url = "%s/%s" % (base, path.lstrip("/"))
+	req_headers = headers or _mhub_headers()
+	resp = request("GET", url, params=_mhub_build_params(params), headers=req_headers, timeout=timeout, retries=retries, verify=False)
+	try:
+		if resp.status_code in (204, 404):
+			return None
+		resp.raise_for_status()
+		data = resp.json()
+	finally:
+		resp.close()
+
+	hops = 0
+	while isinstance(data, dict) and isinstance(data.get("clientFetch"), dict) and hops < 32:
+		hops += 1
+		cf = data["clientFetch"]
+		cf_url = cf.get("url")
+		if not cf_url:
+			return None
+		cf_method = (cf.get("method") or "GET").upper()
+		raw_cf_headers = cf.get("headers") or {}
+		cf_headers = {"Cache-Control": "no-cache, no-store", "Pragma": "no-cache"}
+		if isinstance(raw_cf_headers, dict):
+			for hk, hv in raw_cf_headers.items():
+				cf_headers[hk] = hv[0] if isinstance(hv, (list, tuple)) else hv
+		cf_body = cf.get("body")
+		if isinstance(cf_body, str) and cf.get("encoding") == "base64":
+			cf_body = base64.b64decode(cf_body)
+		allow_redirects = (cf.get("redirect") or "follow") == "follow"
+
+		# Wie _mhubFetch der APK (credentials: "omit"): isolierter Request ohne geteilten Cookie-Jar
+		cf_resp = requests.request(
+			cf_method,
+			cf_url,
+			headers=cf_headers,
+			data=cf_body,
+			allow_redirects=allow_redirects,
+			timeout=timeout,
+			verify=False,
+		)
+		try:
+			ctype = (cf_resp.headers.get("Content-Type") or "").lower()
+			if any(t in ctype for t in ("text/", "json", "xml", "javascript")):
+				body_val = cf_resp.text
+				encoding = "utf-8"
+			else:
+				body_val = base64.b64encode(cf_resp.content).decode("ascii")
+				encoding = "base64"
+			cf_payload = {
+				"id": cf.get("id"),
+				"status": cf_resp.status_code,
+				"url": cf_resp.url or cf_url,
+				"headers": {k.lower(): v for k, v in cf_resp.headers.items()},
+				"body": body_val,
+				"encoding": encoding,
+			}
+		finally:
+			cf_resp.close()
+
+		post_headers = dict(req_headers)
+		post_headers["Content-Type"] = "application/json; charset=utf-8"
+		r_next = request(
+			"POST",
+			"%s/client-fetch" % base,
+			json=cf_payload,
+			headers=post_headers,
+			timeout=timeout,
+			retries=0,
+			verify=False,
+		)
+		try:
+			if r_next.status_code in (204, 404) or not r_next.ok:
+				return None
+			data = r_next.json()
+		finally:
+			r_next.close()
+
+	return data
+
+def mhub_geil_get(subaddon, path, params=None, timeout=10, retries=1):
+	"""Fragt einen Sub-Addon-Endpunkt auf dem ersten funktionierenden geil.to-Mirror ab."""
+	hdrs = _mhub_headers()
+	tried = []
+	last_exc = None
+
+	def _try_bases(bases):
+		nonlocal last_exc
+		for base in bases:
+			if base in tried:
+				continue
+			tried.append(base)
+			addon_url = "%s/%s" % (base, subaddon.strip("/")) if subaddon else base
+			try:
+				res = _mhub_execute_addon_get(addon_url, path, params=params, headers=hdrs, timeout=timeout, retries=retries)
+				home.setProperty(_MHUB_BASE_PROPERTY, base)
+				return True, res
+			except requests.RequestException as exc:
+				last_exc = exc
+				log("mhub_geil_get %s%s fehlgeschlagen: %s" % (addon_url, path, repr(exc)[:150]))
+		return False, None
+
+	ok_res, val = _try_bases(_get_geil_endpoints(refresh=False))
+	if ok_res:
+		return val
+	ok_res, val = _try_bases(_get_geil_endpoints(refresh=True))
+	if ok_res:
+		return val
+	if last_exc is not None:
+		raise last_exc
+	return None
+
+def mhub_tmdb_get(path, params=None, timeout=10, retries=1):
+	return _mhub_execute_addon_get(MHUB_TMDB_URL, path, params=params, headers=_mhub_headers(), timeout=timeout, retries=retries)
+
+DEFAULT_VOD_URL_PATTERNS = (
+	"*//dood.yt/*", "*//dood.to/*", "*//dood.la/*", "*//dood.li/*", "*//dood.pm/*",
+	"*//dood.re/*", "*//dood.so/*", "*//dood.watch/*", "*//dood.wf/*", "*//dood.work/*",
+	"*//doods.pro/*", "*//doodstream.com/*", "*//dooodster.com/*", "*//ds2video.com/*",
+	"*//doply.net/*", "*//vide0.net/*", "*//d000d.com/*", "*//vidply.com/*",
+	"*//myvidplay.com/*", "*//playmogo.com/*", "*//myplyvid.com/*", "*//filemoon.to/*",
+	"*//filemoon.sx/*", "*//mixdrop*.*/*", "*//mdy48tn97.com/*", "*//md3b0j6hj.com/*",
+	"*//m1xdrop.net/*", "*//miixdrop.net/*", "*//supervideo.cc/*", "*//supervideo.tv/*",
+	"*//veev.to/*", "*//poophq.com/*", "*//doods.to/*", "*//vidsonic.net/*", "*//voe.sx/*",
+)
+
+def mhub_pattern_match(pattern, url):
+	"""Wildcard-Vergleich wie mA() in der APK ('*' passt auf beliebige Zeichen)."""
+	if not pattern or not url:
+		return False
+	regex = "^" + ".*".join(re.escape(p) for p in str(pattern).split("*")) + "$"
+	return bool(re.match(regex, str(url), re.I))
+
+_vod_url_patterns = None
+
+def get_vod_url_patterns():
+	"""urlPatterns des geil-vod-Addons (6 h Cache, Fallback auf DEFAULT_VOD_URL_PATTERNS)."""
+	global _vod_url_patterns
+	if _vod_url_patterns is not None:
+		return _vod_url_patterns
+	cacheOk, patterns = get_cache("vod_urlpatterns")
+	if not cacheOk or not isinstance(patterns, list) or not patterns:
+		patterns = None
+		try:
+			manifest = mhub_geil_get("vod", "/mhub-addon.json", timeout=6, retries=0)
+			if isinstance(manifest, dict) and isinstance(manifest.get("urlPatterns"), list):
+				patterns = [p for p in manifest["urlPatterns"] if isinstance(p, str) and p]
+		except Exception:
+			log("get_vod_url_patterns fehlgeschlagen:\n%s" % format_exc())
+		if patterns:
+			set_cache("vod_urlpatterns", patterns, 6)
+		else:
+			patterns = list(DEFAULT_VOD_URL_PATTERNS)
+	_vod_url_patterns = patterns
+	return patterns
+
+def vod_can_resolve(url):
+	"""True, wenn der APK-/MediaHub-Resolver (geil.to/vod) den Hoster-Link unterstuetzt."""
+	if not url:
+		return False
+	return any(mhub_pattern_match(p, url) for p in get_vod_url_patterns())
+
+def is_vavoo_live_link(link):
+	if not isinstance(link, str):
+		return False
+	low = link.lower()
+	return any(k in low for k in ("vavoo", "/live/play/", "geil.to", "geil.app", "geil.win"))
+
+def normalize_vavoo_live_url(link):
+	if not isinstance(link, str):
+		return link
+	m = re.match(r"^https?://[^/]*vavoo\.to/live2/play\d*/(\d+)(?:\.[A-Za-z0-9]+)?$", link.strip(), re.I)
+	if m:
+		return "https://geil.to/live/play/%s" % m.group(1)
+	return link
+
+def resolve_vavoo_live(link, timeout=10, retries=1):
+	"""Loest eine VAVOO/geil.to Live-URL ueber /live/resolve auf und liefert (url, headers)."""
+	target = normalize_vavoo_live_url(link)
+	res = mhub_geil_get("live", "/resolve", params={"url": target}, timeout=timeout, retries=retries)
+	if isinstance(res, dict):
+		return res.get("url") or "", res.get("headers") if isinstance(res.get("headers"), dict) else None
+	if isinstance(res, list) and res and isinstance(res[0], dict):
+		return res[0].get("url") or "", res[0].get("headers") if isinstance(res[0].get("headers"), dict) else None
+	return "", None
     
 def delete_search(params):
 	if params["id"] == "all":

@@ -470,9 +470,10 @@ def _listitem(url, label):
 		o.setProperty("inputstream", "inputstream.adaptive")
 		o.setProperty('inputstream.adaptive.config', '{"ssl_verify_peer":false}')
 		if "|" in url:
-			url, headers = url.split("|")
-			o.setProperty('inputstream.adaptive.common_headers', headers)
+			url, headers = url.split("|", 1)
+			o.setProperty('inputstream.adaptive.manifest_headers', headers)
 			o.setProperty('inputstream.adaptive.stream_headers', headers)
+			o.setProperty('inputstream.adaptive.common_headers', headers)
 	o.setPath(url)
 	return o, url
 

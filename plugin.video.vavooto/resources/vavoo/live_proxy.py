@@ -128,15 +128,7 @@ def _reresolve_vavoo(src_b64):
     if not vavoo_link:
         return ""
     try:
-        headers = {
-            "user-agent": "MediaHubMX/2",
-            "content-type": "application/json; charset=utf-8",
-            "accept-encoding": "gzip",
-            "mediahubmx-signature": getAuthSignature(),
-        }
-        data = {"language": "de", "region": "AT", "url": vavoo_link, "clientVersion": "3.1.0"}
-        res = request_json("POST", "https://vavoo.to/mediahubmx-resolve.json", json=data, headers=headers, timeout=8, retries=0)
-        fresh = res[0]["url"]
+        fresh, _ = resolve_vavoo_live(vavoo_link, timeout=8, retries=0)
         if fresh:
             log("VAVOO Proxy: Quelle neu aufgeloest")
         return fresh or ""

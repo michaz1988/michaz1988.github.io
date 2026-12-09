@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="plugin.video.vavooto" name="VAVOO.TO" version="2026.11.25.1" provider-name="kasi,michaz">
+<addon id="plugin.video.vavooto" name="VAVOO.TO" version="2026.12.09.3" provider-name="kasi,michaz">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="script.module.requests"/>
 		<import addon="script.module.certifi"/>
 		<import addon="script.module.idna"/>
-		<import addon="script.module.resolveurl"/>
+		<import addon="script.module.resolveurl" optional="true"/>
 		<import addon="script.module.dateutil"/>
 		<import addon="inputstream.adaptive"/> 
 		<import addon="inputstream.ffmpegdirect"/> 
