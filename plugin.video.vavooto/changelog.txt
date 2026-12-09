@@ -1,3 +1,6 @@
+2026.12.09.4
+- Live-TV: Stopp startet nicht mehr die nächste Quelle, wenn der Sender schon länger als die Startzeit (Standard 12 s) lief. Die Exception von getTime() beim Schließen des Players wurde dann als Fehlstart gewertet.
+
 2026.12.09.3
 - Filme & Serien: HLS-Header (Referer/User-Agent) werden jetzt auch für die Playlist an inputstream.adaptive übergeben (manifest_headers). Behebt Abbrüche mit HTTP 404 bei filemoon (z. B. Oppenheimer).
 

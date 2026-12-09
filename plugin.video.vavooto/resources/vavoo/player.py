@@ -234,7 +234,11 @@ class LivePlayer(player):
                     elif not progressed and time.time() - started >= startup_seconds:
                         return "startup_failed"
                 except Exception:
-                    if time.time() - started >= startup_seconds:
+                    # Nach dem ersten Bild wirft getTime() meist, weil Kodi den Player
+                    # gerade schliesst (Nutzer-Stopp). Das ist kein Fehlstart: die
+                    # naechste Runde sieht den Player verschwunden und wartet dort
+                    # auf das Stopp-Event.
+                    if not progressed and time.time() - started >= startup_seconds:
                         return "startup_failed"
             elif progressed:
                 # lief schon, Bild jetzt ohne Event weg -> meist Nutzer-Stopp, dessen
