@@ -350,12 +350,20 @@ def _resolve_with_resolveurl(mirror):
 
 def resolve(mirror):
 	log(mirror, header="Try to resolve:")
+	def mhub():
+		url = _resolve_mhub_vod(mirror)
+		if url: xbmc.log("VAVOOTO: Ueber mhub aufgeloest: %s -> %s" % (_mirror_url(mirror), url), xbmc.LOGINFO)
+		return url
+	def resolveurl():
+		url = _resolve_with_resolveurl(mirror)
+		if url: xbmc.log("VAVOOTO: Ueber ResolveURL aufgeloest: %s -> %s" % (_mirror_url(mirror), url), xbmc.LOGINFO)
+		return url
 	mode = getSetting("vod_resolver") or "0"
 	if mode == "1":
-		return _resolve_mhub_vod(mirror)
+		return mhub()
 	if mode == "2":
-		return _resolve_with_resolveurl(mirror) or _resolve_mhub_vod(mirror)
-	return _resolve_mhub_vod(mirror) or _resolve_with_resolveurl(mirror)
+		return resolveurl() or mhub()
+	return mhub() or resolveurl()
 
 def checkstream(url):
 	if not url: return
