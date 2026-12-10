@@ -308,13 +308,37 @@ def _episodes_tmdb(params):
 def _mirror_url(mirror):
 	return mirror.get("url") if isinstance(mirror, dict) else str(mirror or "")
 
+def _mhub_url_variants(url):
+	"""Link wie geliefert, dann als /e/<id> und /d/<id>: mhub kennt je nach Hoster nur manche Formen
+	(VOE und Vidsonic sicher nur /e/, Doodstream /e/ und /w/, Filemoon /d/ und /e/)."""
+	variants = [url]
+	p = urlparse(url)
+	m = re.match(r"^/(?:[A-Za-z]{1,5}/)?([^/]+)/?$", p.path)
+	if m:
+		for prefix in ("e", "d"):
+			variant = "%s://%s/%s/%s" % (p.scheme, p.netloc, prefix, m.group(1))
+			if variant not in variants: variants.append(variant)
+	return variants
+
 def _resolve_mhub_vod(mirror):
 	"""Aufloesung wie in der APK: geil.to/vod/resolve inkl. clientFetch-Kette."""
 	url = _mirror_url(mirror)
 	if not url or not vod_can_resolve(url):
 		return None
+	for variant in _mhub_url_variants(url):
+		try:
+			res = mhub_geil_get("vod", "/resolve", params={"url": variant}, timeout=10, retries=1)
+		except Exception:
+			log(format_exc())
+			return None # mhub nicht erreichbar: weitere Formen wuerden nur auf dasselbe Zeitlimit warten
+		resolved = _mhub_vod_result(mirror, res)
+		if resolved:
+			xbmc.log("VAVOOTO: Ueber mhub aufgeloest: %s -> %s" % (variant, resolved), xbmc.LOGINFO)
+			return resolved
+	return None
+
+def _mhub_vod_result(mirror, res):
 	try:
-		res = mhub_geil_get("vod", "/resolve", params={"url": url}, timeout=10, retries=1)
 		if isinstance(res, dict) and res.get("url"):
 			resolved = res["url"]
 			if isinstance(mirror, dict):
@@ -350,10 +374,7 @@ def _resolve_with_resolveurl(mirror):
 
 def resolve(mirror):
 	log(mirror, header="Try to resolve:")
-	def mhub():
-		url = _resolve_mhub_vod(mirror)
-		if url: xbmc.log("VAVOOTO: Ueber mhub aufgeloest: %s -> %s" % (_mirror_url(mirror), url), xbmc.LOGINFO)
-		return url
+	mhub = lambda: _resolve_mhub_vod(mirror) # loggt selbst, mit welcher Link-Form es geklappt hat
 	def resolveurl():
 		url = _resolve_with_resolveurl(mirror)
 		if url: xbmc.log("VAVOOTO: Ueber ResolveURL aufgeloest: %s -> %s" % (_mirror_url(mirror), url), xbmc.LOGINFO)

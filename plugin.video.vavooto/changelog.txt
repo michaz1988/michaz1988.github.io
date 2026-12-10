@@ -1,3 +1,7 @@
+2026.12.10.2
+- Filme & Serien: mhub probiert jeden Hoster-Link erst wie geliefert, dann als /e/<id> und /d/<id>. VOE, Vidsonic und Doodstream werden von mhub teils nur in der Embed-Form erkannt; erst wenn keine Form klappt, wird lokal über ResolveURL aufgelöst.
+- Log: Die Zeile "Ueber mhub aufgeloest" nennt die Link-Form, mit der es geklappt hat.
+
 2026.12.10.1
 - Filme & Serien: Im Kodi-Log steht nach jeder Auflösung eines Hoster-Links, ob sie über mhub oder ResolveURL geklappt hat.
 
