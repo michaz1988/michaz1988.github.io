@@ -180,12 +180,14 @@ def _resolve_nydus_hd(nydus_id):
         url1 = f"https://nydus.org/stream/embedplayer_hq.php?id={nydus_id}"
         h1 = {"User-Agent": BROWSER_UA, "Referer": f"https://nydus.org/stream/live/{nydus_id}/"}
         r1 = client.get(url1, headers=h1)
+        # Frueher steckte der Player-Code base64-kodiert in "zdec"; seit Dez. 2026
+        # steht drawIFR2(atob("...")) direkt im Seitenquelltext.
         zdec = re.search(r"zdec\s*=\s*['\"]([^'\"]+)", r1.text)
-        if not zdec:
-            return None, None
-        s1 = base64.b64decode(zdec.group(1)).decode("utf-8", errors="ignore")
-        m_atob = re.search(r"atob\(['\"]([^'\"]+)", s1)
+        s1 = base64.b64decode(zdec.group(1)).decode("utf-8", errors="ignore") if zdec else r1.text
+        m_atob = (re.search(r"drawIFR2\(\s*atob\(\s*['\"]([^'\"]+)", s1)
+                  or re.search(r"atob\(\s*['\"]([^'\"]+)", s1))
         if not m_atob:
+            log("LiteTV Nydus %s: keine Player-URL in der Embed-Seite gefunden" % nydus_id)
             return None, None
         iframe_url = base64.b64decode(m_atob.group(1)).decode("utf-8", errors="ignore")
 
