@@ -398,10 +398,10 @@
   </extension>
 </addon>
 
-<addon id="script.module.xstreamscraper" name="xStream Scraper" provider-name="michaz1988" version="2026.12.09.1">
+<addon id="script.module.xstreamscraper" name="xStream Scraper" provider-name="michaz1988" version="2026.12.10">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0"/>
-		<import addon="plugin.video.vavooto" version="2026.11.02.1"/>
+		<import addon="plugin.video.vavooto" version="2026.12.09.3"/>
         <import addon="script.module.requests"/>
         <import addon="script.module.resolveurl"/>
         <import addon="plugin.video.xstream"/>
