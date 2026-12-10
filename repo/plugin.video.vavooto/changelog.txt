@@ -1,3 +1,6 @@
+2026.12.10
+- Live-TV: Nydus-Quellen (z. B. VOX, VOX UP) funktionieren wieder. Nydus hat die Embed-Seite umgebaut; die Player-URL steht jetzt direkt als drawIFR2(atob(...)) im Quelltext statt im kodierten "zdec"-Block. Beide Varianten werden erkannt.
+
 2026.12.09.8
 - Filme & Serien: Neue Einstellung "Extra Infos" (VIDEO, Standard aus). Aus: Listen kommen direkt aus dem mhub.mx-Katalog ohne Abfrage pro Eintrag, Staffeln aus mhub.mx, Folgen aus dem mhub.mx-Staffelkatalog plus eine TMDb-Abfrage pro Staffel für Inhaltsangaben, Regie und Drehbuch. An: vollständige TMDb-Daten wie bisher (Besetzung, Stimmen, Altersfreigabe, Tagline usw.).
 - Filme & Serien: Die IMDb-ID für Stream- und Untertitelsuche kommt aus dem TMDb-Cache oder, falls dort keine ist, aus mhub.mx.
