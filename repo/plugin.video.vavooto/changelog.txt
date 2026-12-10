@@ -1,3 +1,6 @@
+2026.12.10.1
+- Filme & Serien: Im Kodi-Log steht nach jeder Auflösung eines Hoster-Links, ob sie über mhub oder ResolveURL geklappt hat.
+
 2026.12.10
 - Live-TV: Nydus-Quellen (z. B. VOX, VOX UP) funktionieren wieder. Nydus hat die Embed-Seite umgebaut; die Player-URL steht jetzt direkt als drawIFR2(atob(...)) im Quelltext statt im kodierten "zdec"-Block. Beide Varianten werden erkannt.
 
