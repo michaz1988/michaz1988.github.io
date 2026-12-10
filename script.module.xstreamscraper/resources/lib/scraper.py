@@ -347,8 +347,10 @@ def _resolve(candidate):
 	if candidate.get("resolved"): return candidate["link"]
 	stream = plugin(candidate, True)[0]
 	if stream.get("resolved"): return stream["streamUrl"]
-	import resolveurl as resolver
-	return resolver.resolve(stream["streamUrl"])
+	# Hoster-Links ueber den mhub-Resolver (geil.to/vod) aus VAVOO aufloesen, ResolveURL als Rueckfall.
+	# Reihenfolge und Fallback richten sich nach der VAVOO-Einstellung "vod_resolver".
+	from vavoo import vjackson
+	return vjackson.resolve(stream["streamUrl"])
 
 def _test(candidate):
 	"""Aufloesen und pruefen teilen sich dasselbe Zeitlimit. Liefert die spielbare URL oder None."""
