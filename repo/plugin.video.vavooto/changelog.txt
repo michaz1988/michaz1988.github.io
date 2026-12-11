@@ -1,3 +1,9 @@
+2026.12.11.1
+- Hauptmenü: Neuer Punkt "Suche". Er sucht gleichzeitig in Filmen, Serien und Personen und zeigt je Bereich einen Ordner mit der Trefferzahl; der Suchverlauf wird wie bei den anderen Suchen gespeichert.
+- Suche: Film-, Serien- und Personensuche teilen sich den Code für den Suchverlauf. Eine wiederholte Suche rückt im Verlauf nach hinten.
+- Genres/Nach Jahr: Ist das mhub.mx-Manifest nicht erreichbar, wird das eine Stunde gemerkt, statt bei jedem Öffnen auf den Timeout zu warten.
+- Folgen: Die Seriendaten werden pro Staffelliste nur noch einmal aus dem Cache gelesen.
+
 2026.12.11
 - Filme & Serien: Neue Menüpunkte "Angesagte Filme/Serien der Woche", "Deutsche Filme/Serien", "Neue deutsche Filme", "Nach Jahr" und "Personensuche". Genre-, Jahres- und Sprachfilter laufen mit der Sortierung nach Beliebtheit bzw. Datum, weil TMDb-Trends keine Filter kennen.
 - Filme & Serien: Kontextmenü an jedem Titel mit "Empfohlen", "Ähnlich" und "Besetzung". Die Besetzung listet Regie, Drehbuch/Idee und Darsteller; jede Person öffnet ihre Filme und Serien.
