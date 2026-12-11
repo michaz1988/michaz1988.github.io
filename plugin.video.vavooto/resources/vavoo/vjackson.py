@@ -3,50 +3,25 @@ from vavoo.utils import *
 
 urllib3.disable_warnings()
 
-_TMDB_GENRE_IDS = {
-	"Abenteuer": "12",
-	"Fantasy": "14",
-	"Animation": "16",
-	"Drama": "18",
-	"Horror": "27",
-	"Action": "28",
-	"Komödie": "35",
-	"Historie": "36",
-	"Western": "37",
-	"Thriller": "53",
-	"Krimi": "80",
-	"Dokumentarfilm": "99",
-	"Science Fiction": "878",
-	"Mystery": "9648",
-	"Musik": "10402",
-	"Liebesfilm": "10749",
-	"Familie": "10751",
-	"Kriegsfilm": "10752",
-	"Action & Adventure": "10759",
-	"Kids": "10762",
-	"News": "10763",
-	"Reality": "10764",
-	"Sci-Fi & Fantasy": "10765",
-	"Soap": "10766",
-	"Talk": "10767",
-	"War & Politics": "10768",
-	"TV-Film": "10770",
-}
-
-# Genre-Icons (resources/art bzw. Skin) nach Genre-Name; unbekannte Namen -> DefaultGenre
-_GENRE_ICONS = {
-	"Action": "Action", "Abenteuer": "Adventure", "Action & Adventure": "Adventure", "Animation": "Animation",
-	"Komödie": "Comedy", "Krimi": "Crime", "Dokumentarfilm": "Documentary", "Drama": "Drama", "Familie": "Family",
-	"Kids": "Children", "Fantasy": "Fantasy", "Historie": "History", "Horror": "Horror", "Musik": "Music",
-	"Mystery": "Mystery", "News": "News", "Reality": "Reality-TV", "Liebesfilm": "Romance",
-	"Science Fiction": "Sci-Fi", "Sci-Fi & Fantasy": "Sci-Fi", "Soap": "Sitcom", "Talk": "Biography",
-	"TV-Film": "Mini-Series", "Thriller": "Thriller", "Kriegsfilm": "War", "War & Politics": "War", "Western": "Western",
+# Genre-Name -> (TMDb-ID, Icon aus resources/art bzw. Skin); Icon fuer unbekannte Namen: DefaultGenre
+_GENRES = {
+	"Action": ("28", "Action"), "Abenteuer": ("12", "Adventure"), "Action & Adventure": ("10759", "Adventure"),
+	"Animation": ("16", "Animation"), "Komödie": ("35", "Comedy"), "Krimi": ("80", "Crime"),
+	"Dokumentarfilm": ("99", "Documentary"), "Drama": ("18", "Drama"), "Familie": ("10751", "Family"),
+	"Kids": ("10762", "Children"), "Fantasy": ("14", "Fantasy"), "Historie": ("36", "History"), "Horror": ("27", "Horror"),
+	"Musik": ("10402", "Music"), "Mystery": ("9648", "Mystery"), "News": ("10763", "News"), "Reality": ("10764", "Reality-TV"),
+	"Liebesfilm": ("10749", "Romance"), "Science Fiction": ("878", "Sci-Fi"), "Sci-Fi & Fantasy": ("10765", "Sci-Fi"),
+	"Soap": ("10766", "Sitcom"), "Talk": ("10767", "Biography"), "TV-Film": ("10770", "Mini-Series"), "Thriller": ("53", "Thriller"),
+	"Kriegsfilm": ("10752", "War"), "War & Politics": ("10768", "War"), "Western": ("37", "Western"),
 }
 # Rueckfall, wenn das mhub-Manifest nicht erreichbar ist
-_MOVIE_GENRES = ["Action", "Abenteuer", "Animation", "Komödie", "Krimi", "Dokumentarfilm", "Drama", "Familie", "Fantasy", "Historie",
-	"Horror", "Musik", "Mystery", "Liebesfilm", "Science Fiction", "TV-Film", "Thriller", "Kriegsfilm", "Western"]
-_SERIES_GENRES = ["Action & Adventure", "Animation", "Komödie", "Krimi", "Dokumentarfilm", "Drama", "Familie", "Kids", "Mystery",
-	"News", "Reality", "Sci-Fi & Fantasy", "Soap", "Talk", "War & Politics", "Western"]
+_FALLBACK_GENRES = {
+	"movie": ["Action", "Abenteuer", "Animation", "Komödie", "Krimi", "Dokumentarfilm", "Drama", "Familie", "Fantasy", "Historie",
+		"Horror", "Musik", "Mystery", "Liebesfilm", "Science Fiction", "TV-Film", "Thriller", "Kriegsfilm", "Western"],
+	"series": ["Action & Adventure", "Animation", "Komödie", "Krimi", "Dokumentarfilm", "Drama", "Familie", "Kids", "Mystery",
+		"News", "Reality", "Sci-Fi & Fantasy", "Soap", "Talk", "War & Politics", "Western"],
+}
+_NOUN = {"series": "Serien", "movie": "Filme"}
 # TMDb-Trends kennen keine Filter: mit Genre/Jahr/Sprache nur diese Sortierungen
 _FILTER_SORTS = ("popularity", "releaseDate")
 
@@ -55,6 +30,7 @@ def menu(params):
 	addDir2("Live", "DefaultAddonPVRClient", "live")
 	addDir2("Filme", "DefaultMovies", "indexMovie")
 	addDir2("Serien", "DefaultTVShows", "indexSerie")
+	addDir2("Suche", "DefaultAddonsSearch", "global_search", id="global")
 	end()
 
 def indexMovie(params):
@@ -150,8 +126,7 @@ def _catalog_kind(params):
 def _item_context(urlparams):
 	"""Kontextmenue eines Titels: Empfohlen, Aehnlich, Besetzung (Kataloge von mhub.mx)."""
 	vid, name = urlparams["id"], urlparams.get("n") or ""
-	kind, tmdb_id = vid.split(".", 1)
-	mtype = "series" if kind == "series" else "movie"
+	mtype, tmdb_id = vid.split(".", 1)
 	base = {"action": "show", "id": "%s.catalog" % mtype}
 	update = lambda p: "Container.Update(%s)" % url_for(p)
 	return [
@@ -164,7 +139,7 @@ def show(params):
 	kind = _catalog_kind(params)
 	data = catalog_list(params)
 	next, data = data["next"], data["data"]
-	noun = "Serien" if kind == "series" else "Filme"
+	noun = _NOUN.get(kind)
 	cat = params.get("title") or params.get("genre") or ("Suchergebnisse" if params.get("search") else ("Beliebte %s" % noun if "popular" in params["id"] else "Angesagte %s" % noun))
 	set_content({"series": "tvshows", "movie": "movies"}.get(kind, "videos"))
 	set_category(cat)
@@ -187,40 +162,35 @@ def show(params):
 			cm.insert(0, ("Manuelle Stream Auswahl", "RunPlugin(%s&manual=true)" % url_for(urlparams)))
 		o.addContextMenuItems(cm)
 		add(urlparams, o, isFolder)
-	if next is not None:
-		next_params = dict(params)
-		next_params.update({"action": "show", "cursor": next})
-		addDir(">>> Weiter", next_params)
+	_add_next(params, "show", next)
 	end()
 
 def catalog_list(params):
 	kind = _catalog_kind(params)
 	media_type = "series" if kind == "series" else "movie"
 	qparams = {}
-	if params.get("catalog"):
-		# Empfohlen/Aehnlich/Person: fertige Kataloge ohne Sortierung und Filter
-		path = "/catalog/%s/%s.json" % ("series" if kind == "series" else "video", params["catalog"])
-	else:
-		path = "/catalog/series/series.json" if kind == "series" else "/catalog/video/movie.json"
-		if params.get("search"):
-			qparams["search"] = params["search"]
-		else:
-			if params.get("genre"):
-				g = str(params["genre"])
-				gid = g if g.isdigit() else _TMDB_GENRE_IDS.get(g)
-				if gid:
-					qparams["filter[genre]"] = gid
-			if params.get("year"):
-				qparams["filter[year]"] = str(params["year"])
-			if params.get("lang"):
-				qparams["filter[with_original_language]"] = str(params["lang"])
-			sort = params.get("sort") or ("trendingDay" if "trending" in params["id"] else "popularity")
-			if len(qparams) and sort not in _FILTER_SORTS:
-				sort = "popularity"
-			qparams["sort"] = sort
-	cursor = params.get("cursor")
-	if cursor not in (None, "", "None"):
-		qparams["cursor"] = str(cursor)
+	# Empfohlen/Aehnlich/Person (params["catalog"]): fertige Kataloge ohne Sortierung und Filter
+	catalog = params.get("catalog") or ("series" if kind == "series" else "movie")
+	path = "/catalog/%s/%s.json" % ("series" if kind == "series" else "video", catalog)
+	if params.get("search"):
+		qparams["search"] = params["search"]
+	elif not params.get("catalog"):
+		if params.get("genre"):
+			# Genre-ID; Namen stammen aus aelteren Favoriten/Links
+			g = str(params["genre"])
+			gid = g if g.isdigit() else _GENRES.get(g, (None,))[0]
+			if gid:
+				qparams["filter[genre]"] = gid
+		if params.get("year"):
+			qparams["filter[year]"] = str(params["year"])
+		if params.get("lang"):
+			qparams["filter[with_original_language]"] = str(params["lang"])
+		sort = params.get("sort") or ("trendingDay" if "trending" in params["id"] else "popularity")
+		# qparams enthaelt hier nur Filter
+		qparams["sort"] = "popularity" if qparams and sort not in _FILTER_SORTS else sort
+	cursor = _cursor(params)
+	if cursor:
+		qparams["cursor"] = cursor
 	req = mhub_tmdb_get(path, params=qparams, timeout=10, retries=1) or {}
 	items = req.get("items", req.get("data", []))
 	result = []
@@ -243,34 +213,75 @@ def catalog_list(params):
 		result.append(item)
 	return {"data": result, "next": req.get("nextCursor")}
 
-def search(params):
-	type = "SERIEN" if params["id"].startswith("serie") else "FILM"
-	cacheOk, history = get_cache("seriesearch" if type == "SERIEN" else "moviesearch")
-	if not cacheOk: history = {}
+def _cursor(params):
+	cursor = params.get("cursor")
+	return None if cursor in (None, "", "None") else str(cursor)
+
+def _add_next(params, action, cursor):
+	if cursor:
+		addDir(">>> Weiter", dict(params, action=action, cursor=cursor))
+
+def _search_history(params, heading, target_id, list_action, icon, run):
+	"""Suchverlauf: ohne Verlauf (oder bei 'Neue Suche') Tastatur, sonst Liste der bisherigen Suchen."""
+	key = search_cache_key(params["id"])
+	cacheOk, history = get_cache(key)
+	if not cacheOk or not isinstance(history, dict): history = {}
 	if not history or params.get("newsearch"):
-		a = list(history.keys())[-1] if history else ""
-		heading="VAVOO.TO - %s SUCHE" % type
-		kb = xbmc.Keyboard(a, heading, False)
+		kb = xbmc.Keyboard(list(history)[-1] if history else "", heading, False)
 		kb.doModal()
-		if (kb.isConfirmed()):
-			query = kb.getText().strip()
-			if not query:
-				return
-			para = {"id": "tmdb.series" if type == "SERIEN" else "tmdb.movie", "search": query}
-			history[query] = para
-			set_cache("seriesearch" if type == "SERIEN" else "moviesearch", history, False)
-			show(para)
-		else: return
+		query = kb.getText().strip() if kb.isConfirmed() else ""
+		if not query:
+			return
+		history.pop(query, None)
+		history[query] = para = {"id": target_id, "search": query}
+		set_cache(key, history, False)
+		run(para)
 	else:
-		addDir2("Neue Suche", "DefaultAddonsSearch", "search", id=params["id"], newsearch=True)
-		for a in history:
-			cm = [("Suchverlauf löschen", "RunPlugin(%s?action=delete_search&id=%s)" % (sys.argv[0], params["id"])), ("Suche löschen", "RunPlugin(%s?action=delete_search&id=%s&single=%s)" % (sys.argv[0], params["id"], a))]
-			search_params = history[a]
-			if isinstance(search_params, dict):
-				addDir2(a, "DefaultAddonsSearch", "show", context=cm, **search_params)
-			else:
-				addDir2(a, "DefaultAddonsSearch", "show", context=cm, id=search_params)
+		addDir2("Neue Suche", "DefaultAddonsSearch", params["action"], id=params["id"], newsearch=True)
+		for query, search_params in history.items():
+			cm = [("Suchverlauf löschen", "RunPlugin(%s?action=delete_search&id=%s)" % (sys.argv[0], params["id"])),
+				("Suche löschen", "RunPlugin(%s?action=delete_search&id=%s&single=%s)" % (sys.argv[0], params["id"], quote_plus(query)))]
+			if not isinstance(search_params, dict):
+				search_params = {"id": search_params}
+			addDir2(query, icon, list_action, context=cm, **search_params)
 		end()
+
+def search(params):
+	kind = _catalog_kind(params)
+	_search_history(dict(params, action="search"), "VAVOO.TO - %s SUCHE" % ("SERIEN" if kind == "series" else "FILM"),
+		"tmdb.%s" % kind, "show", "DefaultAddonsSearch", show)
+
+def global_search(params):
+	_search_history(dict(params, action="global_search"), "VAVOO.TO - SUCHE", "global", "global_results", "DefaultAddonsSearch", global_results)
+
+def global_results(params):
+	"""Suche in Filmen, Serien und Personen (mhub.mx), parallel; je Bereich ein Ordner mit Trefferzahl."""
+	query = params["search"]
+	set_content("files")
+	set_category("Suche: %s" % query)
+	entries = (
+		("Filme", "DefaultMovies", "show", {"id": "tmdb.movie", "search": query}),
+		("Serien", "DefaultTVShows", "show", {"id": "tmdb.series", "search": query}),
+		("Personen", "DefaultActor", "persons", {"id": "person", "search": query}),
+	)
+	with ThreadPoolExecutor(max_workers=len(entries)) as executor:
+		futures = [executor.submit(person_list if action == "persons" else catalog_list, target) for _, _, action, target in entries]
+	found = False
+	for (label, icon, action, target), f in zip(entries, futures):
+		try:
+			res = f.result()
+		except Exception:
+			log("Suche %s fehlgeschlagen:\n%s" % (label, format_exc()))
+			continue
+		if not res["data"]:
+			continue
+		found = True
+		count = "%s+" % len(res["data"]) if res.get("next") else len(res["data"])
+		addDir2("%s (%s)" % (label, count), icon, action, **target)
+	if not found:
+		showFailedNotification("Keine Treffer für %s" % query)
+		return
+	end()
 
 def _catalog_filter_values(kind, filter_id):
 	"""Filterwerte (Genre, Jahr) aus dem mhub-TMDb-Manifest, 24 h gecacht; [] wenn nicht erreichbar."""
@@ -285,82 +296,61 @@ def _catalog_filter_values(kind, filter_id):
 				filters[c.get("id")] = {f.get("id"): f.get("values") or [] for f in features.get("filter") or [] if isinstance(f, dict)}
 		except Exception:
 			log("mhub-Manifest fehlgeschlagen:\n%s" % format_exc())
-		if filters:
-			set_cache("mhub_tmdb_filters", filters, 24)
+		# auch ein Fehlschlag wird (kurz) gecacht, damit nicht jedes Oeffnen auf den Timeout wartet
+		set_cache("mhub_tmdb_filters", filters, 24 if filters else 1)
 	values = (filters.get(kind) or {}).get(filter_id) or []
 	return [v for v in values if isinstance(v, dict) and v.get("id") and v.get("name")]
 
 def genres(params):
-	kind = "series" if params["id"].startswith("serie") else "movie"
+	kind = _catalog_kind(params)
 	values = _catalog_filter_values(kind, "genre")
 	if not values:
-		values = [{"id": _TMDB_GENRE_IDS[n], "name": n} for n in (_SERIES_GENRES if kind == "series" else _MOVIE_GENRES)]
+		values = [{"id": _GENRES[n][0], "name": n} for n in _FALLBACK_GENRES[kind]]
 	for v in values:
-		addDir2(v["name"], _GENRE_ICONS.get(v["name"], "DefaultGenre"), "show", id=params["id"], genre=str(v["id"]), title=v["name"])
+		addDir2(v["name"], _GENRES.get(v["name"], (None, "DefaultGenre"))[1], "show", id=params["id"], genre=str(v["id"]), title=v["name"])
 	end()
 
 def years(params):
-	kind = "series" if params["id"].startswith("serie") else "movie"
-	noun = "Serien" if kind == "series" else "Filme"
+	kind = _catalog_kind(params)
 	values = [str(v["id"]) for v in _catalog_filter_values(kind, "year") if str(v["id"]).isdigit()]
 	if not values:
 		values = [str(y) for y in range(time.localtime().tm_year, 1899, -1)]
+	icon = getIcon("DefaultYear")
 	for year in values:
-		addDir2(year, "DefaultYear", "show", id=params["id"], year=year, title="%s %s" % (noun, year))
+		addDir(year, {"action": "show", "id": params["id"], "year": year, "title": "%s %s" % (_NOUN[kind], year)}, icon)
 	end()
 
 def person_search(params):
-	cacheOk, history = get_cache("personsearch")
-	if not cacheOk or not isinstance(history, dict): history = {}
-	if not history or params.get("newsearch"):
-		last = list(history.keys())[-1] if history else ""
-		kb = xbmc.Keyboard(last, "VAVOO.TO - PERSONENSUCHE", False)
-		kb.doModal()
-		if not kb.isConfirmed():
-			return
-		query = kb.getText().strip()
-		if not query:
-			return
-		history.pop(query, None)
-		history[query] = {"id": "person", "search": query}
-		set_cache("personsearch", history, False)
-		persons({"id": "person", "search": query})
-	else:
-		addDir2("Neue Suche", "DefaultAddonsSearch", "person_search", id="person", newsearch=True)
-		for query in history:
-			cm = [("Suchverlauf löschen", "RunPlugin(%s?action=delete_search&id=person)" % sys.argv[0]),
-				("Suche löschen", "RunPlugin(%s?action=delete_search&id=person&single=%s)" % (sys.argv[0], quote_plus(query)))]
-			addDir2(query, "DefaultActor", "persons", context=cm, id="person", search=query)
-		end()
+	_search_history(dict(params, action="person_search"), "VAVOO.TO - PERSONENSUCHE", "person", "persons", "DefaultActor", persons)
 
-def _person_dir(name, image, catalog_id, label=None, plot=None):
+def _person_dir(meta, name, image, catalog_id, label=None, plot=None):
 	"""Ordner fuer eine Person: oeffnet ihre Filme und Serien (mhub-Katalog person_<id>)."""
-	o = ListItem(label or name)
-	if image:
-		from vavoo import meta
-		image = meta._img(image, "w185")
-		o.setArt({"icon": image, "thumb": image, "poster": image})
-	else:
-		o.setArt({"icon": "DefaultActor.png", "thumb": "DefaultActor.png"})
-	ListItemInfoTag(o, "video").set_info({"title": name, "plot": plot or " "})
+	image = meta._img(image, "w185") or "DefaultActor.png"
+	o = meta._apply(ListItem(label or name), {"title": name, "plot": plot or " "}, {"icon": image, "thumb": image, "poster": image})
 	add({"action": "show", "id": "person", "catalog": catalog_id, "title": name}, o, True)
+
+def person_list(params):
+	"""Personensuche bei mhub.mx: Personen mit eigenem Katalog, ohne Doppelte."""
+	qparams = {"search": params["search"]}
+	if _cursor(params):
+		qparams["cursor"] = _cursor(params)
+	res = mhub_tmdb_get("/catalog/page/person.json", params=qparams, timeout=10, retries=1) or {}
+	data, seen = [], set()
+	for p in res.get("items") or []:
+		catalog_id = (p.get("directory") or {}).get("catalogId")
+		if catalog_id and catalog_id not in seen and p.get("name"):
+			seen.add(catalog_id)
+			data.append(dict(p, catalogId=catalog_id))
+	return {"data": data, "next": res.get("nextCursor")}
 
 def persons(params):
 	set_content("videos")
 	set_category("Personen: %s" % params.get("search", ""))
-	qparams = {"search": params["search"]}
-	if params.get("cursor") not in (None, "", "None"):
-		qparams["cursor"] = params["cursor"]
-	res = mhub_tmdb_get("/catalog/page/person.json", params=qparams, timeout=10, retries=1) or {}
-	seen = set()
-	for p in res.get("items") or []:
-		catalog_id = (p.get("directory") or {}).get("catalogId")
-		if not catalog_id or catalog_id in seen or not p.get("name"):
-			continue
-		seen.add(catalog_id)
-		_person_dir(p["name"], (p.get("images") or {}).get("poster"), catalog_id)
-	if res.get("nextCursor"):
-		addDir(">>> Weiter", dict(params, action="persons", cursor=res["nextCursor"]))
+	from vavoo import meta
+	res = person_list(params)
+	for p in res["data"]:
+		_person_dir(meta, p["name"], (p.get("images") or {}).get("poster"), p["catalogId"])
+	_add_next(params, "persons", res["next"])
 	end()
 
 def cast(params):
@@ -386,7 +376,7 @@ def cast(params):
 	for catalog_id, p in people.items():
 		roles = ", ".join(p["roles"])
 		label = "%s [COLOR gray](%s)[/COLOR]" % (p["name"], roles) if roles else p["name"]
-		_person_dir(p["name"], p["image"], catalog_id, label=label, plot=roles)
+		_person_dir(meta, p["name"], p["image"], catalog_id, label=label, plot=roles)
 	end()
 
 def extra_infos():
@@ -420,7 +410,7 @@ def episodes(params):
 	set_category("Staffel %s/Episoden" % params["s"])
 	season = int(params["s"])
 	item = meta.mhub_item(params["id"]) or {}
-	_episodes = meta.season_episodes(params["id"], season)
+	_episodes = meta.season_episodes(params["id"], season, item)
 	if not _episodes:
 		showFailedNotification("Keine Episoden gefunden")
 		return

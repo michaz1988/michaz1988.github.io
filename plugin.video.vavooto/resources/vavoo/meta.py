@@ -68,33 +68,42 @@ def imdb_id(vid):
 	return ((item or {}).get("ids") or {}).get("imdb")
 
 
-def seasons_of(vid):
-	"""Staffel-Kataloge einer Serie (ohne Specials), nach Nummer sortiert."""
-	item = mhub_item(vid) or {}
+def _season_catalogs(item):
+	"""Staffel-Kataloge eines Serien-Items (ohne Specials), nach Nummer sortiert."""
 	seasons = [c for c in item.get("catalogs") or [] if isinstance(c.get("season"), int) and c["season"] > 0]
-	return item, sorted(seasons, key=lambda c: c["season"])
+	return sorted(seasons, key=lambda c: c["season"])
 
 
-def _inline_episodes(vid, season):
+def seasons_of(vid):
+	"""Serien-Item und seine Staffel-Kataloge."""
+	item = mhub_item(vid) or {}
+	return item, _season_catalogs(item)
+
+
+def _sorted_episodes(items):
+	return sorted((i for i in items or [] if isinstance(i.get("episode"), int)), key=lambda i: i["episode"])
+
+
+def _inline_episodes(item, season):
 	"""Folgen einer Staffel direkt aus dem (24 h gecachten) Serien-Item, wenn sie dort vollstaendig sind.
 
 	mhub liefert sie nicht bei jeder Serie mit (z. B. Simpsons, Game of Thrones). Die neueste
 	Staffel kommt immer aus dem Staffelkatalog (6 h Cache), damit neue Folgen schneller erscheinen.
 	"""
-	item, seasons = seasons_of(vid)
+	seasons = _season_catalogs(item)
 	if not seasons or season >= seasons[-1]["season"]:
 		return []
-	for cat in seasons:
-		if cat["season"] == season:
-			items = [i for i in cat.get("items") or [] if isinstance(i.get("episode"), int)]
-			if items and len(items) == cat.get("count"):
-				return sorted(items, key=lambda i: i["episode"])
-	return []
+	cat = next((c for c in seasons if c["season"] == season), None)
+	items = _sorted_episodes(cat.get("items")) if cat else []
+	return items if items and len(items) == cat.get("count") else []
 
 
-def season_episodes(vid, season):
-	"""Folgen einer Staffel: aus dem Serien-Item oder dem mhub-Staffelkatalog (gecacht)."""
-	inline = _inline_episodes(vid, season)
+def season_episodes(vid, season, item=None):
+	"""Folgen einer Staffel: aus dem Serien-Item oder dem mhub-Staffelkatalog (gecacht).
+
+	item: das bereits geladene Serien-Item, spart das erneute Lesen aus dem Cache.
+	"""
+	inline = _inline_episodes(item if item is not None else (mhub_item(vid) or {}), season)
 	if inline:
 		return inline
 	_, tmdb_id = _split_id(vid)
@@ -107,8 +116,7 @@ def season_episodes(vid, season):
 	except Exception:
 		log("mhub Staffel %s/%s fehlgeschlagen: %s" % (vid, season, format_exc()))
 		data = {}
-	items = [i for i in data.get("items") or [] if isinstance(i.get("episode"), int)]
-	items.sort(key=lambda i: i["episode"])
+	items = _sorted_episodes(data.get("items"))
 	if items:
 		set_cache(key, items, SEASON_CACHE_HOURS)
 	return items

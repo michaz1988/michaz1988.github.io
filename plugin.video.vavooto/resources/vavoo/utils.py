@@ -566,13 +566,19 @@ def resolve_vavoo_live(link, timeout=10, retries=1):
 		return res[0].get("url") or "", res[0].get("headers") if isinstance(res[0].get("headers"), dict) else None
 	return "", None
     
+SEARCH_CACHE_KEYS = ("seriesearch", "moviesearch", "personsearch", "globalsearch")
+
+def search_cache_key(vid):
+	"""Cache-Schluessel des Suchverlaufs zu einer Katalog-ID."""
+	return {"person": "personsearch", "global": "globalsearch"}.get(vid) or ("seriesearch" if vid.startswith("serie") else "moviesearch")
+
 def delete_search(params):
 	if params["id"] == "all":
-		for key in ("seriesearch", "moviesearch", "personsearch"):
+		for key in SEARCH_CACHE_KEYS:
 			set_cache(key, {}, False)
 		execute("Container.Refresh")
 	else:
-		key = "personsearch" if params["id"] == "person" else ("seriesearch" if params["id"].startswith("serie") else "moviesearch")
+		key = search_cache_key(params["id"])
 		cacheOk, history = get_cache(key)
 		if not cacheOk or not isinstance(history, dict): history = {}
 		if params.get("single"):
@@ -999,7 +1005,7 @@ def addDir2(name_, icon_, action, context=None, isFolder=True, **params):
 	if context is None:
 		context = []
 	params["action"] = action
-	iconimage = getIcon(icon_) if getIcon(icon_) else icon_
+	iconimage = getIcon(icon_)
 	addDir(name_, params, iconimage, isFolder, context)
 
 def createListItem(params):
