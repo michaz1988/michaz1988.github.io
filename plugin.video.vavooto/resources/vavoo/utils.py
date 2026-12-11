@@ -568,20 +568,20 @@ def resolve_vavoo_live(link, timeout=10, retries=1):
     
 def delete_search(params):
 	if params["id"] == "all":
-		set_cache("seriesearch", {}, False)
-		set_cache("moviesearch", {}, False)
+		for key in ("seriesearch", "moviesearch", "personsearch"):
+			set_cache(key, {}, False)
 		execute("Container.Refresh")
 	else:
-		type = "SERIEN" if params["id"].startswith("serie") else "FILM"
-		cacheOk, history = get_cache("seriesearch" if type == "SERIEN" else "moviesearch")
-		if not cacheOk: history = {}
+		key = "personsearch" if params["id"] == "person" else ("seriesearch" if params["id"].startswith("serie") else "moviesearch")
+		cacheOk, history = get_cache(key)
+		if not cacheOk or not isinstance(history, dict): history = {}
 		if params.get("single"):
-			history.pop(params.get("single"))
-			set_cache("seriesearch" if type == "SERIEN" else "moviesearch", history, False)
+			history.pop(params.get("single"), None)
+			set_cache(key, history, False)
 			if not history: execute("Action(ParentDir)")
 			else: execute("Container.Refresh")
 		else:
-			set_cache("seriesearch" if type == "SERIEN" else "moviesearch", {}, False)
+			set_cache(key, {}, False)
 			execute("Action(ParentDir)")
 
 def selectDialog(list, heading=None, multiselect = False, preselect=False):

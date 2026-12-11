@@ -5,10 +5,12 @@
 #  - Katalog von www.mhub.mx/tmdb: Listen (Titel, Beschreibung, Datum, Bewertung,
 #    Poster, Backdrop, Genres) ohne weitere Abfrage pro Eintrag.
 #  - /item/<typ>/tmdb:<id>.json: IDs (IMDb, TVDB), Besetzung, Regie, Trailer,
-#    Laufzeit und bei Serien die Staffelliste.
-#  - /catalog/video/season_<id>_<s>.json: Folgen einer Staffel.
-#  - TMDb direkt, eine Abfrage pro Staffel: Inhaltsangaben, Regie, Drehbuch und
-#    Gaststars der Folgen (liefert mhub.mx nicht).
+#    Laufzeit und bei Serien die Staffelliste, meist samt aller Folgen.
+#  - /catalog/video/season_<id>_<s>.json: Folgen einer Staffel, wenn sie im Item
+#    fehlen, und immer fuer die neueste Staffel.
+#  - TMDb direkt, eine Abfrage pro Staffel, nur wenn mhub.mx Inhaltsangaben fehlen:
+#    englische Inhaltsangaben als Rueckfall, dazu Regie, Drehbuch, Gaststars und
+#    Bewertung der Folgen (liefert mhub.mx nicht).
 from vavoo.utils import *
 
 ITEM_CACHE_HOURS = 24
@@ -73,8 +75,28 @@ def seasons_of(vid):
 	return item, sorted(seasons, key=lambda c: c["season"])
 
 
+def _inline_episodes(vid, season):
+	"""Folgen einer Staffel direkt aus dem (24 h gecachten) Serien-Item, wenn sie dort vollstaendig sind.
+
+	mhub liefert sie nicht bei jeder Serie mit (z. B. Simpsons, Game of Thrones). Die neueste
+	Staffel kommt immer aus dem Staffelkatalog (6 h Cache), damit neue Folgen schneller erscheinen.
+	"""
+	item, seasons = seasons_of(vid)
+	if not seasons or season >= seasons[-1]["season"]:
+		return []
+	for cat in seasons:
+		if cat["season"] == season:
+			items = [i for i in cat.get("items") or [] if isinstance(i.get("episode"), int)]
+			if items and len(items) == cat.get("count"):
+				return sorted(items, key=lambda i: i["episode"])
+	return []
+
+
 def season_episodes(vid, season):
-	"""Folgen einer Staffel aus dem mhub-Staffelkatalog (gecacht)."""
+	"""Folgen einer Staffel: aus dem Serien-Item oder dem mhub-Staffelkatalog (gecacht)."""
+	inline = _inline_episodes(vid, season)
+	if inline:
+		return inline
 	_, tmdb_id = _split_id(vid)
 	key = {"mhub_season": vid, "s": season}
 	ok, items = get_cache(key)
@@ -218,7 +240,7 @@ def season_listitem(item, season):
 
 
 def episode_listitem(item, episode, tmdb_episode):
-	"""ListItem fuer eine Folge: mhub-Folge plus TMDb-Inhaltsangabe/Crew."""
+	"""ListItem fuer eine Folge: mhub-Folge, ergaenzt um TMDb-Daten, falls abgefragt."""
 	tmdb_episode = tmdb_episode or {}
 	series_art = _series_art(item)
 	s, e = episode["season"], episode["episode"]
@@ -236,7 +258,7 @@ def episode_listitem(item, episode, tmdb_episode):
 		"tvshowtitle": item.get("name"),
 		"season": s,
 		"episode": e,
-		"plot": tmdb_episode.get("overview"),
+		"plot": episode.get("description") or tmdb_episode.get("overview"),
 		"aired": episode.get("releaseDate") or tmdb_episode.get("air_date"),
 		"premiered": episode.get("releaseDate") or tmdb_episode.get("air_date"),
 		"year": _year(episode.get("releaseDate") or tmdb_episode.get("air_date")),

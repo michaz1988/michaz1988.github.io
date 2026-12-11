@@ -1,3 +1,10 @@
+2026.12.11
+- Filme & Serien: Neue Menüpunkte "Angesagte Filme/Serien der Woche", "Deutsche Filme/Serien", "Neue deutsche Filme", "Nach Jahr" und "Personensuche". Genre-, Jahres- und Sprachfilter laufen mit der Sortierung nach Beliebtheit bzw. Datum, weil TMDb-Trends keine Filter kennen.
+- Filme & Serien: Kontextmenü an jedem Titel mit "Empfohlen", "Ähnlich" und "Besetzung". Die Besetzung listet Regie, Drehbuch/Idee und Darsteller; jede Person öffnet ihre Filme und Serien.
+- Genres: Die Liste kommt aus dem mhub.mx-Manifest (24 h gecacht), die feste Liste bleibt als Rückfall.
+- Folgen: Stehen alle Folgen einer Staffel schon in den Seriendaten von mhub.mx, entfällt die Abfrage des Staffelkatalogs. Die neueste Staffel wird weiter abgefragt, damit neue Folgen schnell erscheinen.
+- Folgen: Inhaltsangaben kommen von mhub.mx. TMDb wird nur noch abgefragt, wenn in der Staffel Inhaltsangaben fehlen (dann mit englischem Rückfall). Regie, Drehbuch, Gaststars und Bewertung pro Folge gibt es deshalb nur noch in diesen Staffeln oder mit "Extra Infos".
+
 2026.12.10.2
 - Filme & Serien: mhub probiert jeden Hoster-Link erst wie geliefert, dann als /e/<id> und /d/<id>. VOE, Vidsonic und Doodstream werden von mhub teils nur in der Embed-Form erkannt; erst wenn keine Form klappt, wird lokal über ResolveURL aufgelöst.
 - Log: Die Zeile "Ueber mhub aufgeloest" nennt die Link-Form, mit der es geklappt hat.
