@@ -1,3 +1,13 @@
+2026.12.12.7
+- STALKER TV: Neue Prüf-Reihenfolge je MAC: Handshake/Account → Sendergruppen → prüfen, ob Gruppen aus der automatischen Vorauswahl (deutschsprachige bzw. gespeicherte) überhaupt vorhanden sind → erst dann die volle Senderliste + Stream-Test. Fehlen die vorausgewählten Gruppen, wird die MAC sofort übersprungen (ohne die teure Senderliste zu laden).
+- STALKER TV: Fallback beim Laden der Sender wie die echten Player: Portale, die „get_all_channels" leer lassen, werden jetzt Gruppe für Gruppe über „get_ordered_list" (paginiert) geladen – so kommt auch dort eine Senderliste zustande statt „keine Sender".
+
+2026.12.12.6
+- STALKER TV: Die parallele MAC-Vorprüfung (mehrere gleichzeitige Handshakes) wurde entfernt – sie brachte manche Portale dazu, die IP zu sperren. Die MAC-Adressen werden jetzt streng nacheinander voll geprüft, mit der eingestellten Pause dazwischen.
+
+2026.12.12.5
+- STALKER TV: Die Anfrage-Header wurden an den Player „IPTV Stalker" angeglichen: Kennung MAG254 (statt MAG250), User-Agent rev 2721, zusätzlich Accept-Charset, kein Pragma mehr. Die MAC steht im Cookie jetzt in Großbuchstaben, und der Token wird nur noch im Authorization-Header gesendet (nicht mehr zusätzlich im Cookie) – so handhaben es die echten STB-Player, manche strengen Portale werteten den doppelten Token sonst anders.
+
 2026.12.12.4
 - STALKER TV: Die Portal-Adresse wird jetzt wie der Player „IPTV Stalker" ermittelt. Statt eine Liste von Pfaden zu raten, liest das Addon die ajax_loader-Zeile aus der portaleigenen xpcom.common.js und nutzt genau die dort genannte Adresse (fast immer /portal.php). Liefert die Portal-JS keine Adresse, wird nur noch /portal.php versucht; /server/load.php und /stalker_portal/… entfallen, weil sie bei Portalen ohne JS nie halfen.
 - STALKER TV: Der Stream-Test beim MAC-Prüfen nimmt nur noch Sender aus den standardmäßig bzw. aktuell gewählten Gruppen (ohne eigene Auswahl: die deutschsprachigen Gruppen). So wird genau das geprüft, was der Nutzer sieht, statt zufällig ein Sender aus einer fremden oder toten Gruppe.
