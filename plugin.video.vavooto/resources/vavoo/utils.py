@@ -5,7 +5,7 @@ try:
 	import resolveurl
 except Exception:
 	resolveurl = None
-import tempfile
+import sqlite3, threading
 from datetime import datetime
 from hashlib import md5, sha256, sha1
 from dateutil.parser import parse
@@ -35,8 +35,9 @@ if os.path.exists(lib_path) and lib_path not in sys.path:
 	sys.path.insert(0, lib_path)
 addonprofile = translatePath(addonInfo('profile'))
 addonpath = translatePath(addonInfo('path'))
-cachepath = os.path.join(addonprofile, "cache")
-if not exists(cachepath): os.makedirs(cachepath)
+if not os.path.isdir(addonprofile): os.makedirs(addonprofile)
+cachepath = os.path.join(addonprofile, "cache")  # alter Datei-Cache, wird nach cache.db uebernommen
+cachedb = os.path.join(addonprofile, "cache.db")
 home = Window(10000)
 session = requests.Session()
 progress = DialogProgress()
@@ -147,34 +148,72 @@ def _decode_cache_bytes(raw_data):
 		payload = payload.decode("utf-8", "ignore")
 	return json.loads(payload)
 
-def _remove_cache_entry(path, key=None):
-	file_path = os.path.join(cachepath, path)
-	if os.path.isfile(file_path):
-		os.remove(file_path)
-	if key:
-		home.clearProperty(key)
+_db_local = threading.local()
+
+def _db():
+	"""SQLite-Verbindung pro Thread (ThreadPoolExecutor nutzt den Cache parallel)."""
+	con = getattr(_db_local, "con", None)
+	if con is None:
+		con = sqlite3.connect(cachedb, timeout=15, isolation_level=None)
+		try:
+			con.execute("PRAGMA journal_mode=WAL")
+			con.execute("PRAGMA synchronous=NORMAL")
+		except sqlite3.Error:
+			pass
+		con.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, expires INTEGER, value BLOB)")
+		_db_local.con = con
+	return con
+
+def _db_write(key, expires, payload):
+	_db().execute("INSERT OR REPLACE INTO cache (key, expires, value) VALUES (?, ?, ?)", (key, expires, payload))
+
+def _encode_cache_value(value):
+	data = json.dumps(value)
+	if addon.getSetting("comp") == "true":
+		return sqlite3.Binary(compress(data.encode()))
+	return data
+
+def _migrate_file_cache():
+	"""Einmalig: alte JSON-Dateien aus profile/cache in die Datenbank uebernehmen."""
+	if not os.path.isdir(cachepath): return
+	now = int(time.time())
+	for path in os.listdir(cachepath):
+		file_path = os.path.join(cachepath, path)
+		try:
+			with open(file_path, "rb") as cache_file:
+				r = _decode_cache_bytes(cache_file.read())
+			valid = r.get("sigValidUntil", 0)
+			if valid is False or valid > now:
+				_db_write(path, None if valid is False else int(valid), _encode_cache_value(r.get("value")))
+		except Exception:
+			pass
+		try: os.remove(file_path)
+		except Exception: pass
+	try: os.rmdir(cachepath)
+	except Exception: pass
+
+try:
+	_migrate_file_cache()
+except Exception:
+	xbmc.log(format_exc(), xbmc.LOGERROR)
 
 def clear(auto=False):
-	for path in os.listdir(cachepath):
-		key = path.replace(".json", "")
-		if not auto:
-			try:
-				_remove_cache_entry(path, key)
-			except Exception:
-				pass
-			continue
-		try:
-			with open(os.path.join(cachepath, path), "rb") as cache_file:
-				r = _decode_cache_bytes(cache_file.read())
-		except Exception:
-			continue
-		sigValidUntil = r.get('sigValidUntil', 0)
-		if sigValidUntil is not False and sigValidUntil < int(time.time()):
-			try:
-				_remove_cache_entry(path, key)
-			except Exception:
-				pass
-		
+	try:
+		con = _db()
+		if auto:
+			now = int(time.time())
+			keys = [k for (k,) in con.execute("SELECT key FROM cache WHERE expires IS NOT NULL AND expires < ?", (now,))]
+			con.execute("DELETE FROM cache WHERE expires IS NOT NULL AND expires < ?", (now,))
+		else:
+			keys = [k for (k,) in con.execute("SELECT key FROM cache")]
+			con.execute("DELETE FROM cache")
+			try: con.execute("VACUUM")
+			except sqlite3.Error: pass
+		for key in keys:
+			home.clearProperty(key)
+	except Exception:
+		xbmc.log(format_exc(), xbmc.LOGERROR)
+
 try:
 	_last_auto_clear = float(home.getProperty("%s.auto_clear_ts" % addonID) or 0)
 except (TypeError, ValueError):
@@ -599,27 +638,16 @@ def selectDialog(list, heading=None, multiselect = False, preselect=False):
 
 def set_cache(key, value, timeout=False):
 	path = convertPluginParams(key)
-	data = json.dumps({"sigValidUntil": False if timeout == False else int(time.time()) + (timeout * 3600), "value": value})
-	home.setProperty(path, data)
-	file_path = os.path.join(cachepath, path)
-	temp_path = None
-	if addon.getSetting("comp") == "true":
-		payload = compress(data.encode())
-		mode = "wb"
-	else:
-		payload = data
-		mode = "w"
+	expires = None if timeout == False else int(time.time()) + int(timeout * 3600)
+	home.setProperty(path, json.dumps({"sigValidUntil": False if expires is None else expires, "value": value}))
 	try:
-		fd, temp_path = tempfile.mkstemp(dir=cachepath)
-		with os.fdopen(fd, mode) as cache_file:
-			cache_file.write(payload)
-		os.replace(temp_path, file_path)
+		_db_write(path, expires, _encode_cache_value(value))
 	except Exception:
-		if temp_path and os.path.exists(temp_path):
-			os.remove(temp_path)
+		log(format_exc())
 
 def get_cache(key):
 	path = convertPluginParams(key)
+	now = int(time.time())
 	keyfile = home.getProperty(path)
 	if keyfile:
 		try:
@@ -628,27 +656,27 @@ def get_cache(key):
 			home.clearProperty(path)
 			return False, None
 		sigValidUntil = r.get('sigValidUntil', 0)
-		if sigValidUntil == False or sigValidUntil > int(time.time()):
+		if sigValidUntil == False or sigValidUntil > now:
 			log(f"{key} from cache")
 			return True, r.get('value')
 		home.clearProperty(path)
-	else:
-		file_path = os.path.join(cachepath, path)
-		if os.path.isfile(file_path):
+	try:
+		row = _db().execute("SELECT expires, value FROM cache WHERE key = ?", (path,)).fetchone()
+	except Exception:
+		log(format_exc())
+		return False, None
+	if row:
+		expires, raw = row
+		if expires is None or expires > now:
 			try:
-				with open(file_path, "rb") as cache_file:
-					r = _decode_cache_bytes(cache_file.read())
+				value = _decode_cache_bytes(raw)
 			except Exception:
-				os.remove(file_path)
+				del_cache(path)
 				return False, None
-			sigValidUntil = r.get('sigValidUntil', 0)
-			if sigValidUntil == False or sigValidUntil > int(time.time()):
-				value = r.get('value')
-				data = json.dumps({"sigValidUntil": sigValidUntil, "value": value})
-				home.setProperty(path, data)
-				log(f"{key} from cache")
-				return True, value
-			os.remove(file_path)
+			home.setProperty(path, json.dumps({"sigValidUntil": False if expires is None else expires, "value": value}))
+			log(f"{key} from cache")
+			return True, value
+		del_cache(path)
 	return False, None
 
 def get_cache_or_setting(setting):
@@ -661,10 +689,8 @@ def get_cache_or_setting(setting):
 def del_cache(key):
 	path = convertPluginParams(key)
 	try:
-		file = os.path.join(cachepath, path)
 		home.clearProperty(path)
-		if os.path.isfile(file):
-			os.remove(file)
+		_db().execute("DELETE FROM cache WHERE key = ?", (path,))
 		log(f"Delete {key}")
 	except Exception:
 		pass

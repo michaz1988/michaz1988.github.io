@@ -1,3 +1,6 @@
+2026.12.12
+- Cache: Statt einer Datei pro Eintrag im Ordner "cache" liegt der Cache jetzt in einer SQLite-Datenbank (cache.db im Addon-Profil). Gültige Einträge, z. B. der Suchverlauf, werden beim ersten Start übernommen, danach wird der alte Ordner entfernt. Abgelaufene Einträge löscht eine einzige Abfrage, statt jede Datei zu öffnen.
+
 2026.12.11.1
 - Hauptmenü: Neuer Punkt "Suche". Er sucht gleichzeitig in Filmen, Serien und Personen und zeigt je Bereich einen Ordner mit der Trefferzahl; der Suchverlauf wird wie bei den anderen Suchen gespeichert.
 - Suche: Film-, Serien- und Personensuche teilen sich den Code für den Suchverlauf. Eine wiederholte Suche rückt im Verlauf nach hinten.
