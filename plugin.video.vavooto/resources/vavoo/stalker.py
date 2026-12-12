@@ -5,6 +5,58 @@ import unicodedata
 
 from vavoo.utils import *
 
+# Bekannte Stalker-Portal-Pfade. Beim Pruefen einer Adresse wird zuerst der
+# passende Pfad gesucht, dann erst die MAC getestet.
+PORTAL_PAYLOADS = [
+	"/portal.php",
+	"/server/load.php",
+	"/stalker_portal/server/load.php",
+	"/c/portal.php",
+	"/portalstb/portal.php",
+	"/stalker_u.php",
+	"/BoSSxxxx/portal.php",
+	"/c/server/load.php",
+	"/magaccess/portal.php",
+	"/portalcc.php",
+	"/bs.mag.portal.php",
+	"/magportal/portal.php",
+	"/maglove/portal.php",
+	"/tek/server/load.php",
+	"/emu/server/load.php",
+	"/emu2/server/load.php",
+	"/xx//server/load.php",
+	"/portalott.php",
+	"/ghandi_portal/server/load.php",
+	"/magLoad.php",
+	"/ministra/portal.php",
+	"/xx/portal.php",
+	"/portalmega.php",
+	"/portalmega/portal.php",
+	"/rmxportal/portal.php",
+	"/portalmega/portalmega.php",
+	"/powerfull/portal.php",
+	"/korisnici/server/load.php",
+	"/nettvmag/portal.php",
+	"/cmdforex/portal.php",
+	"/k/portal.php",
+	"/p/portal.php",
+	"/cp/server/load.php",
+	"/extraportal.php",
+	"/Link_Ok/portal.php",
+	"/delko/portal.php",
+	"/delko/server/load.php",
+	"/bStream/portal.php",
+	"/bStream/server/load.php",
+	"/blowportal/portal.php",
+	"/client/portal.php",
+	"/server/move.php",
+]
+
+def _portal_base(url):
+	"""scheme://host:port der Portal-URL."""
+	parsed = urlparse(url if "://" in str(url) else "http://" + str(url))
+	return "%s://%s" % (parsed.scheme, parsed.netloc)
+
 def _portal_flag(value):
 	return str(value).strip().lower() in ("1", "true", "yes")
 
@@ -39,9 +91,13 @@ class Token:
 		self.url = url
 
 class StalkerPortal:
-	def __init__(self, portal_url, mac, persist=True):
+	def __init__(self, portal_url, mac, persist=True, endpoint=None, probe_only=False):
 		self.url = portal_url
-		self.portal_url = portal_url.rstrip("/").replace('/c', '/server/load.php')
+		self.probe_only = probe_only    # True = Pfad-Test, MAC nicht als defekt markieren
+		if not endpoint and not probe_only:
+			cacheOk, ep = get_cache({"id": "stalker_endpoint", "url": portal_url})
+			if cacheOk and ep: endpoint = ep
+		self.portal_url = endpoint if endpoint else portal_url.rstrip("/").replace('/c', '/server/load.php')
 		self.mac = mac.strip()
 		self.persist = persist          # False = Probe-Instanz, Token nicht global speichern
 		self.__token = Token()
@@ -149,12 +205,13 @@ class StalkerPortal:
 					return None
 				# Portal hat geantwortet, aber ohne gueltige js-Daten -> MAC defekt.
 				# Ein Retry aendert daran nichts -> sofort abbrechen.
-				cacheOk, faultymac = get_cache("faultymac")
-				if not cacheOk: faultymac = {}
-				faultymac.setdefault(self.url, [])
-				if self.mac not in faultymac[self.url]:
-					faultymac[self.url].append(self.mac)
-				set_cache("faultymac", faultymac, 12)
+				if not self.probe_only:
+					cacheOk, faultymac = get_cache("faultymac")
+					if not cacheOk: faultymac = {}
+					faultymac.setdefault(self.url, [])
+					if self.mac not in faultymac[self.url]:
+						faultymac[self.url].append(self.mac)
+					set_cache("faultymac", faultymac, 12)
 				return None
 			except Exception:
 				log(format_exc())
@@ -262,6 +319,20 @@ class StalkerPortal:
 			except Exception:
 				pass
 		return "OK"
+
+	def probe_handshake(self, timeout=6):
+		"""Nur Handshake: prueft, ob dieser Portal-Pfad ueberhaupt antwortet.
+		Rueckgabe: OK | BLOCKED | NETWORK | INVALID"""
+		self._net_error = False
+		try:
+			r = self.make_request_with_retries({"type": "stb", "action": "handshake"}, retries=0, timeout=timeout)
+		except Exception as exc:
+			return "NETWORK" if _stalker_net_error(exc) else "INVALID"
+		if r == "IP BLOCKED":
+			return "BLOCKED"
+		if isinstance(r, dict) and r.get("token"):
+			return "OK"
+		return "NETWORK" if self._net_error else "INVALID"
 
 	def watchdog(self):
 		return self.make_request_with_retries({
@@ -527,6 +598,34 @@ def prefilter_macs(url, maclist, faultymaclist, limit=12, prog=None):
 		return "NETWORK", [], [], pool
 	return "OK", good, expired, pool
 
+def discover_endpoint(url, maclist, prog=None):
+	"""Sucht den passenden Portal-Pfad: zuerst die Standardableitung, dann die bekannte Liste.
+	Rueckgabe: Endpoint-URL | 'IP BLOCKED' | 'NETWORK' | None (kein Pfad antwortet)."""
+	base = _portal_base(url)
+	mac = maclist[0] if maclist else "00:1A:79:00:00:00"
+	default = url.rstrip("/").replace('/c', '/server/load.php')
+	candidates = [default] + [base + path for path in PORTAL_PAYLOADS if base + path != default]
+	for i, endpoint in enumerate(candidates):
+		if monitor.abortRequested(): return None
+		if prog is not None:
+			prog.update(min(20, int(i * 20 / len(candidates))), "Pruefe Portal-Adresse %s/%s\n%s" % (i + 1, len(candidates), endpoint))
+		try:
+			status = StalkerPortal(url, mac, persist=False, endpoint=endpoint, probe_only=True).probe_handshake()
+		except Exception as exc:
+			status = "NETWORK" if _stalker_net_error(exc) else "INVALID"
+		if status == "OK":
+			set_cache({"id": "stalker_endpoint", "url": url}, endpoint, 24)
+			log("Stalker-Portal-Pfad gefunden: %s" % endpoint)
+			return endpoint
+		if status == "BLOCKED":
+			return "IP BLOCKED"
+		if status == "NETWORK" and i == 0:
+			# Schon die Standardadresse ist nicht erreichbar -> Host/Port tot, weitere Pfade bringen nichts
+			log("Stalker-Host nicht erreichbar: %s" % endpoint)
+			return "NETWORK"
+	log("Kein bekannter Stalker-Portal-Pfad antwortet fuer %s" % url)
+	return None
+
 def check_portal(url, maclist, silent=False):
 	cacheOk, faultymac = get_cache("faultymac")
 	if not cacheOk or not isinstance(faultymac, dict): faultymac = {}
@@ -538,6 +637,22 @@ def check_portal(url, maclist, silent=False):
 	del_cache("sta_channels")
 	if silent == False:
 		progress.create("TESTE STALKER MAC ADRESSEN", "Pruefe Mac Adressen ...")
+	setSetting("portal_ok", "Teste Portal-Adresse ...")
+	# Zuerst die Stalker-Adresse pruefen: passenden Portal-Pfad aus der Liste finden.
+	# Ein Treffer wird gecacht, danach nutzen alle StalkerPortal-Instanzen diesen Pfad.
+	del_cache({"id": "stalker_endpoint", "url": url})
+	endpoint = discover_endpoint(url, maclist, prog=(None if silent else progress))
+	if endpoint == "IP BLOCKED":
+		if silent == False: progress.close()
+		dialog.notification("VAVOO.TO", "IP BLOCKED - anderes Portal waehlen, Stalker deaktiviert", xbmcgui.NOTIFICATION_ERROR, 3000)
+		setSetting("stalker", "false"); setSetting("account_info", "IP BLOCKED"); setSetting("portal_ok", "IP BLOCKED")
+		return False
+	if endpoint == "NETWORK":
+		if silent == False:
+			progress.close()
+			dialog.notification("VAVOO.TO", "Stalker-Portal nicht erreichbar - Netzwerk pruefen", xbmcgui.NOTIFICATION_WARNING, 3000)
+		setSetting("portal_ok", "Portal nicht erreichbar")
+		return False
 	setSetting("portal_ok", "Teste Mac Adressen ...")
 	try:
 		budget = max(1, int(getSetting("stalker_retry")))
