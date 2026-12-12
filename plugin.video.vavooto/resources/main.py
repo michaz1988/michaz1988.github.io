@@ -4,7 +4,7 @@
 
 if __name__ == "__main__":
 	from vavoo.utils import *
-	from vavoo import vjackson, stalker, vavoo_tv, vjlive, linear_lite
+	from vavoo import vjackson, stalker, vavoo_tv, vjlive
 	params = dict(parse_qsl(sys.argv[2][1:]))
 	tv = params.get("name")
 	action = params.pop("action", None)
@@ -16,8 +16,8 @@ if __name__ == "__main__":
 		"clear_lite_cache": lambda: (del_cache("lite_channels"), dialog.notification("VAVOO.TO", "LiteTV Cache gelöscht", xbmcgui.NOTIFICATION_INFO, 2000)),
 		"clear": lambda: clear(),
 		"delete_search": lambda: delete_search(params),
-		"channels": lambda: vjlive.channels(params.get('items'), params.get('type'), params.get('group')),
-		"settings": lambda: openSettings(sys.argv[1]),
+		"channels": lambda: vjlive.channels(params.get('items'), params.get('type'), params.get('group'), params.get('letter')),
+		"settings": lambda: openSettings(),
 		"favchannels": lambda: vjlive.favchannels()
 	}
 	if tv:
@@ -31,10 +31,8 @@ if __name__ == "__main__":
 		execute('Container.Refresh')
 	elif action in actions:
 		actions[action]()
+	elif action in vjackson.ACTIONS:
+		getattr(vjackson, action)(params)
 	else:
-		handler = getattr(vjackson, action, None)
-		if callable(handler) and not action.startswith("_"):
-			handler(params)
-		else:
 			log("Unbekannte action: %s" % action)
 			vjackson.menu(params)

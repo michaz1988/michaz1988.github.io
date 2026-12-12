@@ -209,6 +209,27 @@ def test_m3u8(url, headers=None, verify=True):
 		if response is not None:
 			response.close()
 
+def _header_string(headers):
+	"""Header als "Name=Wert&..." fuer Kodi; Werte URL-kodiert, damit Cookies mit & oder = heil bleiben."""
+	if not isinstance(headers, dict) or not headers:
+		return None
+	return "&".join("%s=%s" % (k, quote_plus(str(v))) for k, v in headers.items())
+
+def _resolve_stalker(link, channel, source):
+	from vavoo.stalker import StalkerPortal
+	try:
+		stream, headers = StalkerPortal(get_cache_or_setting("stalkerurl"), get_cache_or_setting("mac")).get_tv_stream_url(link)
+		if stream and test_m3u8(stream, headers):
+			log("function resolve_link Status: OK")
+			if getSetting("stalker_ts_hls_proxy") != "false" and is_mpeg_ts_url(stream):
+				from vavoo.live_proxy import get_stalker_proxy_url
+				return get_stalker_proxy_url(stream, headers, link), None
+			return stream, _header_string(headers)
+	except Exception as exc:
+		log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s" % (channel, source, exc))
+	log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
+	return None, None
+
 def resolve_link(link):
 	source = get_stream_source(link)
 	channel = link.get("name", "?") if isinstance(link, dict) else str(link)
@@ -227,36 +248,9 @@ def resolve_link(link):
 			except Exception as exc:
 				log("Quelle übersprungen: %s (%s), Auflösung fehlgeschlagen: %s" % (channel, source, exc))
 			return None, None
-		else:
-			from vavoo.stalker import StalkerPortal
-			try:
-				channel = link
-				link, headers = StalkerPortal(get_cache_or_setting("stalkerurl"), get_cache_or_setting("mac")).get_tv_stream_url(channel)
-				if test_m3u8(link, headers):
-					log("function resolve_link Status: OK")
-					if getSetting("stalker_ts_hls_proxy") != "false" and is_mpeg_ts_url(link):
-						from vavoo.live_proxy import get_stalker_proxy_url
-						return get_stalker_proxy_url(link, headers, channel), None
-					return link, "&".join([f"{k}={v}" for k, v in headers.items()])
-			except Exception as exc:
-				log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s" % (channel, source, exc))
-			log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
-			return None, None
+		return _resolve_stalker(link, channel, source)
 	elif not is_vavoo_live_link(link):
-		from vavoo.stalker import StalkerPortal
-		try:
-			channel = link
-			link, headers = StalkerPortal(get_cache_or_setting("stalkerurl"), get_cache_or_setting("mac")).get_tv_stream_url(channel)
-			if test_m3u8(link, headers):
-				log("function resolve_link Status: OK")
-				if getSetting("stalker_ts_hls_proxy") != "false" and is_mpeg_ts_url(link):
-					from vavoo.live_proxy import get_stalker_proxy_url
-					return get_stalker_proxy_url(link, headers, channel), None
-				return link, "&".join([f"{k}={v}" for k, v in headers.items()])
-		except Exception as exc:
-			log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s" % (channel, source, exc))
-		log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
-		return None, None
+		return _resolve_stalker(link, channel, source)
 	else:
 		try:
 			streamurl, hdrs = resolve_vavoo_live(link, timeout=10, retries=1)
@@ -265,8 +259,7 @@ def resolve_link(link):
 				if getSetting("vavoo_hls_proxy") == "true":
 					from vavoo.live_proxy import get_vavoo_proxy_url
 					return get_vavoo_proxy_url(streamurl, link), None
-				hdr_str = "&".join(["%s=%s" % (k, quote_plus(str(v))) for k, v in hdrs.items()]) if isinstance(hdrs, dict) and hdrs else None
-				return streamurl, hdr_str
+				return streamurl, _header_string(hdrs)
 		except Exception as exc:
 			log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s" % (channel, source, exc))
 		log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
@@ -332,7 +325,7 @@ def getchannels(type=None, group=None):
 	lite_channels = {}
 	if use_lite:
 		from vavoo.linear_lite import get_lite_channels
-		lite_channels = get_lite_channels() if group is None else get_lite_channels([group])
+		lite_channels = get_lite_channels()
 
 	sta_channels = sta_channels if isinstance(sta_channels, dict) else {}
 	vav_channels = vav_channels if isinstance(vav_channels, dict) else {}
@@ -369,9 +362,15 @@ def getchannels(type=None, group=None):
 
 	return allchannels
 
+def _int_setting(key, default):
+	try:
+		return int(getSetting(key))
+	except (TypeError, ValueError):
+		return default
+
 def handle_wait(kanal):
-	create = progress.create("Abbrechen zur manuellen Auswahl", "STARTE  : %s" % kanal)
-	time_to_wait = int(getSetting("count")) + 1
+	progress.create("Abbrechen zur manuellen Auswahl", "STARTE  : %s" % kanal)
+	time_to_wait = max(0, _int_setting("count", 5)) + 1
 	for secs in range(1, time_to_wait):
 		secs_left = time_to_wait - secs
 		progress.update(int(secs / time_to_wait * 100), "STARTE  : %s\nStarte Stream in  : %s" % (kanal, secs_left))
@@ -406,6 +405,7 @@ def livePlay(name, type=None, group=None, retry='0', idx=None):
 		m = None
 	if not m:
 		# waehrend eines Auto-Retry keinen Dialog aufpoppen lassen
+		resolve_failed()
 		if not is_retry:
 			showFailedNotification()
 		return
@@ -435,11 +435,11 @@ def livePlay(name, type=None, group=None, retry='0', idx=None):
 		elif mode == "1":
 			if not handle_wait(name):  # Dialog aufrufen
 				sel = selectDialog(["STREAM %s (%s)" % (x, get_stream_source(m[x - 1])) for x in range(1, n + 1)])
-				if sel < 0: return
+				if sel < 0: return resolve_failed()
 				i = sel
 		else:
 			sel = selectDialog(["STREAM %s (%s)" % (x, get_stream_source(m[x - 1])) for x in range(1, n + 1)])
-			if sel < 0: return
+			if sel < 0: return resolve_failed()
 			i = sel
 	log("Live-TV %s: starte Quelle %s/%s (%s)%s" % (name, i + 1, n, get_stream_source(m[i]), " (Auto-Retry)" if is_retry else ""))
 	# Ab hier gilt dieser Sender als aktuelle Live-Sitzung; ein noch laufender
@@ -455,6 +455,7 @@ def livePlay(name, type=None, group=None, retry='0', idx=None):
 		log("Live-TV %s: Quelle %s/%s (%s) übersprungen; versuche nächste Quelle" % (name, i + 1, n, get_stream_source(m[i])))
 		i = (i + 1) % n
 	if not url:
+		resolve_failed()
 		showFailedNotification("Keine funktionierende Quelle")
 		return
 
@@ -473,7 +474,6 @@ def livePlay(name, type=None, group=None, retry='0', idx=None):
 	o, url = _live_listitem(name, url, headers, i, n, get_stream_source(m[i]))
 	log("Spiele %s" % url.split("|", 1)[0])
 	set_resolved(o)
-	end()
 	if not live_player:
 		return
 	_watch_live(live_player, name, m, i, n, retry, max_retries, want_retry, session, url)
@@ -497,9 +497,12 @@ _FFDIRECT_HEADERS = frozenset((
 	"x-att-deviceid", "x-wap-profile", "x-uidh", "x-csrf-token", "x-request-id", "x-correlation-id"))
 # Wirkt nur bei Direkt-Streams; der lokale Proxy faengt Abbrueche selbst ab.
 _FFDIRECT_RECONNECT = "reconnect=1&reconnect_streamed=1&reconnect_delay_max=2"
+# Nur bei direktem MPEG-TS: auch nach einem regulaeren Ende der Server-Antwort neu
+# verbinden. Bei HLS endet jedes Segment regulaer, dort bleibt es weg.
+_FFDIRECT_RECONNECT_AT_EOF = "reconnect_at_eof=1"
 
 
-def _ffdirect_url_options(headers, direct):
+def _ffdirect_url_options(headers, direct, mpeg_ts=False):
 	"""Header-String "Name=Wert&..." fuer ffmpegdirect aufbereiten.
 
 	Unbekannte Header-Namen bekommen ein "!", damit ffmpegdirect sie sendet.
@@ -516,6 +519,8 @@ def _ffdirect_url_options(headers, direct):
 		parts.append(key + sep + value)
 	if direct:
 		parts.append(_FFDIRECT_RECONNECT)
+		if mpeg_ts:
+			parts.append(_FFDIRECT_RECONNECT_AT_EOF)
 	return "&".join(parts)
 
 
@@ -525,19 +530,20 @@ def _live_listitem(name, url, headers, i, n, src):
 	title = "%s (%s/%s %s)" % (name, i + 1, n, src) if n > 1 else ("%s (%s)" % (name, src) if src else name)
 	plot_title = "[B]%s[/B] - Stream %s von %s (%s)" % (name, i + 1, n, src) if n > 1 else ("[B]%s[/B] (%s)" % (name, src) if src else "[B]%s[/B]" % name)
 	o = ListItem(name)
-	# Live-TV laeuft ueber inputstream.ffmpegdirect. MPEG-TS ist kein Manifest-
-	# Stream und darf daher nicht als HLS/Timeshift deklariert werden.
+	# Live-TV laeuft ueber inputstream.ffmpegdirect, immer im Timeshift-Modus:
+	# Ohne ihn bleibt bei direktem MPEG-TS die Abspielzeit (getTime) stehen.
+	# MPEG-TS ist kein Manifest-Stream und bekommt daher kein manifest_type.
 	is_mpeg_ts = is_mpeg_ts_url(url)
 	o.setProperty('inputstream', 'inputstream.ffmpegdirect')
 	o.setProperty('inputstream.ffmpegdirect.is_realtime_stream', 'true')
 	o.setProperty('inputstream.ffmpegdirect.open_mode', 'ffmpeg')
+	o.setProperty('inputstream.ffmpegdirect.stream_mode', 'timeshift')
 	if is_mpeg_ts:
 		o.setMimeType('video/mp2t')
 	else:
 		o.setMimeType('application/x-mpegURL')
-		o.setProperty('inputstream.ffmpegdirect.stream_mode', 'timeshift')
 		o.setProperty('inputstream.ffmpegdirect.manifest_type', 'hls')
-	options = _ffdirect_url_options(headers, direct="127.0.0.1" not in url)
+	options = _ffdirect_url_options(headers, direct="127.0.0.1" not in url, mpeg_ts=is_mpeg_ts)
 	if options:
 		url += "|" + options
 	o.setPath(url)
@@ -727,65 +733,56 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 	finally:
 		close_dialog()
 
-# edit kasi
-def channels(items=None, type=None, group=None):
+def az_letter(name):
+	"""Gruppe in der A-Z-Liste: Anfangsbuchstabe, sonst "#"."""
+	return name[:1].upper() if name[:1].isalpha() else "#"
+
+def _favorites():
 	try: lines = json.loads(getSetting("favs"))
 	except (TypeError, ValueError):
-		lines = []
+		return []
+	return lines if isinstance(lines, list) else []
+
+def _channel_item(name, count, favorite, param, fav_list=False):
+	title = name if getSetting("stream_count") == "false" or count <= 1 else "%s  (%s)" % (name, count)
+	o = ListItem(name)
+	img = "%s.png" % name.replace(" ", "").lower()
+	iconimage = "https://michaz1988.github.io/logos/%s" % img if img in chanicons else "DefaultTVShows.png"
+	o.setArt({"icon": iconimage, "thumb": iconimage, "poster": iconimage})
+	if favorite:
+		plot = "[COLOR gold]Liste der eigenen Live Favoriten[/COLOR]" if fav_list else "[COLOR gold]TV Favorit[/COLOR]"
+		cm = [("von TV Favoriten entfernen", "RunPlugin(%s)" % url_for({"action": "delTvFavorit", "name": name}))]
+	else:
+		plot = ""
+		cm = [("zu TV Favoriten hinzufügen", "RunPlugin(%s)" % url_for({"action": "addTvFavorit", "name": name}))]
+	cm.append(("Einstellungen", "RunPlugin(%s)" % url_for({"action": "settings"})))
+	o.addContextMenuItems(cm)
+	ListItemInfoTag(o, 'video').set_info({"title": title, "plot": plot})
+	o.setProperty("IsPlayable", "true")
+	add(param, o)
+
+# edit kasi
+def channels(items=None, type=None, group=None, letter=None):
+	lines = _favorites()
+	# items: alte A-Z-Links mit der Senderliste in der URL
 	results = json.loads(items) if items else getchannels(type, group)
 	for name in results:
-		index = len(results[name])
-		title = name if getSetting("stream_count") == "false" or index == 1 else "%s  (%s)" % (name, index)
-		o = ListItem(name)
-		img = "%s.png" % name.replace(" ", "").lower()
-		iconimage = "DefaultTVShows.png"
-		if img in chanicons: iconimage = "https://michaz1988.github.io/logos/%s" % img
-		o.setArt({"icon": iconimage, "thumb": iconimage, "poster": iconimage})
-		cm = []
-		if not name in lines:
-			cm.append(("zu TV Favoriten hinzufügen", "RunPlugin(%s?action=addTvFavorit&name=%s)" % (sys.argv[0], name.replace("&", "%26").replace("+", "%2b"))))
-			plot = ""
-		else:
-			plot = "[COLOR gold]TV Favorit[/COLOR]"
-			cm.append(("von TV Favoriten entfernen", "RunPlugin(%s?action=delTvFavorit&name=%s)" % (sys.argv[0], name.replace("&", "%26").replace("+", "%2b"))))
-		cm.append(("Einstellungen", "RunPlugin(%s?action=settings)" % sys.argv[0]))
-		o.addContextMenuItems(cm)
-		infoLabels = {"title": title, "plot": plot}
-		info_tag = ListItemInfoTag(o, 'video')
-		info_tag.set_info(infoLabels)
-		o.setProperty("IsPlayable", "true")
+		if letter and az_letter(name) != letter: continue
 		param = {"name": name, "type": type, "group": group} if type else {"name": name}
-		add(param, o)
+		_channel_item(name, len(results[name]), name in lines, param)
 	sort_method()
 	end()
 
 def favchannels():
-	try: lines = json.loads(getSetting("favs"))
-	except (TypeError, ValueError):
-		return
+	lines = _favorites()
 	for name in getchannels():
-		if not name in lines: continue
-		o = ListItem(name)
-		img = "%s.png" % name.replace(" ", "").lower()
-		iconimage = "DefaultTVShows.png"
-		if img in chanicons: iconimage = "https://michaz1988.github.io/logos/%s" % img
-		o.setArt({"icon": iconimage, "thumb": iconimage, "poster": iconimage})
-		cm = []
-		cm.append(("von TV Favoriten entfernen", "RunPlugin(%s?action=delTvFavorit&name=%s)" % (sys.argv[0], name.replace("&", "%26").replace("+", "%2b"))))
-		cm.append(("Einstellungen", "RunPlugin(%s?action=settings)" % sys.argv[0]))
-		o.addContextMenuItems(cm)
-		infoLabels = {"title": name, "plot": "[COLOR gold]Liste der eigene Live Favoriten[/COLOR]"}
-		info_tag = ListItemInfoTag(o, 'video')
-		info_tag.set_info(infoLabels)
-		o.setProperty("IsPlayable", "true")
-		add({"name": name}, o)
+		if name in lines:
+			_channel_item(name, 1, True, {"name": name}, fav_list=True)
 	sort_method()
 	end()
 
 def change_favorit(name, delete=False):
-	try:lines = json.loads(getSetting("favs"))
-	except (TypeError, ValueError):
-		lines = []
+	lines = _favorites()
 	if delete:
 		if name in lines:
 			lines.remove(name)

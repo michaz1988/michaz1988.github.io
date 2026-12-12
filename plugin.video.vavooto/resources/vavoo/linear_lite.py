@@ -2,7 +2,6 @@
 from vavoo.utils import *
 import html
 import re
-from vavoo.live_proxy import get_httpx, get_nydus_proxy_url
 
 BASE_URL = "https://www.2ix2.com"
 POSTS_URL = BASE_URL + "/wp-json/wp/v2/posts"
@@ -37,6 +36,19 @@ def _extract_stream_url(content):
     return ""
 
 
+def _channel_name(clean_upper):
+    """Sendername aus einem Titel in Grossbuchstaben, wie bei VAVOO und Stalker."""
+    if "NITRO" in clean_upper:
+        return "NITRO"
+    if "SUPER RTL" in clean_upper or "SUPER-RTL" in clean_upper:
+        return "SUPER RTL"
+    if "RTL 2" in clean_upper or "RTL2" in clean_upper:
+        return "RTL 2"
+    if "RTL" in clean_upper:
+        return "RTL"
+    return filterout(clean_upper).strip()
+
+
 def _load_2ix2_category(category):
     try:
         headers = {
@@ -64,16 +76,7 @@ def _load_2ix2_category(category):
             clean = " ".join(clean.split()).strip()
 
             clean_upper = clean.upper()
-            if "NITRO" in clean_upper:
-                name = "NITRO"
-            elif "SUPER RTL" in clean_upper or "SUPER-RTL" in clean_upper:
-                name = "SUPER RTL"
-            elif "RTL 2" in clean_upper or "RTL2" in clean_upper:
-                name = "RTL 2"
-            elif "RTL" in clean_upper:
-                name = "RTL"
-            else:
-                name = filterout(clean_upper).strip()
+            name = _channel_name(clean_upper)
 
             if not name or not name.strip("])"):
                 continue
@@ -142,16 +145,7 @@ def _load_nydus_channels():
             cat_slug = _nydus_category(nydus_id)
 
             clean_upper = raw_name.upper()
-            if "NITRO" in clean_upper:
-                name = "NITRO"
-            elif "SUPER RTL" in clean_upper or "SUPER-RTL" in clean_upper:
-                name = "SUPER RTL"
-            elif "RTL 2" in clean_upper or "RTL2" in clean_upper:
-                name = "RTL 2"
-            elif "RTL" in clean_upper:
-                name = "RTL"
-            else:
-                name = filterout(clean_upper).strip()
+            name = _channel_name(clean_upper)
 
             if not name or not name.strip("])"):
                 continue
@@ -173,6 +167,8 @@ def _load_nydus_channels():
 
 
 def _resolve_nydus_hd(nydus_id):
+    # live_proxy erst hier laden: die Senderliste braucht den Proxy nicht
+    from vavoo.live_proxy import get_httpx, get_nydus_proxy_url
     client = get_httpx()
     if not client:
         return None, None
@@ -260,20 +256,20 @@ def resolve_lite_stream(channel_info):
     return None, None
 
 
-def get_lite_channels(groups=False):
+def get_lite_channels():
     cache_ok, cached = get_cache("lite_channels")
     if cache_ok and isinstance(cached, list) and cached:
         all_channels = cached
     else:
         log("Loading LiteTV channels from Nydus and 2ix2")
         channels = []
-        nydus_channels = _load_nydus_channels()
-        if nydus_channels:
-            channels += nydus_channels
-
-        with ThreadPoolExecutor(max_workers=3) as executor:
-            for cat_channels in executor.map(_load_2ix2_category, CATEGORIES):
-                channels += cat_channels
+        # Nydus und die drei 2ix2-Kategorien parallel; Reihenfolge bleibt Nydus zuerst
+        with ThreadPoolExecutor(max_workers=1 + len(CATEGORIES)) as executor:
+            nydus_future = executor.submit(_load_nydus_channels)
+            category_futures = [executor.submit(_load_2ix2_category, c) for c in CATEGORIES]
+        channels += nydus_future.result() or []
+        for future in category_futures:
+            channels += future.result() or []
 
         all_channels = channels
         set_cache("lite_channels", all_channels, 6)

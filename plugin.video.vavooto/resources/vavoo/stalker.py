@@ -5,52 +5,10 @@ import unicodedata
 
 from vavoo.utils import *
 
-# Bekannte Stalker-Portal-Pfade. Beim Pruefen einer Adresse wird zuerst der
-# passende Pfad gesucht, dann erst die MAC getestet.
-PORTAL_PAYLOADS = [
-	"/portal.php",
-	"/server/load.php",
-	"/stalker_portal/server/load.php",
-	"/c/portal.php",
-	"/portalstb/portal.php",
-	"/stalker_u.php",
-	"/BoSSxxxx/portal.php",
-	"/c/server/load.php",
-	"/magaccess/portal.php",
-	"/portalcc.php",
-	"/bs.mag.portal.php",
-	"/magportal/portal.php",
-	"/maglove/portal.php",
-	"/tek/server/load.php",
-	"/emu/server/load.php",
-	"/emu2/server/load.php",
-	"/xx//server/load.php",
-	"/portalott.php",
-	"/ghandi_portal/server/load.php",
-	"/magLoad.php",
-	"/ministra/portal.php",
-	"/xx/portal.php",
-	"/portalmega.php",
-	"/portalmega/portal.php",
-	"/rmxportal/portal.php",
-	"/portalmega/portalmega.php",
-	"/powerfull/portal.php",
-	"/korisnici/server/load.php",
-	"/nettvmag/portal.php",
-	"/cmdforex/portal.php",
-	"/k/portal.php",
-	"/p/portal.php",
-	"/cp/server/load.php",
-	"/extraportal.php",
-	"/Link_Ok/portal.php",
-	"/delko/portal.php",
-	"/delko/server/load.php",
-	"/bStream/portal.php",
-	"/bStream/server/load.php",
-	"/blowportal/portal.php",
-	"/client/portal.php",
-	"/server/move.php",
-]
+# Echte Player (StbEmu, IPTV Stalker, MySTB) raten keine Pfadlisten, sondern
+# lesen die Lade-Adresse aus der portaleigenen Seite. Die ajax_loader-Zeile aus
+# xpcom.common.js / common.js liefert den Datei-Teil, meist /portal.php.
+_AJAX_LOADER_RE = re.compile(r'''ajax_?loader\s*[=:]\s*[^;\n]*?["']([^"';\n]*?(?:load|portal)\.php)["']''', re.I)
 
 def _portal_base(url):
 	"""scheme://host:port der Portal-URL."""
@@ -83,6 +41,9 @@ def _is_german_language_group(title):
 		"ch", "schweiz", "swiss", "switzerland", "dach",
 	}))
 
+# Fenster-Property fuer das Stalker-Token; mit Addon-Kennung, damit andere Addons sie nicht ueberschreiben
+_TOKEN_PROPERTY = "%s.stalker_token" % addonID
+
 class Token:
 	def __init__(self, value=None, time=0, mac=None, url=None):
 		self.value = value
@@ -107,7 +68,7 @@ class StalkerPortal:
 
 	def __load_cache(self):
 		try:
-			self.__token.__dict__ = json.loads(home.getProperty("token"))
+			self.__token.__dict__ = json.loads(home.getProperty(_TOKEN_PROPERTY))
 			log('Loading token from cache')
 		except Exception:
 			log('No token in cache')
@@ -120,7 +81,7 @@ class StalkerPortal:
 		if not self.persist:
 			return
 		log('Saving token to cache')
-		home.setProperty("token", json.dumps(self.__token.__dict__))
+		home.setProperty(_TOKEN_PROPERTY, json.dumps(self.__token.__dict__))
 
 	def generate_headers(self, include_auth=True, include_token=True, custom_headers=None):
 		headers = {}
@@ -140,6 +101,10 @@ class StalkerPortal:
 			headers.update(custom_headers)
 		log("Generated headers: %s" % headers)
 		return headers
+
+	def stream_headers(self):
+		"""Header fuer Stream-Anfragen: ohne den Host des Portals, der Stream liegt oft auf einem anderen Server."""
+		return {k: v for k, v in self.headers.items() if k.lower() != "host"}
 
 	def generate_cookies(self, include_token=True):
 		cookies = {"mac": quote(self.mac), "stb_lang": "en", "timezone": quote("Europe/Paris")}
@@ -361,6 +326,15 @@ class StalkerPortal:
 				categories[i.get("title")] = i.get("id")
 		return dict(sorted(list(categories.items())))
 
+	def _active_group_ids(self, genres_map):
+		"""Gruppen-IDs, die standardmaessig bzw. aktuell gewaehlt sind: die
+		gespeicherte Auswahl (stalker_groups), sonst - wie die Vorauswahl im
+		Gruppen-Dialog - die deutschsprachigen Gruppen."""
+		cacheOk, chosen = get_cache("stalker_groups")
+		if cacheOk and chosen:
+			return set(str(g) for g in chosen)
+		return set(str(gid) for title, gid in (genres_map or {}).items() if _is_german_language_group(title))
+
 	def _blacklist(self):
 		cacheOk, fm = get_cache("faultymac")
 		if not cacheOk or not isinstance(fm, dict):
@@ -409,7 +383,9 @@ class StalkerPortal:
 				log("Stalker check: Account ok, aber Senderliste leer (Portal gedrosselt?)")
 				self.last_reason = "leere Senderliste (Portal gedrosselt?)"
 				return "No Channels"
-			set_cache("sta_channels", chans, int(getSetting("stalk_cache")))
+			try: stalk_cache = int(getSetting("stalk_cache"))
+			except (TypeError, ValueError): stalk_cache = 5
+			set_cache("sta_channels", chans, stalk_cache)
 
 			g = self.genres()
 			if g == "IP BLOCKED":
@@ -419,11 +395,18 @@ class StalkerPortal:
 				self.last_reason = "keine Sendergruppen"; return "No Genres"
 
 			# Stream-Test: bis zu 5 zufaellige Sender - EINER muss echte Daten liefern.
+			# Dafuer nur Sender aus den standardmaessig/aktuell gewaehlten Gruppen, denn
+			# genau die sieht und spielt der Nutzer (sonst testet man evtl. eine tote
+			# Gruppe). Gibt es dort keine Sender, faellt es auf alle Sender zurueck.
 			# Login + Senderliste + Gruppen sind ok -> die MAC ist gueltig; scheitert nur
 			# der Stream (Geo-/CDN-Sperre auf dieser IP), wird die MAC NICHT verbrannt.
+			group_ids = self._active_group_ids(g)
+			pool = [c for c in chans if str(c.get("tv_genre_id")) in group_ids] if group_ids else []
+			if not pool:
+				pool = chans
 			stream_ok = False
 			last_err = None
-			for cmd in random.sample(chans, min(5, len(chans))):
+			for cmd in random.sample(pool, min(5, len(pool))):
 				try:
 					if not _portal_flag(cmd.get("use_http_tmp_link")) and not _portal_flag(cmd.get("use_load_balancing")):
 						surl = cmd["cmd"].split()[-1]
@@ -431,7 +414,7 @@ class StalkerPortal:
 						surl, _h = self.get_tv_stream_url(cmd)
 					if not surl or surl == "IP BLOCKED":
 						continue
-					r = request("GET", surl, headers=self.headers, timeout=10, stream=True, retries=0)
+					r = request("GET", surl, headers=self.stream_headers(), timeout=10, stream=True, retries=0)
 					code = r.status_code
 					body = next(r.iter_content(1), b"") if code < 400 else b""
 					r.close()
@@ -489,9 +472,9 @@ class StalkerPortal:
 				setSetting("account_info", "IP BLOCKED")
 				setSetting("portal_ok", "IP BLOCKED")
 				setSetting("stalker", "false")
-				return None, self.headers
+				return None, self.stream_headers()
 			cmd = resp["cmd"]
-		return cmd.split()[-1], self.headers
+		return cmd.split()[-1], self.stream_headers()
 				
 def get_genres():
 	titles, original_titles, ids, preselect = [], [], [], []
@@ -598,32 +581,113 @@ def prefilter_macs(url, maclist, faultymaclist, limit=12, prog=None):
 		return "NETWORK", [], [], pool
 	return "OK", good, expired, pool
 
+def _probe_endpoint(url, mac, endpoint):
+	try:
+		return StalkerPortal(url, mac, persist=False, endpoint=endpoint, probe_only=True).probe_handshake()
+	except Exception as exc:
+		return "NETWORK" if _stalker_net_error(exc) else "INVALID"
+
+def _portal_c_root(url):
+	"""Normalisiert die Portal-URL auf die /c/-Clientwurzel, wie es der Player
+	'IPTV Stalker' tut: Schema ergaenzen, Schraegstriche bereinigen, /stalker_portal
+	beruecksichtigen."""
+	u = str(url).strip()
+	if not u.lower().startswith(("http://", "https://")):
+		u = "http://" + u.split("//", 1)[-1]
+	u = u.rstrip("/")
+	low = u.lower()
+	if low.endswith("/c"):
+		return u + "/"
+	if "/stalker_portal/c" in low:
+		return u + "/"
+	if "/stalker_portal" in low:
+		return u + "/c/"
+	if low.endswith("/c/"):
+		return u + "/"
+	return u + "/c/"
+
+def _endpoint_from_portal_js(c_root, headers=None):
+	"""Liest - wie 'IPTV Stalker' - die Lade-Adresse aus der Portal-Seite:
+	xpcom.common.js bzw. common.js enthaelt die ajax_loader-Definition.
+	Rueckgabe (endpoint, reason):
+	  endpoint = vollstaendige URL oder None
+	  reason   = 'OK' (Adresse gelesen) | 'BLOCKED' | 'NETWORK' (Host tot) |
+	             'NOFILE' (erreichbar, aber JS fehlt/unbekannt)"""
+	base = _portal_base(c_root)
+	path = urlparse(c_root).path
+	if not path.endswith("/"):
+		path += "/"
+	# Nur xpcom.common.js: das ist die Standarddatei des Stalker/Ministra-Clients.
+	try:
+		r = request("GET", base + path + "xpcom.common.js", headers=headers, timeout=5, retries=0)
+	except Exception as exc:
+		# Transportfehler kann auch bei lebendem Host auftreten (JS langsam/gesperrt,
+		# /portal.php aber erreichbar) -> nicht als tot werten, Aufrufer prueft /portal.php.
+		log("Portal-JS nicht erreichbar: %s" % repr(exc)[:120])
+		return None, "NETWORK"
+	code = getattr(r, "status_code", 0)
+	text = getattr(r, "text", "") or ""
+	if code == 403 or "IP adresiniz engellenmistir." in text:
+		return None, "BLOCKED"
+	if code != 200 or not text:
+		return None, "NOFILE"
+	m = _AJAX_LOADER_RE.search(text)
+	if not m:
+		return None, "NOFILE"
+	suffix = m.group(1).strip()
+	if suffix.lower().startswith(("http://", "https://")):
+		ep = suffix
+	elif suffix.startswith("/"):
+		ep = base + suffix
+	else:
+		ep = base + path + suffix
+	log("Stalker-Lade-Adresse aus xpcom.common.js gelesen: %s" % ep)
+	return ep, "OK"
+
 def discover_endpoint(url, maclist, prog=None):
-	"""Sucht den passenden Portal-Pfad: zuerst die Standardableitung, dann die bekannte Liste.
-	Rueckgabe: Endpoint-URL | 'IP BLOCKED' | 'NETWORK' | None (kein Pfad antwortet)."""
+	"""Ermittelt die Lade-Adresse wie der Player 'IPTV Stalker': die Portal-URL
+	auf die /c/-Clientwurzel normalisieren und die ajax_loader-Zeile aus der
+	portaleigenen xpcom.common.js lesen; genau diese Adresse (fast immer
+	/portal.php) ist massgeblich. Laesst sich die JS nicht lesen, wird nur noch
+	/portal.php versucht - das nennt jede bekannte Portal-JS. Andere Pfade
+	(/server/load.php, /stalker_portal/...) helfen erfahrungsgemaess nie und
+	entfallen. Die Adresse wird per Handshake geprueft.
+	Rueckgabe: Endpoint-URL | 'IP BLOCKED' | 'NETWORK' | None."""
 	base = _portal_base(url)
 	mac = maclist[0] if maclist else "00:1A:79:00:00:00"
-	default = url.rstrip("/").replace('/c', '/server/load.php')
-	candidates = [default] + [base + path for path in PORTAL_PAYLOADS if base + path != default]
-	for i, endpoint in enumerate(candidates):
-		if monitor.abortRequested(): return None
-		if prog is not None:
-			prog.update(min(20, int(i * 20 / len(candidates))), "Pruefe Portal-Adresse %s/%s\n%s" % (i + 1, len(candidates), endpoint))
-		try:
-			status = StalkerPortal(url, mac, persist=False, endpoint=endpoint, probe_only=True).probe_handshake()
-		except Exception as exc:
-			status = "NETWORK" if _stalker_net_error(exc) else "INVALID"
-		if status == "OK":
-			set_cache({"id": "stalker_endpoint", "url": url}, endpoint, 24)
-			log("Stalker-Portal-Pfad gefunden: %s" % endpoint)
-			return endpoint
-		if status == "BLOCKED":
+	c_root = _portal_c_root(url)
+	headers = StalkerPortal(url, mac, persist=False, endpoint=base + "/portal.php", probe_only=True).headers
+
+	if prog is not None:
+		prog.update(3, "Lese Portal-Adresse\n%s" % c_root)
+	ep, reason = _endpoint_from_portal_js(c_root, headers)
+	ep_from_js = bool(ep)
+	if not ep:
+		if reason == "BLOCKED":
 			return "IP BLOCKED"
-		if status == "NETWORK" and i == 0:
-			# Schon die Standardadresse ist nicht erreichbar -> Host/Port tot, weitere Pfade bringen nichts
-			log("Stalker-Host nicht erreichbar: %s" % endpoint)
-			return "NETWORK"
-	log("Kein bekannter Stalker-Portal-Pfad antwortet fuer %s" % url)
+		# JS liefert keine Adresse (fehlt, unbekannt oder Timeout). Ein JS-Timeout
+		# heisst nicht, dass der Host tot ist - /portal.php kann trotzdem antworten.
+		# Daher der einzige Versuch: /portal.php (das nennt jede bekannte Portal-JS).
+		ep = base + "/portal.php"
+	if monitor.abortRequested():
+		return None
+
+	if prog is not None:
+		prog.update(10, "Pruefe Portal-Adresse\n%s" % ep)
+	status = _probe_endpoint(url, mac, ep)
+	if status == "BLOCKED":
+		return "IP BLOCKED"
+	# OK, oder: Adresse stammt aus der Portal-JS und ist damit massgeblich, auch
+	# wenn diese eine MAC (noch) kein Token liefert.
+	if status == "OK" or (ep_from_js and status == "INVALID"):
+		set_cache({"id": "stalker_endpoint", "url": url}, ep, 24)
+		log("Stalker-Lade-Adresse bestaetigt: %s" % ep)
+		return ep
+	if status == "NETWORK":
+		log("Stalker-Host nicht erreichbar: %s" % base)
+		return "NETWORK"
+	# erreichbar, aber kein Token und keine Adresse aus der Portal-JS -> unbrauchbar
+	log("Portal nennt keine nutzbare Lade-Adresse: %s" % url)
 	return None
 
 def check_portal(url, maclist, silent=False):

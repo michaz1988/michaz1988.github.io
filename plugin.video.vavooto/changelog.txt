@@ -1,3 +1,8 @@
+2026.12.12.4
+- STALKER TV: Die Portal-Adresse wird jetzt wie der Player „IPTV Stalker" ermittelt. Statt eine Liste von Pfaden zu raten, liest das Addon die ajax_loader-Zeile aus der portaleigenen xpcom.common.js und nutzt genau die dort genannte Adresse (fast immer /portal.php). Liefert die Portal-JS keine Adresse, wird nur noch /portal.php versucht; /server/load.php und /stalker_portal/… entfallen, weil sie bei Portalen ohne JS nie halfen.
+- STALKER TV: Der Stream-Test beim MAC-Prüfen nimmt nur noch Sender aus den standardmäßig bzw. aktuell gewählten Gruppen (ohne eigene Auswahl: die deutschsprachigen Gruppen). So wird genau das geprüft, was der Nutzer sieht, statt zufällig ein Sender aus einer fremden oder toten Gruppe.
+- Live-TV: Direkte MPEG-TS-Streams bekommen reconnect_at_eof, damit der Player nach einem regulären Ende der Server-Antwort neu verbindet, statt stehen zu bleiben.
+
 2026.12.12.3
 - STALKER TV: Beim Prüfen eines Portals wird zuerst die Portal-Adresse geprüft. Aus einer Liste bekannter Portal-Pfade (portal.php, server/load.php, stalker_portal/… usw.) wird per Handshake der passende gesucht, erst danach werden die MAC-Adressen getestet. Der gefundene Pfad wird 24 h gemerkt und von allen Portal-Abfragen genutzt.
 - STALKER TV: Ist schon die Standardadresse nicht erreichbar, bricht die Pfadsuche sofort ab, statt alle Pfade durchzuprobieren. Beim Pfad-Test wird keine MAC als defekt markiert.

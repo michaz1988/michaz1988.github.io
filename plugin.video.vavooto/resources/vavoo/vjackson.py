@@ -24,6 +24,9 @@ _FALLBACK_GENRES = {
 _NOUN = {"series": "Serien", "movie": "Filme"}
 # TMDb-Trends kennen keine Filter: mit Genre/Jahr/Sprache nur diese Sortierungen
 _FILTER_SORTS = ("popularity", "releaseDate")
+# Per Plugin-URL aufrufbare Funktionen (main.py ruft nur diese auf)
+ACTIONS = frozenset(("menu", "indexMovie", "indexSerie", "live", "group_tv", "a_z_tv", "show", "search",
+	"global_search", "global_results", "genres", "years", "person_search", "persons", "cast", "seasons", "episodes", "get"))
 
 def menu(params):
 	set_content("files")
@@ -104,17 +107,20 @@ def group_tv(params):
 	end()
 
 def a_z_tv(params):
-	from collections import defaultdict
+	# Nur der Buchstabe kommt in die URL; die Sender filtert vjlive.channels beim Oeffnen.
 	from vavoo import vjlive
-	results = vjlive.getchannels()
-	res = defaultdict(dict)
-	for key, val in results.items():
-		prefix, number = key[:1].upper() if key[:1].isalpha() else "#", key
-		res[prefix][number] = val
-	res = dict(sorted(res.items()))
-	for key, val in res.items():
-		addDir2(key, "DefaultAddonPVRClient", "channels", items=json.dumps(val))
+	letters = sorted({vjlive.az_letter(name) for name in vjlive.getchannels()})
+	for letter in letters:
+		addDir2(letter, "DefaultAddonPVRClient", "channels", letter=letter)
 	end()
+
+def _safe_listitem(params):
+	"""createListItem, das bei einem Fehler None liefert: ein kaputter Eintrag leert nicht die ganze Liste."""
+	try:
+		return createListItem(dict(params))
+	except Exception:
+		log("ListItem %s fehlgeschlagen:\n%s" % (params.get("id"), format_exc()))
+		return None
 
 def _catalog_kind(params):
 	"""'series', 'movie' oder 'mixed' (Personen-Kataloge mischen Filme und Serien)."""
@@ -147,8 +153,8 @@ def show(params):
 	if extra_infos():
 		# Vollstaendige TMDb-Daten: eine Abfrage pro Eintrag (gecacht).
 		with ThreadPoolExecutor(max_workers=min(10, max(len(paramslist), 1))) as executor:
-			future_to_url = {executor.submit(createListItem, urlparams): urlparams for urlparams in paramslist}
-			items = [(future_to_url[f], f.result()) for f in as_completed(future_to_url)]
+			futures = [executor.submit(_safe_listitem, urlparams) for urlparams in paramslist]
+		items = [(urlparams, f.result()) for urlparams, f in zip(paramslist, futures)]
 	else:
 		# Direkt aus den Katalogdaten von mhub.mx, ohne Abfrage pro Eintrag.
 		from vavoo import meta
@@ -427,28 +433,39 @@ def episodes(params):
 def _seasons_tmdb(params):
 	set_content("seasons")
 	set_category("Staffeln")
-	_seasons = get_meta(params)["seasons"]
+	data = get_meta(params)
+	_seasons = data["seasons"] if data else []
+	if not _seasons:
+		showFailedNotification("Keine Staffeln gefunden")
+		return
 	if len(_seasons) == 1:
-		params["s"] = "1"
+		params["s"] = str(_seasons[0]["season_number"])
 		return _episodes_tmdb(params)
 	params["action"] = "episodes"
 	for season in _seasons:
 		params["s"] = str(season["season_number"])
-		o = createListItem(params)
-		add(params, o, True)
+		o = _safe_listitem(params)
+		if o: add(params, o, True)
 	end()
 
 def _episodes_tmdb(params):
 	set_content("episodes")
 	set_category("Staffel %s/Episoden" %params["s"])
-	_episodes = get_meta(params)["infos"]["sortepisode"]
-	params["action"], i = "get", 1
-	while i <= _episodes:
-		params["e"] = str(i)
-		o = createListItem(params)
-		o.addContextMenuItems([("Manuelle Stream Auswahl", "RunPlugin(%s&manual=true)" % url_for(params))])
-		add(params, o)
-		i+=1
+	data = get_meta(params)
+	count = data["infos"].get("sortepisode") or 0 if data else 0
+	if not count:
+		showFailedNotification("Keine Episoden gefunden")
+		return
+	params["action"] = "get"
+	paramslist = [dict(params, e=str(i)) for i in range(1, count + 1)]
+	# parallel wie in show(); die Staffeldaten liegen nach dem ersten Abruf im Cache
+	with ThreadPoolExecutor(max_workers=min(10, count)) as executor:
+		futures = [executor.submit(_safe_listitem, p) for p in paramslist]
+	for p, f in zip(paramslist, futures):
+		o = f.result()
+		if not o: continue
+		o.addContextMenuItems([("Manuelle Stream Auswahl", "RunPlugin(%s&manual=true)" % url_for(p))])
+		add(p, o)
 	end()
 
 def _mirror_url(mirror):
@@ -728,14 +745,22 @@ def get(params):
 	mirrors = get_mirrors(params)
 	if not mirrors:
 		log("Keine Mirrors gefunden")
-		if not find: showFailedNotification()
+		if not find:
+			resolve_failed()
+			showFailedNotification()
 		return
 	else:
 		streamurl = None
 		log(mirrors)
+		# Untertitel parallel zum Aufloesen holen (bis zu 2 x 5 s Zeitlimit)
+		sub_pool = ThreadPoolExecutor(max_workers=1)
+		sub_future = None if find else sub_pool.submit(get_subtitles, params)
+		sub_pool.shutdown(wait=False)
 		if getSetting("stream_select") == "0" or manual:
 			index = dialog.select("VAVOO", [ mirror["name"] for mirror in mirrors ])
-			if index == -1: return
+			if index == -1:
+				resolve_failed()
+				return
 			if getSetting("auto_try_next_stream") !="true": mirrors = [mirrors[index]]
 			else: mirrors = mirrors[index:]
 		chosen_mirror = None
@@ -747,6 +772,7 @@ def get(params):
 		if find and streamurl: return streamurl
 		elif not streamurl:
 			if find: return
+			resolve_failed()
 			return showFailedNotification("Stream not resolvable or down")
 		else:
 			log("Spiele :%s" % streamurl)
@@ -774,7 +800,11 @@ def get(params):
 					if lang.startswith(("de", "ger")): hoster_de.append(sub_url)
 					elif lang.startswith("en"): hoster_en.append(sub_url)
 				subs = hoster_de + hoster_en
-			for sub_url in get_subtitles(params):
+			try: extra_subs = sub_future.result() if sub_future else []
+			except Exception:
+				log("get_subtitles fehlgeschlagen:\n%s" % format_exc())
+				extra_subs = []
+			for sub_url in extra_subs:
 				if sub_url not in subs: subs.append(sub_url)
 			if subs and hasattr(o, "setSubtitles"):
 				o.setSubtitles(subs)

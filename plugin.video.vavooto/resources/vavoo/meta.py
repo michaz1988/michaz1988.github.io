@@ -15,7 +15,6 @@ from vavoo.utils import *
 
 ITEM_CACHE_HOURS = 24
 SEASON_CACHE_HOURS = 6
-TMDB_API_KEY = "86dd18b04874d9c94afadde7993d94e3"
 TRAILER_URL = "plugin://plugin.video.youtube/play/?video_id=%s"
 
 

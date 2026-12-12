@@ -49,5 +49,6 @@
     <setting default="false" id="debug" type="bool" label="Debug Logging"/>
     <setting default="true" id="comp" type="bool" label="Cache komprimieren"/>
     <setting label="Cache löschen" type="action" action="RunPlugin(plugin://plugin.video.vavooto/?action=clear)"/>
+    <setting id="favs" type="text" default="[]" visible="false"/>
   </category>
 </settings>

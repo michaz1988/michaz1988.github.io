@@ -8,6 +8,8 @@ import time
 import threading
 import socket
 import socketserver
+import hmac
+import secrets
 from collections import OrderedDict
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
@@ -15,6 +17,18 @@ _proxy_server = None
 _proxy_port = 19888
 _proxy_lock = threading.Lock()
 _httpx_client = None
+
+# Der Proxy laedt Ziel-URLs aus der Anfrage (url=, seg=) nur mit gueltiger Signatur.
+# Der Schluessel gilt pro Prozess; Proxy und erzeugte Links leben im selben Prozess.
+_URL_KEY = secrets.token_bytes(16)
+
+
+def _sign(url):
+    return hmac.new(_URL_KEY, str(url).encode("utf-8"), "sha256").hexdigest()[:20]
+
+
+def _signed(url, sig):
+    return bool(url) and hmac.compare_digest(_sign(url), str(sig or ""))
 
 # --- VAVOO Prefetch-Sessions -------------------------------------------------
 PREFETCH_MAX_BYTES = 48 * 1024 * 1024   # RAM-Budget pro Session (VAVOO-Segmente bis ~10 MB)
@@ -543,7 +557,7 @@ class StalkerTsSession:
     def _clean_headers(headers):
         cleaned = {}
         for key, value in dict(headers or {}).items():
-            if str(key).lower() not in ("connection", "accept-encoding"):
+            if str(key).lower() not in ("connection", "accept-encoding", "host"):
                 cleaned[str(key)] = str(value)
         cleaned["Accept-Encoding"] = "identity"
         return cleaned
@@ -952,6 +966,9 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
             parsed = urlparse(self.path)
             params = dict(parse_qsl(parsed.query))
             target_url = params.get("url", "")
+            if target_url and not _signed(target_url, params.get("sig")):
+                self._fail(403, "Unbekannte Ziel-URL")
+                return
             ref = params.get("ref", "")
             try:
                 offset = int(params.get("offset", 22))
@@ -1003,8 +1020,8 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                     if l and not l.startswith("#"):
                         ext = l.split(".")[-1]
                         seg_target = urljoin(target_url, l)
-                        lines.append("http://127.0.0.1:%d/nydus_segment.ts?url=%s&ext=%s&offset=%d&ref=%s"
-                                     % (port, quote_plus(seg_target), ext, offset, quote_plus(ref)))
+                        lines.append("http://127.0.0.1:%d/nydus_segment.ts?url=%s&sig=%s&ext=%s&offset=%d&ref=%s"
+                                     % (port, quote_plus(seg_target), _sign(seg_target), ext, offset, quote_plus(ref)))
                     else:
                         lines.append(line)
                 self._respond_text("\n".join(lines), "application/vnd.apple.mpegurl")
@@ -1036,7 +1053,7 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                         if l and not l.startswith("#"):
                             seg_abs = urljoin(base, l)
                             tok = base64.urlsafe_b64encode(seg_abs.encode("utf-8")).decode("ascii").rstrip("=")
-                            out.append("http://127.0.0.1:%d/vavoo_segment.ts?sid=%s&seg=%s" % (port, sid, tok))
+                            out.append("http://127.0.0.1:%d/vavoo_segment.ts?sid=%s&seg=%s&sig=%s" % (port, sid, tok, _sign(seg_abs)))
                         else:
                             out.append(line)
                     self._respond_text("\n".join(out), "application/vnd.apple.mpegurl")
@@ -1064,7 +1081,7 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                     l = line.strip()
                     if l and not l.startswith("#"):
                         seg_abs = urljoin(target_url, l)
-                        out.append("http://127.0.0.1:%d/vavoo_segment.ts?url=%s" % (port, quote_plus(seg_abs)))
+                        out.append("http://127.0.0.1:%d/vavoo_segment.ts?url=%s&sig=%s" % (port, quote_plus(seg_abs), _sign(seg_abs)))
                     else:
                         out.append(line)
                 self._respond_text("\n".join(out), "application/vnd.apple.mpegurl")
@@ -1085,6 +1102,10 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                     if sess is not None:
                         sess.touch()
                         self._serve_session_segment(sess, seg_url)
+                        return
+                    # ohne Session nur Segmente, die dieser Proxy selbst ausgegeben hat
+                    if not _signed(seg_url, params.get("sig")):
+                        self._fail(403, "Unbekanntes Segment")
                         return
                     self._passthrough(client, seg_url, seg_headers, "video/MP2T")
                     return
@@ -1190,7 +1211,7 @@ def get_vavoo_proxy_url(m3u8_url, vavoo_link=""):
         return f"http://127.0.0.1:{port}/vavoo_live.m3u8?sid={sid}{extra}"
     except Exception:
         log("VAVOO Proxy Session-Setup fehlgeschlagen:\n%s" % format_exc())
-    return f"http://127.0.0.1:{port}/vavoo_live.m3u8?url={quote_plus(m3u8_url)}{extra}"
+    return f"http://127.0.0.1:{port}/vavoo_live.m3u8?url={quote_plus(m3u8_url)}&sig={_sign(m3u8_url)}{extra}"
 
 
 def get_stalker_proxy_url(stream_url, headers=None, channel=None):
@@ -1211,4 +1232,4 @@ def get_nydus_proxy_url(m3u8_url, offset=22, origin=""):
         return m3u8_url
     port = ensure_proxy()
     ref_param = f"&ref={quote_plus(origin)}/" if origin else ""
-    return f"http://127.0.0.1:{port}/nydus_live.m3u8?url={quote_plus(m3u8_url)}&offset={offset}{ref_param}"
+    return f"http://127.0.0.1:{port}/nydus_live.m3u8?url={quote_plus(m3u8_url)}&sig={_sign(m3u8_url)}&offset={offset}{ref_param}"

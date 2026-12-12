@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 import xbmcgui, xbmcaddon, sys, xbmc, os, time, json, xbmcplugin, requests, re, uuid
-import urllib3, base64, random, string, xbmcvfs
+# Viele Namen hier nutzen erst die anderen Module (from vavoo.utils import *).
+import urllib3, base64, random, xbmcvfs
 try:
 	import resolveurl
 except Exception:
 	resolveurl = None
 import sqlite3, threading
 from datetime import datetime
-from hashlib import md5, sha256, sha1
+from hashlib import md5, sha1
 from dateutil.parser import parse
 from traceback import format_exc
 from zlib import compress, decompress
@@ -59,7 +60,6 @@ _backup_headers = {
     "user-agent": "okhttp/4.11.0",
     "accept": "application/json",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "1106",
     "accept-encoding": "gzip",
 }
 
@@ -716,11 +716,15 @@ def get_cache(key):
 	return False, None
 
 def get_cache_or_setting(setting):
+	# Die Einstellung hat Vorrang: aendert der Nutzer Portal oder MAC von Hand,
+	# gilt sofort der neue Wert. Der Cache dient nur noch als Rueckfall.
+	a = addon.getSetting(setting)
+	if a:
+		cacheOk, cached = get_cache(setting)
+		if not cacheOk or cached != a: set_cache(setting, a)
+		return a
 	cacheOk, a = get_cache(setting)
-	if not cacheOk : 
-		a = addon.getSetting(setting)
-		set_cache(setting, a)
-	return a
+	return a if cacheOk else ""
 	
 def del_cache(key):
 	path = convertPluginParams(key)
@@ -837,6 +841,18 @@ def filterout(name):
 		if name == "SR FERNSEHEN" or name == "SR" or "SRF" in name: return "SRF"
 	return re.sub(r"(^(DE|AT|CH) ?(:|\||-)| (\|\w|(F|Q|U)?HD\+?|(2|4|8)K|(720|1080|2160)p?|AUSTRIA|GERMANY|DEUTSCHLAND|HEVC|H265|RAW|SD|YOU)|(\(|\[).*?(\)|\])| (DE|\.\D)$)", "", name).strip()
 
+TMDB_API_KEY = "86dd18b04874d9c94afadde7993d94e3"
+
+def _tmdb_translation(translations, field):
+	"""Deutscher Text aus TMDb-'translations', sonst Englisch, sonst None."""
+	english = None
+	for entry in translations or []:
+		text = (entry.get("data") or {}).get(field)
+		if not text: continue
+		if entry.get("name") == "Deutsch" or entry.get("iso_639_1") == "de": return text
+		if english is None and entry.get("name") == "English": english = text
+	return english
+
 def getGenresFromIDs(genresID):
 	tmdb_genres = {12: "Abenteuer", 14: "Fantasy", 16: "Animation", 18: "Drama", 27: "Horror", 28: "Action", 35: "Komödie", 36: "Historie", 37: "Western", 53: "Thriller", 80: "Krimi", 99: "Dokumentarfilm", 878: "Science Fiction", 9648: "Mystery", 10402: "Musik", 10749: "Liebesfilm", 10751: "Familie", 10752: "Kriegsfilm", 10759: "Action & Adventure", 10762: "Kids", 10763: "News", 10764: "Reality", 10765: "Sci-Fi & Fantasy", 10766: "Soap", 10767: "Talk", 10768: "War & Politics", 10770: "TV-Film"}
 	sGenres = []
@@ -851,7 +867,7 @@ def get_meta(param):
 	_meta["writer"],_meta["director"] = [],[]
 	trailer_url = "plugin://plugin.video.youtube/play/?video_id=%s"
 	lang = "de-DE" #Addon().getSetting("tmdb_lang")
-	api_key = "86dd18b04874d9c94afadde7993d94e3"
+	api_key = TMDB_API_KEY
 	append_to_response = "credits,videos,external_ids,content_ratings,keywords,translations"
 	if media_type == "movie": append_to_response = append_to_response.replace("content_ratings", "release_dates")
 	poster = "https://image.tmdb.org/t/p/%s" % "w342" #Addon().getSetting("poster_tmdb")
@@ -866,11 +882,23 @@ def get_meta(param):
 	def setproperties(key, value):
 		if value: _property[key] = value
 
-	cacheOk, meta = get_cache({"id": param["id"]})
-	if not cacheOk:
-		meta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-		if "success" in meta and meta["success"] == False: return
-		set_cache({"id": param["id"]}, meta, META_CACHE_HOURS)
+	def fetch(cache_key, url):
+		"""TMDb-Abfrage mit Cache; {} bei Fehler. Jede URL wird aus der Basis-URL gebaut."""
+		cacheOk, data = get_cache(cache_key)
+		if cacheOk and isinstance(data, dict): return data
+		try: data = request_json("GET", url, params=url_params, timeout=10, retries=1)
+		except Exception:
+			log("TMDb %s fehlgeschlagen:\n%s" % (url, format_exc()))
+			return {}
+		if not isinstance(data, dict) or data.get("success") is False: return {}
+		set_cache(cache_key, data, META_CACHE_HOURS)
+		return data
+
+	def season_meta():
+		return fetch({"id": param["id"], "s": param["s"]}, "%s/season/%s" % (tmdb_url, param["s"]))
+
+	meta = fetch({"id": param["id"]}, tmdb_url)
+	if not meta: return
 	_seasons = [i for i in meta["seasons"] if i["season_number"] != 0] if meta.get("seasons") else []
 	_ids = {"tmdb": tmdb_id}
 	external_ids = meta.get("external_ids")
@@ -887,19 +915,11 @@ def get_meta(param):
 	if belongs_to_collection:
 		setInfo("setid", belongs_to_collection.get("id"))
 		setInfo("set", belongs_to_collection.get("name"))
-	setInfo("duration", meta.get("runtime", 0)*60)
+	setInfo("duration", (meta.get("runtime") or 0)*60)
 	setInfo("originaltitle", meta.get("originalName", meta.get("original_title", meta.get("original_name"))))
 	if meta.get("genres"): setInfo("genre", [i["name"] for i in meta["genres"]])
 	elif meta.get("genre_ids"): setInfo("genre", getGenresFromIDs(meta["genre_ids"]))
-	if meta.get('translations') and len(meta['translations']['translations']) > 0:
-		overviews = meta['translations']['translations']
-		for overview in overviews:
-			if overview['data']['overview']:
-				if overview['name'] == "Deutsch" or  overview['iso_639_1'] == "de": #  or  overview['name'] == "English":
-					setInfo("plot", overview['data']['overview'])
-					break
-				if overview['name'] == "English":
-					setInfo("plot", overview['data']['overview'])
+	setInfo("plot", _tmdb_translation((meta.get("translations") or {}).get("translations"), "overview"))
 	setInfo("premiered", meta.get("release_date", meta.get("first_air_date", meta.get("releaseDate"))))
 	if len(_meta.get("premiered", "0")) == 10: _meta["year"] = int(_meta["premiered"][:4])
 	setInfo("status", meta.get("status"))
@@ -933,25 +953,14 @@ def get_meta(param):
 	if param.get("s"):
 		_meta["mediatype"] = "season"
 		_meta["season"] = param["s"]
-		season = [i for i in _seasons if i["season_number"] == int(param["s"])][0]
+		season = next((i for i in _seasons if i["season_number"] == int(param["s"])), None)
+		if season is None: return
 		_meta["title"] = season["name"]
 		if season.get("overview"): 
 			setInfo("plot", season.get("overview"))
 		else:
-			cacheOk, seasonmeta = get_cache({"id": param["id"], "s":param["s"]})
-			if not cacheOk:
-				tmdb_url+="/season/%s" % param["s"]
-				seasonmeta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-				set_cache({"id": param["id"], "s":param["s"]}, seasonmeta, META_CACHE_HOURS)
-			if seasonmeta.get('translations') and len(seasonmeta['translations']['translations']) > 0:
-				overviews = seasonmeta['translations']['translations']
-				for overview in overviews:
-					if overview['data']['overview']:
-						if overview['name'] == "Deutsch" or  overview['iso_639_1'] == "de": #  or  overview['name'] == "English":
-							setInfo("plot", overview['data']['overview'])
-							break
-						if overview['name'] == "English":
-							setInfo("plot", overview['data']['overview'])
+			seasonmeta = season_meta()
+			setInfo("plot", _tmdb_translation((seasonmeta.get("translations") or {}).get("translations"), "overview"))
 		_meta["sortepisode"] = season["episode_count"]
 		setproperties("TotalEpisodes", season["episode_count"])
 		setInfo("aired", season.get("air_date"))
@@ -960,38 +969,19 @@ def get_meta(param):
 	if param.get("s") and param.get("e"):
 		_meta["mediatype"] = "episode"
 		_meta["episode"] = int(param.get("e"))
-		cacheOk, meta = get_cache({"id": param["id"], "s":param["s"]})
-		if not cacheOk:
-			tmdb_url+="/season/%s" % param["s"]
-			meta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-			set_cache({"id": param["id"], "s":param["s"]}, meta, META_CACHE_HOURS)
-		_episodes = meta["episodes"]
-		episode = [i for i in _episodes if i["episode_number"] == int(param["e"])][0]
+		meta = season_meta()
+		_episodes = meta.get("episodes") or []
+		episode = next((i for i in _episodes if i["episode_number"] == int(param["e"])), None)
+		if episode is None: return
 		_meta["title"] = episode["name"] if episode.get("name") else "Staffel:%s Episode:%s" % (param["s"], param["e"])
 		if episode.get("overview") and episode.get("name"):
 			_meta["plot"] = episode.get("overview")
 		else:
-			cacheOk, episodemeta = get_cache({"id": param["id"], "s":param["s"], "e":param["e"]})
-			if not cacheOk:
-				tmdb_url+="/season/%s/episode/%s" % (param["s"], param["e"])
-				episodemeta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-				set_cache({"id": param["id"], "s":param["s"], "e": param["e"]}, episodemeta, META_CACHE_HOURS)
-			if episodemeta.get('translations') and len(episodemeta['translations']['translations']) > 0:
-				overviews = episodemeta['translations']['translations']
-				for overview in overviews:
-					if overview['data']['overview']:
-						if overview['name'] == "Deutsch" or  overview['iso_639_1'] == "de": #  or  overview['name'] == "English":
-							setInfo("plot", overview['data']['overview'])
-							break
-						if overview['name'] == "English":
-							setInfo("plot", overview['data']['overview'])
-				for overview in overviews:
-					if overview['data']['name']:
-						if overview['name'] == "Deutsch" or  overview['iso_639_1'] == "de":
-							setInfo("title", overview['data']['name'])
-							break
-						if overview['name'] == "English":
-							setInfo("title", overview['data']['name'])				
+			key = {"id": param["id"], "s": param["s"], "e": param["e"]}
+			episodemeta = fetch(key, "%s/season/%s/episode/%s" % (tmdb_url, param["s"], param["e"]))
+			translations = (episodemeta.get("translations") or {}).get("translations")
+			setInfo("plot", _tmdb_translation(translations, "overview"))
+			setInfo("title", _tmdb_translation(translations, "name"))
 		_meta["aired"] = episode.get("air_date")
 		setInfo("rating", episode.get("vote_average"))
 		setInfo("votes", episode.get("vote_count"))
@@ -1044,7 +1034,7 @@ def log(msg, header=""):
 
 def showFailedNotification(msg="Keine Streams gefunden"):
 	log(msg)
-	execute("Notification(VAVOO.TO,%s,5000,%s)" % (msg,addonInfo("icon")))
+	dialog.notification("VAVOO.TO", msg, addonInfo("icon"), 5000)
 	sys.exit()
 	
 def addDir(name, params, iconimage="DefaultFolder.png", isFolder=True, context=None):
@@ -1112,6 +1102,15 @@ def set_content(cont):
 	
 def set_resolved(item):
 	xbmcplugin.setResolvedUrl(int(sys.argv[1]), True, item)
+
+def resolve_failed():
+	"""Kodi mitteilen, dass nichts abgespielt wird (Abbruch oder kein Stream), statt es warten zu lassen."""
+	try:
+		handle = int(sys.argv[1])
+	except (IndexError, ValueError):
+		return
+	if handle > 0:
+		xbmcplugin.setResolvedUrl(handle, False, ListItem())
 
 def sort_method():
 	xbmcplugin.addSortMethod(int(sys.argv[1]), xbmcplugin.SORT_METHOD_VIDEO_TITLE)
