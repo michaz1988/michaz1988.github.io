@@ -1,3 +1,7 @@
+2026.12.12.2
+- Filme & Serien: Der Stream-Check lädt bei HLS-Streams auch das erste Segment an (bei Master-Playlists über die erste Variante). Streams, deren Playlist antwortet, deren Segmente aber nicht kommen, fallen so nach wenigen Sekunden durch und der nächste Mirror wird versucht, statt dass der Player hängen bleibt.
+- Filme & Serien: Doodstream-Links werden zuerst über ResolveURL aufgelöst, erst danach über mhub. mhub lieferte dafür teils einen Umweg über einen Server, der keine Segmente auslieferte.
+
 2026.12.12.1
 - Cache: Film-, Staffel- und Folgendaten aus TMDb gelten 24 Stunden. Bisher waren es durch einen Einheitenfehler rund 8,6 Jahre, die Datenbank wuchs dadurch ständig.
 - Cache: Einträge mit Ablaufdatum, die 30 Tage lang nicht gelesen wurden, werden gelöscht. Der Suchverlauf und andere Einträge ohne Ablaufdatum bleiben.
