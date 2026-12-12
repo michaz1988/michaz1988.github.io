@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 import re
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import unicodedata
 
 from vavoo.utils import *
@@ -539,51 +538,6 @@ def _stalker_pace():
 	except (TypeError, ValueError):
 		return 2.0
 
-def _probe_one(url, mac):
-	try:
-		return mac, StalkerPortal(url, mac, persist=False).probe()
-	except Exception as exc:
-		return mac, ("NETWORK" if _stalker_net_error(exc) else "INVALID")
-
-def prefilter_macs(url, maclist, faultymaclist, limit=12, prog=None):
-	"""Handshake-Schnelltest, sortiert schnell die toten MACs aus. Rueckgabe: (status, good, expired, probed).
-	Laeuft mit wenigen Threads parallel, damit das Fenster nicht minutenlang auf einer MAC steht;
-	die eigentliche Entzerrung gegen Drosselung passiert ueber die Pause bei den vollen Pruefungen."""
-	pool = [m for m in maclist if m not in faultymaclist]
-	random.shuffle(pool)
-	pool = pool[:limit]
-	if not pool:
-		return "EMPTY", [], [], []
-	results = []
-	try:
-		with ThreadPoolExecutor(max_workers=min(3, len(pool))) as ex:
-			futures = [ex.submit(_probe_one, url, m) for m in pool]
-			for fut in as_completed(futures):
-				results.append(fut.result())
-				if prog is not None:
-					prog.update(min(35, int(len(results) * 35 / len(pool))), "Pruefe Mac Adressen %s/%s" % (len(results), len(pool)))
-	except Exception:
-		log(format_exc())
-		results = [_probe_one(url, m) for m in pool]
-	good, expired, net, bad = [], [], 0, 0
-	for mac, status in results:
-		if status == "OK":
-			good.append(mac)
-		elif status == "EXPIRED":
-			expired.append(mac)
-		elif status == "BLOCKED":
-			return "BLOCKED", [], [], pool
-		elif status == "NETWORK":
-			net += 1
-		else:
-			bad += 1
-			if mac not in faultymaclist:
-				faultymaclist.append(mac)
-	log("prefilter_macs: %s gut, %s abgelaufen, %s Netzfehler, %s defekt (von %s)" % (len(good), len(expired), net, bad, len(pool)))
-	if not good and not expired and net and bad == 0:
-		return "NETWORK", [], [], pool
-	return "OK", good, expired, pool
-
 def _probe_endpoint(url, mac, endpoint):
 	try:
 		return StalkerPortal(url, mac, persist=False, endpoint=endpoint, probe_only=True).probe_handshake()
@@ -725,7 +679,6 @@ def check_portal(url, maclist, silent=False):
 		budget = max(1, int(getSetting("stalker_retry")))
 	except (TypeError, ValueError):
 		budget = 10
-	batch_size = min(12, max(8, budget))
 	# Jede vollstaendig getestete MAC zaehlt, egal woran sie scheitert: die Einstellung ist die Obergrenze.
 	budget = min(len(maclist), budget)
 
@@ -738,80 +691,58 @@ def check_portal(url, maclist, silent=False):
 	nochan = 0
 	saw_expired = False
 
-	for _round in range(6):
+	# MACs streng nacheinander voll pruefen - KEINE parallele Vorpruefung mehr:
+	# die mehreren gleichzeitigen Handshakes brachten manche Portale dazu, die IP
+	# zu sperren. Zwischen den Pruefungen liegt die Pause (pace) gegen Drosselung.
+	pool = [m for m in maclist if m not in tried]
+	random.shuffle(pool)
+	for mac in pool:
 		if checks >= budget or monitor.abortRequested():
 			break
 		if silent == False and progress.iscanceled():
 			progress.close(); return False
-		pool = [m for m in maclist if m not in tried]
-		if not pool:
+		checks += 1
+		if silent == False:
+			detail = ("\nvorige MAC: %s" % reason) if reason else ""
+			progress.update(min(99, int(checks * 100 / max(budget, 1))), "Teste MAC %s/%s\n%s%s" % (checks, budget, mac, detail))
+		setSetting("portal_ok", "Teste MAC %s/%s%s" % (checks, budget, (" - zuvor: %s" % reason) if reason else ""))
+		setSetting("mac", mac)
+		set_cache("mac", mac)
+		if checks > 1 and pace and monitor.waitForAbort(pace):
 			break
-		status, good, expired, probed = prefilter_macs(url, pool, faultymaclist, batch_size, prog=(None if silent else progress))
-		tried.update(probed)
-		tried.update(faultymaclist)
-		faultymac[url] = faultymaclist
-		set_cache("faultymac", faultymac, 12)
-		saw_expired = saw_expired or bool(expired)
-
-		if status == "BLOCKED":
+		portal = StalkerPortal(url, mac)
+		chk = portal.check()
+		if chk == True:
+			if silent == False: progress.close()
+			execute("Container.Refresh")
+			return True
+		if chk == "IP BLOCKED":
 			if silent == False: progress.close()
 			dialog.notification("VAVOO.TO", "IP BLOCKED - anderes Portal waehlen, Stalker deaktiviert", xbmcgui.NOTIFICATION_ERROR, 3000)
 			setSetting("stalker", "false"); setSetting("account_info", "IP BLOCKED"); setSetting("portal_ok", "IP BLOCKED")
 			return False
-		if status == "NETWORK":
+		if chk == "NETWORK":
 			if silent == False:
 				progress.close()
-				dialog.notification("VAVOO.TO", "Stalker-Portal nicht erreichbar - Netzwerk pruefen", xbmcgui.NOTIFICATION_WARNING, 3000)
+				dialog.notification("VAVOO.TO", "Stalker-Portal nicht erreichbar", xbmcgui.NOTIFICATION_WARNING, 3000)
 			setSetting("portal_ok", "Portal nicht erreichbar")
 			return False
-		if not good:
-			continue
-
-		for mac in good:
-			if checks >= budget or monitor.abortRequested():
-				break
-			if silent == False and progress.iscanceled():
-				progress.close(); return False
-			checks += 1
+		reason = getattr(portal, "last_reason", "") or REASON_FALLBACK.get(chk, chk)
+		if chk == "ACCOUNT Expired":
+			saw_expired = True
+		if chk in ("No Stream", "No Channels"):
+			# MAC/Login ok, aber Portal liefert nicht (Stream gesperrt / Senderliste leer)
+			# -> weiter mit der naechsten MAC, MAC NICHT verbrennen
+			no_stream_macs.append(mac)
+			if chk == "No Channels": nochan += 1
 			if silent == False:
-				detail = ("\nvorige MAC: %s" % reason) if reason else ""
-				progress.update(min(99, int(checks * 100 / max(budget, 1))), "Teste MAC %s/%s\n%s%s" % (checks, budget, mac, detail))
-			setSetting("portal_ok", "Teste MAC %s/%s%s" % (checks, budget, (" - zuvor: %s" % reason) if reason else ""))
-			setSetting("mac", mac)
-			set_cache("mac", mac)
-			if checks > 1 and pace and monitor.waitForAbort(pace):
-				break
-			portal = StalkerPortal(url, mac)
-			chk = portal.check()
-			if chk == True:
-				if silent == False: progress.close()
-				execute("Container.Refresh")
-				return True
-			if chk == "IP BLOCKED":
-				if silent == False: progress.close()
-				dialog.notification("VAVOO.TO", "IP BLOCKED - anderes Portal waehlen, Stalker deaktiviert", xbmcgui.NOTIFICATION_ERROR, 3000)
-				setSetting("stalker", "false")
-				return False
-			if chk == "NETWORK":
-				if silent == False:
-					progress.close()
-					dialog.notification("VAVOO.TO", "Stalker-Portal nicht erreichbar", xbmcgui.NOTIFICATION_WARNING, 3000)
-				setSetting("portal_ok", "Portal nicht erreichbar")
-				return False
-			reason = getattr(portal, "last_reason", "") or REASON_FALLBACK.get(chk, chk)
-			if chk in ("No Stream", "No Channels"):
-				# MAC/Login ok, aber Portal liefert nicht (Stream gesperrt / Senderliste leer)
-				# -> weiter mit der naechsten MAC, MAC NICHT verbrennen
-				no_stream_macs.append(mac)
-				if chk == "No Channels": nochan += 1
-				if silent == False:
-					progress.update(min(99, int(checks * 100 / max(budget, 1))), "Login ok - weiter: %s  %s/%s" % (reason, checks, budget))
-				continue
-			# No Channels / No Genres / ACCOUNT Expired  (check() hat ggf. schon geblacklistet)
-			if mac not in faultymaclist:
-				faultymaclist.append(mac)
-			faultymac[url] = faultymaclist
-			set_cache("faultymac", faultymac, 12)
+				progress.update(min(99, int(checks * 100 / max(budget, 1))), "Login ok - weiter: %s  %s/%s" % (reason, checks, budget))
+			continue
+		# No Genres / ACCOUNT Expired / ACCOUNT Infos Empty (check() hat ggf. schon geblacklistet)
+		if mac not in faultymaclist:
+			faultymaclist.append(mac)
+		faultymac[url] = faultymaclist
+		set_cache("faultymac", faultymac, 12)
 
 	if silent == False: progress.close()
 	execute("Container.Refresh")

@@ -1,3 +1,6 @@
+2026.12.12.6
+- STALKER TV: Die parallele MAC-Vorprüfung (mehrere gleichzeitige Handshakes) wurde entfernt – sie brachte manche Portale dazu, die IP zu sperren. Die MAC-Adressen werden jetzt streng nacheinander voll geprüft, mit der eingestellten Pause dazwischen.
+
 2026.12.12.5
 - STALKER TV: Die Anfrage-Header wurden an den Player „IPTV Stalker" angeglichen: Kennung MAG254 (statt MAG250), User-Agent rev 2721, zusätzlich Accept-Charset, kein Pragma mehr. Die MAC steht im Cookie jetzt in Großbuchstaben, und der Token wird nur noch im Authorization-Header gesendet (nicht mehr zusätzlich im Cookie) – so handhaben es die echten STB-Player, manche strengen Portale werteten den doppelten Token sonst anders.
 
