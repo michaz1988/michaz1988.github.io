@@ -528,9 +528,60 @@ def resolve(mirror):
 	mode = getSetting("vod_resolver") or "0"
 	if mode == "1":
 		return mhub()
-	if mode == "2":
+	if mode == "2" or _is_doodstream(_mirror_url(mirror)):
+		# Doodstream: mhub liefert dafuer teils einen Umweg ueber einen Server,
+		# dessen Playlist antwortet, die Segmente aber nicht; ResolveURL ist dort verlaesslicher.
 		return resolveurl() or mhub()
 	return mhub() or resolveurl()
+
+_DOOD_HOSTS = ("dood", "d0o0d", "d000d", "d0000d", "ds2play", "ds2video", "dooood", "vide0", "do7go", "all3do")
+
+def _is_doodstream(url):
+	host = urlparse(url or "").netloc.lower()
+	return any(h in host for h in _DOOD_HOSTS)
+
+_HLS_MAX_PLAYLIST = 512 * 1024
+
+def _read_playlist(res):
+	"""HLS-Playlist begrenzt einlesen."""
+	data = b""
+	for chunk in res.iter_content(16384):
+		data += chunk
+		if len(data) >= _HLS_MAX_PLAYLIST: break
+	return data.decode("utf-8", "ignore")
+
+def _first_hls_uri(text, base):
+	"""Erste Variante (Master-Playlist) bzw. erstes Segment (Media-Playlist) als absolute URL."""
+	lines = [l.strip() for l in text.splitlines()]
+	is_master = any(l.startswith("#EXT-X-STREAM-INF") for l in lines)
+	for l in lines:
+		if l and not l.startswith("#"):
+			return urljoin(base, l), is_master
+	return None, is_master
+
+def _check_hls_segment(url, text, headers):
+	"""Laedt das erste Segment an: Playlists, deren Segmente nicht kommen, fallen so sofort durch."""
+	for _ in range(3): # Master -> Media -> Segment
+		uri, is_master = _first_hls_uri(text, url)
+		if not uri:
+			raise Exception("HLS-Playlist ohne Eintraege")
+		res = request("GET", uri, headers=headers, stream=True, timeout=(4, 6), retries=0, verify=False)
+		try:
+			res.raise_for_status()
+			if is_master:
+				url, text = uri, _read_playlist(res)
+				if "#EXTM3U" not in text[:512]:
+					raise Exception("Ungueltige HLS-Unterplaylist")
+				continue
+			chunk = next(res.iter_content(2048), b"")
+			if not chunk:
+				raise Exception("Leeres HLS-Segment")
+			if chunk.lstrip()[:15].lower().startswith((b"<!doctype", b"<html", b"<head", b"<body")):
+				raise Exception("HTML statt HLS-Segment")
+			return
+		finally:
+			res.close()
+	raise Exception("HLS-Playlists zu tief verschachtelt")
 
 def checkstream(url):
 	if not url: return
@@ -557,6 +608,9 @@ def checkstream(url):
 		if is_hls or "mpegurl" in ctype:
 			if not is_hls_body:
 				raise Exception("Ungueltige HLS-Playlist")
+			text = chunk.decode("utf-8", "ignore")
+			if len(chunk) >= 2048: text += _read_playlist(res)
+			_check_hls_segment(res.url or newurl, text, headers)
 		elif "text" in ctype and not is_hls_body:
 			raise Exception("Keine Videodatei")
 	except Exception:
