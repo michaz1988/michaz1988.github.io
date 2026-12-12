@@ -1,3 +1,9 @@
+2026.12.12.1
+- Cache: Film-, Staffel- und Folgendaten aus TMDb gelten 24 Stunden. Bisher waren es durch einen Einheitenfehler rund 8,6 Jahre, die Datenbank wuchs dadurch ständig.
+- Cache: Einträge mit Ablaufdatum, die 30 Tage lang nicht gelesen wurden, werden gelöscht. Der Suchverlauf und andere Einträge ohne Ablaufdatum bleiben.
+- Cache: Große Werte über 64 KB (z. B. Senderlisten) bleiben nur in der Datenbank und belegen keinen Kodi-Arbeitsspeicher mehr. Werte werden beim Speichern nur noch einmal in JSON umgewandelt.
+- Cache: Werte unter 1 KB werden nicht mehr komprimiert, größere mit der schnellsten zlib-Stufe.
+
 2026.12.12
 - Cache: Statt einer Datei pro Eintrag im Ordner "cache" liegt der Cache jetzt in einer SQLite-Datenbank (cache.db im Addon-Profil). Gültige Einträge, z. B. der Suchverlauf, werden beim ersten Start übernommen, danach wird der alte Ordner entfernt. Abgelaufene Einträge löscht eine einzige Abfrage, statt jede Datei zu öffnen.
 
