@@ -1,3 +1,7 @@
+2026.12.12.7
+- STALKER TV: Neue Prüf-Reihenfolge je MAC: Handshake/Account → Sendergruppen → prüfen, ob Gruppen aus der automatischen Vorauswahl (deutschsprachige bzw. gespeicherte) überhaupt vorhanden sind → erst dann die volle Senderliste + Stream-Test. Fehlen die vorausgewählten Gruppen, wird die MAC sofort übersprungen (ohne die teure Senderliste zu laden).
+- STALKER TV: Fallback beim Laden der Sender wie die echten Player: Portale, die „get_all_channels" leer lassen, werden jetzt Gruppe für Gruppe über „get_ordered_list" (paginiert) geladen – so kommt auch dort eine Senderliste zustande statt „keine Sender".
+
 2026.12.12.6
 - STALKER TV: Die parallele MAC-Vorprüfung (mehrere gleichzeitige Handshakes) wurde entfernt – sie brachte manche Portale dazu, die IP zu sperren. Die MAC-Adressen werden jetzt streng nacheinander voll geprüft, mit der eingestellten Pause dazwischen.
 

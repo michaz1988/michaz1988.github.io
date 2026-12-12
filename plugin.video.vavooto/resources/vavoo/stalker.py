@@ -352,9 +352,11 @@ class StalkerPortal:
 		setSetting("stalker", "false")
 
 	def check(self):
-		"""Prueft eine MAC am Portal. Rueckgabe:
+		"""Prueft eine MAC am Portal. Reihenfolge: Handshake/Account -> Gruppen ->
+		pruefen, ob Gruppen aus der automatischen Vorauswahl vorhanden sind ->
+		erst dann Senderliste + Stream-Test. Rueckgabe:
 		True | 'IP BLOCKED' | 'NETWORK' | 'No Channels' | 'ACCOUNT Infos Empty'
-		| 'ACCOUNT Expired' | 'No Genres' | 'No Stream'"""
+		| 'ACCOUNT Expired' | 'No Genres' | 'No Groups' | 'No Stream'"""
 		try:
 			account_info = self.get_account_info()
 			if account_info == "IP BLOCKED":
@@ -374,21 +376,10 @@ class StalkerPortal:
 					self._blacklist(); setSetting("account_info", ""); self.last_reason = "Account abgelaufen"; return "ACCOUNT Expired"
 			setSetting("account_info", ",".join("%s:%s" % (k, v) for k, v in account_info.items()))
 
-			chans = self.channels()
-			if chans == "IP BLOCKED":
-				self._blocked(); return "IP BLOCKED"
-			if not chans or not isinstance(chans, list):
-				if getattr(self, "_net_error", False):
-					return "NETWORK"
-				# Handshake + Account gingen durch -> MAC/Token ok, leere Senderliste =
-				# Portal gedrosselt/ueberlastet. MAC NICHT verbrennen.
-				log("Stalker check: Account ok, aber Senderliste leer (Portal gedrosselt?)")
-				self.last_reason = "leere Senderliste (Portal gedrosselt?)"
-				return "No Channels"
-			try: stalk_cache = int(getSetting("stalk_cache"))
-			except (TypeError, ValueError): stalk_cache = 5
-			set_cache("sta_channels", chans, stalk_cache)
-
+			# Gruppen ZUERST: eine MAC, deren Portal keine der automatisch
+			# vorausgewaehlten (gespeicherten bzw. deutschsprachigen) Gruppen hat,
+			# faellt hier raus - BEVOR die teure volle Senderliste geholt und ein
+			# Stream getestet wird.
 			g = self.genres()
 			if g == "IP BLOCKED":
 				self._blocked(); return "IP BLOCKED"
@@ -396,14 +387,46 @@ class StalkerPortal:
 				if getattr(self, "_net_error", False): return "NETWORK"
 				self.last_reason = "keine Sendergruppen"; return "No Genres"
 
-			# Stream-Test: bis zu 5 zufaellige Sender - EINER muss echte Daten liefern.
-			# Dafuer nur Sender aus den standardmaessig/aktuell gewaehlten Gruppen, denn
-			# genau die sieht und spielt der Nutzer (sonst testet man evtl. eine tote
-			# Gruppe). Gibt es dort keine Sender, faellt es auf alle Sender zurueck.
+			group_ids = self._active_group_ids(g)
+			portal_ids = set(str(gid) for gid in g.values())
+			active = (group_ids & portal_ids) if group_ids else set()
+			if not active:
+				# Keine der vorausgewaehlten Gruppen am Portal vorhanden -> fuer den
+				# Nutzer nutzlos; MAC NICHT verbrennen, weiter mit der naechsten.
+				log("Stalker check: keine der vorausgewaehlten Gruppen vorhanden")
+				self.last_reason = "keine vorausgewaehlten Gruppen"
+				return "No Groups"
+
+			chans = self.channels()
+			if chans == "IP BLOCKED":
+				self._blocked(); return "IP BLOCKED"
+			if not chans or not isinstance(chans, list):
+				if getattr(self, "_net_error", False):
+					return "NETWORK"
+				# Fallback wie die App beim Oeffnen einer Gruppe: manche Portale lassen
+				# get_all_channels leer und liefern Sender nur per get_ordered_list je
+				# Gruppe -> die vorausgewaehlten Gruppen einzeln (paginiert) laden.
+				log("get_all_channels leer -> Fallback: Sender je vorgewaehlter Gruppe laden")
+				chans = self._channels_by_genres(active)
+				if chans == "IP BLOCKED":
+					self._blocked(); return "IP BLOCKED"
+			if not chans or not isinstance(chans, list):
+				if getattr(self, "_net_error", False):
+					return "NETWORK"
+				# Auch der Fallback liefert nichts -> MAC/Token ok, aber Portal
+				# gedrosselt/ueberlastet. MAC NICHT verbrennen.
+				log("Stalker check: Account ok, aber Senderliste leer (Portal gedrosselt?)")
+				self.last_reason = "leere Senderliste (Portal gedrosselt?)"
+				return "No Channels"
+			try: stalk_cache = int(getSetting("stalk_cache"))
+			except (TypeError, ValueError): stalk_cache = 5
+			set_cache("sta_channels", chans, stalk_cache)
+
+			# Stream-Test: bis zu 5 zufaellige Sender aus den vorausgewaehlten Gruppen
+			# (genau die sieht und spielt der Nutzer) - EINER muss echte Daten liefern.
 			# Login + Senderliste + Gruppen sind ok -> die MAC ist gueltig; scheitert nur
 			# der Stream (Geo-/CDN-Sperre auf dieser IP), wird die MAC NICHT verbrannt.
-			group_ids = self._active_group_ids(g)
-			pool = [c for c in chans if str(c.get("tv_genre_id")) in group_ids] if group_ids else []
+			pool = [c for c in chans if str(c.get("tv_genre_id")) in active]
 			if not pool:
 				pool = chans
 			stream_ok = False
@@ -458,6 +481,53 @@ class StalkerPortal:
 			"tv_genre_id": a["tv_genre_id"]
 		} for a in data]
 		return chan
+
+	def _channels_by_genres(self, genre_ids):
+		"""Fallback wie die App beim Oeffnen einer Gruppe: Sender je Gruppe per
+		get_ordered_list holen, mit Seiten-Paginierung (p / total_items /
+		max_page_items). Fuer Portale, die get_all_channels leer lassen.
+		Rueckgabe: Senderliste | 'IP BLOCKED'."""
+		out = []
+		seen = set()
+		for gid in genre_ids:
+			page = 1
+			while page <= 50:
+				resp = self.make_request_with_retries({
+					"type": "itv", "action": "get_ordered_list",
+					"genre": str(gid), "fav": "0", "sortby": "number", "p": str(page)
+				}, retries=1, timeout=10)
+				if resp == "IP BLOCKED":
+					return "IP BLOCKED"
+				if not isinstance(resp, dict):
+					break
+				data = resp.get("data") or []
+				for a in data:
+					if not isinstance(a, dict):
+						continue
+					name, cmd = a.get("name"), a.get("cmd")
+					if not name or not cmd:
+						continue
+					key = a.get("id") or cmd
+					if key in seen:
+						continue
+					seen.add(key)
+					out.append({
+						"name": name,
+						"cmd": cmd,
+						"use_http_tmp_link": a.get("use_http_tmp_link", 0),
+						"use_load_balancing": a.get("use_load_balancing", 0),
+						"tv_genre_id": a.get("tv_genre_id", str(gid)),
+					})
+				try:
+					total = int(resp.get("total_items") or 0)
+					per = int(resp.get("max_page_items") or 0)
+				except (TypeError, ValueError):
+					total = per = 0
+				if not data or per <= 0 or page * per >= total:
+					break
+				page += 1
+		log("Fallback get_ordered_list: %s Sender aus %s Gruppen geladen" % (len(out), len(genre_ids)))
+		return out
 
 	def get_tv_stream_url(self, channel):
 		if isinstance(channel, dict):
@@ -689,6 +759,7 @@ def check_portal(url, maclist, silent=False):
 	REASON_FALLBACK = {"No Stream": "Stream nicht abspielbar", "No Channels": "leere Senderliste", "No Genres": "keine Sendergruppen", "ACCOUNT Expired": "Account abgelaufen", "ACCOUNT Infos Empty": "keine Account-Infos"}
 	no_stream_macs = []
 	nochan = 0
+	nogroup = 0
 	saw_expired = False
 
 	# MACs streng nacheinander voll pruefen - KEINE parallele Vorpruefung mehr:
@@ -730,11 +801,12 @@ def check_portal(url, maclist, silent=False):
 		reason = getattr(portal, "last_reason", "") or REASON_FALLBACK.get(chk, chk)
 		if chk == "ACCOUNT Expired":
 			saw_expired = True
-		if chk in ("No Stream", "No Channels"):
-			# MAC/Login ok, aber Portal liefert nicht (Stream gesperrt / Senderliste leer)
-			# -> weiter mit der naechsten MAC, MAC NICHT verbrennen
+		if chk in ("No Stream", "No Channels", "No Groups"):
+			# MAC/Login ok, aber Portal liefert nicht (Stream gesperrt / Senderliste leer /
+			# keine der vorausgewaehlten Gruppen) -> weiter mit der naechsten MAC, NICHT verbrennen
 			no_stream_macs.append(mac)
 			if chk == "No Channels": nochan += 1
+			if chk == "No Groups": nogroup += 1
 			if silent == False:
 				progress.update(min(99, int(checks * 100 / max(budget, 1))), "Login ok - weiter: %s  %s/%s" % (reason, checks, budget))
 			continue
@@ -749,7 +821,9 @@ def check_portal(url, maclist, silent=False):
 	if no_stream_macs:
 		setSetting("mac", no_stream_macs[0])
 		set_cache("mac", no_stream_macs[0])
-		if nochan >= len(no_stream_macs):
+		if nogroup >= len(no_stream_macs):
+			msg = "Login ok - keine der vorausgewaehlten Gruppen am Portal"
+		elif nochan >= len(no_stream_macs):
 			msg = "Login ok - Portal liefert keine Senderliste (ueberlastet?)"
 		else:
 			msg = "Login ok - kein Stream abspielbar (Geo/IP/Portal)"
