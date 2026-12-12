@@ -83,18 +83,21 @@ class StalkerPortal:
 		log('Saving token to cache')
 		home.setProperty(_TOKEN_PROPERTY, json.dumps(self.__token.__dict__))
 
-	def generate_headers(self, include_auth=True, include_token=True, custom_headers=None):
+	def generate_headers(self, include_auth=True, custom_headers=None):
+		# Header wie der Player 'IPTV Stalker' beim angemeldeten STB-Request:
+		# MAG254-Kennung, Accept-Charset, kein Pragma, Token NUR in Authorization
+		# (nicht im Cookie).
 		headers = {}
 		headers["Accept"] = "*/*"
-		headers["User-Agent"] = 'Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 4 rev: 1812 Mobile Safari/533.3'
+		headers["User-Agent"] = 'Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 4 rev: 2721 Mobile Safari/533.3'
 		headers["Referer"] = self.url
-		headers["Accept-Language"] = "en-US,en;q=0.5"
-		headers["Pragma"] = "no-cache"
-		headers["X-User-Agent"] = "Model: MAG250; Link: WiFi"
-		headers["Host"] = urlparse(self.portal_url).netloc
+		headers["Accept-Language"] = "en-US,*"
+		headers["Accept-Charset"] = "UTF-8,*;q=0.8"
+		headers["X-User-Agent"] = "Model: MAG254; Link: WiFi"
 		if include_auth and self.__token.value:
 			headers["Authorization"] = "Bearer %s" % self.__token.value
-		headers["Cookie"] = self.generate_cookies(include_token=include_token)
+		headers["Host"] = urlparse(self.portal_url).netloc
+		headers["Cookie"] = self.generate_cookies()
 		headers["Connection"] = "Close"
 		headers["Accept-Encoding"] = "gzip, deflate"
 		if custom_headers:
@@ -106,10 +109,10 @@ class StalkerPortal:
 		"""Header fuer Stream-Anfragen: ohne den Host des Portals, der Stream liegt oft auf einem anderen Server."""
 		return {k: v for k, v in self.headers.items() if k.lower() != "host"}
 
-	def generate_cookies(self, include_token=True):
-		cookies = {"mac": quote(self.mac), "stb_lang": "en", "timezone": quote("Europe/Paris")}
-		if include_token and self.__token.value:
-			cookies["token"] = quote(self.__token.value)
+	def generate_cookies(self):
+		# wie 'IPTV Stalker': MAC in Grossbuchstaben, nur mac/stb_lang/timezone,
+		# KEIN Token im Cookie.
+		cookies = {"mac": quote(self.mac.upper()), "stb_lang": "en", "timezone": quote("Europe/Paris")}
 		return "; ".join(["%s=%s" % (key, value) for key, value in cookies.items()])
 
 	def _retry_wait(self, attempt):
