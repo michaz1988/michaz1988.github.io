@@ -139,14 +139,33 @@ def request_json(method, url, retries=2, timeout=15, **kwargs):
 	response.raise_for_status()
 	return response.json()
 
+# Cache-Tuning
+META_CACHE_HOURS = 24            # TMDb-Metadaten (vorher 75600 h = ~8,6 Jahre)
+CACHE_PROP_MAX = 64 * 1024       # groessere Werte nur in der DB, nicht als Fenster-Property
+CACHE_COMPRESS_MIN = 1024        # kleinere Werte lohnen keine Kompression
+CACHE_UNUSED_DAYS = 30           # Eintraege mit Ablaufdatum, die so lange nicht gelesen wurden, fliegen raus
+_ACCESS_UPDATE_INTERVAL = 86400  # last_access hoechstens einmal pro Tag schreiben
+
+def _cache_text(raw_data):
+	"""DB-Wert (zlib-BLOB oder Text) -> JSON-Text."""
+	if isinstance(raw_data, (bytes, bytearray, memoryview)):
+		raw_data = bytes(raw_data)
+		try:
+			raw_data = decompress(raw_data)
+		except Exception:
+			pass
+		return raw_data.decode("utf-8", "ignore")
+	return raw_data
+
 def _decode_cache_bytes(raw_data):
-	try:
-		payload = decompress(raw_data)
-	except Exception:
-		payload = raw_data
-	if isinstance(payload, bytes):
-		payload = payload.decode("utf-8", "ignore")
-	return json.loads(payload)
+	return json.loads(_cache_text(raw_data))
+
+def _set_cache_property(path, expires, text):
+	"""Fenster-Property nur fuer kleine Werte; der JSON-Text wird nicht neu kodiert."""
+	if len(text) > CACHE_PROP_MAX:
+		home.clearProperty(path)
+		return
+	home.setProperty(path, '{"sigValidUntil": %s, "value": %s}' % ("false" if expires is None else int(expires), text))
 
 _db_local = threading.local()
 
@@ -160,18 +179,26 @@ def _db():
 			con.execute("PRAGMA synchronous=NORMAL")
 		except sqlite3.Error:
 			pass
-		con.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, expires INTEGER, value BLOB)")
+		con.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, expires INTEGER, value BLOB, last_access INTEGER NOT NULL DEFAULT 0)")
+		cols = [r[1] for r in con.execute("PRAGMA table_info(cache)")]
+		if "last_access" not in cols:
+			try:
+				con.execute("ALTER TABLE cache ADD COLUMN last_access INTEGER NOT NULL DEFAULT 0")
+			except sqlite3.OperationalError:
+				pass  # parallel von einem anderen Aufruf angelegt
 		_db_local.con = con
 	return con
 
 def _db_write(key, expires, payload):
-	_db().execute("INSERT OR REPLACE INTO cache (key, expires, value) VALUES (?, ?, ?)", (key, expires, payload))
+	_db().execute("INSERT OR REPLACE INTO cache (key, expires, value, last_access) VALUES (?, ?, ?, ?)", (key, expires, payload, int(time.time())))
+
+def _encode_cache_text(text):
+	if len(text) >= CACHE_COMPRESS_MIN and addon.getSetting("comp") == "true":
+		return sqlite3.Binary(compress(text.encode(), 1))
+	return text
 
 def _encode_cache_value(value):
-	data = json.dumps(value)
-	if addon.getSetting("comp") == "true":
-		return sqlite3.Binary(compress(data.encode()))
-	return data
+	return _encode_cache_text(json.dumps(value))
 
 def _migrate_file_cache():
 	"""Einmalig: alte JSON-Dateien aus profile/cache in die Datenbank uebernehmen."""
@@ -202,8 +229,12 @@ def clear(auto=False):
 		con = _db()
 		if auto:
 			now = int(time.time())
-			keys = [k for (k,) in con.execute("SELECT key FROM cache WHERE expires IS NOT NULL AND expires < ?", (now,))]
-			con.execute("DELETE FROM cache WHERE expires IS NOT NULL AND expires < ?", (now,))
+			# Eintraege aus der Zeit vor last_access gelten ab jetzt als gelesen
+			con.execute("UPDATE cache SET last_access = ? WHERE last_access = 0", (now,))
+			where = "expires IS NOT NULL AND (expires < ? OR last_access < ?)"
+			args = (now, now - CACHE_UNUSED_DAYS * 86400)
+			keys = [k for (k,) in con.execute("SELECT key FROM cache WHERE " + where, args)]
+			con.execute("DELETE FROM cache WHERE " + where, args)
 		else:
 			keys = [k for (k,) in con.execute("SELECT key FROM cache")]
 			con.execute("DELETE FROM cache")
@@ -218,8 +249,7 @@ try:
 	_last_auto_clear = float(home.getProperty("%s.auto_clear_ts" % addonID) or 0)
 except (TypeError, ValueError):
 	_last_auto_clear = 0
-# Nicht bei jedem Plugin-Aufruf den kompletten Cache-Ordner durchgehen
-# (jede Datei oeffnen/dekomprimieren/parsen) - hoechstens alle 10 Minuten.
+# Aufraeumen abgelaufener/ungenutzter Eintraege hoechstens alle 10 Minuten.
 if time.time() - _last_auto_clear > 600:
 	home.setProperty("%s.auto_clear_ts" % addonID, str(time.time()))
 	clear(auto=True)
@@ -639,9 +669,10 @@ def selectDialog(list, heading=None, multiselect = False, preselect=False):
 def set_cache(key, value, timeout=False):
 	path = convertPluginParams(key)
 	expires = None if timeout == False else int(time.time()) + int(timeout * 3600)
-	home.setProperty(path, json.dumps({"sigValidUntil": False if expires is None else expires, "value": value}))
+	text = json.dumps(value)
+	_set_cache_property(path, expires, text)
 	try:
-		_db_write(path, expires, _encode_cache_value(value))
+		_db_write(path, expires, _encode_cache_text(text))
 	except Exception:
 		log(format_exc())
 
@@ -661,19 +692,24 @@ def get_cache(key):
 			return True, r.get('value')
 		home.clearProperty(path)
 	try:
-		row = _db().execute("SELECT expires, value FROM cache WHERE key = ?", (path,)).fetchone()
+		con = _db()
+		row = con.execute("SELECT expires, value, last_access FROM cache WHERE key = ?", (path,)).fetchone()
 	except Exception:
 		log(format_exc())
 		return False, None
 	if row:
-		expires, raw = row
+		expires, raw, last_access = row
 		if expires is None or expires > now:
 			try:
-				value = _decode_cache_bytes(raw)
+				text = _cache_text(raw)
+				value = json.loads(text)
 			except Exception:
 				del_cache(path)
 				return False, None
-			home.setProperty(path, json.dumps({"sigValidUntil": False if expires is None else expires, "value": value}))
+			if now - (last_access or 0) > _ACCESS_UPDATE_INTERVAL:
+				try: con.execute("UPDATE cache SET last_access = ? WHERE key = ?", (now, path))
+				except Exception: pass
+			_set_cache_property(path, expires, text)
 			log(f"{key} from cache")
 			return True, value
 		del_cache(path)
@@ -834,7 +870,7 @@ def get_meta(param):
 	if not cacheOk:
 		meta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
 		if "success" in meta and meta["success"] == False: return
-		set_cache({"id": param["id"]}, meta, 75600)
+		set_cache({"id": param["id"]}, meta, META_CACHE_HOURS)
 	_seasons = [i for i in meta["seasons"] if i["season_number"] != 0] if meta.get("seasons") else []
 	_ids = {"tmdb": tmdb_id}
 	external_ids = meta.get("external_ids")
@@ -906,7 +942,7 @@ def get_meta(param):
 			if not cacheOk:
 				tmdb_url+="/season/%s" % param["s"]
 				seasonmeta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-				set_cache({"id": param["id"], "s":param["s"]}, seasonmeta, 75600)
+				set_cache({"id": param["id"], "s":param["s"]}, seasonmeta, META_CACHE_HOURS)
 			if seasonmeta.get('translations') and len(seasonmeta['translations']['translations']) > 0:
 				overviews = seasonmeta['translations']['translations']
 				for overview in overviews:
@@ -928,7 +964,7 @@ def get_meta(param):
 		if not cacheOk:
 			tmdb_url+="/season/%s" % param["s"]
 			meta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-			set_cache({"id": param["id"], "s":param["s"]}, meta, 75600)
+			set_cache({"id": param["id"], "s":param["s"]}, meta, META_CACHE_HOURS)
 		_episodes = meta["episodes"]
 		episode = [i for i in _episodes if i["episode_number"] == int(param["e"])][0]
 		_meta["title"] = episode["name"] if episode.get("name") else "Staffel:%s Episode:%s" % (param["s"], param["e"])
@@ -939,7 +975,7 @@ def get_meta(param):
 			if not cacheOk:
 				tmdb_url+="/season/%s/episode/%s" % (param["s"], param["e"])
 				episodemeta = request_json("GET", tmdb_url, params=url_params, timeout=10, retries=1)
-				set_cache({"id": param["id"], "s":param["s"], "e": param["e"]}, episodemeta, 75600)
+				set_cache({"id": param["id"], "s":param["s"], "e": param["e"]}, episodemeta, META_CACHE_HOURS)
 			if episodemeta.get('translations') and len(episodemeta['translations']['translations']) > 0:
 				overviews = episodemeta['translations']['translations']
 				for overview in overviews:
