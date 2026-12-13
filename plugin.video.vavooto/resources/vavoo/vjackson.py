@@ -80,8 +80,8 @@ def group_tv(params):
 	elif params.get("type")=="stalker":
 		from vavoo.stalker import StalkerPortal
 		portal = StalkerPortal(get_cache_or_setting("stalkerurl"), get_cache_or_setting("mac"))
-		gruppen = portal.genres()
-		for title, groupid in  gruppen.items():
+		gruppen = portal.genres(cached=True)
+		for title, groupid in  (gruppen.items() if isinstance(gruppen, dict) else []):
 			addDir2(title.encode().decode("ascii", errors="ignore"), "DefaultAddonPVRClient", "channels", type="stalker", group=groupid)
 	elif params.get("type")=="lite":
 		from vavoo import vjlive

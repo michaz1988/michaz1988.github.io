@@ -267,7 +267,7 @@ def resolve_link(link):
 
 def get_stalker_channels(genres=False):
 	if genres == False: cacheOk, genres = get_cache("stalker_groups")
-	from vavoo.stalker import StalkerPortal, get_genres, new_mac
+	from vavoo.stalker import StalkerPortal, get_genres, new_mac, complete_stalker_groups
 	if not genres: genres = get_genres()
 	cacheOk, chan = get_cache("sta_channels")
 	if not cacheOk:
@@ -291,6 +291,7 @@ def get_stalker_channels(genres=False):
 				return {}
 		cacheOk, chan = get_cache("sta_channels")
 		if not cacheOk: return {}
+	chan = complete_stalker_groups(chan, genres)
 	sta_channels = {}
 	for item in chan:
 		if item["tv_genre_id"] not in genres: continue
