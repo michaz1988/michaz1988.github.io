@@ -1,3 +1,9 @@
+2026.12.13
+- STALKER TV: Ein einzelnes HTTP 403 (z. B. bei einem Test-Sender oder dem Watchdog) schaltet Stalker nicht mehr ab – gesperrt wird nur, wenn Login, Gruppen oder Senderliste blockiert sind.
+- STALKER TV: Abbruch wegen fehlender Gruppen erst nach 3 MACs, da die Gruppen bei manchen Portalen vom Tarif der MAC abhängen.
+- STALKER TV: Eine gespeicherte Gruppenauswahl, die es am Portal nicht mehr gibt, wird verworfen und neu abgefragt (statt leerer Senderliste trotz „Status OK").
+- STALKER TV: Nachladen von Gruppen behält vorhandene Sender, wenn eine Gruppe fehlschlägt, und fragt Gruppen nicht bei jedem Öffnen der Senderliste erneut ab.
+
 2026.12.12.8
 - STALKER TV: Gibt es am Portal keine der vorausgewählten Gruppen, wird nach der ersten MAC abgebrochen statt alle MACs durchzuprüfen (die Gruppen hängen am Portal, nicht an der MAC).
 - STALKER TV: Passt die gespeicherte Gruppenauswahl nicht zum Portal, greift die deutschsprachige Vorauswahl.
