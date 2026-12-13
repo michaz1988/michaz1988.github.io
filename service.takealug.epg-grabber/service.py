@@ -3,7 +3,7 @@ import xbmc, xbmcaddon, xbmcvfs, xbmcgui, time, os, json, re, socket, sys, platf
 from datetime import datetime
 from collections import Counter
 from resources.lib import xml_structure
-from resources.providers import magenta_DE, tvspielfilm_DE, swisscom_CH, klack_DE, simpliTV_AT, tvdigital_DE
+from resources.providers import magenta_DE, tvspielfilm_DE, swisscom_CH, klack_DE, simpliTV_AT, tvdigital_DE, tvmedia_AT, sky_DE
 
 ADDON = xbmcaddon.Addon(id="service.takealug.epg-grabber")
 addon_name = ADDON.getAddonInfo('name')
@@ -39,6 +39,8 @@ enable_grabber_tvdDE = True if ADDON.getSetting('enable_grabber_tvdDE').upper() 
 enable_grabber_klackDE = True if ADDON.getSetting('enable_grabber_klackDE').upper() == 'TRUE' else False
 enable_grabber_simpliAT = True if ADDON.getSetting('enable_grabber_simpliAT').upper() == 'TRUE' else False
 enable_grabber_swcCH = True if ADDON.getSetting('enable_grabber_swcCH').upper() == 'TRUE' else False
+enable_grabber_tvmAT = True if ADDON.getSetting('enable_grabber_tvmAT').upper() == 'TRUE' else False
+enable_grabber_skyDE = True if ADDON.getSetting('enable_grabber_skyDE').upper() == 'TRUE' else False
 # Zattoo
 """enable_grabber_zttDE = True if ADDON.getSetting('enable_grabber_zttDE').upper() == 'TRUE' else False
 enable_grabber_zttCH = True if ADDON.getSetting('enable_grabber_zttCH').upper() == 'TRUE' else False
@@ -60,7 +62,7 @@ enable_grabber_swbDE = True if ADDON.getSetting('enable_grabber_swbDE').upper() 
 enable_grabber_eirIE = True if ADDON.getSetting('enable_grabber_eirIE').upper() == 'TRUE' else False"""
 # Check if any Grabber is enabled
 #if (enable_grabber_magentaDE or enable_grabber_tvsDE or enable_grabber_tvdDE or enable_grabber_klackDE or enable_grabber_simpliAT or enable_grabber_swcCH or enable_grabber_zttDE or enable_grabber_zttCH or enable_grabber_1und1DE or enable_grabber_qlCH or enable_grabber_mnetDE or enable_grabber_walyCH or enable_grabber_mweltAT or enable_grabber_bbvDE or enable_grabber_vtxCH or enable_grabber_myvisCH or enable_grabber_gvisCH or enable_grabber_sakCH or enable_grabber_nettvDE or enable_grabber_eweDE or enable_grabber_qttvCH or enable_grabber_saltCH or enable_grabber_swbDE or enable_grabber_eirIE): enabled_grabber = True
-if (enable_grabber_magentaDE or enable_grabber_tvsDE or enable_grabber_tvdDE or enable_grabber_klackDE or enable_grabber_simpliAT or enable_grabber_swcCH): enabled_grabber = True
+if (enable_grabber_magentaDE or enable_grabber_tvsDE or enable_grabber_tvdDE or enable_grabber_klackDE or enable_grabber_simpliAT or enable_grabber_swcCH or enable_grabber_tvmAT or enable_grabber_skyDE): enabled_grabber = True
 else: enabled_grabber = False
 
 guide_temp = os.path.join(datapath, 'guide.xml')
@@ -146,6 +148,8 @@ def run_grabber():
 		importlib.reload(klack_DE)
 		importlib.reload(simpliTV_AT)
 		importlib.reload(tvdigital_DE)
+		importlib.reload(tvmedia_AT)
+		importlib.reload(sky_DE)
 		xml_structure.xml_start()
 		## Check Provider , Create XML Channels
 		if enable_grabber_magentaDE:
@@ -160,6 +164,10 @@ def run_grabber():
 			if simpliTV_AT.startup(): simpliTV_AT.create_xml_channels()
 		if enable_grabber_swcCH:
 			if swisscom_CH.startup(): swisscom_CH.create_xml_channels()
+		if enable_grabber_tvmAT:
+			if tvmedia_AT.startup(): tvmedia_AT.create_xml_channels()
+		if enable_grabber_skyDE:
+			if sky_DE.startup(): sky_DE.create_xml_channels()
 		"""if enable_grabber_zttDE:
 			if zattoo.startup('ztt_de'): zattoo.create_xml_channels('ztt_de')
 		if enable_grabber_zttCH:
@@ -211,6 +219,10 @@ def run_grabber():
 				if simpliTV_AT.startup(): simpliTV_AT.create_xml_broadcast(enable_rating_mapper)
 			if enable_grabber_swcCH:
 				if swisscom_CH.startup(): swisscom_CH.create_xml_broadcast(enable_rating_mapper)
+			if enable_grabber_tvmAT:
+				if tvmedia_AT.startup(): tvmedia_AT.create_xml_broadcast(enable_rating_mapper)
+			if enable_grabber_skyDE:
+				if sky_DE.startup(): sky_DE.create_xml_broadcast(enable_rating_mapper)
 			"""if enable_grabber_zttDE:
 				if zattoo.startup('ztt_de'): zattoo.create_xml_broadcast('ztt_de', enable_rating_mapper)
 			if enable_grabber_zttCH:

@@ -25,6 +25,12 @@
         <setting id="select_channels_swcCH" type="action" label="32136" action="RunScript(service.takealug.epg-grabber, select_channels_swcCH)" option="close" visible="!eq(-1,false)"/>
         <setting id="swcCH_channel_format" type="select" label="32133" default="provider" values="rytec|provider" visible="!eq(-2,false)" /> <!-- Channel Format -->
         <setting id="swcCH_genre_format" type="select" label="32134" default="provider" values="eit|provider" visible="!eq(-3,false)" /> <!-- Genre Format -->
+        <setting label="32206" type="lsep"/> <!-- TV-MEDIA (AT) -->
+        <setting id="enable_grabber_tvmAT" type="bool" label="32207" default="false" />
+        <setting id="select_channels_tvmAT" type="action" label="32136" action="RunScript(service.takealug.epg-grabber, select_channels_tvmAT)" option="close" visible="!eq(-1,false)"/>
+        <setting label="32208" type="lsep"/> <!-- Sky (DE) -->
+        <setting id="enable_grabber_skyDE" type="bool" label="32209" default="false" />
+        <setting id="select_channels_skyDE" type="action" label="32136" action="RunScript(service.takealug.epg-grabber, select_channels_skyDE)" option="close" visible="!eq(-1,false)"/>
     </category>
 
     <category label="32110"> <!-- Global Settings -->

@@ -34,9 +34,12 @@ This is an easy-to-use kodi addon which grabs epg data from various providers an
 ```
    -Magenta TV (DE)
    -TV Spielfilm (DE)
+   -TV Digital (DE)
+   -Klack (DE)
+   -simpliTV (AT)
+   -TV-MEDIA (AT)
    -Swisscom (CH)
-   -Horizon (DE,AT,CH,NL,PL,IE,GB,SK,CZ,HU,RO)
-   -Zattoo (DE,CH,1und1TV,Quickline Mobil-TV,M-net TVplus,WALY.TV,Meine Welt unterwegs,BBV TV,VTX TV,myVision mobile TV,Glattvision+,SAK TV,Net TV,EWE TV App,Quantum TV,Salt TV,SWB TV App,eir TV) 
+   -Sky (DE)
 
 ```
 

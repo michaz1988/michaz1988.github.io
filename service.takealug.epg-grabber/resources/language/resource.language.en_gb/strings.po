@@ -195,6 +195,22 @@ msgctxt "#32165"
 msgid "Enable Provider Swisscom (CH)"
 msgstr ""
 
+msgctxt "#32206"
+msgid "TV-MEDIA (AT)"
+msgstr ""
+
+msgctxt "#32207"
+msgid "Enable Provider TV-MEDIA (AT)"
+msgstr ""
+
+msgctxt "#32208"
+msgid "Sky (DE)"
+msgstr ""
+
+msgctxt "#32209"
+msgid "Enable Provider Sky (DE)"
+msgstr ""
+
 msgctxt "#32166"
 msgid "Horizon (GB)"
 msgstr ""
