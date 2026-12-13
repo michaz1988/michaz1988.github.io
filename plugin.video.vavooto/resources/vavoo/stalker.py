@@ -72,6 +72,11 @@ def _preselected_group_ids(genres_map):
 	if cacheOk and chosen:
 		ids = set(str(g) for g in chosen) & portal_ids
 		if ids: return ids
+		if portal_ids:
+			# Keine der gespeicherten Gruppen gibt es (noch) am Portal -> Auswahl
+			# verwerfen, damit der Gruppen-Dialog neu fragt statt leer zu filtern.
+			log("Gespeicherte Stalker-Gruppen passen nicht zum Portal -> verworfen")
+			del_cache("stalker_groups")
 	return set(str(gid) for title, gid in genres_map.items() if _is_german_language_group(title))
 
 
@@ -197,8 +202,6 @@ class StalkerPortal:
 						neterr = neterr or _stalker_net_error(e)
 				if blocked:
 					log("Abbruch: Portal blockiert")
-					if not self.probe_only:
-						_set_blocked()
 					return "IP BLOCKED"
 				if "js" in a:
 					return json.loads(a)["js"]
@@ -276,6 +279,7 @@ class StalkerPortal:
 		try:
 			response = self.make_request_with_retries(params)
 			if response == "IP BLOCKED":
+				_set_blocked()
 				return "IP BLOCKED"
 			token = response.get("token")
 			if token:
@@ -360,6 +364,7 @@ class StalkerPortal:
 			if cacheOk and isinstance(g, dict) and g: return g
 		groups = self.make_request_with_retries({"type": "itv", "action": "get_genres"}, retries=2, timeout=10)
 		if groups == "IP BLOCKED":
+			_set_blocked()
 			return "IP BLOCKED"
 		if not groups: return {}
 		categories = {}
@@ -388,7 +393,7 @@ class StalkerPortal:
 		try:
 			account_info = self.get_account_info()
 			if account_info == "IP BLOCKED":
-				return "IP BLOCKED"
+				_set_blocked(); return "IP BLOCKED"
 			if not account_info or not isinstance(account_info, dict):
 				if self._net_error:
 					return "NETWORK"
@@ -410,7 +415,7 @@ class StalkerPortal:
 			# Stream getestet wird.
 			g = self.genres()
 			if g == "IP BLOCKED":
-				return "IP BLOCKED"
+				_set_blocked(); return "IP BLOCKED"
 			if not g:
 				if self._net_error: return "NETWORK"
 				self.last_reason = "keine Sendergruppen"; return "No Genres"
@@ -427,7 +432,7 @@ class StalkerPortal:
 			# Seite 1 je Gruppe; den Rest laedt complete_stalker_groups() bei Bedarf nach.
 			chans = self.channels(active, max_pages=1)
 			if chans == "IP BLOCKED":
-				return "IP BLOCKED"
+				_set_blocked(); return "IP BLOCKED"
 			if not chans:
 				if self._net_error:
 					return "NETWORK"
@@ -494,6 +499,7 @@ class StalkerPortal:
 		self.complete_groups = None
 		response = self.make_request_with_retries({"type": "itv", "action": "get_all_channels"}, retries=2, timeout=10)
 		if response == "IP BLOCKED":
+			_set_blocked()
 			return "IP BLOCKED"
 		data = response.get("data") if isinstance(response, dict) else None
 		if data:
@@ -529,7 +535,7 @@ class StalkerPortal:
 					if key in seen:
 						continue
 					seen.add(key)
-					out.append(_chan_entry(a, gid))
+					out.append(_chan_entry(dict(a, tv_genre_id=gid)))
 				try:
 					total = int(resp.get("total_items") or 0)
 					per = int(resp.get("max_page_items") or 0)
@@ -591,9 +597,15 @@ def complete_stalker_groups(chan, genres):
 	more = portal._channels_by_genres(sorted(missing))
 	if not isinstance(more, list):
 		return chan
-	chan = [c for c in chan if str(c.get("tv_genre_id")) not in missing] + more
+	# Nur Gruppen ersetzen, fuer die wirklich Sender kamen - schlaegt eine Gruppe
+	# fehl, bleiben ihre bisherigen (Seite-1-)Sender erhalten.
+	got = set(str(c.get("tv_genre_id")) for c in more)
+	chan = [c for c in chan if str(c.get("tv_genre_id")) not in got] + more
 	set_cache("sta_channels", chan, _stalk_cache())
-	set_cache("sta_channels_groups", sorted(loaded | portal.complete_groups), _stalk_cache())
+	# Alle angefragten Gruppen als geladen merken (auch fehlgeschlagene oder ueber
+	# dem Seitenlimit), sonst wuerden sie bei jedem Oeffnen neu abgefragt. Ein neuer
+	# Versuch folgt, wenn der Cache abgelaufen ist.
+	set_cache("sta_channels_groups", sorted(loaded | missing), _stalk_cache())
 	return chan
 
 def get_maclists():
@@ -818,6 +830,7 @@ def check_portal(url, maclist, silent=False):
 		if chk == "IP BLOCKED":
 			if silent == False: progress.close()
 			dialog.notification("VAVOO.TO", "IP BLOCKED - anderes Portal waehlen, Stalker deaktiviert", xbmcgui.NOTIFICATION_ERROR, 3000)
+			_set_blocked()
 			return False
 		if chk == "NETWORK":
 			if silent == False:
@@ -830,9 +843,9 @@ def check_portal(url, maclist, silent=False):
 			saw_expired = True
 		if chk in SOFT_MSG:
 			soft.append((mac, chk))
-			if chk == "No Groups":
-				# Welche Gruppen es gibt, haengt am Portal, nicht an der MAC -> weitere
-				# MACs liefern dasselbe; abbrechen statt das Portal weiter abzufragen.
+			if chk == "No Groups" and sum(1 for _, c in soft if c == "No Groups") >= 3:
+				# Die Gruppen haengen meist am Portal, teils aber am Tarif der MAC ->
+				# erst nach 3 MACs ohne passende Gruppen abbrechen.
 				break
 			if silent == False:
 				progress.update(min(99, int(checks * 100 / max(budget, 1))), "Login ok - weiter: %s  %s/%s" % (reason, checks, budget))

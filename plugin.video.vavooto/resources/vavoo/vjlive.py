@@ -266,9 +266,7 @@ def resolve_link(link):
 		return None, None
 
 def get_stalker_channels(genres=False):
-	if genres == False: cacheOk, genres = get_cache("stalker_groups")
 	from vavoo.stalker import StalkerPortal, get_genres, new_mac, complete_stalker_groups
-	if not genres: genres = get_genres()
 	cacheOk, chan = get_cache("sta_channels")
 	if not cacheOk:
 		url, mac = get_cache_or_setting("stalkerurl"), get_cache_or_setting("mac")
@@ -291,6 +289,10 @@ def get_stalker_channels(genres=False):
 				return {}
 		cacheOk, chan = get_cache("sta_channels")
 		if not cacheOk: return {}
+	# Gruppen erst NACH der Portal-Pruefung lesen: check() verwirft eine Auswahl,
+	# die nicht (mehr) zum Portal passt - dann fragt get_genres() neu.
+	if genres == False: cacheOk, genres = get_cache("stalker_groups")
+	if not genres: genres = get_genres()
 	chan = complete_stalker_groups(chan, genres)
 	sta_channels = {}
 	for item in chan:
