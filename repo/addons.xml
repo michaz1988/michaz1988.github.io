@@ -422,7 +422,7 @@
     </extension>
 </addon>
 
-<addon id="service.takealug.epg-grabber" name="Takealug EPG Grabber" version="2.2.0" provider-name="DeBaschdi">
+<addon id="service.takealug.epg-grabber" name="Takealug EPG Grabber" version="2026.12.15" provider-name="DeBaschdi">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests"/>
