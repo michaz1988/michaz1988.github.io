@@ -332,7 +332,7 @@ def tvdigital_programme(item):
 		stop=format_time(datetime.fromtimestamp(item['z'], timezone.utc)) if item.get('z') else "",
 		desc=description or NO_INFO_TEXT,
 		country=text(item.get('u')),
-		picture=text(item.get('w')),
+		picture=text(item.get('w')).replace('/800x500/', '/1920x1200/'),
 		subtitle=text(item.get('E')),
 		genres=split_names(item.get('t')),
 		date=text(item.get('v')),

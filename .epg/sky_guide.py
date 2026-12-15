@@ -35,9 +35,10 @@ LOGO_MODE = "LOGO_NON_PADDED"
 LOGO_SIZE = None
 VERIFY_SKY_LOGOS = True
 
-# Optionale Detail-Anreicherung über entity.de.search.sky.com (auch via --enrich)
-# für abgeschnittene Beschreibungen ("...") oder fehlende Episodentitel.
-ENRICH_ENTITY_SEARCH = False
+# Detail-Anreicherung aller Sendungen über entity.de.search.sky.com:
+# Episodentitel, volle Beschreibung, Serienbeschreibung und Originalsprache.
+ENRICH_ENTITY_SEARCH = True
+ENRICH_WORKERS = 16
 
 # HD-/Regional-Varianten ohne eigenes Sky-Logo nutzen das offizielle Sky-Master-PNG des Hauptsenders:
 SKY_LOGO_ALIASES = {
@@ -327,19 +328,8 @@ def parse_synopsis_metadata(title, sy, has_episode_nums):
 
 
 def enrich_from_entity_search(session, headers, events_by_sid, bouquet=BOUQUET, sub_bouquet=SUBBOUQUET):
-	"""Fragt entity.de.search.sky.com gezielt für abgeschnittene Beschreibungen / fehlende Episodentitel ab."""
-	uuids = set()
-	for evs in events_by_sid.values():
-		for e in evs:
-			puuid = e.get("programmeuuid")
-			if not puuid:
-				continue
-			sy = (e.get("sy") or "").rstrip()
-			has_ep = bool(e.get("seasonnumber") or e.get("episodenumber") or e.get("seriesuuid"))
-			parsed = parse_synopsis_metadata(e.get("t") or "", sy, has_ep)
-			if sy.endswith("...") or (has_ep and not parsed["subtitle"]):
-				uuids.add(puuid)
-
+	"""Fragt die Details jeder Sendung (je programmeuuid einmal) bei entity.de.search.sky.com ab."""
+	uuids = sorted({e["programmeuuid"] for evs in events_by_sid.values() for e in evs if e.get("programmeuuid")})
 	if not uuids:
 		return {}
 
@@ -351,15 +341,23 @@ def enrich_from_entity_search(session, headers, events_by_sid, bouquet=BOUQUET, 
 		try:
 			data = get_json(session, url, headers, attempts=2, timeout=15)
 			progs = data.get("programmes") or []
-			return puuid, (progs[0] if progs else None)
+			return puuid, (progs[0] if progs else {})
 		except RuntimeError:
 			return puuid, None
 
 	details = {}
-	with ThreadPoolExecutor(max_workers=min(8, len(uuids))) as pool:
-		for puuid, prog in pool.map(_fetch_entity, uuids):
-			if prog:
-				details[puuid] = prog
+	with ThreadPoolExecutor(max_workers=ENRICH_WORKERS) as pool:
+		# Erst eine Stichprobe: ist der Dienst nicht erreichbar, nicht tausende Male warten.
+		probe = list(pool.map(_fetch_entity, uuids[:40]))
+		if all(prog is None for _, prog in probe):
+			print("Detail-Dienst nicht erreichbar, Guide ohne Anreicherung", file=sys.stderr)
+			return {}
+		results = probe + list(pool.map(_fetch_entity, uuids[40:]))
+	for puuid, prog in results:
+		if prog:
+			details[puuid] = prog
+	failed = sum(prog is None for _, prog in results)
+	print(f"Details: {len(details)} von {len(uuids)} Sendungen gefunden, {failed} Fehler", file=sys.stderr)
 	return details
 
 
@@ -426,7 +424,8 @@ def build(ids, days, territory=TERRITORY, image_type=IMAGE_TYPE, image_width=IMA
 			has_ep = bool(season or episode or e.get("seriesuuid"))
 			meta = parse_synopsis_metadata(title_raw, sy_raw, has_ep)
 
-			# Optionale Ergänzung aus entity.de.search.sky.com
+			# Ergänzung aus entity.de.search.sky.com
+			series_sy = language = ""
 			puuid = e.get("programmeuuid")
 			if puuid and puuid in entity_details:
 				ent = entity_details[puuid]
@@ -434,15 +433,22 @@ def build(ids, days, territory=TERRITORY, image_type=IMAGE_TYPE, image_width=IMA
 				if not meta["subtitle"] and ent.get("seriestitle") and ent_title and ent_title.lower() != title_raw.strip().lower():
 					meta["subtitle"] = ent_title
 				ent_sy = str(ent.get("sy") or "").strip()
-				if sy_raw.rstrip().endswith("...") and len(ent_sy) > len(sy_raw):
+				if sy_raw.rstrip().endswith("...") and len(ent_sy) > len(sy_raw.split(" - ", 1)[-1]):
 					sy_raw = ent_sy
+				series_sy = str(ent.get("seriessynopsis") or "").strip()
+				if series_sy and series_sy in sy_raw:
+					series_sy = ""
+				language = str(ent.get("mainOriginalLanguage") or "").split("-")[0]
 
 			lines.append(f'\t<programme start="{start} +0000" stop="{stop} +0000" channel={quoteattr(xmltv_ids.get(sid_str, sid_str))}>\n')
 			lines.append(f'\t\t<title lang="de">{escape(title_raw)}</title>\n')
 			if meta["subtitle"]:
 				lines.append(f'\t\t<sub-title lang="de">{escape(meta["subtitle"])}</sub-title>\n')
-			if sy_raw:
-				lines.append(f'\t\t<desc lang="de">{escape(sy_raw)}</desc>\n')
+			desc = sy_raw
+			if series_sy:
+				desc = f"{sy_raw}\n\nÜber die Serie: {series_sy}".strip()
+			if desc:
+				lines.append(f'\t\t<desc lang="de">{escape(desc)}</desc>\n')
 			if meta["directors"] or meta["actors"]:
 				lines.append('\t\t<credits>\n')
 				for director in meta["directors"]:
@@ -455,6 +461,8 @@ def build(ids, days, territory=TERRITORY, image_type=IMAGE_TYPE, image_width=IMA
 			genre = event_category(e.get("eg"), e.get("esg"), svc_genre)
 			if genre:
 				lines.append(f'\t\t<category lang="de">{escape(genre)}</category>\n')
+			if language:
+				lines.append(f'\t\t<orig-language>{escape(language)}</orig-language>\n')
 			if INCLUDE_IMAGES and puuid:
 				img = programme_image_url(puuid, image_type=image_type, image_width=image_width)
 				lines.append(f'\t\t<icon src={quoteattr(img)} />\n')
