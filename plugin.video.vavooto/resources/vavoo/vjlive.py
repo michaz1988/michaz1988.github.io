@@ -266,7 +266,7 @@ def resolve_link(link):
 		return None, None
 
 def get_stalker_channels(genres=False):
-	from vavoo.stalker import StalkerPortal, get_genres, new_mac, complete_stalker_groups
+	from vavoo.stalker import StalkerPortal, get_genres, get_stalker_groups, new_mac, complete_stalker_groups
 	cacheOk, chan = get_cache("sta_channels")
 	if not cacheOk:
 		url, mac = get_cache_or_setting("stalkerurl"), get_cache_or_setting("mac")
@@ -276,12 +276,11 @@ def get_stalker_channels(genres=False):
 			return {}
 		portal = StalkerPortal(url, mac)
 		check = portal.check()
-		if check == True: cacheOk, chan = get_cache("sta_channels")
-		elif check == "IP BLOCKED":
+		if check == "IP BLOCKED":
 			dialog.notification('VAVOO.TO', 'IP BLOCKED anderes Portal auswählen, deaktiviere Stalker', xbmcgui.NOTIFICATION_ERROR, 2000)
 			setSetting("stalker", "false")
 			return {}
-		else:
+		if check != True:
 			m = new_mac(True)
 			if m == False:
 				dialog.notification('VAVOO.TO', 'Keine funktionierende Mac gefunden, anderes Portal auswählen, deaktiviere Stalker', xbmcgui.NOTIFICATION_ERROR, 2000)
@@ -289,10 +288,10 @@ def get_stalker_channels(genres=False):
 				return {}
 		cacheOk, chan = get_cache("sta_channels")
 		if not cacheOk: return {}
-	# Gruppen erst NACH der Portal-Pruefung lesen: check() verwirft eine Auswahl,
-	# die nicht (mehr) zum Portal passt - dann fragt get_genres() neu.
-	if genres == False: cacheOk, genres = get_cache("stalker_groups")
-	if not genres: genres = get_genres()
+	# Gruppen erst NACH der Portal-Pruefung lesen, damit sta_genres aktuell ist
+	# und eine veraltete Auswahl verworfen und neu abgefragt wird.
+	if genres == False: genres = get_stalker_groups()
+	elif not genres: genres = get_genres()
 	chan = complete_stalker_groups(chan, genres)
 	sta_channels = {}
 	for item in chan:
