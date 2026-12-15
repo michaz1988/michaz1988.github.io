@@ -18,28 +18,46 @@ from xml.sax.saxutils import escape
 
 import requests
 
+import sky_guide
 
-MAGENTA_CONTENT_IDS = ["18", "60", "148", "218", "338", "389", "601", "4724"]
-# Magenta contentIds that collide with TV Digital IDs get their own XMLTV id.
-# 60 = Welt der Wunder (TV Digital 60 = SRF zwei); 4005 matches tvg-id in the playlists.
-MAGENTA_XMLTV_IDS = {"60": "4005"}
-TVD_CHANNEL_IDS = [37, 38, 39, 40, 41, 42, 43, 44, 46, 47, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 59, 60, 64, 66, 70, 71, 100, 104, 115, 133, 138, 146, 154, 175, 194, 276, 277, 402, 450, 451, 452, 453, 468, 471, 472, 485, 492, 507, 511, 527, 528, 529, 531, 532, 537, 551, 552, 564, 568, 590, 597, 603, 610, 613, 614, 615, 625, 626, 627, 633, 656, 659, 694, 756, 757, 759, 761, 763, 765, 766, 767, 770, 771, 778, 782, 783, 1183, 4002, 4003, 4004, 12033, 12035, 12042, 12043, 12045, 12046, 12125, 12147, 12148, 12184, 12188, 12189, 12195]
+
+# Hauptquelle ist Sky (sky_guide.py): tvg-id aus tv.m3u -> Sky-sid.
+# Die XMLTV-ID bleibt die tvg-id. Sky-sids sind ein eigener Nummernkreis!
+SKY_CHANNELS = {
+	"471": "127", "56": "1150", "537": "1100", "71": "826", "104": "377", "58": "604",
+	"115": "3228", "761": "3223", "468": "2027", "778": "2028", "51": "631", "531": "404",
+	"148": "28", "532": "8652", "4004": "402", "511": "5503", "12188": "132", "12189": "122",
+	"507": "5402", "389": "2502", "154": "22", "452": "113", "49": "650", "218": "401",
+	"485": "8667", "44": "1302", "12043": "1306", "57": "1160", "48": "651", "627": "168",
+	"70": "829", "66": "1204", "12045": "48", "453": "130", "626": "2026", "47": "635",
+	"551": "8680", "146": "605", "54": "4911", "55": "4912", "757": "3308", "759": "3309",
+	"194": "609", "40": "1301", "783": "1304", "402": "5303", "PULS24": "5304", "52": "654",
+	"771": "3019", "552": "518", "38": "1200", "41": "1205", "763": "1951", "12033": "1206",
+	"39": "1300", "338": "2500", "770": "4913", "694": "1303", "767": "110", "613": "116",
+	"614": "107", "610": "131", "603": "13", "12148": "112", "615": "23", "12147": "118",
+	"12046": "147", "12184": "142", "64": "5505", "564": "4300", "43": "1931", "50": "637",
+	"100": "734", "277": "5401", "4003": "100", "601": "2030", "782": "101", "42": "1201",
+	"12125": "1207", "12035": "136", "633": "140", "590": "123", "46": "8332", "175": "1108",
+	"37": "1110", "276": "1170", "659": "1130",
+}
+# Ersatzquellen fuer Sender ohne Sky-Programm: alles Uebrige kommt von TV Digital,
+# ausser diesen tvg-ids, die nur Magenta liefert (tvg-id -> Magenta contentId).
+MAGENTA_CHANNELS = {"18": "18", "4005": "60"}
+# Bricht ab, wenn mehr als dieser Anteil der Sky-Sender leer bleibt (kein kaputtes Release).
+MAX_EMPTY_SKY_SHARE = 0.15
+PLAYLIST = Path(__file__).resolve().parent.parent / "tv.m3u"
+# Magenta-contentIds, deren XMLTV-ID abweicht (60 ist bei TV Digital ein anderer Sender).
+MAGENTA_XMLTV_IDS = {v: k for k, v in MAGENTA_CHANNELS.items() if v != k}
 ADDON_VERSION = "2.1"
 LANG = "de"
 ENABLE_RATING_MAPPER = True
 EPISODE_FORMAT = "onscreen"  # "onscreen" or "xmltv_ns"
 MAX_WORKERS = 8
 
-PULS24_ID = "PULS24"
-PULS24_ICON = "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/PULS24logo.png/640px-PULS24logo.png"
 NO_INFO_TEXT = "No Program Information available"
 
 mac = str(uuid.uuid4())
 ter = str(uuid.uuid4())
-
-SIMPLI_HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/110.0', 'Content-type': 'application/json;charset=utf-8', 'X-Api-Date-Format': 'iso', 'X-Api-Camel-Case': 'true', 'referer': 'https://streaming.simpli.at/', 'X-Tenant-Codename': 'simplitv'}
-SIMPLI_EPG_URL = "https://api.app.austrostream.at/v1/EpgTile/FilterProgramTiles"
-SIMPLI_TILES_URL = "https://api.app.austrostream.at/v2/Tile/GetTiles"
 
 TVD_HEADERS = {'user-agent': 'PIT-TVdigital-Android/14', 'accept-encoding': 'gzip'}
 TVD_CHANNELS_URL = 'https://mobile.tvdigital.de/appdata?appVersion=50&bundleId=de.funke.tvdigital'
@@ -271,85 +289,19 @@ def render_channels(channels):
 	return ''.join(out)
 
 
-# ---------------------------------------------------------------- simpli (PULS24)
-
-def simpli_channels():
-	return [Channel(PULS24_ID, "PULS24", PULS24_ICON)]
-
-
-def simpli_programmes(days_to_grab):
-	time_start, time_end = get_epg_length(days_to_grab)
-	epg = request_json(
-		requests, "post", SIMPLI_EPG_URL, headers=SIMPLI_HEADERS,
-		json={"platformCodename": "www", "from": time_start, "to": time_end},
-	)["programs"]
-	if not epg.get("puls24"):
-		raise RuntimeError("simpli API returned no PULS24 programmes (tenant/host changed?)")
-	tiles = request_json(
-		requests, "post", SIMPLI_TILES_URL, headers=SIMPLI_HEADERS,
-		json={"platformCodename": "www", "requestedTiles": [{"id": a["id"]} for a in epg["puls24"]]},
-	)["tiles"]
-	programmes = []
-	for tile in tiles:
-		try:
-			programmes.append(simpli_programme(tile))
-		except (KeyError, IndexError, TypeError, ValueError, AttributeError):
-			continue
-	return programmes
-
-
-def simpli_programme(tile):
-	directors, producers, actors, other = [], [], [], []
-	for person in tile.get("people") or []:
-		name = text(person["fullName"])
-		if person["roleCodename"] == "director":
-			directors.append(name)
-		elif person["roleName"] == "Produzent":
-			producers.append(name)
-		elif person["roleCodename"] == "actor":
-			actors.append(name)
-		else:
-			other.append("%s : %s" % (person["roleName"], name))
-	description = text(tile.get("description")).replace("\n\n", "")
-	if other:
-		description += "\n" + ', '.join(other)
-	categories = tile.get("categories") or []
-	try:
-		picture = tile["images"][0]["url"]
-	except (KeyError, IndexError, TypeError):
-		picture = ""
-	return Programme(
-		channel=PULS24_ID,
-		title=text(tile.get("title")),
-		start=parse_iso(tile["start"]),
-		stop=parse_iso(tile["stop"]),
-		desc=description,
-		country=', '.join(text(c["name"]) for c in tile.get("countries") or []),
-		picture=text(picture),
-		subtitle=text(tile.get("subTitle")),
-		genres=[text(categories[-1]["name"])] if categories else [],
-		date=text(tile.get("date")),
-		season=text(tile.get("seasonNumber")),
-		episode=text(tile.get("episodeNumber")),
-		age_rating=text(tile.get("ageRating")),
-		directors=directors, producers=producers, actors=actors,
-		rating_mapper=False,
-	)
-
-
 # ---------------------------------------------------------------- TV Digital
 
-def tvdigital_channels():
+def tvdigital_channels(channel_ids):
 	response = request_json(requests, "get", TVD_CHANNELS_URL, headers=TVD_HEADERS)["channels"]
 	return [
 		Channel(str(c['id']), text(c['name']), TVD_ICON_URL + text(c['img']))
-		for c in response if int(c['id']) in TVD_CHANNEL_IDS
+		for c in response if int(c['id']) in channel_ids
 	]
 
 
-def tvdigital_overview_details(session, day_timestamp):
+def tvdigital_overview_details(session, day_timestamp, channel_ids):
 	"""Fetch the broadcast details of all channels for one day."""
-	params = '{"date":%s,"channels":%s}' % (day_timestamp, TVD_CHANNEL_IDS)
+	params = '{"date":%s,"channels":%s}' % (day_timestamp, channel_ids)
 	overview = request_json(session, "get", TVD_PROGRAM_URL + quote(params) + TVD_URL_SUFFIX)
 	batches = [[b["id"] for b in station["broadcasts"]] for station in overview]
 	return [ids for ids in batches if ids]
@@ -392,14 +344,14 @@ def tvdigital_programme(item):
 	)
 
 
-def tvdigital_programmes(days_to_grab):
+def tvdigital_programmes(days_to_grab, channel_ids):
 	"""Fetch all programmes in parallel; ordered by channel list, then start time."""
 	day_start = datetime.now(timezone.utc) - timedelta(days=1)
 	day_timestamps = [int((day_start + timedelta(days=i)).timestamp()) for i in range(days_to_grab + 1)]
 	session = requests.Session()
 	with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
 		batches = []
-		for ids_per_day in pool.map(lambda day: tvdigital_overview_details(session, day), day_timestamps):
+		for ids_per_day in pool.map(lambda day: tvdigital_overview_details(session, day, channel_ids), day_timestamps):
 			batches.extend(ids_per_day)
 		items = []
 		for details in pool.map(lambda ids: tvdigital_details(session, ids), batches):
@@ -414,7 +366,7 @@ def tvdigital_programmes(days_to_grab):
 		# the same broadcast is returned again at the day boundary: dedupe by start time
 		by_channel.setdefault(prog.channel, {}).setdefault(prog.start, prog)
 	programmes = []
-	for channel_id in TVD_CHANNEL_IDS:
+	for channel_id in channel_ids:
 		channel_progs = by_channel.get(str(channel_id), {})
 		ordered = [channel_progs[start] for start in sorted(channel_progs)]
 		# TV Digital liefert teils kein Ende (z=0 -> 1970): Ende = Start der naechsten Sendung
@@ -430,7 +382,7 @@ def tvdigital_programmes(days_to_grab):
 
 # ---------------------------------------------------------------- Magenta
 
-def magenta_channels(session):
+def magenta_channels(session, content_ids):
 	response = request_json(
 		session, "post", MAGENTA_CHANNELS_URL,
 		json=MAGENTA_CHANNELS_PAYLOAD, headers=MAGENTA_HEADERS,
@@ -438,7 +390,7 @@ def magenta_channels(session):
 	channels = []
 	for channel in response["channellist"]:
 		channel_id = text(channel['contentId'])
-		if channel_id not in MAGENTA_CONTENT_IDS:
+		if channel_id not in content_ids:
 			continue
 		icon = ""
 		for image in channel.get('pictures') or []:
@@ -476,10 +428,10 @@ def magenta_programme(channel_id, item):
 	)
 
 
-def magenta_programmes(session, days_to_grab):
+def magenta_programmes(session, days_to_grab, content_ids):
 	starttime, endtime = get_epg_length(days_to_grab, form="%Y%m%d%H%M%S")
 	programmes = []
-	for channel_id in MAGENTA_CONTENT_IDS:
+	for channel_id in content_ids:
 		payload = {'channelid': channel_id, 'type': '2', 'offset': '0', 'count': '-1', 'isFillProgram': '1','properties': '[{"name":"playbill","include":"ratingForeignsn,id,channelid,name,subName,starttime,endtime,cast,casts,country,producedate,ratingid,pictures,type,introduce,foreignsn,seriesID,genres,subNum,seasonNum"}]','endtime': endtime, 'begintime': starttime}
 		items = request_json(
 			session, "post", MAGENTA_DATA_URL, json=payload, headers=MAGENTA_HEADERS,
@@ -494,27 +446,68 @@ def magenta_programmes(session, days_to_grab):
 
 # ---------------------------------------------------------------- output
 
-def build_guide(days_to_grab):
-	now = datetime.now(timezone.utc)
-	out = ['<?xml version="1.0" encoding="UTF-8" ?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n<!-- EPG XMLTV FILE CREATED BY Take-a-LUG TEAM- (c) 2020 Bastian Kleinschmidt -->\n<!-- created on {} -->\n<tv generator-info-name="Takealug EPG Grabber Ver. {}" generator-info-url="https://github.com/DeBaschdi/service.takealug.epg-grabber">\n'.format(now, ADDON_VERSION)]
+def playlist_channels(path=PLAYLIST):
+	"""{tvg-id: Sendername} in Playlist-Reihenfolge."""
+	channels = {}
+	for line in path.read_text(encoding="utf-8").splitlines():
+		match = re.match(r'#EXTINF.*?tvg-id="([^"]+)".*,(.*)$', line)
+		if match:
+			channels.setdefault(match.group(1), match.group(2).strip())
+	if not channels:
+		raise RuntimeError("Keine Sender mit tvg-id in %s" % path)
+	return channels
 
-	session = magenta_session()
-	out.append('\n<!--  SIMPLI TV  CHANNEL LIST -->\n')
-	out.append(render_channels(simpli_channels()))
-	out.append('\n<!--  TV DIGITAL (DE)  CHANNEL LIST -->\n')
-	out.append(render_channels(tvdigital_channels()))
-	out.append('\n<!--  MAGENTA TV (DE)  CHANNEL LIST -->\n')
-	out.append(render_channels(magenta_channels(session)))
-	print("EPG channellist created")
 
-	sections = (
-		('SIMPLI TV', 'SIMPLI TV PROGRAMME LIST', lambda: simpli_programmes(days_to_grab)),
-		('TV DIGITAL (DE)', 'TV DIGITAL (DE) PROGRAMME LIST', lambda: tvdigital_programmes(days_to_grab)),
-		('MAGENTA TV (DE)', '{MAGENTA TV (DE)}  PROGRAMME LIST', lambda: magenta_programmes(session, days_to_grab)),
+def build_sky(days_to_grab, sky, names):
+	"""XMLTV von Sky (inkl. Vortag), aufgeteilt in (Senderteil, Programmteil)."""
+	xml = sky_guide.build(
+		list(sky.values()), days_to_grab, past_days=1,
+		xmltv_ids={sid: tvg_id for tvg_id, sid in sky.items()},
+		names={sid: names[tvg_id] for tvg_id, sid in sky.items()},
 	)
-	for label, comment, fetch in sections:
+	root = ET.fromstring(xml)
+	filled = {prog.get("channel") for prog in root.iter("programme")}
+	empty = [names[tvg_id] for tvg_id in sky if tvg_id not in filled]
+	if len(empty) > len(sky) * MAX_EMPTY_SKY_SHARE:
+		raise RuntimeError("Sky lieferte fuer %d von %d Sendern nichts: %s" % (len(empty), len(sky), empty[:10]))
+	if empty:
+		print("Sky ohne Programm: %s" % ", ".join(empty))
+	channels, programmes = [], []
+	for element in root:
+		element.tail = None
+		block = "\t" + ET.tostring(element, encoding="unicode") + "\n"
+		(channels if element.tag == "channel" else programmes).append(block)
+	return "".join(channels), "".join(programmes)
+
+
+def build_guide(days_to_grab):
+	names = playlist_channels()
+	sky = {tvg_id: SKY_CHANNELS[tvg_id] for tvg_id in names if tvg_id in SKY_CHANNELS}
+	rest = [tvg_id for tvg_id in names if tvg_id not in sky]
+	magenta_ids = [MAGENTA_CHANNELS[tvg_id] for tvg_id in rest if tvg_id in MAGENTA_CHANNELS]
+	tvd_ids = [int(tvg_id) for tvg_id in rest if tvg_id not in MAGENTA_CHANNELS and tvg_id.isdigit()]
+	print(f"tv.m3u: {len(names)} Sender, davon {len(sky)} Sky, {len(tvd_ids)} TV Digital, {len(magenta_ids)} Magenta")
+
+	sky_channel_xml, sky_programme_xml = build_sky(days_to_grab, sky, names)
+	session = magenta_session()
+	tvd_channels = tvdigital_channels(tvd_ids)
+	mag_channels = magenta_channels(session, magenta_ids)
+	covered = set(sky) | {c.id for c in tvd_channels + mag_channels}
+	missing = [f"{names[i]} ({i})" for i in names if i not in covered]
+	if missing:
+		print("Ohne EPG-Quelle: %s" % ", ".join(missing))
+
+	out = ['<?xml version="1.0" encoding="UTF-8" ?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n<!-- created on {} -->\n<tv generator-info-name="make_guide.py {}">\n'.format(datetime.now(timezone.utc), ADDON_VERSION)]
+	out.append(sky_channel_xml)
+	out.append(render_channels(tvd_channels))
+	out.append(render_channels(mag_channels))
+	out.append(sky_programme_xml)
+
+	for label, fetch in (
+		("TV Digital", lambda: tvdigital_programmes(days_to_grab, tvd_ids)),
+		("Magenta", lambda: magenta_programmes(session, days_to_grab, magenta_ids)),
+	):
 		programmes = fetch()
-		out.append(f'\n<!--  {comment} -->')
 		out.extend(render_programme(prog) for prog in programmes)
 		print(f"{label} PROGRAMME LIST ready ({len(programmes)} programmes)")
 

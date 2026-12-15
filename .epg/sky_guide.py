@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeuge einen XMLTV-Guide aus Sky Gos offener EPG-API (atlantis.epgsky.com).
+"""Erzeuge einen XMLTV-Guide aus den offenen Sky-Go-EPG- und Bild-APIs.
 
 Oben nur IDS und DAYS anpassen, dann:  python3 sky_guide.py
 Senderliste mit allen IDs anzeigen:     python3 sky_guide.py --list
@@ -16,298 +16,44 @@ DAYS = 3
 OUTPUT = "sky_guide.xml"
 
 # Region (für die Senderliste): bouquet/subBouquet und Territory.
-# DE = Deutschland (bouquet 8, subBouquet 0). Für Österreich Territory "AT".
-BOUQUET, SUBBOUQUET = 8, 0
+# DE und AT nutzen laut Sky-Go-Konfiguration defaultBouquet 4, subBouquet 0.
+BOUQUET, SUBBOUQUET = 4, 0
 TERRITORY = "DE"
 
-# Programm-Bilder (Cover) als <icon> einbetten? Breite in px.
+# Programm-Bilder als <icon> einbetten.
+# IMAGE_TYPE: "cover" (Poster bis 2160x2880), "16-9" (Szenenbild bis 1920x1080)
+# oder "background" (1920x1080). IMAGE_WIDTH = 0 liefert das unskalierte Original.
 INCLUDE_IMAGES = True
-IMAGE_WIDTH = 400
+IMAGE_TYPE = "cover"
+IMAGE_WIDTH = 0
 
-# Sender-Logos: Sky liefert eigene Logos nur über den verschlüsselten Katalog,
-# nicht über die offene API. Deshalb werden hier die Logos aus dem eigenen Repo
-# (michaz1988.github.io/logos/) per sid zugeordnet. Namen frei ergänzen/ändern.
-LOGO_BASE = "https://michaz1988.github.io/logos/"
-TVS_BASE = "https://michaz1988.github.io/tvs-logos/"  # TV-Spielfilm-Logos (make_logos.py)
-LOGOS = {
-	"127": LOGO_BASE + "13thstreet.png",  # 13th Street HD
-	"1150": LOGO_BASE + "3sat.png",  # 3sat HD
-	"5800": LOGO_BASE + "atv.png",  # a.tv HD
-	"1100": LOGO_BASE + "anixe.png",  # ANIXE HD
-	"764": LOGO_BASE + "anixe.png",  # ANIXE+
-	"377": LOGO_BASE + "ardalpha.png",  # ARD alpha HD
-	"604": LOGO_BASE + "arte.png",  # arte HD
-	"2027": LOGO_BASE + "axnblack.png",  # AXN Black HD
-	"2028": LOGO_BASE + "axnwhite.png",  # AXN White HD
-	"404": LOGO_BASE + "cartoonnetwork.png",  # Cartoon Network
-	"28": LOGO_BASE + "cartoonito.png",  # Cartoonito
-	"8676": LOGO_BASE + "comedycentral.png",  # Comedy Central
-	"8652": LOGO_BASE + "comedycentral.png",  # Comedy Central HD
-	"402": LOGO_BASE + "crime+investigation.png",  # Crime + Investigation
-	"132": LOGO_BASE + "dazn1.png",  # DAZN 1 HD
-	"122": LOGO_BASE + "dazn2.png",  # DAZN 2 HD
-	"65": LOGO_BASE + "deluxemusic.png",  # DELUXE MUSIC
-	"5503": LOGO_BASE + "deluxemusic.png",  # Deluxe Music HD
-	"63": LOGO_BASE + "dmax.png",  # DMAX
-	"5402": LOGO_BASE + "dmax.png",  # DMAX HD
-	"2502": LOGO_BASE + "eurosport1.png",  # Eurosport 1 HD
-	"22": LOGO_BASE + "heimatkanal.png",  # Heimatkanal
-	"401": LOGO_BASE + "jukebox.png",  # Jukebox
-	"1160": LOGO_BASE + "kika.png",  # KiKA HD
-	"168": LOGO_BASE + "motorvision.png",  # Motorvision+
-	"8678": LOGO_BASE + "mtv.png",  # MTV
-	"829": LOGO_BASE + "mtv.png",  # MTV HD
-	"48": LOGO_BASE + "n24doku.png",  # N24 DOKU
-	"2026": LOGO_BASE + "natgeowild.png",  # NatGeo Wild HD
-	"2061": LOGO_BASE + "nitro.png",  # NITRO
-	"1951": LOGO_BASE + "nitro.png",  # NITRO HD
-	"2090": LOGO_BASE + "ntv.png",  # ntv
-	"1204": LOGO_BASE + "ntv.png",  # ntv HD
-	"605": LOGO_BASE + "one.png",  # ONE HD
-	"4911": LOGO_BASE + "orf1.png",  # ORF1 HD
-	"609": LOGO_BASE + "phoenix.png",  # phoenix HD
-	"7505": LOGO_BASE + "pro7maxx.png",  # Pro7 MAXX
-	"1304": LOGO_BASE + "pro7maxx.png",  # Pro7 MAXX HD
-	"5304": LOGO_BASE + "puls24.png",  # PULS 24 HD
-	"3019": LOGO_BASE + "ric.png",  # RiC
-	"518": LOGO_BASE + "romancetv.png",  # Romance TV HD
-	"1424": LOGO_BASE + "rtl.png",  # RTL
-	"1200": LOGO_BASE + "rtl.png",  # RTL HD
-	"2410": LOGO_BASE + "rtl.png",  # RTL UHD
-	"2080": LOGO_BASE + "rtlup.png",  # RTLup
-	"1206": LOGO_BASE + "rtlup.png",  # RTLup HD
-	"7500": LOGO_BASE + "sat1.png",  # SAT.1
-	"7504": LOGO_BASE + "sat1gold.png",  # SAT.1 Gold
-	"2500": LOGO_BASE + "sat1gold.png",  # SAT.1 Gold HD
-	"1300": LOGO_BASE + "sat1.png",  # SAT.1 HD
-	"776": LOGO_BASE + "sixx.png",  # SIXX
-	"1303": LOGO_BASE + "sixx.png",  # SIXX HD
-	"110": LOGO_BASE + "skyatlantic.png",  # Sky Atlantic HD
-	"116": LOGO_BASE + "skycinemaaction.png",  # Sky Cinema Action HD
-	"107": LOGO_BASE + "skycinemaclassics.png",  # Sky Cinema Classics HD
-	"131": LOGO_BASE + "skycinemapremieren.png",  # Sky Cinema Premiere HD
-	"13": LOGO_BASE + "skycrime.png",  # Sky Crime HD
-	"112": LOGO_BASE + "skydocumentaries.png",  # Sky Documentaries HD
-	"23": LOGO_BASE + "skykrimi.png",  # Sky Krimi HD
-	"118": LOGO_BASE + "skynature.png",  # Sky Nature HD
-	"147": LOGO_BASE + "sky1.png",  # Sky One HD
-	"142": LOGO_BASE + "skyshowcase.png",  # Sky Showcase HD
-	"900": LOGO_BASE + "sport1.png",  # SPORT1
-	"5505": LOGO_BASE + "sport1.png",  # SPORT1 HD
-	"2040": LOGO_BASE + "superrtl.png",  # SUPER RTL
-	"1931": LOGO_BASE + "superrtl.png",  # SUPER RTL HD
-	"734": LOGO_BASE + "tagesschau24.png",  # tagesschau24 HD
-	"51": LOGO_BASE + "tele5.png",  # TELE 5
-	"5401": LOGO_BASE + "tele5.png",  # TELE 5 HD
-	"772": LOGO_BASE + "tlc.png",  # TLC
-	"100": LOGO_BASE + "tlc.png",  # TLC HD
-	"2030": LOGO_BASE + "toggoplus.png",  # TOGGO plus
-	"101": LOGO_BASE + "universaltv.png",  # Universal TV HD
-	"2060": LOGO_BASE + "vox.png",  # VOX
-	"1201": LOGO_BASE + "vox.png",  # VOX HD
-	"8820": LOGO_BASE + "voxup.png",  # VOXup
-	"1207": LOGO_BASE + "voxup.png",  # VOXup HD
-	"136": LOGO_BASE + "warnertvcomedy.png",  # Warner TV Comedy HD
-	"140": LOGO_BASE + "warnertvfilm.png",  # Warner TV Film HD
-	"123": LOGO_BASE + "warnertvserie.png",  # Warner TV Serie HD
-	"7503": LOGO_BASE + "welt.png",  # WELT
-	"1108": LOGO_BASE + "welt.png",  # WELT HD
-	"1110": LOGO_BASE + "zdf.png",  # ZDF HD
-	"8014": LOGO_BASE + "zdfneo.png",  # zdf_neo
-	"1130": LOGO_BASE + "zdfneo.png",  # zdf_neo HD
-	"1170": LOGO_BASE + "zdfinfo.png",  # ZDFinfo HD
-	# --- ergänzt aus tv-logo/tv-logos ---
-	"662": LOGO_BASE + "123-tv-de.png",  # 1-2-3.tv
-	"5502": LOGO_BASE + "123-tv-de.png",  # 1-2-3.tv HD
-	"7012": LOGO_BASE + "arirang-int.png",  # Arirang HD
-	"3228": LOGO_BASE + "atv-at.png",  # ATV HD AT
-	"3223": LOGO_BASE + "atv2-at.png",  # ATV2 HD AT
-	"5001": LOGO_BASE + "bbc-news-uk.png",  # BBC News
-	"2122": LOGO_BASE + "bibel-tv-de.png",  # Bibel TV
-	"3224": LOGO_BASE + "bibel-tv-de.png",  # Bibel TV HD
-	"6802": LOGO_BASE + "cgtn-documentary-int.png",  # CGTN Documentary HD
-	"125": LOGO_BASE + "cnbc-eu.png",  # CNBC HD
-	"2009": LOGO_BASE + "crime-time-de.png",  # Crime Time
-	"2015": LOGO_BASE + "crime-time-de.png",  # Crime Time HD
-	"826": LOGO_BASE + "das-erste-de.png",  # Das Erste HD
-	"5513": LOGO_BASE + "deluxe-music-de.png",  # Deluxe Music HD Austria
-	"504": LOGO_BASE + "deluxe-rap-de.png",  # Deluxe Rap
-	"1449": LOGO_BASE + "deluxe-rap-de.png",  # Deluxe Rap HD
-	"4914": LOGO_BASE + "df1-de.png",  # DF1 HD
-	"73": LOGO_BASE + "dmax-austria-at.png",  # DMAX Austria
-	"2604": LOGO_BASE + "dmf-de.png",  # DMF
-	"2029": LOGO_BASE + "dokusat-de.png",  # Dokusat
-	"38": LOGO_BASE + "hgtv-de.png",  # HGTV
-	"9138": LOGO_BASE + "hgtv-de.png",  # HGTV HD
-	"113": LOGO_BASE + "history-channel-au.png",  # HISTORY Channel HD
-	"1210": LOGO_BASE + "hse-extra-de.png",  # HSE Extra
-	"5501": LOGO_BASE + "hse-extra-de.png",  # HSE Extra HD
-	"1104": LOGO_BASE + "hse-de.png",  # HSE HD
-	"40": LOGO_BASE + "hse-de.png",  # HSE SD
-	"77": LOGO_BASE + "hse-trend-de.png",  # HSE Trend SD
-	"2001": LOGO_BASE + "just-cooking-de.png",  # Just Cooking
-	"2011": LOGO_BASE + "just-cooking-de.png",  # Just Cooking HD
-	"2022": LOGO_BASE + "just-fishing-de.png",  # Just Fishing
-	"2018": LOGO_BASE + "just-fishing-de.png",  # Just Fishing HD
-	"2601": LOGO_BASE + "k-tv-de.png",  # K-TV
-	"5002": LOGO_BASE + "k-tv-de.png",  # K-TV HD
-	"7502": LOGO_BASE + "kabel-eins-de.png",  # kabel eins
-	"7509": LOGO_BASE + "kabel-eins-doku-de.png",  # kabel eins Doku
-	"1306": LOGO_BASE + "kabel-eins-doku-de.png",  # Kabel Eins Doku HD
-	"1302": LOGO_BASE + "kabel-eins-de.png",  # kabel eins HD
-	"5302": LOGO_BASE + "kabel-eins-austria-at.png",  # kabel eins HD Austria
-	"3313": LOGO_BASE + "krone-tv-at.png",  # krone.tv
-	"8667": LOGO_BASE + "nick-jr-de.png",  # Nick Jr.
-	"27": LOGO_BASE + "nick-toons-de.png",  # Nicktoons
-	"3102": LOGO_BASE + "nitro-de.png",  # NITRO Austria
-	"3021": LOGO_BASE + "ntv-de.png",  # ntv Austria
-	"2008": LOGO_BASE + "one-terra-de.png",  # One TERRA
-	"2014": LOGO_BASE + "one-terra-de.png",  # One TERRA HD
-	"7501": LOGO_BASE + "pro-sieben-de.png",  # ProSieben
-	"581": LOGO_BASE + "prosieben-austria-at.png",  # ProSieben Austria
-	"1301": LOGO_BASE + "pro-sieben-de.png",  # ProSieben HD
-	"5301": LOGO_BASE + "prosieben-austria-at.png",  # ProSieben HD Austria
-	"578": LOGO_BASE + "puls4-at.png",  # PULS 4 Austria
-	"5303": LOGO_BASE + "puls4-at.png",  # PULS 4 HD Austria
-	"1103": LOGO_BASE + "qvc-de.png",  # QVC HD
-	"803": LOGO_BASE + "qvc-style-de.png",  # QVC STYLE HD
-	"5504": LOGO_BASE + "qvc-zwei-de.png",  # QVC ZWEI HD
-	"379": LOGO_BASE + "radio-bremen-de.png",  # Radio Bremen HD
-	"654": LOGO_BASE + "rbb-berlin-de.png",  # rbb Berlin HD
-	"655": LOGO_BASE + "rbb-brandenburg-de.png",  # rbb Brandenburg HD
-	"2047": LOGO_BASE + "regio-tv-de.png",  # Regio TV
-	"1030": LOGO_BASE + "rfo-de.png",  # RFO
-	"8800": LOGO_BASE + "rtl-de.png",  # RTL Austria
-	"1911": LOGO_BASE + "rtl-de.png",  # RTL HD Austria
-	"3229": LOGO_BASE + "rtl-up-de.png",  # RTLup Austria
-	"2020": LOGO_BASE + "rtl-zwei-de.png",  # RTLZWEI
-	"8810": LOGO_BASE + "rtl-zwei-de.png",  # RTLZWEI Austria
-	"1205": LOGO_BASE + "rtl-zwei-de.png",  # RTLZWEI HD
-	"1941": LOGO_BASE + "rtl-zwei-de.png",  # RTLZWEI HD Austria
-	"1308": LOGO_BASE + "sachsen-eins-de.png",  # SACHSEN EINS
-	"579": LOGO_BASE + "sat-1-de.png",  # SAT.1 A
-	"7507": LOGO_BASE + "sat-1-bayern-de.png",  # SAT.1 Bayern
-	"2520": LOGO_BASE + "sat-1-gold-de.png",  # SAT.1 Gold HD Austria
-	"5300": LOGO_BASE + "sat-1-de.png",  # SAT.1 HD Austria
-	"35": LOGO_BASE + "schlager-deluxe-de.png",  # Schlager Deluxe
-	"4913": LOGO_BASE + "servus-tv-at.png",  # ServusTV HD Oesterreich
-	"3106": LOGO_BASE + "shop-lc-us.png",  # Shop LC
-	"1107": LOGO_BASE + "shop-lc-us.png",  # ShopLC HD
-	"5309": LOGO_BASE + "sixx-austria-at.png",  # sixx AUSTRIA
-	"1323": LOGO_BASE + "sixx-austria-at.png",  # sixx HD Austria
-	"331": LOGO_BASE + "sky-cinema-feel-good-uk.png",  # Sky Cinema Feelgood HD
-	"126": LOGO_BASE + "sky-sci-fi-de.png",  # Sky Sci-Fi HD
-	"268": LOGO_BASE + "sky-sport-1-de.png",  # Sky Sport 1 HD
-	"269": LOGO_BASE + "sky-sport-10-de.png",  # Sky Sport 10 HD
-	"278": LOGO_BASE + "sky-sport-2-de.png",  # Sky Sport 2 HD
-	"288": LOGO_BASE + "sky-sport-3-de.png",  # Sky Sport 3 HD
-	"298": LOGO_BASE + "sky-sport-4-de.png",  # Sky Sport 4 HD
-	"308": LOGO_BASE + "sky-sport-5-de.png",  # Sky Sport 5 HD
-	"318": LOGO_BASE + "sky-sport-6-de.png",  # Sky Sport 6 HD
-	"328": LOGO_BASE + "sky-sport-7-de.png",  # Sky Sport 7 HD
-	"338": LOGO_BASE + "sky-sport-8-de.png",  # Sky Sport 8 HD
-	"258": LOGO_BASE + "sky-sport-9-de.png",  # Sky Sport 9 HD
-	"143": LOGO_BASE + "sky-sport-austria-1-de.png",  # Sky Sport Austria 1 HD
-	"329": LOGO_BASE + "sky-sport-austria-2-de.png",  # Sky Sport Austria 2 HD
-	"339": LOGO_BASE + "sky-sport-austria-3-de.png",  # Sky Sport Austria 3 HD
-	"259": LOGO_BASE + "sky-sport-austria-4-de.png",  # Sky Sport Austria 4 HD
-	"326": LOGO_BASE + "sky-sport-austria-5-de.png",  # Sky Sport Austria 5 HD
-	"342": LOGO_BASE + "sky-sport-austria-6-de.png",  # Sky Sport Austria 6 HD
-	"261": LOGO_BASE + "sky-sport-austria-7-de.png",  # Sky Sport Austria 7 HD
-	"262": LOGO_BASE + "sky-sport-austria-8-at.png",  # Sky Sport Austria 8 HD
-	"267": LOGO_BASE + "sky-sport-bundesliga-1-de.png",  # Sky Sport Bundesliga 1 HD
-	"271": LOGO_BASE + "sky-sport-bundesliga-10-de.png",  # Sky Sport Bundesliga 10 HD
-	"277": LOGO_BASE + "sky-sport-bundesliga-2-de.png",  # Sky Sport Bundesliga 2 HD
-	"287": LOGO_BASE + "sky-sport-bundesliga-3-de.png",  # Sky Sport Bundesliga 3 HD
-	"297": LOGO_BASE + "sky-sport-bundesliga-4-de.png",  # Sky Sport Bundesliga 4 HD
-	"307": LOGO_BASE + "sky-sport-bundesliga-5-de.png",  # Sky Sport Bundesliga 5 HD
-	"317": LOGO_BASE + "sky-sport-bundesliga-6-de.png",  # Sky Sport Bundesliga 6 HD
-	"327": LOGO_BASE + "sky-sport-bundesliga-7-de.png",  # Sky Sport Bundesliga 7 HD
-	"337": LOGO_BASE + "sky-sport-bundesliga-8-de.png",  # Sky Sport Bundesliga 8 HD
-	"257": LOGO_BASE + "sky-sport-bundesliga-9-de.png",  # Sky Sport Bundesliga 9 HD
-	"105": LOGO_BASE + "sky-sport-bundesliga-de.png",  # Sky Sport Bundesliga HD
-	"552": LOGO_BASE + "sky-sport-bundesliga-de.png",  # Sky Sport Bundesliga UHD
-	"17": LOGO_BASE + "sky-sport-f1-de.png",  # Sky Sport F1 HD
-	"144": LOGO_BASE + "sky-sport-golf-de.png",  # Sky Sport Golf HD
-	"141": LOGO_BASE + "sky-sport-mix-de.png",  # Sky Sport Mix HD
-	"108": LOGO_BASE + "sky-sport-news-de.png",  # Sky Sport News HD
-	"145": LOGO_BASE + "sky-sport-premier-league-de.png",  # Sky Sport Premier League HD
-	"114": LOGO_BASE + "sky-sport-tennis-de.png",  # Sky Sport Tennis HD
-	"129": LOGO_BASE + "sky-sport-top-event-de.png",  # Sky Sport Top Event HD
-	"553": LOGO_BASE + "sky-sport-de.png",  # Sky Sport UHD
-	"32": LOGO_BASE + "sonnenklar-tv-de.png",  # Sonnenklar TV
-	"5400": LOGO_BASE + "sonnenklar-tv-de.png",  # sonnenklar.TV HD
-	"690": LOGO_BASE + "sr-fernsehen-de.png",  # SR Fernsehen HD
-	"3404": LOGO_BASE + "stimmungs-garten-tv-de.png",  # Stimmungsgarten TV
-	"637": LOGO_BASE + "swr-bw-de.png",  # SWR BW HD
-	"5421": LOGO_BASE + "tele-5-de.png",  # TELE 5 HD Austria
-	"71": LOGO_BASE + "tlc-austria-at.png",  # TLC Austria
-	"5804": LOGO_BASE + "tv-ingolstadt-de.png",  # tv.ingolstadt HD
-	"3018": LOGO_BASE + "volksmusik-tv-de.png",  # Volksmusik.TV
-	"8805": LOGO_BASE + "vox-de.png",  # VOX Austria
-	"1921": LOGO_BASE + "vox-de.png",  # VOX HD Austria
-	"8333": LOGO_BASE + "wdr-aachen-de.png",  # WDR HD Aachen
-	"8334": LOGO_BASE + "wdr-bielefeld-de.png",  # WDR HD Bielefeld
-	"8335": LOGO_BASE + "wdr-bonn-de.png",  # WDR HD Bonn
-	"8336": LOGO_BASE + "wdr-dortmund-de.png",  # WDR HD Dortmund
-	"8337": LOGO_BASE + "wdr-duisburg-de.png",  # WDR HD Duisburg
-	"8339": LOGO_BASE + "wdr-essen-de.png",  # WDR HD Essen
-	"8341": LOGO_BASE + "wdr-siegen-de.png",  # WDR HD Siegen
-	"8342": LOGO_BASE + "wdr-wuppertal-de.png",  # WDR HD Wuppertal
-	"1118": LOGO_BASE + "welt-de.png",  # WELT HD AT
-	"2002": LOGO_BASE + "xplore-de.png",  # XPLORE
-	"2012": LOGO_BASE + "xplore-de.png",  # XPLORE HD
-	# --- ergänzt aus TV Spielfilm / TV Digital / Magenta ---
-	"5031": LOGO_BASE + "al-jazeera-english.png",  # Al Jazeera English HD [magenta]
-	"630": LOGO_BASE + "br-fernsehen-nord.png",  # BR Fernsehen Nord HD [magenta]
-	"631": LOGO_BASE + "br-fernsehen-sued.png",  # BR Fernsehen Süd HD [magenta]
-	"1793": TVS_BASE + "DISNE.png",  # Disney TV [tvsp]
-	"5500": TVS_BASE + "DISNE.png",  # Disney TV HD [tvsp]
-	"5510": TVS_BASE + "DISNE.png",  # Disney TV HD Austria [tvsp]
-	"650": LOGO_BASE + "hr-fernsehen.png",  # hr-fernsehen HD [magenta]
-	"5403": LOGO_BASE + "juwelo.png",  # Juwelo HD [magenta]
-	"787": LOGO_BASE + "kabel1.png",  # Kabel 1 Austria [own]
-	"1325": LOGO_BASE + "kabel1doku-austria.png",  # Kabel 1 Doku HD Austria [tvd]
-	"5312": LOGO_BASE + "kabel1doku-austria.png",  # kabel1 Doku austria [tvd]
-	"3113": LOGO_BASE + "l-tv.png",  # L-TV [magenta]
-	"5801": TVS_BASE + "TVM.png",  # münchen.tv HD [tvsp]
-	"130": TVS_BASE + "N-GHD.png",  # NatGeo HD [tvsp]
-	"8680": LOGO_BASE + "nick-comedy-central+1.png",  # NICK / Comedy Central+1 [magenta]
-	"3314": TVS_BASE + "OE24TV.png",  # oe24.TV HD [tvsp]
-	"3308": TVS_BASE + "ORF3.png",  # ORF III HD [tvsp]
-	"3309": LOGO_BASE + "orf-sport-plus.png",  # ORF SPORT+ HD [tvd]
-	"5311": LOGO_BASE + "pro7maxx.png",  # Pro7 MAXX Austria [own]
-	"1324": LOGO_BASE + "pro7maxx.png",  # Pro7 MAXX HD Austria [own]
-	"2006": LOGO_BASE + "rtl-bayern.png",  # RTL Bayern [magenta]
-	"5310": LOGO_BASE + "sat1-gold-austria.png",  # SAT.1 Gold Österreich [tvd]
-	"407": LOGO_BASE + "skycinemaaction.png",  # Sky Cinema Action HD +24 [own]
-	"330": LOGO_BASE + "sky-cinema-blockbuster.png",  # Sky Cinema Blockbuster HD [tvd]
-	"332": LOGO_BASE + "sky-cinema-blockbuster.png",  # Sky Cinema Blockbuster HD +24 [tvd]
-	"409": LOGO_BASE + "skycinemaclassics.png",  # Sky Cinema Classics HD +24 [own]
-	"333": LOGO_BASE + "sky-cinema-feel-good-uk.png",  # Sky Cinema Feelgood HD +24 [own]
-	"400": LOGO_BASE + "skycinemapremieren.png",  # Sky Cinema Premiere HD +24 [own]
-	"104": LOGO_BASE + "sky-sport-nfl.png",  # Sky Sport NFL HD [tvd]
-	"8815": LOGO_BASE + "superrtl.png",  # SUPER RTL A [own]
-	"6915": LOGO_BASE + "tv5monde-europe.png",  # TV5MONDE EUROPE HD [magenta]
-	# --- ergänzt aus simpliTV (AT) ---
-	"619": LOGO_BASE + "bloomberg-europe-tv.png",  # Bloomberg Europe TV [simpliTV]
-	"3227": LOGO_BASE + "hope-tv.png",  # Hope TV [simpliTV]
-	"651": LOGO_BASE + "mdr-sachsen.png",  # MDR Sachsen HD [simpliTV]
-	"3303": LOGO_BASE + "orf2-burgenland.png",  # ORF2B HD [simpliTV]
-	"3302": LOGO_BASE + "orf2-kaernten.png",  # ORF2K HD [simpliTV]
-	"4916": LOGO_BASE + "orf2-niederoesterreich.png",  # ORF2N HD [simpliTV]
-	"3304": LOGO_BASE + "orf2-oberoesterreich.png",  # ORF2O HD [simpliTV]
-	"3305": LOGO_BASE + "orf2-salzburg.png",  # ORF2S HD [simpliTV]
-	"3301": LOGO_BASE + "orf2-steiermark.png",  # ORF2St HD [simpliTV]
-	"3306": LOGO_BASE + "orf2-tirol.png",  # ORF2T HD [simpliTV]
-	"3307": LOGO_BASE + "orf2-vorarlberg.png",  # ORF2V HD [simpliTV]
-	"4912": LOGO_BASE + "orf2-wien.png",  # ORF2W HD [simpliTV]
-	"8332": LOGO_BASE + "wdr-koeln.png",  # WDR HD Köln [simpliTV]
+# Sender-Logos: Primär direkt vom Sky-Imageservice (de.imageservice.sky.com/logo/).
+# LOGO_MODE: "LOGO_NON_PADDED" (beschnittenes Original-PNG ohne Seitenränder) oder
+# "LOGO_PADDED" (2000x411-Canvas mit transparentem Rand).
+# LOGO_SIZE = None lädt das unskalierte Original in maximaler Auflösung, optional (Breite, Höhe).
+LOGO_MODE = "LOGO_NON_PADDED"
+LOGO_SIZE = None
+VERIFY_SKY_LOGOS = True
+
+# Optionale Detail-Anreicherung über entity.de.search.sky.com (auch via --enrich)
+# für abgeschnittene Beschreibungen ("...") oder fehlende Episodentitel.
+ENRICH_ENTITY_SEARCH = False
+
+# HD-/Regional-Varianten ohne eigenes Sky-Logo nutzen das offizielle Sky-Master-PNG des Hauptsenders:
+SKY_LOGO_ALIASES = {
+	"9138": ("38", "HGTV"),
+	"1118": ("1108", "WELT HD"),
+	"7510": ("1424", "RTL"),
+	"5002": ("2601", "K-TV"),
+	"1107": ("3106", "Shop LC"),
+	"6915": ("6915", "TV5MONDE EUROPE"),
 }
 # ==========================================================
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import gzip
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -315,14 +61,30 @@ from xml.sax.saxutils import escape, quoteattr
 
 import requests
 
-BASE = "https://atlantis.epgsky.com"
+FALCON_BASE = "https://atlantis.epgsky.com"
+HAWK_LINEAR_BASE = "https://awk.epgsky.com/hawk/linear"
+HAWK_BATCH_SIZE = 20
+SKY_LOGO_BASE = "https://de.imageservice.sky.com/logo"
 IMAGE_BASE = "https://de.imageservice.sky.com/pd-image"
+ENTITY_SEARCH_BASE = "https://entity.de.search.sky.com"
 
-# Sky-Hauptgenre (Feld "eg") -> XMLTV-Kategorie. Empirisch ermittelt, bei Bedarf
-# anpassen. Codes ohne Eintrag erzeugen keine Kategorie.
-GENRES = {
+# Sky-Sendergenre (Feld "sg" in /services) aus features.tvguide.filterGenres.
+SERVICE_GENRES = {
+	2: "Serien",
+	3: "Sport",
+	4: "Filme",
+	5: "Dokus",
+	6: "Kids",
+	7: "Musik",
+	8: "News & Intl.",
+	9: "Regional",
+	10: "Marktplatz",
+	12: "Unterhaltung",
+}
+
+# Sky-Hauptgenre (Feld "eg"). Bei eg == 1 trennt esg in (5, 8) Serien von Spielfilmen.
+EVENT_GENRES = {
 	0: "Kinder",
-	1: "Spielfilm & Serie",
 	2: "Dokumentation",
 	3: "Show & Unterhaltung",
 	4: "Sport",
@@ -333,22 +95,64 @@ GENRES = {
 	9: "Dokumentation",
 	10: "Kinder",
 }
-HEADERS = {
-	"x-skyott-provider": "SKY",
-	"x-skyott-proposition": "SKYQ",
-	"x-skyott-territory": TERRITORY,
-	"x-skyott-device": "MOBILE",
-	"x-skyott-platform": "ANDROID",
-	"User-Agent": "okhttp/4.12.0",
+
+SERIES_SUBGENRES = {5, 8}
+
+AUDIO_STEREO_MAP = {
+	"DD": "dolby digital",
+	"DS": "surround",
+	"S": "stereo",
 }
 
+# Sky-Synopsis-Muster für Episodentitel und abschließende Produktions-/Cast-Angaben.
+RE_EPISODE_PREFIX = re.compile(r"^(.+?)\s+-\s+\d+\.\s*Staffel,\s*Folge\s*\d+:\s*(.+)$", re.S)
+RE_TRAILING_META = re.compile(
+	r"(?:(?P<dur1>\d+)\s*Min\.\s+)?"
+	r"(?P<country>[A-Z]{1,4}(?:/[A-Z]{1,4}){0,5})\s+(?P<year>(?:19|20)\d{2})\.\s*"
+	r"(?:(?P<dur2>\d+)\s*Min\.\s+)?"
+	r"(?:Von\s+(?P<dir>[^.]+?)(?:,\s*mit\s+(?P<cast>[^.]+?))?\.\s*)?"
+	r"(?:Ab\s+\d+\s+Jahren\.?\s*)?$"
+)
 
-def get_json(url, attempts=4, timeout=30):
-	"""GET mit JSON und einfachem Backoff (2s, 4s, 8s) bei 5xx/Netzfehlern."""
+
+def build_headers(territory=TERRITORY):
+	return {
+		"x-skyott-provider": "SKY",
+		"x-skyott-proposition": "SKYQ",
+		"x-skyott-territory": territory,
+		"x-skyott-device": "MOBILE",
+		"x-skyott-platform": "ANDROID",
+		"x-skyott-language": "de",
+		"User-Agent": "okhttp/4.12.0",
+	}
+
+
+def sky_slug(value):
+	"""Normalisiert IDs/Sendernamen wie Sky Go (entfernt alles außerhalb ASCII [a-z0-9], inkl. Umlaute)."""
+	return re.sub(r"[^a-z0-9]", "", str(value).lower())
+
+
+def sky_channel_logo_url(sid, channel_name, logo_mode=LOGO_MODE, logo_size=LOGO_SIZE):
+	alias_sid, alias_name = SKY_LOGO_ALIASES.get(str(sid), (str(sid), channel_name))
+	url = f"{SKY_LOGO_BASE}/skychb_{sky_slug(alias_sid)}{sky_slug(alias_name)}/{logo_mode}"
+	if logo_size:
+		url = f"{url}/{int(logo_size[0])}/{int(logo_size[1])}"
+	return url
+
+
+def programme_image_url(programme_uuid, image_type=IMAGE_TYPE, image_width=IMAGE_WIDTH):
+	url = f"{IMAGE_BASE}/{programme_uuid}/{image_type}"
+	if image_width and int(image_width) > 0:
+		url = f"{url}/{int(image_width)}"
+	return url
+
+
+def get_json(session, url, headers, attempts=4, timeout=30):
+	"""GET mit JSON und exponentiellem Backoff (2s, 4s, 8s) bei 5xx/429/Netzfehlern."""
 	error = None
 	for attempt in range(attempts):
 		try:
-			r = requests.get(url, headers=HEADERS, timeout=timeout)
+			r = session.get(url, headers=headers, timeout=timeout)
 			r.raise_for_status()
 			return r.json()
 		except (requests.RequestException, ValueError) as exc:
@@ -361,96 +165,330 @@ def get_json(url, attempts=4, timeout=30):
 	raise RuntimeError("Abruf fehlgeschlagen fuer %s: %s" % (url, error))
 
 
-def fetch_services():
-	"""Komplette Senderliste der Region: {sid: {"name":..., "num":...}}."""
-	data = get_json(f"{BASE}/as/services/{BOUQUET}/{SUBBOUQUET}")
+def fetch_services(session, headers, bouquet=BOUQUET, sub_bouquet=SUBBOUQUET):
+	"""Komplette Senderliste der Region: {sid: {"name", "num", "format", "service_genre"}}."""
+	try:
+		data = get_json(session, f"{FALCON_BASE}/as/services/{bouquet}/{sub_bouquet}", headers)
+	except RuntimeError:
+		data = get_json(session, f"{HAWK_LINEAR_BASE}/services/{bouquet}/{sub_bouquet}", headers)
 	out = {}
 	for s in data.get("services", []):
-		out[str(s.get("sid"))] = {"name": s.get("t") or s.get("sid"), "num": s.get("c") or ""}
+		sid = str(s.get("sid"))
+		out[sid] = {
+			"name": s.get("t") or sid,
+			"num": s.get("c") or "",
+			"format": (s.get("sf") or "").upper(),
+			"service_genre": s.get("sg"),
+		}
+	# Bouquet 8/0 enthält einzelne Sender (z. B. 8014 zdf_neo), die in 4/0 fehlen.
+	if bouquet == 4 and sub_bouquet == 0:
+		try:
+			extra = get_json(session, f"{FALCON_BASE}/as/services/8/0", headers)
+			for s in extra.get("services", []):
+				sid = str(s.get("sid"))
+				if sid not in out:
+					out[sid] = {
+						"name": s.get("t") or sid,
+						"num": s.get("c") or "",
+						"format": (s.get("sf") or "").upper(),
+						"service_genre": s.get("sg"),
+					}
+		except RuntimeError:
+			pass
 	return out
 
 
-def fetch_schedule(sid, day):
-	"""Sendungen eines Senders an einem Tag (datetime, UTC-Datum)."""
-	url = f"{BASE}/as/schedule/{day.strftime('%Y%m%d')}/{sid}"
+def check_url_available(session, url, timeout=10):
 	try:
-		data = get_json(url)
+		r = session.head(url, timeout=timeout)
+		if r.status_code == 405:
+			with session.get(url, stream=True, timeout=timeout) as g:
+				return g.status_code == 200
+		return r.status_code == 200
+	except requests.RequestException:
+		return False
+
+
+def resolve_channel_logos(session, ids, services):
+	"""Ermittelt je sid das unskalierte Sky-Master-PNG über de.imageservice.sky.com/logo/."""
+	resolved = {}
+	to_check = []
+	for sid in ids:
+		sid_str = str(sid)
+		info = services.get(sid_str)
+		if not info:
+			continue
+		url = sky_channel_logo_url(sid_str, info["name"])
+		if VERIFY_SKY_LOGOS:
+			to_check.append((sid_str, url))
+		else:
+			resolved[sid_str] = url
+
+	if to_check:
+		def _verify(item):
+			sid_str, url = item
+			return sid_str, url, check_url_available(session, url)
+
+		with ThreadPoolExecutor(max_workers=min(16, len(to_check))) as pool:
+			for sid_str, url, ok in pool.map(_verify, to_check):
+				if ok:
+					resolved[sid_str] = url
+	return resolved
+
+
+def fetch_single_schedule(session, headers, sid, day):
+	url = f"{FALCON_BASE}/as/schedule/{day.strftime('%Y%m%d')}/{sid}"
+	try:
+		data = get_json(session, url, headers)
 	except RuntimeError:
-		return []  # einzelner Tag/Sender darf fehlen, ohne alles abzubrechen
+		return []
 	events = []
 	for block in data.get("schedule", []):
 		events.extend(block.get("events", []))
 	return events
 
 
+def fetch_schedules(session, headers, ids, day_list):
+	"""Lädt Tages-Schedules gebündelt über Hawk Linear (bis 20 Sender/Request) mit Falcon-Fallback."""
+	str_ids = [str(sid) for sid in ids]
+	batches = [str_ids[i:i + HAWK_BATCH_SIZE] for i in range(0, len(str_ids), HAWK_BATCH_SIZE)]
+	tasks = [(day, batch) for day in day_list for batch in batches]
+
+	raw_by_sid = {sid: [] for sid in str_ids}
+
+	def _fetch_batch(task):
+		day, batch = task
+		url = f"{HAWK_LINEAR_BASE}/schedule/{day.strftime('%Y%m%d')}/{','.join(batch)}"
+		try:
+			data = get_json(session, url, headers)
+			result = {}
+			for block in data.get("schedule", []):
+				bsid = str(block.get("sid") or "")
+				if bsid:
+					result.setdefault(bsid, []).extend(block.get("events", []))
+			return result
+		except RuntimeError:
+			fallback = {}
+			for sid in batch:
+				fallback[sid] = fetch_single_schedule(session, headers, sid, day)
+			return fallback
+
+	with ThreadPoolExecutor(max_workers=min(8, max(1, len(tasks)))) as pool:
+		for batch_result in pool.map(_fetch_batch, tasks):
+			for sid, evs in batch_result.items():
+				if sid in raw_by_sid:
+					raw_by_sid[sid].extend(evs)
+
+	events_by_sid = {}
+	for sid in str_ids:
+		seen = set()
+		events = []
+		for e in raw_by_sid[sid]:
+			st = e.get("st")
+			if st is None or st in seen:
+				continue
+			seen.add(st)
+			events.append(e)
+		events.sort(key=lambda e: int(e["st"]))
+		events_by_sid[sid] = events
+	return events_by_sid
+
+
+def event_category(eg, esg, service_genre=None):
+	if eg == 1:
+		return "Serie" if esg in SERIES_SUBGENRES else "Spielfilm"
+	genre = EVENT_GENRES.get(eg)
+	if genre:
+		return genre
+	return SERVICE_GENRES.get(service_genre)
+
+
+def parse_synopsis_metadata(title, sy, has_episode_nums):
+	"""Extrahiert Episodentitel, Land, Jahr sowie Regie/Cast aus Skys standardisierter Synopsis."""
+	meta = {"subtitle": "", "country": "", "year": "", "directors": [], "actors": []}
+	if not sy:
+		return meta
+	text = str(sy).strip()
+	if has_episode_nums:
+		m_ep = RE_EPISODE_PREFIX.match(text)
+		if m_ep:
+			cand = m_ep.group(1).strip()
+			if cand and cand.lower() != str(title or "").strip().lower():
+				meta["subtitle"] = cand
+	m_meta = RE_TRAILING_META.search(text)
+	if m_meta:
+		meta["country"] = m_meta.group("country") or ""
+		meta["year"] = m_meta.group("year") or ""
+		if m_meta.group("dir"):
+			meta["directors"] = [n.strip() for n in m_meta.group("dir").split(",") if n.strip()]
+		if m_meta.group("cast"):
+			meta["actors"] = [n.strip() for n in m_meta.group("cast").split(",") if n.strip()]
+	return meta
+
+
+def enrich_from_entity_search(session, headers, events_by_sid, bouquet=BOUQUET, sub_bouquet=SUBBOUQUET):
+	"""Fragt entity.de.search.sky.com gezielt für abgeschnittene Beschreibungen / fehlende Episodentitel ab."""
+	uuids = set()
+	for evs in events_by_sid.values():
+		for e in evs:
+			puuid = e.get("programmeuuid")
+			if not puuid:
+				continue
+			sy = (e.get("sy") or "").rstrip()
+			has_ep = bool(e.get("seasonnumber") or e.get("episodenumber") or e.get("seriesuuid"))
+			parsed = parse_synopsis_metadata(e.get("t") or "", sy, has_ep)
+			if sy.endswith("...") or (has_ep and not parsed["subtitle"]):
+				uuids.add(puuid)
+
+	if not uuids:
+		return {}
+
+	def _fetch_entity(puuid):
+		url = (
+			f"{ENTITY_SEARCH_BASE}/entity/search/v1/skygo/home/{bouquet}/{sub_bouquet}"
+			f"/skyq/programme/{puuid}?src=svod&src=cup&src=ott&src=linear&order=start&page=1"
+		)
+		try:
+			data = get_json(session, url, headers, attempts=2, timeout=15)
+			progs = data.get("programmes") or []
+			return puuid, (progs[0] if progs else None)
+		except RuntimeError:
+			return puuid, None
+
+	details = {}
+	with ThreadPoolExecutor(max_workers=min(8, len(uuids))) as pool:
+		for puuid, prog in pool.map(_fetch_entity, uuids):
+			if prog:
+				details[puuid] = prog
+	return details
+
+
 def xmltv_time(unix_seconds):
 	return datetime.fromtimestamp(int(unix_seconds), timezone.utc).strftime("%Y%m%d%H%M%S")
 
 
-def build(ids, days):
-	services = fetch_services()
+def build(ids, days, territory=TERRITORY, image_type=IMAGE_TYPE, image_width=IMAGE_WIDTH, enrich=ENRICH_ENTITY_SEARCH,
+		xmltv_ids=None, names=None, past_days=0):
+	"""xmltv_ids/names: je Sky-sid abweichende XMLTV-ID bzw. Anzeigename; past_days: Tage vor heute."""
+	xmltv_ids = xmltv_ids or {}
+	names = names or {}
+	headers = build_headers(territory)
+	session = requests.Session()
+	services = fetch_services(session, headers)
+	logos = resolve_channel_logos(session, ids, services)
+
 	now = datetime.now(timezone.utc)
-	day_list = [now + timedelta(days=i) for i in range(days)]
+	day_list = [now + timedelta(days=i) for i in range(-past_days, days)]
+	events_by_sid = fetch_schedules(session, headers, ids, day_list)
+	entity_details = enrich_from_entity_search(session, headers, events_by_sid) if enrich else {}
 
 	lines = ['<?xml version="1.0" encoding="UTF-8" ?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n']
-	lines.append('<tv generator-info-name="sky_guide.py" source-info-name="atlantis.epgsky.com">\n')
+	lines.append('<tv generator-info-name="sky_guide.py" source-info-name="awk.epgsky.com">\n')
 
 	# Senderliste
 	for sid in ids:
-		info = services.get(str(sid), {"name": str(sid), "num": ""})
-		name = escape(str(info["name"]))
-		lines.append(f'\t<channel id={quoteattr(str(sid))}>\n')
-		lines.append(f'\t\t<display-name>{name}</display-name>\n')
+		sid_str = str(sid)
+		info = services.get(sid_str, {"name": sid_str, "num": "", "format": "", "service_genre": None})
+		name = escape(str(names.get(sid_str) or info["name"]))
+		lines.append(f'\t<channel id={quoteattr(xmltv_ids.get(sid_str, sid_str))}>\n')
+		lines.append(f'\t\t<display-name lang="de">{name}</display-name>\n')
 		if info["num"]:
 			lines.append(f'\t\t<display-name>{escape(str(info["num"]))}</display-name>\n')
-		logo = LOGOS.get(str(sid))
+		logo = logos.get(sid_str)
 		if logo:
 			lines.append(f'\t\t<icon src={quoteattr(str(logo))} />\n')
 		lines.append('\t</channel>\n')
 
-	# Programme je Sender/Tag, dedupliziert nach Startzeit
+	# Programme je Sender/Tag, dedupliziert nach Startzeit, in xmltv.dtd-Reihenfolge
 	total = 0
 	for sid in ids:
-		seen = set()
-		events = []
-		for day in day_list:
-			for e in fetch_schedule(sid, day):
-				st = e.get("st")
-				if st is None or st in seen:
-					continue
-				seen.add(st)
-				events.append(e)
-		events.sort(key=lambda e: e["st"])
-		name = services.get(str(sid), {}).get("name", sid)
-		for e in events:
+		sid_str = str(sid)
+		events = events_by_sid.get(sid_str, [])
+		svc_info = services.get(sid_str, {"name": sid_str, "service_genre": None})
+		name = svc_info.get("name", sid_str)
+		svc_genre = svc_info.get("service_genre")
+
+		for idx, e in enumerate(events):
+			st = int(e["st"])
+			dur = int(e.get("d") or 0)
+			if dur <= 0:
+				if idx + 1 < len(events) and int(events[idx + 1]["st"]) > st:
+					dur = int(events[idx + 1]["st"]) - st
+				else:
+					dur = 60
 			total += 1
-			start = xmltv_time(e["st"])
-			stop = xmltv_time(int(e["st"]) + int(e.get("d", 0)))
-			lines.append(f'\t<programme start="{start} +0000" stop="{stop} +0000" channel={quoteattr(str(sid))}>\n')
-			title = escape(str(e.get("t") or ""))
-			lines.append(f'\t\t<title lang="de">{title}</title>\n')
-			sy = e.get("sy")
-			if sy:
-				lines.append(f'\t\t<desc lang="de">{escape(str(sy))}</desc>\n')
+			start = xmltv_time(st)
+			stop = xmltv_time(st + dur)
+			title_raw = str(e.get("t") or "")
+			sy_raw = str(e.get("sy") or "")
 			season = e.get("seasonnumber")
 			episode = e.get("episodenumber")
-			if season or episode:
-				s = f"S{season}" if season else ""
-				ep = f"E{episode}" if episode else ""
-				lines.append(f'\t\t<episode-num system="onscreen">{escape((s + " " + ep).strip())}</episode-num>\n')
-			genre = GENRES.get(e.get("eg"))
+			has_ep = bool(season or episode or e.get("seriesuuid"))
+			meta = parse_synopsis_metadata(title_raw, sy_raw, has_ep)
+
+			# Optionale Ergänzung aus entity.de.search.sky.com
+			puuid = e.get("programmeuuid")
+			if puuid and puuid in entity_details:
+				ent = entity_details[puuid]
+				ent_title = str(ent.get("t") or "").strip()
+				if not meta["subtitle"] and ent.get("seriestitle") and ent_title and ent_title.lower() != title_raw.strip().lower():
+					meta["subtitle"] = ent_title
+				ent_sy = str(ent.get("sy") or "").strip()
+				if sy_raw.rstrip().endswith("...") and len(ent_sy) > len(sy_raw):
+					sy_raw = ent_sy
+
+			lines.append(f'\t<programme start="{start} +0000" stop="{stop} +0000" channel={quoteattr(xmltv_ids.get(sid_str, sid_str))}>\n')
+			lines.append(f'\t\t<title lang="de">{escape(title_raw)}</title>\n')
+			if meta["subtitle"]:
+				lines.append(f'\t\t<sub-title lang="de">{escape(meta["subtitle"])}</sub-title>\n')
+			if sy_raw:
+				lines.append(f'\t\t<desc lang="de">{escape(sy_raw)}</desc>\n')
+			if meta["directors"] or meta["actors"]:
+				lines.append('\t\t<credits>\n')
+				for director in meta["directors"]:
+					lines.append(f'\t\t\t<director>{escape(director)}</director>\n')
+				for actor in meta["actors"]:
+					lines.append(f'\t\t\t<actor>{escape(actor)}</actor>\n')
+				lines.append('\t\t</credits>\n')
+			if meta["year"]:
+				lines.append(f'\t\t<date>{escape(meta["year"])}</date>\n')
+			genre = event_category(e.get("eg"), e.get("esg"), svc_genre)
 			if genre:
 				lines.append(f'\t\t<category lang="de">{escape(genre)}</category>\n')
-			if INCLUDE_IMAGES and e.get("programmeuuid"):
-				img = f'{IMAGE_BASE}/{e["programmeuuid"]}/cover/{IMAGE_WIDTH}'
+			if INCLUDE_IMAGES and puuid:
+				img = programme_image_url(puuid, image_type=image_type, image_width=image_width)
 				lines.append(f'\t\t<icon src={quoteattr(img)} />\n')
+			if meta["country"]:
+				lines.append(f'\t\t<country>{escape(meta["country"])}</country>\n')
+			if season or episode:
+				s_str = f"S{season}" if season else ""
+				ep_str = f"E{episode}" if episode else ""
+				lines.append(f'\t\t<episode-num system="onscreen">{escape((s_str + " " + ep_str).strip())}</episode-num>\n')
+				if isinstance(season, int) and 0 < season < 1900 and isinstance(episode, int) and episode > 0:
+					lines.append(f'\t\t<episode-num system="xmltv_ns">{season - 1}.{episode - 1}.</episode-num>\n')
+			et = str(e.get("et") or "").upper()
+			quality = "UHDTV" if et == "UHD" else ("HDTV" if (et == "HD" or e.get("hd")) else "")
+			if e.get("w") or quality:
+				lines.append('\t\t<video>\n')
+				if e.get("w"):
+					lines.append('\t\t\t<aspect>16:9</aspect>\n')
+				if quality:
+					lines.append(f'\t\t\t<quality>{quality}</quality>\n')
+				lines.append('\t\t</video>\n')
+			stereo = AUDIO_STEREO_MAP.get(str(e.get("at") or "").upper())
+			if stereo:
+				lines.append(f'\t\t<audio>\n\t\t\t<stereo>{stereo}</stereo>\n\t\t</audio>\n')
+			if e.get("new"):
+				lines.append('\t\t<new />\n')
+			if e.get("s") or e.get("cc"):
+				lines.append('\t\t<subtitles type="teletext" />\n')
+			if e.get("signed"):
+				lines.append('\t\t<subtitles type="deaf-signed" />\n')
 			rating = e.get("r")
 			if rating:
 				lines.append(f'\t\t<rating>\n\t\t\t<value>{escape(str(rating))}</value>\n\t\t</rating>\n')
-			if e.get("et"):
-				lines.append(f'\t\t<category lang="en">{escape(str(e["et"]))}</category>\n')
 			lines.append('\t</programme>\n')
-		print(f"  {sid} ({name}): {len(events)} Sendungen", file=sys.stderr)
+		print(f"  {sid_str} ({name}): {len(events)} Sendungen", file=sys.stderr)
 	lines.append('</tv>\n')
 	print(f"Gesamt: {total} Sendungen, {len(ids)} Sender", file=sys.stderr)
 	return "".join(lines)
@@ -458,19 +496,35 @@ def build(ids, days):
 
 def main():
 	parser = argparse.ArgumentParser()
-	parser.add_argument("--list", action="store_true", help="Alle Sender (sid, Nr, Name) anzeigen und beenden")
+	parser.add_argument("--list", action="store_true", help="Alle Sender (sid, Nr, Format, Genre, Name) anzeigen und beenden")
+	parser.add_argument("--ids", help="Kommagetrennte Sender-IDs (überschreibt IDS)")
 	parser.add_argument("--days", type=int, default=DAYS)
 	parser.add_argument("--output", default=OUTPUT)
+	parser.add_argument("--territory", default=TERRITORY, help="Region (DE oder AT)")
+	parser.add_argument("--image-type", default=IMAGE_TYPE, choices=["cover", "16-9", "background"])
+	parser.add_argument("--image-width", type=int, default=IMAGE_WIDTH, help="Bildbreite in px (0 = unskaliertes Original)")
+	parser.add_argument("--enrich", action="store_true", default=ENRICH_ENTITY_SEARCH, help="Details über entity.de.search.sky.com ergänzen")
 	args = parser.parse_args()
 
 	if args.list:
-		services = fetch_services()
+		session = requests.Session()
+		services = fetch_services(session, build_headers(args.territory))
 		for sid, info in sorted(services.items(), key=lambda kv: int(kv[1]["num"]) if str(kv[1]["num"]).isdigit() else 9999):
-			print(f'{sid:>6}  Nr {str(info["num"]):>4}  {info["name"]}')
+			genre = SERVICE_GENRES.get(info.get("service_genre"), "-")
+			fmt = info.get("format") or "-"
+			print(f'{sid:>6}  Nr {str(info["num"]):>4}  {fmt:<4}  {genre:<13}  {info["name"]}')
 		return
 
-	xml = build(IDS, args.days)
-	# Vor dem Schreiben auf Gueltigkeit pruefen
+	ids = [s.strip() for s in args.ids.split(",") if s.strip()] if args.ids else IDS
+	xml = build(
+		ids,
+		args.days,
+		territory=args.territory,
+		image_type=args.image_type,
+		image_width=args.image_width,
+		enrich=args.enrich,
+	)
+	# Vor dem Schreiben auf Gültigkeit prüfen
 	import xml.etree.ElementTree as ET
 	ET.fromstring(xml)
 	with open(args.output, "w", encoding="utf-8") as fh:
