@@ -1,3 +1,9 @@
+2026.12.15
+- STALKER TV: Schlägt die Token-Erneuerung mit einer Portal-Sperre (IP BLOCKED) fehl, bricht die Anfrage sofort ab, ohne den eigentlichen Portal-Aufruf noch auszuführen.
+- STALKER TV: Die Portal-Sperre wird zentral in der Anfrage-Methode gesetzt (bei Watchdog und „create_link" ausdrücklich deaktiviert); Probe-Instanzen nutzen durchgängig „persist=False" und speichern weder Token noch defekte MACs oder Sperren.
+- STALKER TV: Beim Öffnen der Senderliste prüft „get_stalker_groups()", ob gespeicherte Gruppen am aktuellen Portal vorhanden sind, und fragt die Gruppenauswahl bei veralteten Einträgen auch bei gültigem Sender-Cache neu ab.
+- STALKER TV: Das Nachladen fehlender Gruppen aktualisiert den Sender-Cache nur, wenn tatsächlich neue Sender geliefert wurden.
+
 2026.12.13
 - STALKER TV: Ein einzelnes HTTP 403 (z. B. bei einem Test-Sender oder dem Watchdog) schaltet Stalker nicht mehr ab – gesperrt wird nur, wenn Login, Gruppen oder Senderliste blockiert sind.
 - STALKER TV: Abbruch wegen fehlender Gruppen erst nach 3 MACs, da die Gruppen bei manchen Portalen vom Tarif der MAC abhängen.
