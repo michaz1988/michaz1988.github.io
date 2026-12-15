@@ -111,6 +111,9 @@ class Programme:
 	producers: list = field(default_factory=list)
 	actors: list = field(default_factory=list)
 	rating_mapper: bool = False
+	live: bool = False
+	rerun: bool = False
+	scores: str = ""  # TV-Digital-Wertung, z. B. "Action 3/5"
 
 
 # ---------------------------------------------------------------- helpers
@@ -217,9 +220,10 @@ def clean_description(value):
 def description_text(prog):
 	"""Description, optionally prefixed with the rating mapper header line."""
 	description = clean_description(prog.desc)
-	if not description:
-		return ""
-	if not prog.rating_mapper:
+	marks = " • ".join(label for label, active in (("LIVE", prog.live), ("Wiederholung", prog.rerun)) if active)
+	scores = f"Wertung: {prog.scores}" if prog.scores else ""
+	description = "\n".join(part for part in (marks, description, scores) if part)
+	if not description or not prog.rating_mapper:
 		return description
 	parts = [
 		f'({prog.country})' if prog.country else '',
@@ -265,7 +269,8 @@ def render_programme(prog):
 		out.append('\t\t</credits>\n')
 	if prog.date:
 		out.append(f'\t\t<date>{esc(prog.date)}</date>\n')
-	out.extend(f'\t\t<category lang="{LANG}">{esc(genre)}</category>\n' for genre in prog.genres)
+	genres = prog.genres + (["Live"] if prog.live else [])
+	out.extend(f'\t\t<category lang="{LANG}">{esc(genre)}</category>\n' for genre in genres)
 	if prog.picture:
 		out.append(f'\t\t<icon src="{esc(prog.picture)}"/>\n')
 	if prog.country:
@@ -312,6 +317,12 @@ def tvdigital_details(session, broadcast_ids):
 	return request_json(session, "get", TVD_DETAIL_URL + quote(params) + TVD_URL_SUFFIX)
 
 
+def tvdigital_scores(values):
+	"""["Humor", 0, "Action", 3, ...] -> "Action 3/5" (Nullwerte weglassen)."""
+	values = values or []
+	return ", ".join(f"{name} {score}/5" for name, score in zip(values[::2], values[1::2]) if score)
+
+
 def tvdigital_programme(item):
 	director_names, actor_names = [], []
 	people = item.get('G') or []
@@ -340,6 +351,7 @@ def tvdigital_programme(item):
 		episode=first_number(item.get('C')),
 		age_rating=text(item.get('K')),
 		directors=director_names, actors=actor_names,
+		scores=tvdigital_scores(item.get('F')),
 		rating_mapper=ENABLE_RATING_MAPPER,
 	)
 
@@ -424,6 +436,8 @@ def magenta_programme(channel_id, item):
 		directors=split_names(cast.get('director')),
 		producers=split_names(cast.get('producer')),
 		actors=[text(c["castName"]) for c in item.get('casts') or []],
+		live=text(item.get('isLive')) == "1",
+		rerun=text(item.get('rerun')) == "1",
 		rating_mapper=ENABLE_RATING_MAPPER,
 	)
 
@@ -432,7 +446,7 @@ def magenta_programmes(session, days_to_grab, content_ids):
 	starttime, endtime = get_epg_length(days_to_grab, form="%Y%m%d%H%M%S")
 	programmes = []
 	for channel_id in content_ids:
-		payload = {'channelid': channel_id, 'type': '2', 'offset': '0', 'count': '-1', 'isFillProgram': '1','properties': '[{"name":"playbill","include":"ratingForeignsn,id,channelid,name,subName,starttime,endtime,cast,casts,country,producedate,ratingid,pictures,type,introduce,foreignsn,seriesID,genres,subNum,seasonNum"}]','endtime': endtime, 'begintime': starttime}
+		payload = {'channelid': channel_id, 'type': '2', 'offset': '0', 'count': '-1', 'isFillProgram': '1','properties': '[{"name":"playbill","include":"ratingForeignsn,isLive,rerun,id,channelid,name,subName,starttime,endtime,cast,casts,country,producedate,ratingid,pictures,type,introduce,foreignsn,seriesID,genres,subNum,seasonNum"}]','endtime': endtime, 'begintime': starttime}
 		items = request_json(
 			session, "post", MAGENTA_DATA_URL, json=payload, headers=MAGENTA_HEADERS,
 		)['playbilllist']
