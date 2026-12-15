@@ -47,6 +47,12 @@ class Programme:
 	producers: list = field(default_factory=list)
 	actors: list = field(default_factory=list)
 	rating_mapper: bool = False
+	orig_language: str = ""
+	aspect: str = ""
+	quality: str = ""
+	stereo: str = ""
+	new: bool = False
+	subtitle_types: list = field(default_factory=list)  # "teletext", "deaf-signed"
 
 
 def text(value):
@@ -158,6 +164,8 @@ def render_programme(programme, episode_format="onscreen", language="de"):
 	for category_language, category in programme.other_categories:
 		if text(category):
 			out.append('\t\t<category lang=%s>%s</category>\n' % (quoteattr(category_language), _xml_text(category)))
+	if programme.orig_language:
+		out.append("\t\t<orig-language>%s</orig-language>\n" % _xml_text(programme.orig_language))
 	if programme.picture:
 		out.append("\t\t<icon src=%s/>\n" % quoteattr(text(programme.picture)))
 	if programme.country:
@@ -170,6 +178,15 @@ def render_programme(programme, episode_format="onscreen", language="de"):
 		elif episode_format == "onscreen":
 			label = " ".join(value for value in ("S" + season if season else "", "E" + episode if episode else "") if value)
 			out.append('\t\t<episode-num system="onscreen">%s</episode-num>\n' % _xml_text(label))
+	if programme.aspect or programme.quality:
+		out.append("\t\t<video>%s%s</video>\n" % (
+			"<aspect>%s</aspect>" % _xml_text(programme.aspect) if programme.aspect else "",
+			"<quality>%s</quality>" % _xml_text(programme.quality) if programme.quality else ""))
+	if programme.stereo:
+		out.append("\t\t<audio><stereo>%s</stereo></audio>\n" % _xml_text(programme.stereo))
+	if programme.new:
+		out.append("\t\t<new />\n")
+	out.extend("\t\t<subtitles type=%s />\n" % quoteattr(kind) for kind in programme.subtitle_types)
 	if programme.age_rating:
 		out.append("\t\t<rating><value>%s</value></rating>\n" % _xml_text(programme.age_rating))
 	if programme.star_rating:
@@ -183,10 +200,11 @@ def render_programme(programme, episode_format="onscreen", language="de"):
 
 class Provider:
 	"""Shared provider lifecycle; adapters only supply channel and schedule parsing."""
-	def __init__(self, key, title, get_channels, get_programmes, language="de", map_channel=None):
+	def __init__(self, key, title, get_channels, get_programmes, language="de", map_channel=None, channel_icon=None):
 		self.key, self.title = key, title
 		self.get_channels, self.get_programmes = get_channels, get_programmes
 		self.language, self.map_channel = language, map_channel or (lambda item: text(item.get("name")))
+		self.channel_icon = channel_icon or (lambda item: (item.get("pictures") or [{}])[0].get("href", ""))
 		self.selected_path = os.path.join(DATA_PATH, "chlist_%s_selected.json" % key)
 
 	def selected(self):
@@ -237,7 +255,7 @@ class Provider:
 		xml_structure.xml_channels_start(self.title)
 		for item in channels:
 			channel_id = self.map_channel(item)
-			icon = (item.get("pictures") or [{}])[0].get("href", "")
+			icon = self.channel_icon(item)
 			xml_structure.xml_channels(item.get("name", ""), channel_id, icon, self.language, item.get("channelNumber", ""))
 
 	def create_programmes(self, rating_mapper=False):

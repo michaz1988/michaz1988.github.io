@@ -31,6 +31,7 @@
         <setting label="32208" type="lsep"/> <!-- Sky (DE) -->
         <setting id="enable_grabber_skyDE" type="bool" label="32209" default="false" />
         <setting id="select_channels_skyDE" type="action" label="32136" action="RunScript(service.takealug.epg-grabber, select_channels_skyDE)" option="close" visible="!eq(-1,false)"/>
+        <setting id="enable_skyDE_details" type="bool" label="32210" default="true" visible="!eq(-2,false)" /><!-- Sky Details -->
     </category>
 
     <category label="32110"> <!-- Global Settings -->

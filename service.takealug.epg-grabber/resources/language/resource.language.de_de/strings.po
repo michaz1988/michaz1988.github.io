@@ -212,6 +212,10 @@ msgctxt "#32209"
 msgid "Enable Provider Sky (DE)"
 msgstr "Aktiviere Provider Sky (DE)"
 
+msgctxt "#32210"
+msgid "Sky: load details (episode titles, series description)"
+msgstr "Sky: Details laden (Episodentitel, Serienbeschreibung)"
+
 msgctxt "#32166"
 msgid "Horizon (GB)"
 msgstr "Horizon (GB)"

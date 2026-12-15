@@ -1,333 +1,185 @@
 # -*- coding: utf-8 -*-
-"""Sky Germany EPG adapter for the public Atlantis schedule API."""
+"""Sky Germany EPG adapter for the public Sky schedule, detail and image APIs."""
+import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-import requests
 
-from resources.lib.grabber import Programme, Provider, request_json, text, utc_time
+import requests
+import xbmc
+
+from resources.lib.grabber import ADDON, Programme, Provider, request_json, text, utc_time
 
 NAME = "SKY (DE)"
 BASE = "https://atlantis.epgsky.com"
 IMAGE_BASE = "https://de.imageservice.sky.com/pd-image"
-GENRES = {0: "Kinder", 1: "Spielfilm & Serie", 2: "Dokumentation", 3: "Show & Unterhaltung", 4: "Sport",
-	5: "Kinder", 6: "Musik", 7: "Musik", 8: "Dokumentation", 9: "Dokumentation", 10: "Kinder"}
+LOGO_BASE = "https://de.imageservice.sky.com/logo"
+DETAIL_BASE = "https://entity.de.search.sky.com/entity/search/v1/skygo/home/4/0/skyq/programme"
 HEADERS = {"x-skyott-provider": "SKY", "x-skyott-proposition": "SKYQ", "x-skyott-territory": "DE",
-	"x-skyott-device": "MOBILE", "x-skyott-platform": "ANDROID", "User-Agent": "okhttp/4.12.0"}
-LOGO_BASE = "https://michaz1988.github.io/logos/"
+	"x-skyott-device": "MOBILE", "x-skyott-platform": "ANDROID", "x-skyott-language": "de",
+	"User-Agent": "okhttp/4.12.0"}
 
-# Sky's open EPG does not include channel artwork. Keep this table keyed by sid.
-LOGOS = {'100': 'https://michaz1988.github.io/logos/tlc.png',
- '101': 'https://michaz1988.github.io/logos/universaltv.png',
- '1030': 'https://michaz1988.github.io/logos/rfo-de.png',
- '104': 'https://michaz1988.github.io/logos/sky-sport-nfl.png',
- '105': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-de.png',
- '107': 'https://michaz1988.github.io/logos/skycinemaclassics.png',
- '108': 'https://michaz1988.github.io/logos/sky-sport-news-de.png',
- '110': 'https://michaz1988.github.io/logos/skyatlantic.png',
- '1100': 'https://michaz1988.github.io/logos/anixe.png',
- '1103': 'https://michaz1988.github.io/logos/qvc-de.png',
- '1104': 'https://michaz1988.github.io/logos/hse-de.png',
- '1107': 'https://michaz1988.github.io/logos/shop-lc-us.png',
- '1108': 'https://michaz1988.github.io/logos/welt.png',
- '1110': 'https://michaz1988.github.io/logos/zdf.png',
- '1118': 'https://michaz1988.github.io/logos/welt-de.png',
- '112': 'https://michaz1988.github.io/logos/skydocumentaries.png',
- '113': 'https://michaz1988.github.io/logos/history-channel-au.png',
- '1130': 'https://michaz1988.github.io/logos/zdfneo.png',
- '114': 'https://michaz1988.github.io/logos/sky-sport-tennis-de.png',
- '1150': 'https://michaz1988.github.io/logos/3sat.png',
- '116': 'https://michaz1988.github.io/logos/skycinemaaction.png',
- '1160': 'https://michaz1988.github.io/logos/kika.png',
- '1170': 'https://michaz1988.github.io/logos/zdfinfo.png',
- '118': 'https://michaz1988.github.io/logos/skynature.png',
- '1200': 'https://michaz1988.github.io/logos/rtl.png',
- '1201': 'https://michaz1988.github.io/logos/vox.png',
- '1204': 'https://michaz1988.github.io/logos/ntv.png',
- '1205': 'https://michaz1988.github.io/logos/rtl-zwei-de.png',
- '1206': 'https://michaz1988.github.io/logos/rtlup.png',
- '1207': 'https://michaz1988.github.io/logos/voxup.png',
- '1210': 'https://michaz1988.github.io/logos/hse-extra-de.png',
- '122': 'https://michaz1988.github.io/logos/dazn2.png',
- '123': 'https://michaz1988.github.io/logos/warnertvserie.png',
- '125': 'https://michaz1988.github.io/logos/cnbc-eu.png',
- '126': 'https://michaz1988.github.io/logos/sky-sci-fi-de.png',
- '127': 'https://michaz1988.github.io/logos/13thstreet.png',
- '129': 'https://michaz1988.github.io/logos/sky-sport-top-event-de.png',
- '13': 'https://michaz1988.github.io/logos/skycrime.png',
- '130': 'https://michaz1988.github.io/tvs-logos/N-GHD.png',
- '1300': 'https://michaz1988.github.io/logos/sat1.png',
- '1301': 'https://michaz1988.github.io/logos/pro-sieben-de.png',
- '1302': 'https://michaz1988.github.io/logos/kabel-eins-de.png',
- '1303': 'https://michaz1988.github.io/logos/sixx.png',
- '1304': 'https://michaz1988.github.io/logos/pro7maxx.png',
- '1306': 'https://michaz1988.github.io/logos/kabel-eins-doku-de.png',
- '1308': 'https://michaz1988.github.io/logos/sachsen-eins-de.png',
- '131': 'https://michaz1988.github.io/logos/skycinemapremieren.png',
- '132': 'https://michaz1988.github.io/logos/dazn1.png',
- '1323': 'https://michaz1988.github.io/logos/sixx-austria-at.png',
- '1324': 'https://michaz1988.github.io/logos/pro7maxx.png',
- '1325': 'https://michaz1988.github.io/logos/kabel1doku-austria.png',
- '136': 'https://michaz1988.github.io/logos/warnertvcomedy.png',
- '140': 'https://michaz1988.github.io/logos/warnertvfilm.png',
- '141': 'https://michaz1988.github.io/logos/sky-sport-mix-de.png',
- '142': 'https://michaz1988.github.io/logos/skyshowcase.png',
- '1424': 'https://michaz1988.github.io/logos/rtl.png',
- '143': 'https://michaz1988.github.io/logos/sky-sport-austria-1-de.png',
- '144': 'https://michaz1988.github.io/logos/sky-sport-golf-de.png',
- '1449': 'https://michaz1988.github.io/logos/deluxe-rap-de.png',
- '145': 'https://michaz1988.github.io/logos/sky-sport-premier-league-de.png',
- '147': 'https://michaz1988.github.io/logos/sky1.png',
- '168': 'https://michaz1988.github.io/logos/motorvision.png',
- '17': 'https://michaz1988.github.io/logos/sky-sport-f1-de.png',
- '1793': 'https://michaz1988.github.io/tvs-logos/DISNE.png',
- '1911': 'https://michaz1988.github.io/logos/rtl-de.png',
- '1921': 'https://michaz1988.github.io/logos/vox-de.png',
- '1931': 'https://michaz1988.github.io/logos/superrtl.png',
- '1941': 'https://michaz1988.github.io/logos/rtl-zwei-de.png',
- '1951': 'https://michaz1988.github.io/logos/nitro.png',
- '2001': 'https://michaz1988.github.io/logos/just-cooking-de.png',
- '2002': 'https://michaz1988.github.io/logos/xplore-de.png',
- '2006': 'https://michaz1988.github.io/logos/rtl-bayern.png',
- '2008': 'https://michaz1988.github.io/logos/one-terra-de.png',
- '2009': 'https://michaz1988.github.io/logos/crime-time-de.png',
- '2011': 'https://michaz1988.github.io/logos/just-cooking-de.png',
- '2012': 'https://michaz1988.github.io/logos/xplore-de.png',
- '2014': 'https://michaz1988.github.io/logos/one-terra-de.png',
- '2015': 'https://michaz1988.github.io/logos/crime-time-de.png',
- '2018': 'https://michaz1988.github.io/logos/just-fishing-de.png',
- '2020': 'https://michaz1988.github.io/logos/rtl-zwei-de.png',
- '2022': 'https://michaz1988.github.io/logos/just-fishing-de.png',
- '2026': 'https://michaz1988.github.io/logos/natgeowild.png',
- '2027': 'https://michaz1988.github.io/logos/axnblack.png',
- '2028': 'https://michaz1988.github.io/logos/axnwhite.png',
- '2029': 'https://michaz1988.github.io/logos/dokusat-de.png',
- '2030': 'https://michaz1988.github.io/logos/toggoplus.png',
- '2040': 'https://michaz1988.github.io/logos/superrtl.png',
- '2047': 'https://michaz1988.github.io/logos/regio-tv-de.png',
- '2060': 'https://michaz1988.github.io/logos/vox.png',
- '2061': 'https://michaz1988.github.io/logos/nitro.png',
- '2080': 'https://michaz1988.github.io/logos/rtlup.png',
- '2090': 'https://michaz1988.github.io/logos/ntv.png',
- '2122': 'https://michaz1988.github.io/logos/bibel-tv-de.png',
- '22': 'https://michaz1988.github.io/logos/heimatkanal.png',
- '23': 'https://michaz1988.github.io/logos/skykrimi.png',
- '2410': 'https://michaz1988.github.io/logos/rtl.png',
- '2500': 'https://michaz1988.github.io/logos/sat1gold.png',
- '2502': 'https://michaz1988.github.io/logos/eurosport1.png',
- '2520': 'https://michaz1988.github.io/logos/sat-1-gold-de.png',
- '257': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-9-de.png',
- '258': 'https://michaz1988.github.io/logos/sky-sport-9-de.png',
- '259': 'https://michaz1988.github.io/logos/sky-sport-austria-4-de.png',
- '2601': 'https://michaz1988.github.io/logos/k-tv-de.png',
- '2604': 'https://michaz1988.github.io/logos/dmf-de.png',
- '261': 'https://michaz1988.github.io/logos/sky-sport-austria-7-de.png',
- '262': 'https://michaz1988.github.io/logos/sky-sport-austria-8-at.png',
- '267': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-1-de.png',
- '268': 'https://michaz1988.github.io/logos/sky-sport-1-de.png',
- '269': 'https://michaz1988.github.io/logos/sky-sport-10-de.png',
- '27': 'https://michaz1988.github.io/logos/nick-toons-de.png',
- '271': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-10-de.png',
- '277': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-2-de.png',
- '278': 'https://michaz1988.github.io/logos/sky-sport-2-de.png',
- '28': 'https://michaz1988.github.io/logos/cartoonito.png',
- '287': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-3-de.png',
- '288': 'https://michaz1988.github.io/logos/sky-sport-3-de.png',
- '297': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-4-de.png',
- '298': 'https://michaz1988.github.io/logos/sky-sport-4-de.png',
- '3018': 'https://michaz1988.github.io/logos/volksmusik-tv-de.png',
- '3019': 'https://michaz1988.github.io/logos/ric.png',
- '3021': 'https://michaz1988.github.io/logos/ntv-de.png',
- '307': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-5-de.png',
- '308': 'https://michaz1988.github.io/logos/sky-sport-5-de.png',
- '3102': 'https://michaz1988.github.io/logos/nitro-de.png',
- '3106': 'https://michaz1988.github.io/logos/shop-lc-us.png',
- '3113': 'https://michaz1988.github.io/logos/l-tv.png',
- '317': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-6-de.png',
- '318': 'https://michaz1988.github.io/logos/sky-sport-6-de.png',
- '32': 'https://michaz1988.github.io/logos/sonnenklar-tv-de.png',
- '3223': 'https://michaz1988.github.io/logos/atv2-at.png',
- '3224': 'https://michaz1988.github.io/logos/bibel-tv-de.png',
- '3227': 'https://michaz1988.github.io/logos/hope-tv.png',
- '3228': 'https://michaz1988.github.io/logos/atv-at.png',
- '3229': 'https://michaz1988.github.io/logos/rtl-up-de.png',
- '326': 'https://michaz1988.github.io/logos/sky-sport-austria-5-de.png',
- '327': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-7-de.png',
- '328': 'https://michaz1988.github.io/logos/sky-sport-7-de.png',
- '329': 'https://michaz1988.github.io/logos/sky-sport-austria-2-de.png',
- '330': 'https://michaz1988.github.io/logos/sky-cinema-blockbuster.png',
- '3301': 'https://michaz1988.github.io/logos/orf2-steiermark.png',
- '3302': 'https://michaz1988.github.io/logos/orf2-kaernten.png',
- '3303': 'https://michaz1988.github.io/logos/orf2-burgenland.png',
- '3304': 'https://michaz1988.github.io/logos/orf2-oberoesterreich.png',
- '3305': 'https://michaz1988.github.io/logos/orf2-salzburg.png',
- '3306': 'https://michaz1988.github.io/logos/orf2-tirol.png',
- '3307': 'https://michaz1988.github.io/logos/orf2-vorarlberg.png',
- '3308': 'https://michaz1988.github.io/tvs-logos/ORF3.png',
- '3309': 'https://michaz1988.github.io/logos/orf-sport-plus.png',
- '331': 'https://michaz1988.github.io/logos/sky-cinema-feel-good-uk.png',
- '3313': 'https://michaz1988.github.io/logos/krone-tv-at.png',
- '3314': 'https://michaz1988.github.io/tvs-logos/OE24TV.png',
- '332': 'https://michaz1988.github.io/logos/sky-cinema-blockbuster.png',
- '333': 'https://michaz1988.github.io/logos/sky-cinema-feel-good-uk.png',
- '337': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-8-de.png',
- '338': 'https://michaz1988.github.io/logos/sky-sport-8-de.png',
- '339': 'https://michaz1988.github.io/logos/sky-sport-austria-3-de.png',
- '3404': 'https://michaz1988.github.io/logos/stimmungs-garten-tv-de.png',
- '342': 'https://michaz1988.github.io/logos/sky-sport-austria-6-de.png',
- '35': 'https://michaz1988.github.io/logos/schlager-deluxe-de.png',
- '377': 'https://michaz1988.github.io/logos/ardalpha.png',
- '379': 'https://michaz1988.github.io/logos/radio-bremen-de.png',
- '38': 'https://michaz1988.github.io/logos/hgtv-de.png',
- '40': 'https://michaz1988.github.io/logos/hse-de.png',
- '400': 'https://michaz1988.github.io/logos/skycinemapremieren.png',
- '401': 'https://michaz1988.github.io/logos/jukebox.png',
- '402': 'https://michaz1988.github.io/logos/crime+investigation.png',
- '404': 'https://michaz1988.github.io/logos/cartoonnetwork.png',
- '407': 'https://michaz1988.github.io/logos/skycinemaaction.png',
- '409': 'https://michaz1988.github.io/logos/skycinemaclassics.png',
- '48': 'https://michaz1988.github.io/logos/n24doku.png',
- '4911': 'https://michaz1988.github.io/logos/orf1.png',
- '4912': 'https://michaz1988.github.io/logos/orf2-wien.png',
- '4913': 'https://michaz1988.github.io/logos/servus-tv-at.png',
- '4914': 'https://michaz1988.github.io/logos/df1-de.png',
- '4916': 'https://michaz1988.github.io/logos/orf2-niederoesterreich.png',
- '5001': 'https://michaz1988.github.io/logos/bbc-news-uk.png',
- '5002': 'https://michaz1988.github.io/logos/k-tv-de.png',
- '5031': 'https://michaz1988.github.io/logos/al-jazeera-english.png',
- '504': 'https://michaz1988.github.io/logos/deluxe-rap-de.png',
- '51': 'https://michaz1988.github.io/logos/tele5.png',
- '518': 'https://michaz1988.github.io/logos/romancetv.png',
- '5300': 'https://michaz1988.github.io/logos/sat-1-de.png',
- '5301': 'https://michaz1988.github.io/logos/prosieben-austria-at.png',
- '5302': 'https://michaz1988.github.io/logos/kabel-eins-austria-at.png',
- '5303': 'https://michaz1988.github.io/logos/puls4-at.png',
- '5304': 'https://michaz1988.github.io/logos/puls24.png',
- '5309': 'https://michaz1988.github.io/logos/sixx-austria-at.png',
- '5310': 'https://michaz1988.github.io/logos/sat1-gold-austria.png',
- '5311': 'https://michaz1988.github.io/logos/pro7maxx.png',
- '5312': 'https://michaz1988.github.io/logos/kabel1doku-austria.png',
- '5400': 'https://michaz1988.github.io/logos/sonnenklar-tv-de.png',
- '5401': 'https://michaz1988.github.io/logos/tele5.png',
- '5402': 'https://michaz1988.github.io/logos/dmax.png',
- '5403': 'https://michaz1988.github.io/logos/juwelo.png',
- '5421': 'https://michaz1988.github.io/logos/tele-5-de.png',
- '5500': 'https://michaz1988.github.io/tvs-logos/DISNE.png',
- '5501': 'https://michaz1988.github.io/logos/hse-extra-de.png',
- '5502': 'https://michaz1988.github.io/logos/123-tv-de.png',
- '5503': 'https://michaz1988.github.io/logos/deluxemusic.png',
- '5504': 'https://michaz1988.github.io/logos/qvc-zwei-de.png',
- '5505': 'https://michaz1988.github.io/logos/sport1.png',
- '5510': 'https://michaz1988.github.io/tvs-logos/DISNE.png',
- '5513': 'https://michaz1988.github.io/logos/deluxe-music-de.png',
- '552': 'https://michaz1988.github.io/logos/sky-sport-bundesliga-de.png',
- '553': 'https://michaz1988.github.io/logos/sky-sport-de.png',
- '578': 'https://michaz1988.github.io/logos/puls4-at.png',
- '579': 'https://michaz1988.github.io/logos/sat-1-de.png',
- '5800': 'https://michaz1988.github.io/logos/atv.png',
- '5801': 'https://michaz1988.github.io/tvs-logos/TVM.png',
- '5804': 'https://michaz1988.github.io/logos/tv-ingolstadt-de.png',
- '581': 'https://michaz1988.github.io/logos/prosieben-austria-at.png',
- '604': 'https://michaz1988.github.io/logos/arte.png',
- '605': 'https://michaz1988.github.io/logos/one.png',
- '609': 'https://michaz1988.github.io/logos/phoenix.png',
- '619': 'https://michaz1988.github.io/logos/bloomberg-europe-tv.png',
- '63': 'https://michaz1988.github.io/logos/dmax.png',
- '630': 'https://michaz1988.github.io/logos/br-fernsehen-nord.png',
- '631': 'https://michaz1988.github.io/logos/br-fernsehen-sued.png',
- '637': 'https://michaz1988.github.io/logos/swr-bw-de.png',
- '65': 'https://michaz1988.github.io/logos/deluxemusic.png',
- '650': 'https://michaz1988.github.io/logos/hr-fernsehen.png',
- '651': 'https://michaz1988.github.io/logos/mdr-sachsen.png',
- '654': 'https://michaz1988.github.io/logos/rbb-berlin-de.png',
- '655': 'https://michaz1988.github.io/logos/rbb-brandenburg-de.png',
- '662': 'https://michaz1988.github.io/logos/123-tv-de.png',
- '6802': 'https://michaz1988.github.io/logos/cgtn-documentary-int.png',
- '690': 'https://michaz1988.github.io/logos/sr-fernsehen-de.png',
- '6915': 'https://michaz1988.github.io/logos/tv5monde-europe.png',
- '7012': 'https://michaz1988.github.io/logos/arirang-int.png',
- '71': 'https://michaz1988.github.io/logos/tlc-austria-at.png',
- '73': 'https://michaz1988.github.io/logos/dmax-austria-at.png',
- '734': 'https://michaz1988.github.io/logos/tagesschau24.png',
- '7500': 'https://michaz1988.github.io/logos/sat1.png',
- '7501': 'https://michaz1988.github.io/logos/pro-sieben-de.png',
- '7502': 'https://michaz1988.github.io/logos/kabel-eins-de.png',
- '7503': 'https://michaz1988.github.io/logos/welt.png',
- '7504': 'https://michaz1988.github.io/logos/sat1gold.png',
- '7505': 'https://michaz1988.github.io/logos/pro7maxx.png',
- '7507': 'https://michaz1988.github.io/logos/sat-1-bayern-de.png',
- '7509': 'https://michaz1988.github.io/logos/kabel-eins-doku-de.png',
- '764': 'https://michaz1988.github.io/logos/anixe.png',
- '77': 'https://michaz1988.github.io/logos/hse-trend-de.png',
- '772': 'https://michaz1988.github.io/logos/tlc.png',
- '776': 'https://michaz1988.github.io/logos/sixx.png',
- '787': 'https://michaz1988.github.io/logos/kabel1.png',
- '8014': 'https://michaz1988.github.io/logos/zdfneo.png',
- '803': 'https://michaz1988.github.io/logos/qvc-style-de.png',
- '826': 'https://michaz1988.github.io/logos/das-erste-de.png',
- '829': 'https://michaz1988.github.io/logos/mtv.png',
- '8332': 'https://michaz1988.github.io/logos/wdr-koeln.png',
- '8333': 'https://michaz1988.github.io/logos/wdr-aachen-de.png',
- '8334': 'https://michaz1988.github.io/logos/wdr-bielefeld-de.png',
- '8335': 'https://michaz1988.github.io/logos/wdr-bonn-de.png',
- '8336': 'https://michaz1988.github.io/logos/wdr-dortmund-de.png',
- '8337': 'https://michaz1988.github.io/logos/wdr-duisburg-de.png',
- '8339': 'https://michaz1988.github.io/logos/wdr-essen-de.png',
- '8341': 'https://michaz1988.github.io/logos/wdr-siegen-de.png',
- '8342': 'https://michaz1988.github.io/logos/wdr-wuppertal-de.png',
- '8652': 'https://michaz1988.github.io/logos/comedycentral.png',
- '8667': 'https://michaz1988.github.io/logos/nick-jr-de.png',
- '8676': 'https://michaz1988.github.io/logos/comedycentral.png',
- '8678': 'https://michaz1988.github.io/logos/mtv.png',
- '8680': 'https://michaz1988.github.io/logos/nick-comedy-central+1.png',
- '8800': 'https://michaz1988.github.io/logos/rtl-de.png',
- '8805': 'https://michaz1988.github.io/logos/vox-de.png',
- '8810': 'https://michaz1988.github.io/logos/rtl-zwei-de.png',
- '8815': 'https://michaz1988.github.io/logos/superrtl.png',
- '8820': 'https://michaz1988.github.io/logos/voxup.png',
- '900': 'https://michaz1988.github.io/logos/sport1.png',
- '9138': 'https://michaz1988.github.io/logos/hgtv-de.png'}
+# Varianten ohne eigenes Sky-Logo nutzen das Logo des Hauptsenders: sid -> (sid, Name)
+LOGO_ALIASES = {"9138": ("38", "HGTV"), "1118": ("1108", "WELT HD"), "7510": ("1424", "RTL"),
+	"5002": ("2601", "K-TV"), "1107": ("3106", "Shop LC"), "6915": ("6915", "TV5MONDE EUROPE")}
+
+# Hauptgenre "eg"; eg == 1 wird ueber "esg" in Serie/Spielfilm getrennt.
+EVENT_GENRES = {0: "Kinder", 2: "Dokumentation", 3: "Show & Unterhaltung", 4: "Sport",
+	5: "Kinder", 6: "Musik", 7: "Musik", 8: "Dokumentation", 9: "Dokumentation", 10: "Kinder"}
+SERIES_SUBGENRES = {5, 8}
+STEREO = {"DD": "dolby digital", "DS": "surround", "S": "stereo"}
+
+RE_EPISODE_PREFIX = re.compile(r"^(.+?)\s+-\s+\d+\.\s*Staffel,\s*Folge\s*\d+:\s*(.+)$", re.S)
+RE_GENERIC_TITLE = re.compile(r"^(Folge|Episode)\s*\d+$", re.I)
+RE_TRAILING_META = re.compile(
+	r"(?:\d+\s*Min\.\s+)?"
+	r"(?P<country>[A-Z]{1,4}(?:/[A-Z]{1,4}){0,5})\s+(?P<year>(?:19|20)\d{2})\.\s*"
+	r"(?:\d+\s*Min\.\s+)?"
+	r"(?:Von\s+(?P<dir>[^.]+?)(?:,\s*mit\s+(?P<cast>[^.]+?))?\.\s*)?"
+	r"(?:Ab\s+\d+\s+Jahren\.?\s*)?$")
+
+_details = {}  # programmeuuid -> Details ({} = unbekannt), gilt fuer alle Sender
+_detail_state = {"ok": 0, "failed": 0}
+
+
+def logo_url(item):
+	"""Offizielles Sky-Logo, aus sid und Name berechnet (auch fuer alte Senderauswahlen)."""
+	sid = text(item.get("contentId"))
+	sid, name = LOGO_ALIASES.get(sid, (sid, text(item.get("name"))))
+	slug = re.sub(r"[^a-z0-9]", "", (sid + name).lower())
+	return "%s/skychb_%s/LOGO_NON_PADDED" % (LOGO_BASE, slug)
 
 
 def channels():
-	data = request_json(requests, "get", "%s/as/services/8/0" % BASE, headers=HEADERS)
-	return [{"contentId": text(row.get("sid")), "name": text(row.get("t") or row.get("sid")),
-		"pictures": [{"href": LOGOS.get(text(row.get("sid")), "")}], "channelNumber": text(row.get("c"))}
-		for row in data.get("services", []) if row.get("sid") is not None]
-
-
-def programmes(item, days):
-	start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
 	output, seen = [], set()
-	for offset in range(days):
-		day = (start + timedelta(days=offset)).strftime("%Y%m%d")
+	for bouquet in ("4", "8"):
 		try:
-			data = request_json(requests, "get", "%s/as/schedule/%s/%s" % (BASE, day, item["contentId"]), headers=HEADERS)
+			data = request_json(requests, "get", "%s/as/services/%s/0" % (BASE, bouquet), headers=HEADERS)
 		except RuntimeError:
+			if bouquet == "4":
+				raise
 			continue
-		for block in data.get("schedule", []):
-			for row in block.get("events", []):
-				try:
-					key = text(row["st"])
-					if key in seen:
-						continue
-					seen.add(key)
-					start_time = utc_time(row["st"])
-					stop_time = utc_time(int(row["st"]) + int(row.get("d", 0)))
-					try:
-						genre = GENRES.get(int(row.get("eg")))
-					except (TypeError, ValueError):
-						genre = None
-					picture = "%s/%s/cover/400" % (IMAGE_BASE, row["programmeuuid"]) if row.get("programmeuuid") else ""
-					season, episode = text(row.get("seasonnumber")), text(row.get("episodenumber"))
-					output.append(Programme(channel="", title=text(row.get("t")), start=start_time, stop=stop_time,
-						desc=text(row.get("sy")), picture=picture, genres=[genre] if genre else [], season=season, episode=episode,
-						age_rating=text(row.get("r")), other_categories=[("en", text(row.get("et")))] if row.get("et") else []))
-				except (KeyError, TypeError, ValueError, OverflowError):
-					continue
+		for row in data.get("services", []):
+			sid = text(row.get("sid"))
+			if not sid or sid in seen:
+				continue
+			seen.add(sid)
+			item = {"contentId": sid, "name": text(row.get("t") or sid), "channelNumber": text(row.get("c"))}
+			item["pictures"] = [{"href": logo_url(item)}]
+			output.append(item)
 	return output
 
 
-_runtime = Provider("skyDE", NAME, channels, programmes, map_channel=lambda item: text(item.get("contentId")))
+def fetch_detail(uuid):
+	# Dienst nicht erreichbar: nach 40 Fehlern ohne einen Erfolg nicht weiter versuchen
+	if not _detail_state["ok"] and _detail_state["failed"] >= 40:
+		return
+	try:
+		data = request_json(requests, "get", "%s/%s?src=svod&src=cup&src=ott&src=linear&order=start&page=1" %
+			(DETAIL_BASE, uuid), attempts=2, timeout=15, headers=HEADERS)
+		found = data.get("programmes") or []
+		_details[uuid] = found[0] if found else {}
+		_detail_state["ok"] += 1
+	except RuntimeError:
+		_detail_state["failed"] += 1
+
+
+def load_details(events):
+	if ADDON.getSetting("enable_skyDE_details").lower() == "false":
+		return
+	uuids = {row["programmeuuid"] for row in events if row.get("programmeuuid")}
+	missing = [uuid for uuid in uuids if uuid not in _details]
+	if missing:
+		with ThreadPoolExecutor(max_workers=4) as pool:
+			list(pool.map(fetch_detail, missing))
+
+
+def names(value):
+	return [name.strip() for name in text(value).split(",") if name.strip()]
+
+
+def parse(row, duration):
+	title, synopsis = text(row.get("t")), text(row.get("sy"))
+	season, episode = text(row.get("seasonnumber")), text(row.get("episodenumber"))
+	subtitle = country = year = ""
+	directors, actors = [], []
+	if season or episode or row.get("seriesuuid"):
+		match = RE_EPISODE_PREFIX.match(synopsis)
+		if match and match.group(1).strip().lower() != title.lower():
+			subtitle = match.group(1).strip()
+	match = RE_TRAILING_META.search(synopsis)
+	if match:
+		country, year = match.group("country"), match.group("year")
+		directors, actors = names(match.group("dir")), names(match.group("cast"))
+
+	detail = _details.get(row.get("programmeuuid")) or {}
+	episode_title = text(detail.get("t"))
+	if (RE_GENERIC_TITLE.match(subtitle) or not subtitle) and detail.get("seriestitle"):
+		if episode_title and episode_title.lower() != title.lower():
+			subtitle = episode_title
+	if RE_GENERIC_TITLE.match(subtitle):
+		subtitle = ""
+	full = text(detail.get("sy"))
+	if synopsis.endswith("...") and len(full) > len(synopsis.split(" - ", 1)[-1]):
+		synopsis = full
+	series = text(detail.get("seriessynopsis"))
+	if series and series not in synopsis:
+		synopsis = ("%s\n\nÜber die Serie: %s" % (synopsis, series)).strip()
+
+	try:
+		main_genre = int(row.get("eg"))
+	except (TypeError, ValueError):
+		main_genre = None
+	if main_genre == 1:
+		genre = "Serie" if row.get("esg") in SERIES_SUBGENRES else "Spielfilm"
+	else:
+		genre = EVENT_GENRES.get(main_genre)
+
+	event_type = text(row.get("et")).upper()
+	subtitle_types = (["teletext"] if row.get("s") or row.get("cc") else []) + (["deaf-signed"] if row.get("signed") else [])
+	uuid = row.get("programmeuuid")
+	return Programme(channel="", title=title, start=utc_time(row["st"]), stop=utc_time(int(row["st"]) + duration),
+		desc=synopsis, subtitle=subtitle, country=country, date=year, directors=directors, actors=actors,
+		picture="%s/%s/cover" % (IMAGE_BASE, uuid) if uuid else "", genres=[genre] if genre else [],
+		season=season, episode=episode, age_rating=text(row.get("r")),
+		orig_language=text(detail.get("mainOriginalLanguage")).split("-")[0],
+		aspect="16:9" if row.get("w") else "",
+		quality="UHDTV" if event_type == "UHD" else ("HDTV" if event_type == "HD" or row.get("hd") else ""),
+		stereo=STEREO.get(text(row.get("at")).upper(), ""), new=bool(row.get("new")), subtitle_types=subtitle_types)
+
+
+def programmes(item, days):
+	today = datetime.now(timezone.utc)
+	events = {}
+	for offset in range(-1, days):  # ab gestern, damit die laufende Nachtsendung nicht fehlt
+		day = (today + timedelta(days=offset)).strftime("%Y%m%d")
+		try:
+			data = request_json(requests, "get", "%s/as/schedule/%s/%s" % (BASE, day, item["contentId"]), headers=HEADERS)
+		except RuntimeError as exc:
+			xbmc.log("[%s] %s" % (NAME, exc), xbmc.LOGWARNING)
+			continue
+		for block in data.get("schedule", []):
+			for row in block.get("events", []):
+				if text(row.get("st")).isdigit():
+					events.setdefault(int(row["st"]), row)
+
+	load_details(list(events.values()))
+	starts = sorted(events)
+	output = []
+	for start, following in zip(starts, starts[1:] + [None]):
+		row = events[start]
+		try:
+			duration = int(row.get("d") or 0)
+			if duration <= 0:
+				duration = following - start if following else 60
+			output.append(parse(row, duration))
+		except (KeyError, TypeError, ValueError, OverflowError, OSError):
+			continue
+	return output
+
+
+_runtime = Provider("skyDE", NAME, channels, programmes, map_channel=lambda item: text(item.get("contentId")),
+	channel_icon=logo_url)
 get_channellist = lambda: {"channellist": channels()}
 select_channels = _runtime.select
 startup = _runtime.startup
