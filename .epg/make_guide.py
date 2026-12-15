@@ -377,7 +377,7 @@ def tvdigital_programme(item):
 		channel=text(item['n']),
 		title=text(item.get('title')),
 		start=format_time(datetime.fromtimestamp(item['startTime'], timezone.utc)),
-		stop=format_time(datetime.fromtimestamp(item['z'], timezone.utc)),
+		stop=format_time(datetime.fromtimestamp(item['z'], timezone.utc)) if item.get('z') else "",
 		desc=description or NO_INFO_TEXT,
 		country=text(item.get('u')),
 		picture=text(item.get('w')),
@@ -416,7 +416,15 @@ def tvdigital_programmes(days_to_grab):
 	programmes = []
 	for channel_id in TVD_CHANNEL_IDS:
 		channel_progs = by_channel.get(str(channel_id), {})
-		programmes.extend(channel_progs[start] for start in sorted(channel_progs))
+		ordered = [channel_progs[start] for start in sorted(channel_progs)]
+		# TV Digital liefert teils kein Ende (z=0 -> 1970): Ende = Start der naechsten Sendung
+		for prog, following in zip(ordered, ordered[1:] + [None]):
+			if prog.stop and prog.stop > prog.start:
+				continue
+			if following is None:
+				continue  # letzte Sendung ohne Ende: weglassen
+			prog.stop = following.start
+		programmes.extend(p for p in ordered if p.stop and p.stop > p.start)
 	return programmes
 
 

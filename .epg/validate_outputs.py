@@ -31,6 +31,16 @@ def validate_outputs(output_dir):
 
     guide_bytes = guide.read_bytes()
     ET.fromstring(guide_bytes)
+    root = ET.fromstring(guide_bytes)
+    broken = [
+        (prog.get("channel"), prog.get("start"), prog.get("stop"))
+        for prog in root.iter("programme")
+        if prog.get("stop", "")[:14] <= prog.get("start", "")[:14]
+    ]
+    if broken:
+        raise RuntimeError(
+            "%d programmes with stop <= start, e.g. %s" % (len(broken), broken[:5])
+        )
     with gzip.open(compressed, "rb") as handle:
         if handle.read() != guide_bytes:
             raise RuntimeError("guide.xml.gz does not contain guide.xml")
