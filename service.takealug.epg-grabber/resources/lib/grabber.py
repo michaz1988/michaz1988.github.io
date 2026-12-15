@@ -261,10 +261,20 @@ class Provider:
 			channel_id = self.map_channel(item)
 			programmes = results.get(id(item), [])
 			seen = set()
+			ordered = []
 			for programme in sorted(programmes, key=lambda row: row.start):
 				if programme.start in seen:
 					continue
 				seen.add(programme.start)
+				ordered.append(programme)
+			# Fehlende/ungueltige Endzeit (z. B. 1970): Ende = Start der naechsten Sendung, sonst weglassen
+			for programme, following in zip(ordered, ordered[1:] + [None]):
+				if programme.stop and programme.stop > programme.start:
+					continue
+				programme.stop = following.start if following else ""
+			for programme in ordered:
+				if not programme.stop:
+					continue
 				programme.channel = channel_id
 				programme.rating_mapper = bool(rating_mapper)
 				xml_structure.epg.append(render_programme(programme, ADDON.getSetting("episode_format"), self.language))
