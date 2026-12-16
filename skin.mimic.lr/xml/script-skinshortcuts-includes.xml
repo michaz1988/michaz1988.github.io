@@ -1,0 +1,4161 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<includes>
+	<include name="skinshortcuts-mainmenu">
+		<item id="1">
+			<label>Tv</label>
+			<icon>DefaultTVShows.png</icon>
+			<thumb>special://skin/extras/icons/tv.png</thumb>
+			<onclick>ActivateWindow(TVGuide)</onclick>
+			<visible>System.HasPVRAddon</visible>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">tv</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(TVGuide)</property>
+			<property name="path">ActivateWindow(TVGuide)</property>
+			<property name="submenuVisibility">tv</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widget">allchannels</property>
+			<property name="widgetLabel">Live TV</property>
+			<property name="widgetPath">pvr://channels/tv/*?view=all</property>
+			<property name="widgetTarget">pvr</property>
+		</item>
+		<item id="2">
+			<label>Filme</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">filme</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=dir_movie&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">filme</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widget">tmdb-trend-filme</property>
+			<property name="widgetLabel">TheMovieDb Helper - Diese Woche im Trend</property>
+			<property name="widgetPath">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="widgetType">movies</property>
+			<property name="widgetTarget">videos</property>
+		</item>
+		<item id="3">
+			<label>Serien</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/tv.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">serien</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=dir_tv&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">serien</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widget">tmdb-trend-serien</property>
+			<property name="widgetLabel">TheMovieDb Helper - Diese Woche im Trend</property>
+			<property name="widgetPath">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="widgetType">videos</property>
+			<property name="widgetTarget">videos</property>
+		</item>
+		<item id="4">
+			<label>$LOCALIZE[1036]</label>
+			<icon>special://skin/extras/icons/favourite.png</icon>
+			<thumb>DefaultIconFavourite.png</thumb>
+			<onclick>ActivateWindow(favouritesbrowser)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">favoriten</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(favouritesbrowser)</property>
+			<property name="path">ActivateWindow(favouritesbrowser)</property>
+			<property name="submenuVisibility">favoriten</property>
+			<property name="widget">myfavorites</property>
+			<property name="widgetLabel">$LOCALIZE[1036]</property>
+			<property name="widgetPath">favourites://</property>
+			<property name="widgetType">favourite</property>
+			<property name="widgetTarget">videos</property>
+		</item>
+		<item id="5">
+			<label>Addons</label>
+			<icon>special://skin/extras/icons/addon.png</icon>
+			<thumb>DefaultAddon.png</thumb>
+			<onclick>ActivateWindow(10040)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">addons</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(10040)</property>
+			<property name="path">ActivateWindow(10040)</property>
+			<property name="submenuVisibility">addons</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widgetSortBy">lastused</property>
+			<property name="widgetSortDirection">descending</property>
+			<property name="widget">videoaddons</property>
+			<property name="widgetLabel">$LOCALIZE[1037]</property>
+			<property name="widgetPath">addons://sources/video/</property>
+			<property name="widgetType">addons</property>
+			<property name="widgetTarget">videos</property>
+		</item>
+		<item id="6">
+			<label>Einstellungen</label>
+			<icon>DefaultIconSettings.png</icon>
+			<thumb>DefaultIconSettings.png</thumb>
+			<onclick>ActivateWindow(Settings)</onclick>
+			<property name="id">$NUMBER[6]</property>
+			<property name="name">einstellungen</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(Settings)</property>
+			<property name="path">ActivateWindow(Settings)</property>
+			<property name="submenuVisibility">einstellungen</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widget">settings</property>
+			<property name="widgetLabel">$LOCALIZE[5]</property>
+			<property name="widgetType">custom</property>
+			<property name="widgetTarget">videos</property>
+		</item>
+		<item id="7">
+			<label>Beenden</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/power.png</thumb>
+			<onclick>RunPlugin("plugin://plugin.video.tools/beenden")</onclick>
+			<property name="id">$NUMBER[7]</property>
+			<property name="name">beenden</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">RunPlugin("plugin://plugin.video.tools/beenden")</property>
+			<property name="path">RunPlugin("plugin://plugin.video.tools/beenden")</property>
+			<property name="submenuVisibility">beenden</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widget">mysubmenu</property>
+			<property name="widgetLabel">$LOCALIZE[1034]</property>
+			<property name="widgetPath">$INCLUDE[skinshortcuts-mainmenu-submenu]</property>
+			<property name="widgetTarget">videos</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-mainmenu-submenu">
+		<item id="1">
+			<label>JOYN TV</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/tv.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=",return)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">joyn-tv</property>
+			<property name="menu">tv</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=",return)</property>
+			<property name="path">plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=</property>
+			<property name="submenuVisibility">joyn-tv</property>
+			<property name="parent">tv</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
+		</item>
+		<item id="2">
+			<label>VAVOO TV</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/tv.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=channels",return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">vavoo-tv</property>
+			<property name="menu">tv</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=channels",return)</property>
+			<property name="path">plugin://plugin.video.vavooto/?action=channels</property>
+			<property name="submenuVisibility">vavoo-tv</property>
+			<property name="parent">tv</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
+		</item>
+		<item id="3">
+			<label>TMDBSuche</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">tmdbsuche</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdbsuche</property>
+			<property name="parent">filme</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+		</item>
+		<item id="4">
+			<label>XSTREAM SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0",return)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">xstream-suche</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0",return)</property>
+			<property name="path">plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0</property>
+			<property name="submenuVisibility">xstream-suche</property>
+			<property name="parent">filme</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+		</item>
+		<item id="5">
+			<label>XSHIP SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xship/?action=moviesSearch",return)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">xship-suche</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xship/?action=moviesSearch",return)</property>
+			<property name="path">plugin://plugin.video.xship/?action=moviesSearch</property>
+			<property name="submenuVisibility">xship-suche</property>
+			<property name="parent">filme</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+		</item>
+		<item id="6">
+			<label>VAVOO SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular",return)</onclick>
+			<property name="id">$NUMBER[6]</property>
+			<property name="name">vavoo-suche</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular",return)</property>
+			<property name="path">plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular</property>
+			<property name="submenuVisibility">vavoo-suche</property>
+			<property name="parent">filme</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+		</item>
+		<item id="7">
+			<label>Netflix neueste Filme</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[7]</property>
+			<property name="name">netflix-neueste-filme</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">netflix-neueste-filme</property>
+			<property name="parent">filme</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+		</item>
+		<item id="8">
+			<label>Amazon neueste Filme</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[8]</property>
+			<property name="name">amazon-neueste-filme</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">amazon-neueste-filme</property>
+			<property name="parent">filme</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+		</item>
+		<item id="9">
+			<label>Disney Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[9]</property>
+			<property name="name">disney-plus</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">disney-plus</property>
+			<property name="parent">filme</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+		</item>
+		<item id="10">
+			<label>Apple TV Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[10]</property>
+			<property name="name">apple-tv-plus</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">apple-tv-plus</property>
+			<property name="parent">filme</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+		</item>
+		<item id="11">
+			<label>TMDB SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[11]</property>
+			<property name="name">tmdb-suche</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-suche</property>
+			<property name="parent">serien</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+		</item>
+		<item id="12">
+			<label>XSTREAM SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList",return)</onclick>
+			<property name="id">$NUMBER[12]</property>
+			<property name="name">xstream-suche</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList",return)</property>
+			<property name="path">plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList</property>
+			<property name="submenuVisibility">xstream-suche</property>
+			<property name="parent">serien</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+		</item>
+		<item id="13">
+			<label>S.to SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList",return)</onclick>
+			<property name="id">$NUMBER[13]</property>
+			<property name="name">s-to-suche</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList",return)</property>
+			<property name="path">plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList</property>
+			<property name="submenuVisibility">s-to-suche</property>
+			<property name="parent">serien</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+		</item>
+		<item id="14">
+			<label>XSHIP SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xship/?action=tvshowsSearch",return)</onclick>
+			<property name="id">$NUMBER[14]</property>
+			<property name="name">xship-suche</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xship/?action=tvshowsSearch",return)</property>
+			<property name="path">plugin://plugin.video.xship/?action=tvshowsSearch</property>
+			<property name="submenuVisibility">xship-suche</property>
+			<property name="parent">serien</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+		</item>
+		<item id="15">
+			<label>VAVOO SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=series.popular",return)</onclick>
+			<property name="id">$NUMBER[15]</property>
+			<property name="name">vavoo-suche</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=series.popular",return)</property>
+			<property name="path">plugin://plugin.video.vavooto/?action=search&amp;id=series.popular</property>
+			<property name="submenuVisibility">vavoo-suche</property>
+			<property name="parent">serien</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+		</item>
+		<item id="16">
+			<label>Netflix neueste Serien</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[16]</property>
+			<property name="name">netflix-neueste-serien</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">netflix-neueste-serien</property>
+			<property name="parent">serien</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+		</item>
+		<item id="17">
+			<label>Amazon neueste Serien</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[17]</property>
+			<property name="name">amazon-neueste-serien</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">amazon-neueste-serien</property>
+			<property name="parent">serien</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+		</item>
+		<item id="18">
+			<label>Disney Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[18]</property>
+			<property name="name">disney-plus</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">disney-plus</property>
+			<property name="parent">serien</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+		</item>
+		<item id="19">
+			<label>Apple TV Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[19]</property>
+			<property name="name">apple-tv-plus</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">apple-tv-plus</property>
+			<property name="parent">serien</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+		</item>
+		<item id="20">
+			<label>Suchen</label>
+			<icon>DefaultFolder.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(10040,addons://search/,return)</onclick>
+			<property name="id">$NUMBER[20]</property>
+			<property name="name">suchen</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(10040,addons://search/,return)</property>
+			<property name="path">addons://search/</property>
+			<property name="submenuVisibility">suchen</property>
+			<property name="parent">addons</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+		</item>
+		<item id="21">
+			<label>Aus ZIP-Datei installieren</label>
+			<icon>DefaultFolder.png</icon>
+			<onclick>installfromzip</onclick>
+			<property name="id">$NUMBER[21]</property>
+			<property name="name">aus-zip-datei-installieren</property>
+			<property name="menu">addons</property>
+			<property name="action">installfromzip</property>
+			<property name="path">installfromzip</property>
+			<property name="submenuVisibility">aus-zip-datei-installieren</property>
+			<property name="parent">addons</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+		</item>
+		<item id="22">
+			<label>Aus Repository installieren</label>
+			<icon>DefaultFolder.png</icon>
+			<onclick>ActivateWindow(10040,addons://repos/,return)</onclick>
+			<property name="id">$NUMBER[22]</property>
+			<property name="name">aus-repository-installieren</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(10040,addons://repos/,return)</property>
+			<property name="path">addons://repos/</property>
+			<property name="submenuVisibility">aus-repository-installieren</property>
+			<property name="parent">addons</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+		</item>
+		<item id="23">
+			<label>Benutzer-Addons</label>
+			<icon>DefaultFolder.png</icon>
+			<onclick>ActivateWindow(10040,"addons://user/",return)</onclick>
+			<property name="id">$NUMBER[23]</property>
+			<property name="name">benutzer-addons</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(10040,"addons://user/",return)</property>
+			<property name="path">addons://user/</property>
+			<property name="submenuVisibility">benutzer-addons</property>
+			<property name="parent">addons</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+		</item>
+		<item id="24">
+			<label>$LOCALIZE[1043]</label>
+			<icon>special://skin/extras/icons/program.png</icon>
+			<onclick>ActivateWindow(Programs,Addons,return)</onclick>
+			<property name="id">$NUMBER[24]</property>
+			<property name="name">1043</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(Programs,Addons,return)</property>
+			<property name="path">Addons</property>
+			<property name="submenuVisibility">1043</property>
+			<property name="parent">addons</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+		</item>
+		<item id="25">
+			<label>$LOCALIZE[19033]</label>
+			<icon>DefaultHardDisk.png</icon>
+			<onclick>ActivateWindow(systeminfo)</onclick>
+			<property name="id">$NUMBER[25]</property>
+			<property name="name">19033</property>
+			<property name="menu">einstellungen</property>
+			<property name="action">ActivateWindow(systeminfo)</property>
+			<property name="path">ActivateWindow(systeminfo)</property>
+			<property name="submenuVisibility">19033</property>
+			<property name="parent">einstellungen</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+		</item>
+		<item id="26">
+			<label>Addon Einstellungen</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>DefaultIconSettings.png</thumb>
+			<onclick>ActivateWindow(Programs,"plugin://plugin.video.tools/setmenu",return)</onclick>
+			<property name="id">$NUMBER[26]</property>
+			<property name="name">addon-einstellungen</property>
+			<property name="menu">einstellungen</property>
+			<property name="action">ActivateWindow(Programs,"plugin://plugin.video.tools/setmenu",return)</property>
+			<property name="path">plugin://plugin.video.tools/setmenu</property>
+			<property name="submenuVisibility">addon-einstellungen</property>
+			<property name="parent">einstellungen</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+		</item>
+		<item id="27">
+			<label>$LOCALIZE[14111]</label>
+			<icon>special://skin/extras/icons/info.png</icon>
+			<onclick>ActivateWindow(EventLog,events://,return)</onclick>
+			<property name="id">$NUMBER[27]</property>
+			<property name="name">14111</property>
+			<property name="menu">einstellungen</property>
+			<property name="action">ActivateWindow(EventLog,events://,return)</property>
+			<property name="path">events://</property>
+			<property name="submenuVisibility">14111</property>
+			<property name="parent">einstellungen</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+		</item>
+		<item id="28">
+			<label>FTP SERVER</label>
+			<icon>DefaultFolder.png</icon>
+			<thumb>special://skin/extras/icons/add.png</thumb>
+			<onclick>RunPlugin("plugin://plugin.video.tools/ftp")</onclick>
+			<property name="id">$NUMBER[28]</property>
+			<property name="name">ftp-server</property>
+			<property name="menu">beenden</property>
+			<property name="action">RunPlugin("plugin://plugin.video.tools/ftp")</property>
+			<property name="path">RunPlugin("plugin://plugin.video.tools/ftp")</property>
+			<property name="submenuVisibility">ftp-server</property>
+			<property name="parent">beenden</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
+		</item>
+		<item id="29">
+			<label>Dateimanager</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/folder.png</thumb>
+			<onclick>ActivateWindow(FileManager)</onclick>
+			<property name="id">$NUMBER[29]</property>
+			<property name="name">dateimanager</property>
+			<property name="menu">beenden</property>
+			<property name="action">ActivateWindow(FileManager)</property>
+			<property name="path">ActivateWindow(FileManager)</property>
+			<property name="submenuVisibility">dateimanager</property>
+			<property name="parent">beenden</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
+		</item>
+	</include>
+	<include name="skinshortcuts-quicknav">
+		<item id="1">
+			<label>$LOCALIZE[7]</label>
+			<icon>special://skin/extras/icons/file.png</icon>
+			<onclick>ActivateWindow(FileManager)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">7</property>
+			<property name="menu">quicknav</property>
+			<property name="action">ActivateWindow(FileManager)</property>
+			<property name="path">ActivateWindow(FileManager)</property>
+			<property name="submenuVisibility">7</property>
+		</item>
+		<item id="2">
+			<label>$LOCALIZE[14111]</label>
+			<icon>special://skin/extras/icons/info.png</icon>
+			<onclick>ActivateWindow(EventLog,events://,return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">14111</property>
+			<property name="menu">quicknav</property>
+			<property name="action">ActivateWindow(EventLog,events://,return)</property>
+			<property name="path">events://</property>
+			<property name="submenuVisibility">14111</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-tv">
+		<item id="1">
+			<label>JOYN TV</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/tv.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=",return)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">joyn-tv</property>
+			<property name="menu">tv</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=",return)</property>
+			<property name="path">plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=</property>
+			<property name="submenuVisibility">joyn-tv</property>
+		</item>
+		<item id="2">
+			<label>VAVOO TV</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/tv.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=channels",return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">vavoo-tv</property>
+			<property name="menu">tv</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=channels",return)</property>
+			<property name="path">plugin://plugin.video.vavooto/?action=channels</property>
+			<property name="submenuVisibility">vavoo-tv</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-filme">
+		<item id="1">
+			<label>TMDBSuche</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">tmdbsuche</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdbsuche</property>
+		</item>
+		<item id="2">
+			<label>XSTREAM SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0",return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">xstream-suche</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0",return)</property>
+			<property name="path">plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0</property>
+			<property name="submenuVisibility">xstream-suche</property>
+		</item>
+		<item id="3">
+			<label>XSHIP SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xship/?action=moviesSearch",return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">xship-suche</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xship/?action=moviesSearch",return)</property>
+			<property name="path">plugin://plugin.video.xship/?action=moviesSearch</property>
+			<property name="submenuVisibility">xship-suche</property>
+		</item>
+		<item id="4">
+			<label>VAVOO SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular",return)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">vavoo-suche</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular",return)</property>
+			<property name="path">plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular</property>
+			<property name="submenuVisibility">vavoo-suche</property>
+		</item>
+		<item id="5">
+			<label>Netflix neueste Filme</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">netflix-neueste-filme</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">netflix-neueste-filme</property>
+		</item>
+		<item id="6">
+			<label>Amazon neueste Filme</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[6]</property>
+			<property name="name">amazon-neueste-filme</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">amazon-neueste-filme</property>
+		</item>
+		<item id="7">
+			<label>Disney Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[7]</property>
+			<property name="name">disney-plus</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">disney-plus</property>
+		</item>
+		<item id="8">
+			<label>Apple TV Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[8]</property>
+			<property name="name">apple-tv-plus</property>
+			<property name="menu">filme</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">apple-tv-plus</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-serien">
+		<item id="1">
+			<label>TMDB SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">tmdb-suche</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-suche</property>
+		</item>
+		<item id="2">
+			<label>XSTREAM SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList",return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">xstream-suche</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList",return)</property>
+			<property name="path">plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList</property>
+			<property name="submenuVisibility">xstream-suche</property>
+		</item>
+		<item id="3">
+			<label>S.to SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList",return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">s-to-suche</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList",return)</property>
+			<property name="path">plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList</property>
+			<property name="submenuVisibility">s-to-suche</property>
+		</item>
+		<item id="4">
+			<label>XSHIP SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xship/?action=tvshowsSearch",return)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">xship-suche</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xship/?action=tvshowsSearch",return)</property>
+			<property name="path">plugin://plugin.video.xship/?action=tvshowsSearch</property>
+			<property name="submenuVisibility">xship-suche</property>
+		</item>
+		<item id="5">
+			<label>VAVOO SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=series.popular",return)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">vavoo-suche</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=series.popular",return)</property>
+			<property name="path">plugin://plugin.video.vavooto/?action=search&amp;id=series.popular</property>
+			<property name="submenuVisibility">vavoo-suche</property>
+		</item>
+		<item id="6">
+			<label>Netflix neueste Serien</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[6]</property>
+			<property name="name">netflix-neueste-serien</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">netflix-neueste-serien</property>
+		</item>
+		<item id="7">
+			<label>Amazon neueste Serien</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[7]</property>
+			<property name="name">amazon-neueste-serien</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">amazon-neueste-serien</property>
+		</item>
+		<item id="8">
+			<label>Disney Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[8]</property>
+			<property name="name">disney-plus</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">disney-plus</property>
+		</item>
+		<item id="9">
+			<label>Apple TV Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[9]</property>
+			<property name="name">apple-tv-plus</property>
+			<property name="menu">serien</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">apple-tv-plus</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-addons">
+		<item id="1">
+			<label>Suchen</label>
+			<icon>DefaultFolder.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(10040,addons://search/,return)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">suchen</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(10040,addons://search/,return)</property>
+			<property name="path">addons://search/</property>
+			<property name="submenuVisibility">suchen</property>
+		</item>
+		<item id="2">
+			<label>Aus ZIP-Datei installieren</label>
+			<icon>DefaultFolder.png</icon>
+			<onclick>installfromzip</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">aus-zip-datei-installieren</property>
+			<property name="menu">addons</property>
+			<property name="action">installfromzip</property>
+			<property name="path">installfromzip</property>
+			<property name="submenuVisibility">aus-zip-datei-installieren</property>
+		</item>
+		<item id="3">
+			<label>Aus Repository installieren</label>
+			<icon>DefaultFolder.png</icon>
+			<onclick>ActivateWindow(10040,addons://repos/,return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">aus-repository-installieren</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(10040,addons://repos/,return)</property>
+			<property name="path">addons://repos/</property>
+			<property name="submenuVisibility">aus-repository-installieren</property>
+		</item>
+		<item id="4">
+			<label>Benutzer-Addons</label>
+			<icon>DefaultFolder.png</icon>
+			<onclick>ActivateWindow(10040,"addons://user/",return)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">benutzer-addons</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(10040,"addons://user/",return)</property>
+			<property name="path">addons://user/</property>
+			<property name="submenuVisibility">benutzer-addons</property>
+		</item>
+		<item id="5">
+			<label>$LOCALIZE[1043]</label>
+			<icon>special://skin/extras/icons/program.png</icon>
+			<onclick>ActivateWindow(Programs,Addons,return)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">1043</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(Programs,Addons,return)</property>
+			<property name="path">Addons</property>
+			<property name="submenuVisibility">1043</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-einstellungen">
+		<item id="1">
+			<label>$LOCALIZE[19033]</label>
+			<icon>DefaultHardDisk.png</icon>
+			<onclick>ActivateWindow(systeminfo)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">19033</property>
+			<property name="menu">einstellungen</property>
+			<property name="action">ActivateWindow(systeminfo)</property>
+			<property name="path">ActivateWindow(systeminfo)</property>
+			<property name="submenuVisibility">19033</property>
+		</item>
+		<item id="2">
+			<label>Addon Einstellungen</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>DefaultIconSettings.png</thumb>
+			<onclick>ActivateWindow(Programs,"plugin://plugin.video.tools/setmenu",return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">addon-einstellungen</property>
+			<property name="menu">einstellungen</property>
+			<property name="action">ActivateWindow(Programs,"plugin://plugin.video.tools/setmenu",return)</property>
+			<property name="path">plugin://plugin.video.tools/setmenu</property>
+			<property name="submenuVisibility">addon-einstellungen</property>
+		</item>
+		<item id="3">
+			<label>$LOCALIZE[14111]</label>
+			<icon>special://skin/extras/icons/info.png</icon>
+			<onclick>ActivateWindow(EventLog,events://,return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">14111</property>
+			<property name="menu">einstellungen</property>
+			<property name="action">ActivateWindow(EventLog,events://,return)</property>
+			<property name="path">events://</property>
+			<property name="submenuVisibility">14111</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-beenden">
+		<item id="1">
+			<label>FTP SERVER</label>
+			<icon>DefaultFolder.png</icon>
+			<thumb>special://skin/extras/icons/add.png</thumb>
+			<onclick>RunPlugin("plugin://plugin.video.tools/ftp")</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">ftp-server</property>
+			<property name="menu">beenden</property>
+			<property name="action">RunPlugin("plugin://plugin.video.tools/ftp")</property>
+			<property name="path">RunPlugin("plugin://plugin.video.tools/ftp")</property>
+			<property name="submenuVisibility">ftp-server</property>
+		</item>
+		<item id="2">
+			<label>Dateimanager</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/folder.png</thumb>
+			<onclick>ActivateWindow(FileManager)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">dateimanager</property>
+			<property name="menu">beenden</property>
+			<property name="action">ActivateWindow(FileManager)</property>
+			<property name="path">ActivateWindow(FileManager)</property>
+			<property name="submenuVisibility">dateimanager</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-template-widget-vertical">
+		<include content="WidgetBusyAnimation">
+			<param name="id">80111</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>210</top>
+			<control type="panel" id="80111">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
+				<include content="WidgetContents">
+					<param name="id">80111</param>
+					<param name="onup">80111</param>
+					<param name="ondown">80111</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80111</param>
+					<param name="width">1400</param>
+					<param name="left">494</param>
+					<param name="orientation">vertical</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="pvr">pvr://channels/tv/*?view=all</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80111) | Control.HasFocus(80131)</visible>
+				<height>30</height>
+				<top>-55</top>
+				<left>1178</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80111) + Container(80111).HasPrevious] | [Control.HasFocus(80131) +
+							Container(80131).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollUp]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80111) + Container(80111).HasNext] | [Control.HasFocus(80131) +
+							Container(80131).HasNext]</visible>
+					<top>860</top>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollDown]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
+				<visible>Integer.IsGreater(Container(80111).NumItems,0) | Control.IsVisible(80121) | Control.IsVisible(80131)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>503</left>
+					<top>-40</top>
+					<width>1380</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<align>right</align>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80121">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80121</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80121)</visible>
+				<top>0</top>
+				<left>493</left>
+				<width>1400</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="multiimage">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<imagepath>$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</imagepath>
+					<timeperimage>70</timeperimage>
+					<fadetime>1</fadetime>
+					<randomize>false</randomize>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+					<control type="label">
+						<description>weather alerts</description>
+						<width>auto</width>
+						<left>270</left>
+						<height>216</height>
+						<font>font16</font>
+						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>900</left>
+					<top>40</top>
+					<width>438</width>
+					<itemgap>5</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[405]: [/COLOR]$INFO[Window(weather).Property(Current.Dewpoint)]$INFO[System.TemperatureUnits]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunrise)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunset)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80131">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80131</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+					<param name="onup">80131</param>
+					<param name="ondown">80131</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80131</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80112</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>210</top>
+			<control type="panel" id="80112">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+				<include content="WidgetContents">
+					<param name="id">80112</param>
+					<param name="onup">80112</param>
+					<param name="ondown">80112</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80112</param>
+					<param name="width">1400</param>
+					<param name="left">494</param>
+					<param name="orientation">vertical</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="videos">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80112) | Control.HasFocus(80132)</visible>
+				<height>30</height>
+				<top>-55</top>
+				<left>1178</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80112) + Container(80112).HasPrevious] | [Control.HasFocus(80132) +
+							Container(80132).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollUp]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80112) + Container(80112).HasNext] | [Control.HasFocus(80132) +
+							Container(80132).HasNext]</visible>
+					<top>860</top>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollDown]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+				<visible>Integer.IsGreater(Container(80112).NumItems,0) | Control.IsVisible(80122) | Control.IsVisible(80132)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>503</left>
+					<top>-40</top>
+					<width>1380</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<align>right</align>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80122">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80122</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80122)</visible>
+				<top>0</top>
+				<left>493</left>
+				<width>1400</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="multiimage">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<imagepath>$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</imagepath>
+					<timeperimage>70</timeperimage>
+					<fadetime>1</fadetime>
+					<randomize>false</randomize>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+					<control type="label">
+						<description>weather alerts</description>
+						<width>auto</width>
+						<left>270</left>
+						<height>216</height>
+						<font>font16</font>
+						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>900</left>
+					<top>40</top>
+					<width>438</width>
+					<itemgap>5</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[405]: [/COLOR]$INFO[Window(weather).Property(Current.Dewpoint)]$INFO[System.TemperatureUnits]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunrise)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunset)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80132">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80132</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+					<param name="onup">80132</param>
+					<param name="ondown">80132</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80132</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80113</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>210</top>
+			<control type="panel" id="80113">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+				<include content="WidgetContents">
+					<param name="id">80113</param>
+					<param name="onup">80113</param>
+					<param name="ondown">80113</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80113</param>
+					<param name="width">1400</param>
+					<param name="left">494</param>
+					<param name="orientation">vertical</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="videos">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80113) | Control.HasFocus(80133)</visible>
+				<height>30</height>
+				<top>-55</top>
+				<left>1178</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80113) + Container(80113).HasPrevious] | [Control.HasFocus(80133) +
+							Container(80133).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollUp]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80113) + Container(80113).HasNext] | [Control.HasFocus(80133) +
+							Container(80133).HasNext]</visible>
+					<top>860</top>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollDown]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+				<visible>Integer.IsGreater(Container(80113).NumItems,0) | Control.IsVisible(80123) | Control.IsVisible(80133)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>503</left>
+					<top>-40</top>
+					<width>1380</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<align>right</align>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80123">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80123</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80123)</visible>
+				<top>0</top>
+				<left>493</left>
+				<width>1400</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="multiimage">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<imagepath>$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</imagepath>
+					<timeperimage>70</timeperimage>
+					<fadetime>1</fadetime>
+					<randomize>false</randomize>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+					<control type="label">
+						<description>weather alerts</description>
+						<width>auto</width>
+						<left>270</left>
+						<height>216</height>
+						<font>font16</font>
+						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>900</left>
+					<top>40</top>
+					<width>438</width>
+					<itemgap>5</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[405]: [/COLOR]$INFO[Window(weather).Property(Current.Dewpoint)]$INFO[System.TemperatureUnits]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunrise)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunset)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80133">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80133</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+					<param name="onup">80133</param>
+					<param name="ondown">80133</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80133</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80114</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>210</top>
+			<control type="panel" id="80114">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),favoriten)</visible>
+				<include content="WidgetContents">
+					<param name="id">80114</param>
+					<param name="onup">80114</param>
+					<param name="ondown">80114</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80114</param>
+					<param name="width">1400</param>
+					<param name="left">494</param>
+					<param name="orientation">vertical</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="videos">favourites://</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80114) | Control.HasFocus(80134)</visible>
+				<height>30</height>
+				<top>-55</top>
+				<left>1178</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80114) + Container(80114).HasPrevious] | [Control.HasFocus(80134) +
+							Container(80134).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollUp]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80114) + Container(80114).HasNext] | [Control.HasFocus(80134) +
+							Container(80134).HasNext]</visible>
+					<top>860</top>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollDown]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),favoriten)</visible>
+				<visible>Integer.IsGreater(Container(80114).NumItems,0) | Control.IsVisible(80124) | Control.IsVisible(80134)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>503</left>
+					<top>-40</top>
+					<width>1380</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<align>right</align>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80124">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),favoriten)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80124</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80124)</visible>
+				<top>0</top>
+				<left>493</left>
+				<width>1400</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="multiimage">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<imagepath>$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</imagepath>
+					<timeperimage>70</timeperimage>
+					<fadetime>1</fadetime>
+					<randomize>false</randomize>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+					<control type="label">
+						<description>weather alerts</description>
+						<width>auto</width>
+						<left>270</left>
+						<height>216</height>
+						<font>font16</font>
+						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>900</left>
+					<top>40</top>
+					<width>438</width>
+					<itemgap>5</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[405]: [/COLOR]$INFO[Window(weather).Property(Current.Dewpoint)]$INFO[System.TemperatureUnits]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunrise)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunset)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80134">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),favoriten)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80134</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+					<param name="onup">80134</param>
+					<param name="ondown">80134</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80134</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80115</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>210</top>
+			<control type="panel" id="80115">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+				<include content="WidgetContents">
+					<param name="id">80115</param>
+					<param name="onup">80115</param>
+					<param name="ondown">80115</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80115</param>
+					<param name="width">1400</param>
+					<param name="left">494</param>
+					<param name="orientation">vertical</param>
+				</include>
+				<content limit="" sortby="lastused" sortorder="descending" target="videos">addons://sources/video/</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80115) | Control.HasFocus(80135)</visible>
+				<height>30</height>
+				<top>-55</top>
+				<left>1178</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80115) + Container(80115).HasPrevious] | [Control.HasFocus(80135) +
+							Container(80135).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollUp]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80115) + Container(80115).HasNext] | [Control.HasFocus(80135) +
+							Container(80135).HasNext]</visible>
+					<top>860</top>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollDown]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+				<visible>Integer.IsGreater(Container(80115).NumItems,0) | Control.IsVisible(80125) | Control.IsVisible(80135)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>503</left>
+					<top>-40</top>
+					<width>1380</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<align>right</align>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80125">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80125</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80125)</visible>
+				<top>0</top>
+				<left>493</left>
+				<width>1400</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="multiimage">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<imagepath>$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</imagepath>
+					<timeperimage>70</timeperimage>
+					<fadetime>1</fadetime>
+					<randomize>false</randomize>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+					<control type="label">
+						<description>weather alerts</description>
+						<width>auto</width>
+						<left>270</left>
+						<height>216</height>
+						<font>font16</font>
+						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>900</left>
+					<top>40</top>
+					<width>438</width>
+					<itemgap>5</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[405]: [/COLOR]$INFO[Window(weather).Property(Current.Dewpoint)]$INFO[System.TemperatureUnits]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunrise)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunset)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80135">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80135</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+					<param name="onup">80135</param>
+					<param name="ondown">80135</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80135</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80116</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>210</top>
+			<control type="panel" id="80116">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+				<include content="WidgetContents">
+					<param name="id">80116</param>
+					<param name="onup">80116</param>
+					<param name="ondown">80116</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80116</param>
+					<param name="width">1400</param>
+					<param name="left">494</param>
+					<param name="orientation">vertical</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="videos" />
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80116) | Control.HasFocus(80136)</visible>
+				<height>30</height>
+				<top>-55</top>
+				<left>1178</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80116) + Container(80116).HasPrevious] | [Control.HasFocus(80136) +
+							Container(80136).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollUp]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80116) + Container(80116).HasNext] | [Control.HasFocus(80136) +
+							Container(80136).HasNext]</visible>
+					<top>860</top>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollDown]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+				<visible>Integer.IsGreater(Container(80116).NumItems,0) | Control.IsVisible(80126) | Control.IsVisible(80136)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>503</left>
+					<top>-40</top>
+					<width>1380</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<align>right</align>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80126">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80126</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80126)</visible>
+				<top>0</top>
+				<left>493</left>
+				<width>1400</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="multiimage">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<imagepath>$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</imagepath>
+					<timeperimage>70</timeperimage>
+					<fadetime>1</fadetime>
+					<randomize>false</randomize>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+					<control type="label">
+						<description>weather alerts</description>
+						<width>auto</width>
+						<left>270</left>
+						<height>216</height>
+						<font>font16</font>
+						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>900</left>
+					<top>40</top>
+					<width>438</width>
+					<itemgap>5</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[405]: [/COLOR]$INFO[Window(weather).Property(Current.Dewpoint)]$INFO[System.TemperatureUnits]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunrise)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunset)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80136">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80136</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+					<param name="onup">80136</param>
+					<param name="ondown">80136</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80136</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80117</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>210</top>
+			<control type="panel" id="80117">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
+				<include content="WidgetContents">
+					<param name="id">80117</param>
+					<param name="onup">80117</param>
+					<param name="ondown">80117</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80117</param>
+					<param name="width">1400</param>
+					<param name="left">494</param>
+					<param name="orientation">vertical</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="videos">
+					<include>skinshortcuts-mainmenu-submenu</include>
+				</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80117) | Control.HasFocus(80137)</visible>
+				<height>30</height>
+				<top>-55</top>
+				<left>1178</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80117) + Container(80117).HasPrevious] | [Control.HasFocus(80137) +
+							Container(80137).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollUp]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80117) + Container(80117).HasNext] | [Control.HasFocus(80137) +
+							Container(80137).HasNext]</visible>
+					<top>860</top>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollDown]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
+				<visible>Integer.IsGreater(Container(80117).NumItems,0) | Control.IsVisible(80127) | Control.IsVisible(80137)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>503</left>
+					<top>-40</top>
+					<width>1380</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<align>right</align>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80127">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80127</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80127)</visible>
+				<top>0</top>
+				<left>493</left>
+				<width>1400</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="multiimage">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<imagepath>$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</imagepath>
+					<timeperimage>70</timeperimage>
+					<fadetime>1</fadetime>
+					<randomize>false</randomize>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+					<control type="label">
+						<description>weather alerts</description>
+						<width>auto</width>
+						<left>270</left>
+						<height>216</height>
+						<font>font16</font>
+						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>900</left>
+					<top>40</top>
+					<width>438</width>
+					<itemgap>5</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[405]: [/COLOR]$INFO[Window(weather).Property(Current.Dewpoint)]$INFO[System.TemperatureUnits]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunrise)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunset)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80137">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80137</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+					<param name="onup">80137</param>
+					<param name="ondown">80137</param>
+					<param name="onleft">9000</param>
+					<param name="onright">80137</param>
+				</include>
+			</control>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-widget-horizontal">
+		<include content="WidgetBusyAnimation">
+			<param name="id">80111</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>147</top>
+			<control type="panel" id="80111">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
+				<include content="WidgetContents">
+					<param name="id">80111</param>
+					<param name="onup">80111</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80111</param>
+					<param name="onright">80111</param>
+					<param name="width">1750</param>
+					<param name="left">85</param>
+					<param name="orientation">horizontal</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="pvr">pvr://channels/tv/*?view=all</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80111) | Control.HasFocus(80131)</visible>
+				<height>30</height>
+				<top>375</top>
+				<left>30</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80111) + Container(80111).HasPrevious] | [Control.HasFocus(80131) +
+							Container(80131).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollLeft]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80111) + Container(80111).HasNext] | [Control.HasFocus(80131) +
+							Container(80131).HasNext]</visible>
+					<left>1830</left>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollRight]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
+				<visible>Integer.IsGreater(Container(80111).NumItems,0) | Control.IsVisible(80121) | Control.IsVisible(80131)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>1885</left>
+					<top>10</top>
+					<width>780</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<angle>-90</angle>
+					<aligny>top</aligny>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80121">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80121</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80121)</visible>
+				<top>0</top>
+				<left>85</left>
+				<width>1750</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<left>10</left>
+					<top>10</top>
+					<right>10</right>
+					<bottom>10</bottom>
+					<texture colordiffuse="BackgroundDiffuse" border="5">listselect_fo.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<texture colordiffuse="BorderColor" border="5">thumbnail_bg.png</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</texture>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>1250</left>
+					<top>60</top>
+					<width>438</width>
+					<itemgap>20</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] $INFO[Window(weather).Property(Today.Sunrise)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] $INFO[Window(weather).Property(Today.Sunset)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80131">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80131</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+					<param name="onup">80131</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80131</param>
+					<param name="onright">80131</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80112</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>147</top>
+			<control type="panel" id="80112">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+				<include content="WidgetContents">
+					<param name="id">80112</param>
+					<param name="onup">80112</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80112</param>
+					<param name="onright">80112</param>
+					<param name="width">1750</param>
+					<param name="left">85</param>
+					<param name="orientation">horizontal</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="videos">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80112) | Control.HasFocus(80132)</visible>
+				<height>30</height>
+				<top>375</top>
+				<left>30</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80112) + Container(80112).HasPrevious] | [Control.HasFocus(80132) +
+							Container(80132).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollLeft]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80112) + Container(80112).HasNext] | [Control.HasFocus(80132) +
+							Container(80132).HasNext]</visible>
+					<left>1830</left>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollRight]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+				<visible>Integer.IsGreater(Container(80112).NumItems,0) | Control.IsVisible(80122) | Control.IsVisible(80132)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>1885</left>
+					<top>10</top>
+					<width>780</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<angle>-90</angle>
+					<aligny>top</aligny>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80122">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80122</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80122)</visible>
+				<top>0</top>
+				<left>85</left>
+				<width>1750</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<left>10</left>
+					<top>10</top>
+					<right>10</right>
+					<bottom>10</bottom>
+					<texture colordiffuse="BackgroundDiffuse" border="5">listselect_fo.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<texture colordiffuse="BorderColor" border="5">thumbnail_bg.png</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</texture>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>1250</left>
+					<top>60</top>
+					<width>438</width>
+					<itemgap>20</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] $INFO[Window(weather).Property(Today.Sunrise)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] $INFO[Window(weather).Property(Today.Sunset)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80132">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80132</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+					<param name="onup">80132</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80132</param>
+					<param name="onright">80132</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80113</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>147</top>
+			<control type="panel" id="80113">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+				<include content="WidgetContents">
+					<param name="id">80113</param>
+					<param name="onup">80113</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80113</param>
+					<param name="onright">80113</param>
+					<param name="width">1750</param>
+					<param name="left">85</param>
+					<param name="orientation">horizontal</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="videos">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80113) | Control.HasFocus(80133)</visible>
+				<height>30</height>
+				<top>375</top>
+				<left>30</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80113) + Container(80113).HasPrevious] | [Control.HasFocus(80133) +
+							Container(80133).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollLeft]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80113) + Container(80113).HasNext] | [Control.HasFocus(80133) +
+							Container(80133).HasNext]</visible>
+					<left>1830</left>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollRight]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+				<visible>Integer.IsGreater(Container(80113).NumItems,0) | Control.IsVisible(80123) | Control.IsVisible(80133)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>1885</left>
+					<top>10</top>
+					<width>780</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<angle>-90</angle>
+					<aligny>top</aligny>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80123">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80123</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80123)</visible>
+				<top>0</top>
+				<left>85</left>
+				<width>1750</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<left>10</left>
+					<top>10</top>
+					<right>10</right>
+					<bottom>10</bottom>
+					<texture colordiffuse="BackgroundDiffuse" border="5">listselect_fo.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<texture colordiffuse="BorderColor" border="5">thumbnail_bg.png</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</texture>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>1250</left>
+					<top>60</top>
+					<width>438</width>
+					<itemgap>20</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] $INFO[Window(weather).Property(Today.Sunrise)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] $INFO[Window(weather).Property(Today.Sunset)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80133">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80133</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+					<param name="onup">80133</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80133</param>
+					<param name="onright">80133</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80114</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>147</top>
+			<control type="panel" id="80114">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),favoriten)</visible>
+				<include content="WidgetContents">
+					<param name="id">80114</param>
+					<param name="onup">80114</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80114</param>
+					<param name="onright">80114</param>
+					<param name="width">1750</param>
+					<param name="left">85</param>
+					<param name="orientation">horizontal</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="videos">favourites://</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80114) | Control.HasFocus(80134)</visible>
+				<height>30</height>
+				<top>375</top>
+				<left>30</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80114) + Container(80114).HasPrevious] | [Control.HasFocus(80134) +
+							Container(80134).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollLeft]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80114) + Container(80114).HasNext] | [Control.HasFocus(80134) +
+							Container(80134).HasNext]</visible>
+					<left>1830</left>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollRight]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),favoriten)</visible>
+				<visible>Integer.IsGreater(Container(80114).NumItems,0) | Control.IsVisible(80124) | Control.IsVisible(80134)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>1885</left>
+					<top>10</top>
+					<width>780</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<angle>-90</angle>
+					<aligny>top</aligny>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80124">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),favoriten)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80124</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80124)</visible>
+				<top>0</top>
+				<left>85</left>
+				<width>1750</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<left>10</left>
+					<top>10</top>
+					<right>10</right>
+					<bottom>10</bottom>
+					<texture colordiffuse="BackgroundDiffuse" border="5">listselect_fo.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<texture colordiffuse="BorderColor" border="5">thumbnail_bg.png</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</texture>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>1250</left>
+					<top>60</top>
+					<width>438</width>
+					<itemgap>20</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] $INFO[Window(weather).Property(Today.Sunrise)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] $INFO[Window(weather).Property(Today.Sunset)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80134">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),favoriten)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80134</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+					<param name="onup">80134</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80134</param>
+					<param name="onright">80134</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80115</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>147</top>
+			<control type="panel" id="80115">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+				<include content="WidgetContents">
+					<param name="id">80115</param>
+					<param name="onup">80115</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80115</param>
+					<param name="onright">80115</param>
+					<param name="width">1750</param>
+					<param name="left">85</param>
+					<param name="orientation">horizontal</param>
+				</include>
+				<content limit="" sortby="lastused" sortorder="descending" target="videos">addons://sources/video/</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80115) | Control.HasFocus(80135)</visible>
+				<height>30</height>
+				<top>375</top>
+				<left>30</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80115) + Container(80115).HasPrevious] | [Control.HasFocus(80135) +
+							Container(80135).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollLeft]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80115) + Container(80115).HasNext] | [Control.HasFocus(80135) +
+							Container(80135).HasNext]</visible>
+					<left>1830</left>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollRight]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+				<visible>Integer.IsGreater(Container(80115).NumItems,0) | Control.IsVisible(80125) | Control.IsVisible(80135)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>1885</left>
+					<top>10</top>
+					<width>780</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<angle>-90</angle>
+					<aligny>top</aligny>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80125">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80125</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80125)</visible>
+				<top>0</top>
+				<left>85</left>
+				<width>1750</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<left>10</left>
+					<top>10</top>
+					<right>10</right>
+					<bottom>10</bottom>
+					<texture colordiffuse="BackgroundDiffuse" border="5">listselect_fo.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<texture colordiffuse="BorderColor" border="5">thumbnail_bg.png</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</texture>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>1250</left>
+					<top>60</top>
+					<width>438</width>
+					<itemgap>20</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] $INFO[Window(weather).Property(Today.Sunrise)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] $INFO[Window(weather).Property(Today.Sunset)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80135">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80135</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+					<param name="onup">80135</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80135</param>
+					<param name="onright">80135</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80116</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>147</top>
+			<control type="panel" id="80116">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+				<include content="WidgetContents">
+					<param name="id">80116</param>
+					<param name="onup">80116</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80116</param>
+					<param name="onright">80116</param>
+					<param name="width">1750</param>
+					<param name="left">85</param>
+					<param name="orientation">horizontal</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="videos" />
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80116) | Control.HasFocus(80136)</visible>
+				<height>30</height>
+				<top>375</top>
+				<left>30</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80116) + Container(80116).HasPrevious] | [Control.HasFocus(80136) +
+							Container(80136).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollLeft]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80116) + Container(80116).HasNext] | [Control.HasFocus(80136) +
+							Container(80136).HasNext]</visible>
+					<left>1830</left>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollRight]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+				<visible>Integer.IsGreater(Container(80116).NumItems,0) | Control.IsVisible(80126) | Control.IsVisible(80136)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>1885</left>
+					<top>10</top>
+					<width>780</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<angle>-90</angle>
+					<aligny>top</aligny>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80126">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80126</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80126)</visible>
+				<top>0</top>
+				<left>85</left>
+				<width>1750</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<left>10</left>
+					<top>10</top>
+					<right>10</right>
+					<bottom>10</bottom>
+					<texture colordiffuse="BackgroundDiffuse" border="5">listselect_fo.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<texture colordiffuse="BorderColor" border="5">thumbnail_bg.png</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</texture>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>1250</left>
+					<top>60</top>
+					<width>438</width>
+					<itemgap>20</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] $INFO[Window(weather).Property(Today.Sunrise)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] $INFO[Window(weather).Property(Today.Sunset)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80136">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80136</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+					<param name="onup">80136</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80136</param>
+					<param name="onright">80136</param>
+				</include>
+			</control>
+		</control>
+		<include content="WidgetBusyAnimation">
+			<param name="id">80117</param>
+		</include>
+		<control type="group">
+			<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+			<top>147</top>
+			<control type="panel" id="80117">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
+				<include content="WidgetContents">
+					<param name="id">80117</param>
+					<param name="onup">80117</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80117</param>
+					<param name="onright">80117</param>
+					<param name="width">1750</param>
+					<param name="left">85</param>
+					<param name="orientation">horizontal</param>
+				</include>
+				<content limit="" sortby="" sortorder="" target="videos">
+					<include>skinshortcuts-mainmenu-submenu</include>
+				</content>
+			</control>
+			<control type="group">
+				<include>VisibleFadeEffect</include>
+				<visible>Control.HasFocus(80117) | Control.HasFocus(80137)</visible>
+				<height>30</height>
+				<top>375</top>
+				<left>30</left>
+				<control type="label">
+					<visible>[Control.HasFocus(80117) + Container(80117).HasPrevious] | [Control.HasFocus(80137) +
+							Container(80137).HasPrevious]</visible>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollLeft]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+				<control type="label">
+					<visible>[Control.HasFocus(80117) + Container(80117).HasNext] | [Control.HasFocus(80137) +
+							Container(80137).HasNext]</visible>
+					<left>1830</left>
+					<width>30</width>
+					<height>30</height>
+					<align>center</align>
+					<label>$VAR[Icon-ScrollRight]</label>
+					<font>IconSmall</font>
+					<textcolor>DisabledColor</textcolor>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
+				<visible>Integer.IsGreater(Container(80117).NumItems,0) | Control.IsVisible(80127) | Control.IsVisible(80137)</visible>
+				<control type="label">
+					<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+					<include>VisibleFadeEffect</include>
+					<left>1885</left>
+					<top>10</top>
+					<width>780</width>
+					<height>40</height>
+					<font>font15_title</font>
+					<angle>-90</angle>
+					<aligny>top</aligny>
+					<textcolor>DisabledColor</textcolor>
+					<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+				</control>
+			</control>
+			<control type="panel" id="80127">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">80127</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>Control.IsVisible(80127)</visible>
+				<top>0</top>
+				<left>85</left>
+				<width>1750</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder">
+					</include>
+				<control type="image">
+					<left>10</left>
+					<top>10</top>
+					<right>10</right>
+					<bottom>10</bottom>
+					<texture colordiffuse="BackgroundDiffuse" border="5">listselect_fo.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<texture colordiffuse="BorderColor" border="5">thumbnail_bg.png</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label> $LOCALIZE[19107] </label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</texture>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>1250</left>
+					<top>60</top>
+					<width>438</width>
+					<itemgap>20</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] $INFO[Window(weather).Property(Today.Sunrise)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] $INFO[Window(weather).Property(Today.Sunset)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+			<control type="panel" id="80137">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
+				<include content="SettingsWidgetContents">
+					<param name="id">80137</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+					<param name="onup">80137</param>
+					<param name="ondown">9000</param>
+					<param name="onleft">80137</param>
+					<param name="onright">80137</param>
+				</include>
+			</control>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-WidgetFanart">
+		<control type="multiimage">
+			<include>BackgroundFadeAnimation</include>
+			<visible>Control.HasFocus(80111) + !String.IsEmpty(Container(80111).ListItem.Art(fanart))</visible>
+			<include>FullscreenDimensions</include>
+			<description>Widget Background Image</description>
+			<imagepath background="true">$INFO[Container(80111).ListItem.Art(fanart)]</imagepath>
+		</control>
+		<control type="multiimage">
+			<include>BackgroundFadeAnimation</include>
+			<visible>Control.HasFocus(80112) + !String.IsEmpty(Container(80112).ListItem.Art(fanart))</visible>
+			<include>FullscreenDimensions</include>
+			<description>Widget Background Image</description>
+			<imagepath background="true">$INFO[Container(80112).ListItem.Art(fanart)]</imagepath>
+		</control>
+		<control type="multiimage">
+			<include>BackgroundFadeAnimation</include>
+			<visible>Control.HasFocus(80113) + !String.IsEmpty(Container(80113).ListItem.Art(fanart))</visible>
+			<include>FullscreenDimensions</include>
+			<description>Widget Background Image</description>
+			<imagepath background="true">$INFO[Container(80113).ListItem.Art(fanart)]</imagepath>
+		</control>
+		<control type="multiimage">
+			<include>BackgroundFadeAnimation</include>
+			<visible>Control.HasFocus(80114) + !String.IsEmpty(Container(80114).ListItem.Art(fanart))</visible>
+			<include>FullscreenDimensions</include>
+			<description>Widget Background Image</description>
+			<imagepath background="true">$INFO[Container(80114).ListItem.Art(fanart)]</imagepath>
+		</control>
+		<control type="multiimage">
+			<include>BackgroundFadeAnimation</include>
+			<visible>Control.HasFocus(80115) + !String.IsEmpty(Container(80115).ListItem.Art(fanart))</visible>
+			<include>FullscreenDimensions</include>
+			<description>Widget Background Image</description>
+			<imagepath background="true">$INFO[Container(80115).ListItem.Art(fanart)]</imagepath>
+		</control>
+		<control type="multiimage">
+			<include>BackgroundFadeAnimation</include>
+			<visible>Control.HasFocus(80116) + !String.IsEmpty(Container(80116).ListItem.Art(fanart))</visible>
+			<include>FullscreenDimensions</include>
+			<description>Widget Background Image</description>
+			<imagepath background="true">$INFO[Container(80116).ListItem.Art(fanart)]</imagepath>
+		</control>
+		<control type="multiimage">
+			<include>BackgroundFadeAnimation</include>
+			<visible>Control.HasFocus(80117) + !String.IsEmpty(Container(80117).ListItem.Art(fanart))</visible>
+			<include>FullscreenDimensions</include>
+			<description>Widget Background Image</description>
+			<imagepath background="true">$INFO[Container(80117).ListItem.Art(fanart)]</imagepath>
+		</control>
+	</include>
+</includes>

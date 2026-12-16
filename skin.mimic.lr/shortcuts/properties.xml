@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<properties>
+	<property name="widget" type="widget" />
+	<property name="background" type="background" />
+	<property name="widgetIcon" requires="widgetPath">
+		<options>
+			<option value="$LOCALIZE[21371]" label="$LOCALIZE[21371]" />
+			<option value="$LOCALIZE[20021]" label="$LOCALIZE[20021]" />
+			<option value="$LOCALIZE[20445]" label="$LOCALIZE[20445]" />
+			<option value="$LOCALIZE[31100]" label="$LOCALIZE[31100]" />
+			<option value="$LOCALIZE[31088]" label="$LOCALIZE[31088]" />
+		</options>
+	</property>
+	<property name="widgetSortBy" requires="widgetPath">
+		<options>
+			<option value="date" label="$LOCALIZE[552]" />
+			<option value="lastplayed" label="$LOCALIZE[568]" />
+			<option value="lastused" label="$LOCALIZE[12012]" />
+			<option value="sorttitle" label="$LOCALIZE[551]" />
+			<option value="rating" label="$LOCALIZE[563]" />
+			<option value="year" label="$LOCALIZE[562]" />
+		</options>
+	</property>
+	<property name="widgetSortDirection" requires="widgetPath">
+		<options>
+			<option value="ascending" label="$LOCALIZE[584]" />
+			<option value="descending" label="$LOCALIZE[585]" />
+		</options>
+	</property>
+	<property name="widgetLimit" requires="widgetPath">
+		<options>
+			<option value="8" label="$NUMBER[8]" />
+			<option value="10" label="$NUMBER[10]" />
+			<option value="12" label="$NUMBER[12]" />
+			<option value="16" label="$NUMBER[16]" />
+			<option value="20" label="$NUMBER[20]" />
+			<option value="24" label="$NUMBER[24]" />
+			<option value="30" label="$NUMBER[30]" />
+			<option value="36" label="$NUMBER[36]" />
+		</options>
+	</property>
+	<property name="InfoLine">
+		<options>
+			<option value="$LOCALIZE[31097]" label="$LOCALIZE[31097]" />
+			<option value="$LOCALIZE[31098]" label="$LOCALIZE[31098]" />
+			<option value="$LOCALIZE[31099]" label="$LOCALIZE[31099]" />
+			<option value="$LOCALIZE[31058]" label="$LOCALIZE[31058]" />
+			<option value="$LOCALIZE[20088]" label="$LOCALIZE[20088]" />
+			<option value="$LOCALIZE[31082]" label="$LOCALIZE[31082]" />
+			<option value="$LOCALIZE[130]" label="$LOCALIZE[130]" />
+			<option value="$LOCALIZE[31227]" label="$LOCALIZE[31227]" />
+			<option value="$LOCALIZE[31228]" label="$LOCALIZE[31228]" />
+			<option value="$LOCALIZE[31229]" label="$LOCALIZE[31229]" />
+		</options>
+	</property>
+	<fallbacks>
+		<fallback property="widgetIcon"><default>$LOCALIZE[21371]</default></fallback>
+	</fallbacks>
+	<buttons>
+		<button id="309" property="widget" type="widget" rename="true" heading="$ADDON[script.skinshortcuts 32044]" />
+		<button id="310" property="background" type="background" heading="$ADDON[script.skinshortcuts 32045]" />
+		<button id="500" property="InfoLine" heading="$LOCALIZE[31053]" showIcons="false" />
+		<button id="501" property="widgetIcon" heading="$LOCALIZE[31242]" showNone="false" showIcons="false" />
+		<button id="502" property="widgetSortBy" heading="$LOCALIZE[31155]" showIcons="false" />
+		<button id="503" property="widgetSortDirection" heading="$LOCALIZE[31156]" showIcons="false" />
+		<button id="504" property="widgetLimit" heading="$LOCALIZE[31061]" showIcons="false" />
+	</buttons>
+</properties>

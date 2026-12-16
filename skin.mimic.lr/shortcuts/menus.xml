@@ -1,0 +1,1041 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menus>
+	<menu name="mainmenu" container="9000">
+		<item name="tv" widget="allchannels" submenu="tv">
+			<label>Tv</label>
+			<icon>DefaultTVShows.png</icon>
+			<action>ActivateWindow(TVGuide)</action>
+			<visible>System.HasPVRAddon</visible>
+			<thumb>special://skin/extras/icons/tv.png</thumb>
+		</item>
+		<item name="filme" widget="tmdb-trend-filme" submenu="filme">
+			<label>Filme</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+		</item>
+		<item name="serien" widget="tmdb-trend-serien" submenu="serien">
+			<label>Serien</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>special://skin/extras/icons/tv.png</thumb>
+		</item>
+		<item name="favoriten" widget="myfavorites">
+			<label>$LOCALIZE[1036]</label>
+			<icon>special://skin/extras/icons/favourite.png</icon>
+			<action>ActivateWindow(favouritesbrowser)</action>
+			<thumb>DefaultIconFavourite.png</thumb>
+		</item>
+		<item name="addons" widget="videoaddons" submenu="addons">
+			<label>Addons</label>
+			<icon>special://skin/extras/icons/addon.png</icon>
+			<action>ActivateWindow(10040)</action>
+			<property name="widgetSortBy">lastused</property>
+			<property name="widgetSortDirection">descending</property>
+			<thumb>DefaultAddon.png</thumb>
+		</item>
+		<item name="einstellungen" widget="settings" submenu="einstellungen" required="true">
+			<label>Einstellungen</label>
+			<icon>DefaultIconSettings.png</icon>
+			<action>ActivateWindow(Settings)</action>
+			<thumb>DefaultIconSettings.png</thumb>
+		</item>
+		<item name="beenden" widget="mysubmenu" submenu="beenden">
+			<label>Beenden</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>RunPlugin("plugin://plugin.video.tools/beenden")</action>
+			<thumb>special://skin/extras/icons/power.png</thumb>
+		</item>
+	</menu>
+	<menu name="quicknav" container="9013">
+		<allow widgets="false" backgrounds="false" submenus="false" />
+		<item name="7">
+			<label>$LOCALIZE[7]</label>
+			<icon>special://skin/extras/icons/file.png</icon>
+			<action>ActivateWindow(FileManager)</action>
+		</item>
+		<item name="14111">
+			<label>$LOCALIZE[14111]</label>
+			<icon>special://skin/extras/icons/info.png</icon>
+			<action>ActivateWindow(EventLog,events://,return)</action>
+		</item>
+	</menu>
+	<submenu name="tv">
+		<item name="joyn-tv">
+			<label>JOYN TV</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=",return)</action>
+			<thumb>special://skin/extras/icons/tv.png</thumb>
+		</item>
+		<item name="vavoo-tv">
+			<label>VAVOO TV</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=channels",return)</action>
+			<thumb>special://skin/extras/icons/tv.png</thumb>
+		</item>
+	</submenu>
+	<submenu name="filme">
+		<item name="tmdbsuche">
+			<label>TMDBSuche</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+		</item>
+		<item name="xstream-suche">
+			<label>XSTREAM SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0",return)</action>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+		</item>
+		<item name="xship-suche">
+			<label>XSHIP SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.xship/?action=moviesSearch",return)</action>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+		</item>
+		<item name="vavoo-suche">
+			<label>VAVOO SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular",return)</action>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+		</item>
+		<item name="netflix-neueste-filme">
+			<label>Netflix neueste Filme</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+		</item>
+		<item name="amazon-neueste-filme">
+			<label>Amazon neueste Filme</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+		</item>
+		<item name="disney-plus">
+			<label>Disney Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+		</item>
+		<item name="apple-tv-plus">
+			<label>Apple TV Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+		</item>
+	</submenu>
+	<submenu name="serien">
+		<item name="tmdb-suche">
+			<label>TMDB SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+		</item>
+		<item name="xstream-suche">
+			<label>XSTREAM SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList",return)</action>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+		</item>
+		<item name="s-to-suche">
+			<label>S.to SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList",return)</action>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+		</item>
+		<item name="xship-suche">
+			<label>XSHIP SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.xship/?action=tvshowsSearch",return)</action>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+		</item>
+		<item name="vavoo-suche">
+			<label>VAVOO SUCHE</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=series.popular",return)</action>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+		</item>
+		<item name="netflix-neueste-serien">
+			<label>Netflix neueste Serien</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+		</item>
+		<item name="amazon-neueste-serien">
+			<label>Amazon neueste Serien</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+		</item>
+		<item name="disney-plus">
+			<label>Disney Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+		</item>
+		<item name="apple-tv-plus">
+			<label>Apple TV Plus</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+		</item>
+	</submenu>
+	<submenu name="addons">
+		<item name="suchen">
+			<label>Suchen</label>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(10040,addons://search/,return)</action>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+		</item>
+		<item name="aus-zip-datei-installieren">
+			<label>Aus ZIP-Datei installieren</label>
+			<icon>DefaultFolder.png</icon>
+			<action>installfromzip</action>
+		</item>
+		<item name="aus-repository-installieren">
+			<label>Aus Repository installieren</label>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(10040,addons://repos/,return)</action>
+		</item>
+		<item name="benutzer-addons">
+			<label>Benutzer-Addons</label>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(10040,"addons://user/",return)</action>
+		</item>
+		<item name="1043">
+			<label>$LOCALIZE[1043]</label>
+			<icon>special://skin/extras/icons/program.png</icon>
+			<action>ActivateWindow(Programs,Addons,return)</action>
+		</item>
+	</submenu>
+	<submenu name="einstellungen">
+		<item name="19033">
+			<label>$LOCALIZE[19033]</label>
+			<icon>DefaultHardDisk.png</icon>
+			<action>ActivateWindow(systeminfo)</action>
+		</item>
+		<item name="addon-einstellungen">
+			<label>Addon Einstellungen</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(Programs,"plugin://plugin.video.tools/setmenu",return)</action>
+			<thumb>DefaultIconSettings.png</thumb>
+		</item>
+		<item name="14111">
+			<label>$LOCALIZE[14111]</label>
+			<icon>special://skin/extras/icons/info.png</icon>
+			<action>ActivateWindow(EventLog,events://,return)</action>
+		</item>
+		<item name="13009">
+			<label>$LOCALIZE[13009]</label>
+			<icon>special://skin/extras/icons/power.png</icon>
+			<action>Quit</action>
+			<disabled>true</disabled>
+		</item>
+	</submenu>
+	<submenu name="beenden">
+		<item name="ftp-server">
+			<label>FTP SERVER</label>
+			<icon>DefaultFolder.png</icon>
+			<action>RunPlugin("plugin://plugin.video.tools/ftp")</action>
+			<thumb>special://skin/extras/icons/add.png</thumb>
+		</item>
+		<item name="dateimanager">
+			<label>Dateimanager</label>
+			<icon>DefaultShortcut.png</icon>
+			<action>ActivateWindow(FileManager)</action>
+			<thumb>special://skin/extras/icons/folder.png</thumb>
+		</item>
+	</submenu>
+   <groupings>
+      <!-- Common Shortcuts -->
+      <group name="common" label="$LOCALIZE[31327]" icon="DefaultFolder.png">
+         <shortcut name="video-library"
+            label="$LOCALIZE[3]"
+            type="$LOCALIZE[3]"
+            icon="DefaultVideo.png">
+            <action>ActivateWindow(Videos,library://video/,return)</action>
+         </shortcut>
+         <shortcut name="movies"
+            label="$LOCALIZE[342]"
+            type="$LOCALIZE[20342]"
+            icon="DefaultMovies.png">
+            <action>ActivateWindow(Videos,videodb://movies/titles/,return)</action>
+         </shortcut>
+         <shortcut name="tvshows"
+            label="$LOCALIZE[20343]"
+            type="$LOCALIZE[20343]"
+            icon="DefaultTVShows.png">
+            <action>ActivateWindow(Videos,videodb://tvshows/titles/,return)</action>
+         </shortcut>
+         <shortcut name="music-library"
+            label="$LOCALIZE[2]"
+            type="$LOCALIZE[2]"
+            icon="DefaultAddonMusic.png">
+            <action>ActivateWindow(Music,musicdb://,return)</action>
+         </shortcut>
+         <shortcut name="music-artists"
+            label="$LOCALIZE[133]"
+            type="$LOCALIZE[2]"
+            icon="DefaultMusicArtists.png">
+            <action>ActivateWindow(Music,musicdb://artists/,return)</action>
+         </shortcut>
+         <shortcut name="music-albums"
+            label="$LOCALIZE[132]"
+            type="$LOCALIZE[2]"
+            icon="DefaultMusicAlbums.png">
+            <action>ActivateWindow(Music,musicdb://albums/,return)</action>
+         </shortcut>
+         <shortcut name="musicvideos"
+            label="$LOCALIZE[20389]"
+            type="$LOCALIZE[20389]"
+            icon="DefaultMusicVideos.png">
+            <action>ActivateWindow(Videos,videodb://musicvideos/titles/,return)</action>
+         </shortcut>
+         <shortcut name="android-apps"
+            label="$LOCALIZE[20244]"
+            type="$LOCALIZE[10001]"
+            icon="DefaultAddonProgram.png"
+            visible="System.Platform.Android">
+            <action>ActivateWindow(Programs,androidapp://sources/apps,return)</action>
+         </shortcut>
+         <shortcut name="libreelec"
+            label="LibreELEC"
+            type="$LOCALIZE[10001]"
+            icon="DefaultLibreELEC.png"
+            visible="System.HasAddon(service.libreelec.settings)">
+            <action>RunAddon(service.libreelec.settings)</action>
+         </shortcut>
+         <shortcut name="coreelec"
+            label="CoreELEC"
+            type="$LOCALIZE[10001]"
+            icon="DefaultCoreELEC.png"
+            visible="System.HasAddon(service.coreelec.settings)">
+            <action>RunAddon(service.coreelec.settings)</action>
+         </shortcut>
+         <shortcut name="programs"
+            label="$LOCALIZE[10001]"
+            type="$LOCALIZE[10001]"
+            icon="DefaultAddonProgram.png">
+            <action>ActivateWindow(Programs,Addons,return)</action>
+         </shortcut>
+         <shortcut name="video-addons"
+            label="$LOCALIZE[1037]"
+            type="$LOCALIZE[1037]"
+            icon="DefaultAddonVideo.png">
+            <action>ActivateWindow(Videos,Addons,return)</action>
+         </shortcut>
+         <shortcut name="music-addons"
+            label="$LOCALIZE[1038]"
+            type="$LOCALIZE[1038]"
+            icon="DefaultAddonMusic.png">
+            <action>ActivateWindow(Music,Addons,return)</action>
+         </shortcut>
+         <shortcut name="picture-addons"
+            label="$LOCALIZE[1039]"
+            type="$LOCALIZE[1039]"
+            icon="DefaultAddonPicture.png">
+            <action>ActivateWindow(Pictures,Addons,return)</action>
+         </shortcut>
+         <shortcut name="games"
+            label="$LOCALIZE[10821]"
+            type="$LOCALIZE[10821]"
+            icon="DefaultAddonGame.png">
+            <action>ActivateWindow(Games)</action>
+         </shortcut>
+         <shortcut name="update-video-library"
+            label="$LOCALIZE[31356]"
+            type="$LOCALIZE[31356]">
+            <action>UpdateLibrary(video,,true)</action>
+         </shortcut>
+         
+         <shortcut name="clean-video-library"
+            label="$LOCALIZE[31360]"
+            type="$LOCALIZE[31360]">
+            <action>CleanLibrary(video,true)</action>
+         </shortcut>
+         <shortcut name="update-music-library"
+            label="$LOCALIZE[31357]"
+            type="$LOCALIZE[31357]">
+            <action>UpdateLibrary(music,,true)</action>
+         </shortcut>
+         <shortcut name="clean-music-library"
+            label="$LOCALIZE[31359]"
+            type="$LOCALIZE[31359]">
+            <action>CleanLibrary(music,true)</action>
+         </shortcut>
+         <shortcut name="file-manager"
+            label="$LOCALIZE[31358]"
+            type="$LOCALIZE[31358]">
+            <action>ActivateWindow(FileManager)</action>
+         </shortcut>
+         <shortcut name="shutdown-menu"
+            label="$LOCALIZE[33060]"
+            type="$LOCALIZE[33060]"
+            icon="DefaultAddonNone.png">
+            <action>ActivateWindow(shutdownmenu)</action>
+         </shortcut>
+         <shortcut name="partymode-music"
+            label="$LOCALIZE[589]"
+            type="$LOCALIZE[589]"
+            icon="DefaultPartyMode.png">
+            <action>PlayerControl(PartyMode)</action>
+         </shortcut>
+         <shortcut name="partymode-video"
+            label="$LOCALIZE[31344]"
+            type="$LOCALIZE[589]"
+            icon="DefaultPartyMode.png">
+            <action>PlayerControl(PartyMode(Video))</action>
+         </shortcut>
+         <shortcut name="tvguide"
+            label="$LOCALIZE[4]"
+            type="$LOCALIZE[4]"
+            icon="DefaultAddonTvInfo.png">
+            <action>ActivateWindow(TVGuide)</action>
+         </shortcut>
+         <shortcut name="tvchannels"
+            label="$LOCALIZE[19023]"
+            type="$LOCALIZE[19023]"
+            icon="DefaultAddonTvInfo.png">
+            <action>ActivateWindow(TVChannels)</action>
+         </shortcut>
+         <shortcut name="pictures"
+            label="$LOCALIZE[1]"
+            type="$LOCALIZE[1]"
+            icon="DefaultPicture.png">
+            <action>ActivateWindow(Pictures)</action>
+         </shortcut>
+         <shortcut name="weather"
+            label="$LOCALIZE[12600]"
+            type="$LOCALIZE[12600]"
+            icon="DefaultAddonWeather.png">
+            <action>ActivateWindow(Weather)</action>
+         </shortcut>
+         <shortcut name="playdisc"
+            label="$LOCALIZE[341]"
+            type="$LOCALIZE[341]"
+            icon="DefaultVCD.png">
+            <action>PlayDisc</action>
+         </shortcut>
+         <shortcut name="ejecttray"
+            label="$LOCALIZE[31345]"
+            type="$LOCALIZE[31345]"
+            icon="DefaultVCD.png">
+            <action>EjectTray()</action>
+         </shortcut>
+         <shortcut name="rebootfromnand"
+            label="$LOCALIZE[31346]"
+            type="$LOCALIZE[31346]"
+            icon="DefaultAddonPeripheral.png"
+            visible="System.HasAddon(service.libreelec.settings) | System.HasAddon(service.coreelec.settings)">
+            <action>System.ExecWait("/usr/sbin/rebootfromnand")</action>
+            <action>Reboot()</action>
+         </shortcut>
+         <shortcut name="globalsearch" label="$LOCALIZE[137]" icon="DefaultIconSearch.png">
+            <action condition="System.HasAddon(script.globalsearch)">RunAddon(script.globalsearch)</action>
+            <action condition="!System.HasAddon(script.globalsearch)">InstallAddon(script.globalsearch)</action>
+         </shortcut>
+      </group>
+      <!-- Video Library -->
+      <group name="video-library"
+         label="$LOCALIZE[14236]"
+         icon="DefaultVideo.png">
+         <shortcut name="video-library-root"
+            label="$LOCALIZE[1214]"
+            type="$LOCALIZE[3]"
+            icon="DefaultVideo.png">
+            <action>ActivateWindow(Videos,library://video/,return)</action>
+         </shortcut>
+         <!-- Movies -->
+         <group name="movies" label="$LOCALIZE[20342]" icon="DefaultMovies.png">
+            <shortcut name="movies-root"
+               label="$LOCALIZE[342]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultMovies.png">
+               <action>ActivateWindow(Videos,videodb://movies/,return)</action>
+            </shortcut>
+            <shortcut name="movies-titles"
+               label="$LOCALIZE[10024]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultMovieTitle.png"
+               browse="videos">
+               <path>videodb://movies/titles/</path>
+            </shortcut>
+            <shortcut name="movies-recent"
+               label="$LOCALIZE[20382]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultRecentlyAddedMovies.png"
+               browse="videos">
+               <path>videodb://recentlyaddedmovies</path>
+            </shortcut>
+            <shortcut name="movies-genres"
+               label="$LOCALIZE[135]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultGenre.png"
+               browse="videos">
+               <path>videodb://movies/genres/</path>
+            </shortcut>
+            <shortcut name="movies-years"
+               label="$LOCALIZE[652]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultYear.png"
+               browse="videos">
+               <path>videodb://movies/years/</path>
+            </shortcut>
+            <shortcut name="movies-directors"
+               label="$LOCALIZE[20348]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultDirector.png"
+               browse="videos">
+               <path>videodb://movies/directors/</path>
+            </shortcut>
+            <shortcut name="movies-studios"
+               label="$LOCALIZE[20388]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultStudios.png"
+               browse="videos">
+               <path>videodb://movies/studios/</path>
+            </shortcut>
+            <shortcut name="movies-sets"
+               label="$LOCALIZE[20434]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultSets.png"
+               browse="videos">
+               <path>videodb://movies/sets/</path>
+            </shortcut>
+            <shortcut name="movies-countries"
+               label="$LOCALIZE[20451]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultCountry.png"
+               browse="videos">
+               <path>videodb://movies/countries/</path>
+            </shortcut>
+            <shortcut name="movies-actors"
+               label="$LOCALIZE[344]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultActor.png"
+               browse="videos">
+               <path>videodb://movies/actors/</path>
+            </shortcut>
+            <shortcut name="movies-tags"
+               label="$LOCALIZE[20459]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultTags.png"
+               browse="videos">
+               <path>videodb://movies/tags/</path>
+            </shortcut>
+            <shortcut name="movies-versions"
+               label="$LOCALIZE[40000]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultMovies.png"
+               browse="videos">
+               <path>videodb://movies/videoversions/</path>
+            </shortcut>
+         </group>
+         <!-- TV Shows -->
+         <group name="tvshows"
+            label="$LOCALIZE[20343]"
+            icon="DefaultTVShows.png">
+            <shortcut name="tvshows-root"
+               label="$LOCALIZE[20343]"
+               type="$LOCALIZE[20343]"
+               icon="DefaultTVShows.png">
+               <action>ActivateWindow(Videos,videodb://tvshows/,return)</action>
+            </shortcut>
+            <shortcut name="tvshows-titles"
+               label="$LOCALIZE[10024]"
+               type="$LOCALIZE[20343]"
+               icon="DefaultTVShowTitle.png"
+               browse="videos">
+               <path>videodb://tvshows/titles/</path>
+            </shortcut>
+            <shortcut name="tvshows-recent"
+               label="$LOCALIZE[20382]"
+               type="$LOCALIZE[20343]"
+               icon="DefaultRecentlyAddedEpisodes.png">
+               <action>ActivateWindow(Videos,videodb://recentlyaddedepisodes,return)</action>
+            </shortcut>
+            <shortcut name="tvshows-inprogress"
+               label="$LOCALIZE[626]"
+               type="$LOCALIZE[20343]"
+               icon="DefaultInProgressShows.png">
+               <action>ActivateWindow(Videos,videodb://inprogresstvshows,return)</action>
+            </shortcut>
+            <shortcut name="tvshows-genres"
+               label="$LOCALIZE[135]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultGenre.png"
+               browse="videos">
+               <path>videodb://tvshows/genres/</path>
+            </shortcut>
+            <shortcut name="tvshows-years"
+               label="$LOCALIZE[652]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultYear.png"
+               browse="videos">
+               <path>videodb://tvshows/years/</path>
+            </shortcut>
+            <shortcut name="tvshows-studios"
+               label="$LOCALIZE[20388]"
+               type="$LOCALIZE[20342]"
+               icon="DefaultStudios.png"
+               browse="videos">
+               <path>videodb://tvshows/studios/</path>
+            </shortcut>
+            <shortcut name="tvshows-actors"
+               label="$LOCALIZE[344]"
+               type="$LOCALIZE[20343]"
+               icon="DefaultActor.png"
+               browse="videos">
+               <path>videodb://tvshows/actors/</path>
+            </shortcut>
+            <shortcut name="tvshows-tags"
+               label="$LOCALIZE[20459]"
+               type="$LOCALIZE[20343]"
+               icon="DefaultTags.png"
+               browse="videos">
+               <path>videodb://tvshows/tags/</path>
+            </shortcut>
+         </group>
+         <!-- Music Videos -->
+         <group name="musicvideos"
+            label="$LOCALIZE[20389]"
+            icon="DefaultMusicVideos.png">
+            <shortcut name="musicvideos-root"
+               label="$LOCALIZE[20389]"
+               type="$LOCALIZE[20389]"
+               icon="DefaultMusicVideos.png">
+               <action>ActivateWindow(Videos,videodb://musicvideos/,return)</action>
+            </shortcut>
+            <shortcut name="musicvideos-titles"
+               label="$LOCALIZE[10024]"
+               type="$LOCALIZE[20389]"
+               icon="DefaultMusicVideoTitle.png"
+               browse="videos">
+               <path>videodb://musicvideos/titles/</path>
+            </shortcut>
+            <shortcut name="musicvideos-recent"
+               label="$LOCALIZE[20382]"
+               type="$LOCALIZE[20389]"
+               icon="DefaultRecentlyAddedMusicVideos.png">
+               <action>ActivateWindow(Videos,videodb://recentlyaddedmusicvideos,return)</action>
+            </shortcut>
+            <shortcut name="musicvideos-genres"
+               label="$LOCALIZE[135]"
+               type="$LOCALIZE[20389]"
+               icon="DefaultMusicGenres.png"
+               browse="videos">
+               <path>videodb://musicvideos/genres/</path>
+            </shortcut>
+            <shortcut name="musicvideos-years"
+               label="$LOCALIZE[652]"
+               type="$LOCALIZE[20389]"
+               icon="DefaultMusicYears.png"
+               browse="videos">
+               <path>videodb://musicvideos/years/</path>
+            </shortcut>
+            <shortcut name="musicvideos-artists"
+               label="$LOCALIZE[133]"
+               type="$LOCALIZE[20389]"
+               icon="DefaultMusicArtists.png"
+               browse="videos">
+               <path>videodb://musicvideos/artists/</path>
+            </shortcut>
+            <shortcut name="musicvideos-albums"
+               label="$LOCALIZE[132]"
+               type="$LOCALIZE[20389]"
+               icon="DefaultMusicAlbums.png"
+               browse="videos">
+               <path>videodb://musicvideos/albums/</path>
+            </shortcut>
+            <shortcut name="musicvideos-directors"
+               label="$LOCALIZE[20348]"
+               type="$LOCALIZE[20389]"
+               icon="DefaultDirector.png"
+               browse="videos">
+               <path>videodb://musicvideos/directors/</path>
+            </shortcut>
+            <shortcut name="musicvideos-studios"
+               label="$LOCALIZE[20388]"
+               type="$LOCALIZE[20389]"
+               icon="DefaultStudios.png"
+               browse="videos">
+               <path>videodb://musicvideos/studios/</path>
+            </shortcut>
+            <shortcut name="musicvideos-tags"
+               label="$LOCALIZE[20459]"
+               type="$LOCALIZE[20389]"
+               icon="DefaultTags.png"
+               browse="videos">
+               <path>videodb://musicvideos/tags/</path>
+            </shortcut>
+         </group>
+         <!-- Video Playlists -->
+         <group name="video-playlists"
+            label="$LOCALIZE[136]"
+            icon="DefaultVideoPlaylists.png">
+            <shortcut name="video-playlists-root"
+               label="$LOCALIZE[136]"
+               type="$LOCALIZE[136]"
+               icon="DefaultVideoPlaylists.png">
+               <action>ActivateWindow(Videos,special://videoplaylists/,return)</action>
+            </shortcut>
+            <content source="playlists" target="video"/>
+         </group>
+      </group>
+      <!-- Music Library -->
+      <group name="music-library"
+         label="$LOCALIZE[14237]"
+         icon="DefaultAddonMusic.png">
+         <shortcut name="music-library-root"
+            label="$LOCALIZE[1214]"
+            type="$LOCALIZE[2]"
+            icon="DefaultAddonMusic.png">
+            <action>ActivateWindow(Music,library://music/,return)</action>
+         </shortcut>
+         <!-- Music -->
+         <group name="music" label="$LOCALIZE[2]" icon="DefaultAddonMusic.png">
+            <shortcut name="music-artists"
+               label="$LOCALIZE[133]"
+               type="$LOCALIZE[2]"
+               icon="DefaultArtist.png"
+               browse="music">
+               <path>musicdb://artists/</path>
+            </shortcut>
+            <shortcut name="music-albums"
+               label="$LOCALIZE[132]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicAlbums.png"
+               browse="music">
+               <path>musicdb://albums/</path>
+            </shortcut>
+            <shortcut name="music-songs"
+               label="$LOCALIZE[134]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicSongs.png">
+               <action>ActivateWindow(Music,musicdb://songs/,return)</action>
+            </shortcut>
+            <shortcut name="music-genres"
+               label="$LOCALIZE[135]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicGenres.png"
+               browse="music">
+               <path>musicdb://genres/</path>
+            </shortcut>
+            <shortcut name="music-years"
+               label="$LOCALIZE[652]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicYears.png"
+               browse="music">
+               <path>musicdb://years/</path>
+            </shortcut>
+            <shortcut name="music-roles"
+               label="$LOCALIZE[29994]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicRoles.png"
+               browse="music">
+               <path>library://music/musicroles/</path>
+            </shortcut>
+            <shortcut name="music-top100"
+               label="$LOCALIZE[271]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicTop100.png">
+               <action>ActivateWindow(Music,musicdb://top100/,return)</action>
+            </shortcut>
+            <shortcut name="music-top100-songs"
+               label="$LOCALIZE[10504]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicTop100Songs.png">
+               <action>ActivateWindow(Music,musicdb://top100/songs/,return)</action>
+            </shortcut>
+            <shortcut name="music-top100-albums"
+               label="$LOCALIZE[10505]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicTop100Albums.png">
+               <action>ActivateWindow(Music,musicdb://top100/albums/,return)</action>
+            </shortcut>
+            <shortcut name="music-recentalbums"
+               label="$LOCALIZE[359]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicTop100Albums.png">
+               <action>ActivateWindow(Music,musicdb://recentlyaddedalbums/,return)</action>
+            </shortcut>
+            <shortcut name="music-recentlyplayed"
+               label="$LOCALIZE[517]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicTop100Albums.png">
+               <action>ActivateWindow(Music,musicdb://recentlyplayedalbums/,return)</action>
+            </shortcut>
+            <shortcut name="music-compilations"
+               label="$LOCALIZE[521]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicAlbums.png">
+               <action>ActivateWindow(Music,musicdb://compilations/,return)</action>
+            </shortcut>
+            <shortcut name="music-sources"
+               label="$LOCALIZE[39030]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicSongs.png"
+               browse="music">
+               <path>musicdb://sources/</path>
+            </shortcut>
+            <shortcut name="music-discs"
+               label="$LOCALIZE[14087]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicAlbums.png"
+               browse="music">
+               <path>musicdb://discs/</path>
+            </shortcut>
+            <shortcut name="music-originalyears"
+               label="$LOCALIZE[38078]"
+               type="$LOCALIZE[2]"
+               icon="DefaultMusicYears.png"
+               browse="music">
+               <path>musicdb://originalyears/</path>
+            </shortcut>
+         </group>
+         <!-- Music Playlists -->
+         <group name="music-playlists"
+            label="$LOCALIZE[136]"
+            icon="DefaultMusicPlaylists.png">
+            <shortcut name="music-playlists-root"
+               label="$LOCALIZE[136]"
+               type="$LOCALIZE[136]"
+               icon="DefaultMusicPlaylists.png">
+               <action>ActivateWindow(Music,special://musicplaylists/,return)</action>
+            </shortcut>
+            <content source="playlists" target="music"/>
+         </group>
+      </group>
+      <!-- Video Library Nodes -->
+      <group name="library-nodes"
+         label="$LOCALIZE[31347]"
+         icon="DefaultFile.png">
+         <content source="nodes" target="library"/>
+      </group>
+      <!-- Sources -->
+      <group name="sources" label="$LOCALIZE[39031]" icon="DefaultFolder.png">
+         <group name="video-sources"
+            label="$LOCALIZE[3]"
+            icon="DefaultVideo.png">
+            <shortcut name="video-files"
+               label="$LOCALIZE[744]"
+               type="$LOCALIZE[39031]"
+               icon="DefaultFile.png">
+               <action>ActivateWindow(Videos,sources://video/,return)</action>
+            </shortcut>
+            <content source="sources" target="video"/>
+         </group>
+         <group name="music-sources"
+            label="$LOCALIZE[2]"
+            icon="DefaultAddonMusic.png">
+            <shortcut name="music-files"
+               label="$LOCALIZE[744]"
+               type="$LOCALIZE[39031]"
+               icon="DefaultFile.png">
+               <action>ActivateWindow(Music,sources://music/,return)</action>
+            </shortcut>
+            <content source="sources" target="music"/>
+         </group>
+         <group name="picture-sources"
+            label="$LOCALIZE[1]"
+            icon="DefaultPicture.png">
+            <shortcut name="picture-files"
+               label="$LOCALIZE[744]"
+               type="$LOCALIZE[39031]"
+               icon="DefaultFile.png">
+               <action>ActivateWindow(Pictures,return)</action>
+            </shortcut>
+         </group>
+      </group>
+      <!-- Add-ons -->
+      <group name="addons" label="$LOCALIZE[24001]" icon="DefaultAddon.png">
+         <shortcut name="addon-browser"
+            label="$LOCALIZE[31348]"
+            type="$LOCALIZE[24001]"
+            icon="DefaultAddonProgram.png">
+            <action>ActivateWindow(1133)</action>
+         </shortcut>
+         <group name="program-addons"
+            label="$LOCALIZE[1043]"
+            icon="DefaultAddonProgram.png">
+            <shortcut name="android-apps"
+               label="$LOCALIZE[20244]"
+               type="$LOCALIZE[1043]"
+               icon="DefaultAddonProgram.png"
+               visible="System.Platform.Android">
+               <action>ActivateWindow(Programs,androidapp://sources/apps,return)</action>
+            </shortcut>
+            <content source="addons"
+               label="$LOCALIZE[1043]"
+               icon="DefaultAddonProgram.png"
+               target="executable"/>
+         </group>
+         <group name="video-addons"
+            label="$LOCALIZE[1037]"
+            icon="DefaultAddonVideo.png">
+            <content source="addons"
+               label="$LOCALIZE[1037]"
+               icon="DefaultAddonVideo.png"
+               target="video"/>
+         </group>
+         <group name="music-addons"
+            label="$LOCALIZE[1038]"
+            icon="DefaultAddonMusic.png">
+            <content source="addons"
+               label="$LOCALIZE[1038]"
+               icon="DefaultAddonMusic.png"
+               target="audio"/>
+         </group>
+         <group name="picture-addons"
+            label="$LOCALIZE[1039]"
+            icon="DefaultAddonPicture.png">
+            <content source="addons"
+               label="$LOCALIZE[1039]"
+               icon="DefaultAddonPicture.png"
+               target="image"/>
+         </group>
+      </group>
+      <!-- PVR/Live TV -->
+      <group name="pvr"
+         label="$LOCALIZE[14204]"
+         icon="DefaultAddonPVRClient.png"
+         visible="PVR.HasTVChannels | PVR.HasRadioChannels">
+         <content source="pvr" target="tv"/>
+         <shortcut name="pvr-tvguide" label="$LOCALIZE[31352]">
+            <action>ActivateWindow(TVGuide)</action>
+         </shortcut>
+         <shortcut name="pvr-tvrecordings" label="$LOCALIZE[31351]">
+            <action>ActivateWindow(TVRecordings)</action>
+         </shortcut>
+         <shortcut name="pvr-tvtimers" label="$LOCALIZE[31353]">
+            <action>ActivateWindow(TVTimers)</action>
+         </shortcut>
+         <shortcut name="pvr-tvsearch" label="$LOCALIZE[31354]">
+            <action>ActivateWindow(TVSearch)</action>
+         </shortcut>
+         <shortcut name="pvr-tvchannels" label="$LOCALIZE[31355]">
+            <action>ActivateWindow(TVChannels)</action>
+         </shortcut>
+         <shortcut name="pvr-tvtimerrules" label="$LOCALIZE[31326]">
+            <action>ActivateWindow(TVTimerRules)</action>
+         </shortcut>
+         <group name="pvr-tv"
+            label="$LOCALIZE[19023]"
+            icon="DefaultAddonPVRClient.png"
+            visible="PVR.HasTVChannels">
+            <content source="pvr" target="tv"/>
+         </group>
+         <group name="pvr-radio"
+            label="$LOCALIZE[19024]"
+            icon="DefaultAddonPVRClient.png"
+            visible="PVR.HasRadioChannels">
+            <content source="pvr" target="radio"/>
+         </group>
+      </group>
+      <!-- Games -->
+      <group name="games" label="$LOCALIZE[10821]" icon="DefaultAddonGame.png">
+         <shortcut name="games-root"
+            label="$LOCALIZE[10821]"
+            type="$LOCALIZE[31349]"
+            icon="DefaultAddonGame.png">
+            <action>ActivateWindow(Games)</action>
+         </shortcut>
+      </group>
+      <!-- Pictures -->
+      <group name="pictures" label="$LOCALIZE[1]" icon="DefaultPicture.png">
+         <shortcut name="pictures-root"
+            label="$LOCALIZE[1]"
+            type="$LOCALIZE[1]"
+            icon="DefaultPicture.png">
+            <action>ActivateWindow(Pictures)</action>
+         </shortcut>
+         <shortcut name="picture-addons"
+            label="$LOCALIZE[1039]"
+            type="$LOCALIZE[1]"
+            icon="DefaultAddonPicture.png">
+            <action>ActivateWindow(Pictures,Addons,return)</action>
+         </shortcut>
+         <content source="sources" target="pictures" folder="$LOCALIZE[1]"/>
+      </group>
+      <!-- Favourites -->
+      <group name="favourites"
+         label="$LOCALIZE[1036]"
+         icon="DefaultAddonsInstalled.png">
+         <shortcut name="favourites-root"
+            label="$LOCALIZE[1036]"
+            type="$LOCALIZE[1036]"
+            icon="DefaultAddonsInstalled.png">
+            <action>ActivateWindow(favouritesbrowser)</action>
+         </shortcut>
+         <content source="favourites"
+            folder="$LOCALIZE[1036]"
+            icon="DefaultFolder.png"/>
+      </group>
+      <!-- System/Settings -->
+      <group name="settings"
+         label="$LOCALIZE[13000]"
+         icon="DefaultAddonService.png">
+         <group name="commands"
+            label="$LOCALIZE[31330]"
+            icon="DefaultAddonNone.png">
+            <content source="commands" target=""/>
+            <shortcut name="reload-skin"
+               label="$LOCALIZE[20183]"
+               type="$LOCALIZE[31350]"
+               icon="DefaultAddonService.png">
+               <action>ReloadSkin()</action>
+            </shortcut>
+         </group>
+         <shortcut name="libreelec-settings"
+            label="LibreELEC"
+            type="$LOCALIZE[10001]"
+            icon="DefaultLibreELEC.png"
+            visible="System.HasAddon(service.libreelec.settings)">
+            <action>RunAddon(service.libreelec.settings)</action>
+         </shortcut>
+         <shortcut name="coreelec-settings"
+            label="CoreELEC"
+            type="$LOCALIZE[10001]"
+            icon="DefaultCoreELEC.png"
+            visible="System.HasAddon(service.coreelec.settings)">
+            <action>RunAddon(service.coreelec.settings)</action>
+         </shortcut>
+         <shortcut name="file-manager"
+            label="$LOCALIZE[7]"
+            type="$LOCALIZE[13000]"
+            icon="DefaultRemovableDisk.png">
+            <action>ActivateWindow(FileManager)</action>
+         </shortcut>
+         <shortcut name="profiles"
+            label="$LOCALIZE[13200]"
+            type="$LOCALIZE[13000]"
+            icon="DefaultAddonService.png">
+            <action>ActivateWindow(Profiles)</action>
+         </shortcut>
+         <shortcut name="system-info"
+            label="$LOCALIZE[130]"
+            type="$LOCALIZE[13000]"
+            icon="DefaultAddonService.png">
+            <action>ActivateWindow(SystemInfo)</action>
+         </shortcut>
+         <shortcut name="event-log"
+            label="$LOCALIZE[10050]"
+            type="$LOCALIZE[13000]"
+            icon="DefaultAddonService.png">
+            <action>ActivateWindow(Eventlog)</action>
+         </shortcut>
+         <content source="settings" target=""/>
+      </group>
+      <input label="$ADDON[script.skinshortcuts 32024]"
+         type="text"
+         for="action"/>
+   </groupings>
+	<icons>
+		<source label="Mimic">special://skin/extras/icons/</source>
+		<source label="$LOCALIZE[20153]">browse</source>
+	</icons>
+	<overrides>
+		<action replace="ActivateWindow(Favourites)">ActivateWindow(favouritesbrowser)</action>
+	</overrides>
+	<contextmenu enableOn="211" />
+</menus>

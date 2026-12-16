@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widgets>
+	<group name="movies" label="$LOCALIZE[342]" icon="DefaultMovies.png" visible="Library.HasContent(movies)">
+		<widget name="recentlyaddedmovies" label="$LOCALIZE[20386]" icon="DefaultFolder.png" type="movies" target="videos"><path>videodb://recentlyaddedmovies/</path></widget>
+		<widget name="inprogressmovies" label="$LOCALIZE[575]" icon="DefaultFolder.png" type="movies" target="videos"><path>library://video/movies/inprogressmovies.xml/</path></widget>
+		<widget name="moviesets" label="$LOCALIZE[20434]" icon="DefaultFolder.png" type="sets" target="videos"><path>videodb://movies/sets/</path></widget>
+		<widget name="moviegenres" label="$LOCALIZE[135]" icon="DefaultFolder.png" type="genres" target="videos"><path>videodb://movies/genres/</path></widget>
+		<widget name="movietitles" label="$LOCALIZE[369]" icon="DefaultFolder.png" type="movies" target="videos"><path>videodb://movies/titles/</path></widget>
+	</group>
+	<group name="tvshows" label="$LOCALIZE[20343]" icon="DefaultTVShows.png" visible="Library.HasContent(tvshows)">
+		<widget name="nextepisodes" label="$LOCALIZE[626]" icon="DefaultFolder.png" type="tvshows" target="videos"><path>videodb://inprogresstvshows/</path></widget>
+		<widget name="recentepisodes" label="$LOCALIZE[20387]" icon="DefaultFolder.png" type="episodes" target="videos"><path>videodb://recentlyaddedepisodes/</path></widget>
+		<widget name="tvgenres" label="$LOCALIZE[135]" icon="DefaultFolder.png" type="genres" target="videos"><path>videodb://tvshows/genres/</path></widget>
+		<widget name="tvtitles" label="$LOCALIZE[369]" icon="DefaultFolder.png" type="tvshows" target="videos"><path>videodb://tvshows/titles/</path></widget>
+	</group>
+	<group name="livetv" label="$LOCALIZE[31502]" icon="DefaultAddonPVRClient.png" visible="System.HasPVRAddon">
+		<widget name="recentchannels" label="$LOCALIZE[31244]" icon="DefaultAddonPVRClient.png" type="pvr" target="pvr"><path>pvr://channels/tv/*?view=lastplayed</path></widget>
+		<widget name="recentrecordings" label="$LOCALIZE[31315]" icon="DefaultAddonPVRClient.png" type="pvr" target="pvr"><path>pvr://recordings/tv/active?view=flat</path></widget>
+		<content source="pvr" target="tv" />
+		<content source="pvr" target="radio" />
+	</group>
+	<group name="music" label="$LOCALIZE[10502]" icon="DefaultMusicAlbums.png" visible="Library.HasContent(music)">
+		<widget name="recentalbums" label="$LOCALIZE[359]" icon="DefaultFolder.png" type="albums" target="music"><path>musicdb://recentlyaddedalbums/</path></widget>
+		<widget name="recentplayedalbums" label="$LOCALIZE[517]" icon="DefaultFolder.png" type="albums" target="music"><path>musicdb://recentlyplayedalbums/</path></widget>
+		<widget name="topalbums" label="$LOCALIZE[10505]" icon="DefaultFolder.png" type="albums" target="music"><path>musicdb://top100/albums/</path></widget>
+		<widget name="musicgenres" label="$LOCALIZE[135]" icon="DefaultFolder.png" type="genres" target="music"><path>musicdb://genres/</path></widget>
+	</group>
+	<group name="musicvideos" label="$LOCALIZE[20389]" icon="DefaultMusicVideos.png" visible="Library.HasContent(musicvideos)">
+		<widget name="recentlyaddedmusicvideos" label="$LOCALIZE[20390]" icon="DefaultFolder.png" type="musicvideos" target="videos"><path>videodb://recentlyaddedmusicvideos/</path></widget>
+		<widget name="musicvideogenres" label="$LOCALIZE[135]" icon="DefaultFolder.png" type="genres" target="videos"><path>videodb://musicvideos/genres/</path></widget>
+	</group>
+	<group name="addons" label="$LOCALIZE[24001]" icon="DefaultAddon.png">
+		<widget name="videoaddons" label="$LOCALIZE[1037]" icon="DefaultAddonVideo.png" type="addons" target="videos"><path>addons://sources/video/</path></widget>
+		<widget name="musicaddons" label="$LOCALIZE[1038]" icon="DefaultAddonMusic.png" type="addons" target="music"><path>addons://sources/audio/</path></widget>
+		<widget name="pictureaddons" label="$LOCALIZE[1039]" icon="DefaultAddonPicture.png" type="addons" target="pictures"><path>addons://sources/image/</path></widget>
+		<widget name="programaddons" label="$LOCALIZE[1043]" icon="DefaultAddonProgram.png" type="addons" target="programs"><path>addons://sources/executable/</path></widget>
+		<widget name="favgames" label="$LOCALIZE[15016]" icon="DefaultGames.png" type="programs" target="programs" visible="System.HasAddon(plugin.program.advanced.emulator.launcher)"><path>plugin://plugin.program.advanced.emulator.launcher/?com=SHOW_FAVOURITES</path></widget>
+	</group>
+	<group name="playlists" label="$LOCALIZE[136]" icon="DefaultPlaylist.png">
+		<widget name="myplaylists" label="$LOCALIZE[136]" icon="DefaultPlaylist.png" type="videos" target="videos"><path>special://videoplaylists/</path></widget>
+		<content source="playlists" target="video" />
+		<content source="playlists" target="music" />
+	</group>
+	<widget name="myfavorites" label="$LOCALIZE[1036]" icon="DefaultFavourites.png" type="favourite" target="videos"><path>favourites://</path></widget>
+	<widget name="weather" label="$LOCALIZE[12600]" icon="DefaultAddonWeather.png" type="custom" target="videos" visible="!String.IsEmpty(Weather.Plugin)"></widget>
+	<widget name="settings" label="$LOCALIZE[5]" icon="DefaultIconSettings.png" type="custom" target="videos"></widget>
+	<widget name="allchannels" label="Live TV" icon="DefaultFolder.png" target="pvr"><path>pvr://channels/tv/*?view=all</path></widget>
+	<widget name="tmdb-trend-filme" label="TheMovieDb Helper - Diese Woche im Trend" icon="DefaultFolder.png" type="movies" target="videos"><path>plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</path></widget>
+	<widget name="tmdb-trend-serien" label="TheMovieDb Helper - Diese Woche im Trend" icon="DefaultFolder.png" type="videos" target="videos"><path>plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</path></widget>
+	<widget name="mysubmenu" label="$LOCALIZE[1034]" icon="DefaultFolder.png" target="videos"><path>$INCLUDE[skinshortcuts-mainmenu-submenu]</path></widget>
+</widgets>

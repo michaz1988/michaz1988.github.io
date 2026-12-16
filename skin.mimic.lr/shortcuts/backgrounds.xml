@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<backgrounds>
+	<background name="default" label="$LOCALIZE[10035]"><path>special://skin/backgrounds/default_bg.jpg</path><icon>special://skin/backgrounds/default_bg.jpg</icon></background>
+	<group name="skin-backgrounds" label="Mimic" icon="DefaultPicture.png">
+		<background name="abstract01" label="abstract01"><path>special://skin/backgrounds/abstract01.jpg</path><icon>special://skin/backgrounds/abstract01.jpg</icon></background>
+		<background name="abstract01-light" label="abstract01_light"><path>special://skin/backgrounds/abstract01_light.png</path><icon>special://skin/backgrounds/abstract01_light.png</icon></background>
+		<background name="abstract02" label="abstract02"><path>special://skin/backgrounds/abstract02.jpg</path><icon>special://skin/backgrounds/abstract02.jpg</icon></background>
+		<background name="abstract03" label="abstract03"><path>special://skin/backgrounds/abstract03.jpg</path><icon>special://skin/backgrounds/abstract03.jpg</icon></background>
+		<background name="abstract03-light" label="abstract03_light"><path>special://skin/backgrounds/abstract03_light.png</path><icon>special://skin/backgrounds/abstract03_light.png</icon></background>
+		<background name="abstract04" label="abstract04"><path>special://skin/backgrounds/abstract04.jpg</path><icon>special://skin/backgrounds/abstract04.jpg</icon></background>
+		<background name="abstract05" label="abstract05"><path>special://skin/backgrounds/abstract05.jpg</path><icon>special://skin/backgrounds/abstract05.jpg</icon></background>
+		<background name="black" label="black"><path>special://skin/backgrounds/black.png</path><icon>special://skin/backgrounds/black.png</icon></background>
+		<background name="default-bglogo" label="default_bglogo"><path>special://skin/backgrounds/default_bglogo.jpg</path><icon>special://skin/backgrounds/default_bglogo.jpg</icon></background>
+		<background name="default-light" label="default_light"><path>special://skin/backgrounds/default_light.png</path><icon>special://skin/backgrounds/default_light.png</icon></background>
+		<background name="white" label="white"><path>special://skin/backgrounds/white.png</path><icon>special://skin/backgrounds/white.png</icon></background>
+	</group>
+	<background name="weatherBackground" label="$LOCALIZE[31084]" type="property" visible="!String.IsEmpty(Skin.String(weatherfanart.path))">
+		<path>weatherBackground</path>
+		<icon>special://skin/extras/icons/weather.png</icon>
+	</background>
+	<background name="playlist" label="$LOCALIZE[136]" type="playlist"><icon>DefaultPlaylist.png</icon></background>
+	<background name="browse-single" label="$ADDON[script.skinshortcuts 32051]" type="browse">
+		<source label="Mimic">special://skin/backgrounds/</source>
+		<source label="$LOCALIZE[20153]">browse</source>
+	</background>
+	<background name="browse-multi" label="$ADDON[script.skinshortcuts 32052]" type="multi">
+		<source label="Mimic">special://skin/backgrounds/</source>
+		<source label="$LOCALIZE[20153]">browse</source>
+	</background>
+</backgrounds>

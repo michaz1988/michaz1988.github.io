@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+	<template include="widget-vertical" menu="mainmenu">
+		<controls>
+			<include content="WidgetBusyAnimation">
+				<param name="id">8011$PROPERTY[id]</param>
+			</include>
+			<control type="group">
+				<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+				<top>210</top>
+				<control type="panel" id="8011$PROPERTY[id]">
+					<skinshortcuts>visibility</skinshortcuts>
+					<include content="WidgetContents">
+						<param name="id">8011$PROPERTY[id]</param>
+						<param name="onup">8011$PROPERTY[id]</param>
+						<param name="ondown">8011$PROPERTY[id]</param>
+						<param name="onleft">9000</param>
+						<param name="onright">8011$PROPERTY[id]</param>
+						<param name="width">1400</param>
+						<param name="left">494</param>
+						<param name="orientation">vertical</param>
+					</include>
+					<content limit="$PROPERTY[widgetLimit]" sortby="$PROPERTY[widgetSortBy]" sortorder="$PROPERTY[widgetSortDirection]" target="$PROPERTY[widgetTarget]">$PROPERTY[widgetPath]</content>
+				</control>
+				<control type="group">
+					<include>VisibleFadeEffect</include>
+					<visible>Control.HasFocus(8011$PROPERTY[id]) | Control.HasFocus(8013$PROPERTY[id])</visible>
+					<height>30</height>
+					<top>-55</top>
+					<left>1178</left>
+					<control type="label">
+						<visible>[Control.HasFocus(8011$PROPERTY[id]) + Container(8011$PROPERTY[id]).HasPrevious] | [Control.HasFocus(8013$PROPERTY[id]) +
+							Container(8013$PROPERTY[id]).HasPrevious]</visible>
+						<width>30</width>
+						<height>30</height>
+						<align>center</align>
+						<label>$VAR[Icon-ScrollUp]</label>
+						<font>IconSmall</font>
+						<textcolor>DisabledColor</textcolor>
+					</control>
+					<control type="label">
+						<visible>[Control.HasFocus(8011$PROPERTY[id]) + Container(8011$PROPERTY[id]).HasNext] | [Control.HasFocus(8013$PROPERTY[id]) +
+							Container(8013$PROPERTY[id]).HasNext]</visible>
+						<top>860</top>
+						<width>30</width>
+						<height>30</height>
+						<align>center</align>
+						<label>$VAR[Icon-ScrollDown]</label>
+						<font>IconSmall</font>
+						<textcolor>DisabledColor</textcolor>
+					</control>
+				</control>
+				<control type="group">
+					<skinshortcuts>visibility</skinshortcuts>
+					<visible>Integer.IsGreater(Container(8011$PROPERTY[id]).NumItems,0) | Control.IsVisible(8012$PROPERTY[id]) | Control.IsVisible(8013$PROPERTY[id])</visible>
+					<control type="label">
+						<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+						<include>VisibleFadeEffect</include>
+						<left>503</left>
+						<top>-40</top>
+						<width>1380</width>
+						<height>40</height>
+						<font>font15_title</font>
+						<align>right</align>
+						<textcolor>DisabledColor</textcolor>
+						<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+					</control>
+				</control>
+				<control type="panel" id="8012$PROPERTY[id]">
+					<skinshortcuts>visibility</skinshortcuts>
+					<include content="WeatherWidgetContents">
+						<param name="id">8012$PROPERTY[id]</param>
+						<param name="left">494</param>
+						<param name="width">1400</param>
+					</include>
+				</control>
+				<control type="group">
+					<description>Weather Widget</description>
+					<visible>Control.IsVisible(8012$PROPERTY[id])</visible>
+					<top>0</top>
+					<left>493</left>
+					<width>1400</width>
+					<height>390</height>
+					<top>370</top>
+
+					<include content="ItemBorder">
+					</include>
+					<control type="image">
+						<top>20</top>
+						<left>20</left>
+						<right>20</right>
+						<height>310</height>
+						<texture border="5">overlays/diffuse-overlay.png</texture>
+						<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+					</control>
+					<control type="grouplist">
+						<left>20</left>
+						<right>20</right>
+						<top>327</top>
+						<height>50</height>
+						<orientation>horizontal</orientation>
+						<control type="label">
+							<width>auto</width>
+							<font>font13</font>
+							<label>$LOCALIZE[31204]</label>
+						</control>
+						<control type="label">
+							<width>auto</width>
+							<font>font13</font>
+							<label> $LOCALIZE[19107] </label>
+							<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+						</control>
+						<control type="label">
+							<width>auto</width>
+							<font>font13</font>
+							<label>$INFO[Window(weather).Property(Location)]</label>
+						</control>
+					</control>
+					<control type="image">
+						<left>40</left>
+						<top>40</top>
+						<height>270</height>
+						<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+						<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+						<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+					</control>
+					<control type="multiimage">
+						<left>40</left>
+						<top>40</top>
+						<height>270</height>
+						<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+						<imagepath>$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</imagepath>
+						<timeperimage>70</timeperimage>
+						<fadetime>1</fadetime>
+						<randomize>false</randomize>
+						<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+					</control>
+					<control type="grouplist">
+						<top>0</top>
+						<left>350</left>
+						<orientation>horizontal</orientation>
+						<control type="label">
+							<description>current temp Value</description>
+							<width>auto</width>
+							<height>270</height>
+							<font>WeatherTempFont</font>
+							<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+						</control>
+						<control type="label">
+							<description>current temp Value Units</description>
+							<left>270</left>
+							<width>auto</width>
+							<height>216</height>
+							<font>font16</font>
+							<label>$INFO[System.TemperatureUnits]</label>
+						</control>
+						<control type="label">
+							<description>weather alerts</description>
+							<width>auto</width>
+							<left>270</left>
+							<height>216</height>
+							<font>font16</font>
+							<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+							<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
+						</control>
+					</control>
+					<control type="label">
+						<description>current condition label</description>
+						<top>210</top>
+						<left>350</left>
+						<width>800</width>
+						<height>60</height>
+						<label>$VAR[WeatherCurrentConditions]</label>
+						<scroll>true</scroll>
+						<font>font30</font>
+					</control>
+					<control type="grouplist">
+						<left>900</left>
+						<top>40</top>
+						<width>438</width>
+						<itemgap>5</itemgap>
+						<control type="label">
+							<label>[COLOR=LabelTextColor]$LOCALIZE[405]: [/COLOR]$INFO[Window(weather).Property(Current.Dewpoint)]$INFO[System.TemperatureUnits]</label>
+							<width>438</width>
+							<height>35</height>
+							<align>right</align>
+							<font>font14</font>
+						</control>
+						<control type="label">
+							<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+							<width>438</width>
+							<height>35</height>
+							<align>right</align>
+							<font>font14</font>
+						</control>
+						<control type="label">
+							<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+							<width>438</width>
+							<height>35</height>
+							<align>right</align>
+							<font>font14</font>
+						</control>
+						<control type="label">
+							<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+							<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunrise)][/LOWERCASE]</label>
+							<width>438</width>
+							<height>35</height>
+							<align>right</align>
+							<font>font14</font>
+						</control>
+						<control type="label">
+							<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+							<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunset)][/LOWERCASE]</label>
+							<width>438</width>
+							<height>35</height>
+							<align>right</align>
+							<font>font14</font>
+						</control>
+					</control>
+					
+				</control>
+				<control type="panel" id="8013$PROPERTY[id]">
+					<skinshortcuts>visibility</skinshortcuts>
+					<include content="SettingsWidgetContents">
+						<param name="id">8013$PROPERTY[id]</param>
+						<param name="left">494</param>
+						<param name="width">1400</param>
+						<param name="onup">8013$PROPERTY[id]</param>
+						<param name="ondown">8013$PROPERTY[id]</param>
+						<param name="onleft">9000</param>
+						<param name="onright">8013$PROPERTY[id]</param>
+					</include>
+				</control>
+			</control>
+		</controls>
+	</template>
+	<template include="widget-horizontal" menu="mainmenu">
+		<controls>
+			<include content="WidgetBusyAnimation">
+				<param name="id">8011$PROPERTY[id]</param>
+			</include>
+			<control type="group">
+				<visible>![Window.IsVisible(favouritesbrowser) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-lazytv-main.xml) |
+					Window.IsVisible(script-lazytv-BigScreenList.xml) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation) |
+					Window.IsActive(addoninformation)]</visible>
+				<top>147</top>
+				<control type="panel" id="8011$PROPERTY[id]">
+					<skinshortcuts>visibility</skinshortcuts>
+					<include content="WidgetContents">
+						<param name="id">8011$PROPERTY[id]</param>
+						<param name="onup">8011$PROPERTY[id]</param>
+						<param name="ondown">9000</param>
+						<param name="onleft">8011$PROPERTY[id]</param>
+						<param name="onright">8011$PROPERTY[id]</param>
+						<param name="width">1750</param>
+						<param name="left">85</param>
+						<param name="orientation">horizontal</param>
+					</include>
+					<content limit="$PROPERTY[widgetLimit]" sortby="$PROPERTY[widgetSortBy]" sortorder="$PROPERTY[widgetSortDirection]" target="$PROPERTY[widgetTarget]">$PROPERTY[widgetPath]</content>
+				</control>
+				<control type="group">
+					<include>VisibleFadeEffect</include>
+					<visible>Control.HasFocus(8011$PROPERTY[id]) | Control.HasFocus(8013$PROPERTY[id])</visible>
+					<height>30</height>
+					<top>375</top>
+					<left>30</left>
+					<control type="label">
+						<visible>[Control.HasFocus(8011$PROPERTY[id]) + Container(8011$PROPERTY[id]).HasPrevious] | [Control.HasFocus(8013$PROPERTY[id]) +
+							Container(8013$PROPERTY[id]).HasPrevious]</visible>
+						<width>30</width>
+						<height>30</height>
+						<align>center</align>
+						<label>$VAR[Icon-ScrollLeft]</label>
+						<font>IconSmall</font>
+						<textcolor>DisabledColor</textcolor>
+					</control>
+					<control type="label">
+						<visible>[Control.HasFocus(8011$PROPERTY[id]) + Container(8011$PROPERTY[id]).HasNext] | [Control.HasFocus(8013$PROPERTY[id]) +
+							Container(8013$PROPERTY[id]).HasNext]</visible>
+						<left>1830</left>
+						<width>30</width>
+						<height>30</height>
+						<align>center</align>
+						<label>$VAR[Icon-ScrollRight]</label>
+						<font>IconSmall</font>
+						<textcolor>DisabledColor</textcolor>
+					</control>
+				</control>
+				<control type="group">
+					<skinshortcuts>visibility</skinshortcuts>
+					<visible>Integer.IsGreater(Container(8011$PROPERTY[id]).NumItems,0) | Control.IsVisible(8012$PROPERTY[id]) | Control.IsVisible(8013$PROPERTY[id])</visible>
+					<control type="label">
+						<visible>Control.HasFocus(9000) | Control.HasFocus(9010)</visible>
+						<include>VisibleFadeEffect</include>
+						<left>1885</left>
+						<top>10</top>
+						<width>780</width>
+						<height>40</height>
+						<font>font15_title</font>
+						<angle>-90</angle>
+						<aligny>top</aligny>
+						<textcolor>DisabledColor</textcolor>
+						<label>[LOWERCASE]$VAR[WidgetNameLabelVar][/LOWERCASE]</label>
+					</control>
+				</control>
+				<control type="panel" id="8012$PROPERTY[id]">
+					<skinshortcuts>visibility</skinshortcuts>
+					<include content="WeatherWidgetContents">
+						<param name="id">8012$PROPERTY[id]</param>
+						<param name="left">85</param>
+						<param name="width">1750</param>
+					</include>
+				</control>
+				<control type="group">
+					<description>Weather Widget</description>
+					<visible>Control.IsVisible(8012$PROPERTY[id])</visible>
+					<top>0</top>
+					<left>85</left>
+					<width>1750</width>
+					<height>390</height>
+					<top>370</top>
+					<include content="ItemBorder">
+					</include>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<right>10</right>
+						<bottom>10</bottom>
+						<texture colordiffuse="BackgroundDiffuse" border="5">listselect_fo.png</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<right>20</right>
+						<height>310</height>
+						<texture colordiffuse="BorderColor" border="5">thumbnail_bg.png</texture>
+					</control>
+					<control type="image">
+						<top>20</top>
+						<left>20</left>
+						<right>20</right>
+						<height>310</height>
+						<texture border="5">overlays/diffuse-overlay.png</texture>
+						<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+					</control>
+					<control type="grouplist">
+						<left>20</left>
+						<right>20</right>
+						<top>327</top>
+						<height>50</height>
+						<orientation>horizontal</orientation>
+						<control type="label">
+							<width>auto</width>
+							<font>font13</font>
+							<label>$LOCALIZE[31204]</label>
+						</control>
+						<control type="label">
+							<width>auto</width>
+							<font>font13</font>
+							<label> $LOCALIZE[19107] </label>
+							<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+						</control>
+						<control type="label">
+							<width>auto</width>
+							<font>font13</font>
+							<label>$INFO[Window(weather).Property(Location)]</label>
+						</control>
+					</control>
+					<control type="image">
+						<left>40</left>
+						<top>40</top>
+						<height>270</height>
+						<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+						<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+						<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+					</control>
+					<control type="image">
+						<left>40</left>
+						<top>40</top>
+						<height>270</height>
+						<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+						<texture background="true">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</texture>
+						<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+					</control>
+
+					<control type="grouplist">
+						<top>0</top>
+						<left>350</left>
+						<orientation>horizontal</orientation>
+						<control type="label">
+							<description>current temp Value</description>
+							<width>auto</width>
+							<height>270</height>
+							<font>WeatherTempFont</font>
+							<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+						</control>
+						<control type="label">
+							<description>current temp Value Units</description>
+							<left>270</left>
+							<width>auto</width>
+							<height>216</height>
+							<font>font16</font>
+							<label>$INFO[System.TemperatureUnits]</label>
+						</control>
+					</control>
+					<control type="label">
+						<description>current condition label</description>
+						<top>210</top>
+						<left>350</left>
+						<width>800</width>
+						<height>60</height>
+						<label>$VAR[WeatherCurrentConditions]</label>
+						<scroll>true</scroll>
+						<font>font30</font>
+					</control>
+					<control type="grouplist">
+						<left>1250</left>
+						<top>60</top>
+						<width>438</width>
+						<itemgap>20</itemgap>
+						<control type="label">
+							<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+							<width>438</width>
+							<height>40</height>
+							<align>right</align>
+							<font>font14</font>
+						</control>
+						<control type="label">
+							<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+							<width>438</width>
+							<height>40</height>
+							<align>right</align>
+							<font>font14</font>
+						</control>
+						<control type="label">
+							<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+							<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] $INFO[Window(weather).Property(Today.Sunrise)]</label>
+							<width>438</width>
+							<height>40</height>
+							<align>right</align>
+							<font>font14</font>
+						</control>
+						<control type="label">
+							<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+							<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] $INFO[Window(weather).Property(Today.Sunset)]</label>
+							<width>438</width>
+							<height>40</height>
+							<align>right</align>
+							<font>font14</font>
+						</control>
+					</control>
+				</control>
+				<control type="panel" id="8013$PROPERTY[id]">
+					<skinshortcuts>visibility</skinshortcuts>
+					<include content="SettingsWidgetContents">
+						<param name="id">8013$PROPERTY[id]</param>
+						<param name="left">85</param>
+						<param name="width">1750</param>
+						<param name="onup">8013$PROPERTY[id]</param>
+						<param name="ondown">9000</param>
+						<param name="onleft">8013$PROPERTY[id]</param>
+						<param name="onright">8013$PROPERTY[id]</param>
+					</include>
+				</control>
+			</control>
+		</controls>
+	</template>
+	<template include="WidgetFanart" menu="mainmenu">
+		<controls>
+			<control type="multiimage">
+				<include>BackgroundFadeAnimation</include>
+				<visible>Control.HasFocus(8011$PROPERTY[id]) + !String.IsEmpty(Container(8011$PROPERTY[id]).ListItem.Art(fanart))</visible>
+				<include>FullscreenDimensions</include>
+				<description>Widget Background Image</description>
+				<imagepath background="true">$INFO[Container(8011$PROPERTY[id]).ListItem.Art(fanart)]</imagepath>
+			</control>
+		</controls>
+	</template>
+</templates>
