@@ -1,3 +1,8 @@
+9.2.8
+- Ladeanimation und Reiter nur noch, wenn es Daten gibt
+- Staffeln- und Episoden-Reiter repariert
+- Trailer über YouTube, Budget/Einnahmen bei 0 ausgeblendet
+
 9.2.2
 - Angepasst an Kodi 22 und script.skinshortcuts v3
 - Video-Infos und neue Reiter über TheMovieDb Helper (statt ExtendedInfo)
