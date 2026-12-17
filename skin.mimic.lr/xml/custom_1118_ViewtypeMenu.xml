@@ -194,25 +194,25 @@
                     </item>
                     <item>
                         <description>Arcade</description>
-                        <label>Arcade</label>
+                        <label>$LOCALIZE[31674]</label>
                         <onclick>Container.SetViewMode(900)</onclick>
                         <visible>$EXP[GameSupport] | Container.Content(favourites) | Container.Content(Movies) | Container.Content(Seasons) | Container.Content(TVShows)</visible>
                     </item>
                     <item>
                         <description>Keibertz</description>
-                        <label>Keibertz+</label>
+                        <label>$LOCALIZE[31675]</label>
                         <onclick>Container.SetViewMode(902)</onclick>
                         <visible>$EXP[GameSupport] | Container.Content(favourites) | Container.Content(Movies) | Container.Content(Seasons) | Container.Content(TVShows)</visible>
                     </item>
                     <item>
                         <description>Coverflow</description>
-                        <label>Coverflow</label>
+                        <label>$LOCALIZE[31676]</label>
                         <onclick>Container.SetViewMode(903)</onclick>
                         <visible>$EXP[GameSupport] | Container.Content(favourites) | Container.Content(Albums) | Container.Content(Movies) | Container.Content(Seasons) | Container.Content(TVShows)</visible>
                     </item>
                     <item>
                         <description>Sauna</description>
-                        <label>Sauna</label>
+                        <label>$LOCALIZE[31677]</label>
                         <onclick>Container.SetViewMode(909)</onclick>
                         <visible>$EXP[GameSupport]</visible>
                     </item>

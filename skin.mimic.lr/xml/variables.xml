@@ -83,11 +83,11 @@
 		<value>scale</value>
 	</variable>
 	<variable name="VizBackgroundAspectLabel">
-		<value condition="String.IsEqual(Skin.String(musicvis.background_aspect),keep)">$LOCALIZE[90934]</value>
+		<value condition="String.IsEqual(Skin.String(musicvis.background_aspect),keep)">$LOCALIZE[31742]</value>
 		<!-- <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),stretch)">stretch</value> -->
-		<value condition="String.IsEqual(Skin.String(musicvis.background_aspect),scale)">$LOCALIZE[90935]</value>
+		<value condition="String.IsEqual(Skin.String(musicvis.background_aspect),scale)">$LOCALIZE[31743]</value>
 		<!-- <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),center)">center</value> -->
-		<value>$LOCALIZE[90935]</value>
+		<value>$LOCALIZE[31743]</value>
 	</variable>
 
 
@@ -97,8 +97,8 @@
 		<value condition="Window.IsActive(script-globalsearch-infodialog.xml)">$INFO[Container(100).ListItem.Label]</value>
 		<value condition="Window.IsActive(favouritesbrowser)">$LOCALIZE[1036]</value>
 		<value condition="$EXP[GameSupport]">$LOCALIZE[10821]</value>
-		<value condition="Container.Content(Movies)">Movies</value>
-		<value condition="Container.Content(TVShows)">TV Shows</value>
+		<value condition="Container.Content(Movies)">$LOCALIZE[342]</value>
+		<value condition="Container.Content(TVShows)">$LOCALIZE[20343]</value>
 		<value condition="Window.IsActive(script-The Big Picture-main.xml)">$INFO[Container(100).ListItem.Property(album_title)]</value>
 		<value condition="Window.IsActive(addoninformation) + !Window.IsActive(textviewer)">$INFO[ListItem.AddonName]</value>
 		<value condition="Window.IsActive(script-lazytv-BigScreenList.xml) | Window.IsActive(script-lazytv-main.xml)">$INFO[System.AddonTitle(script.lazytv)]</value>
@@ -993,8 +993,8 @@
 		<value>$LOCALIZE[15063].</value>
 	</variable>
 	<variable name="MenuOrientationVar">
-		<value condition="Skin.HasSetting(Enable.HorizontalMenu)">Horizontal</value>
-		<value>Vertical</value>
+		<value condition="Skin.HasSetting(Enable.HorizontalMenu)">$LOCALIZE[31621]</value>
+		<value>$LOCALIZE[31622]</value>
 	</variable>
 	<variable name="InfoWallSubLabelVar">
 		<value condition="!String.IsEmpty(ListItem.Genre)">$INFO[ListItem.Genre]</value>
@@ -1054,30 +1054,30 @@
 	</variable>
 	<variable name="LayoutLabelVar">
 		<value
-			condition="Control.IsVisible(900) + [Container.Content(Episodes) + Skin.HasSetting(ArcadeEpisodesReversed) | Container.Content(Movies) + Skin.HasSetting(ArcadeMoviesReversed) | Container.Content(TVShows) + Skin.HasSetting(ArcadeTVShowsReversed) | $EXP[GameSupport] + Skin.HasSetting(Arcade.Games.Reversed)]">$LOCALIZE[90002]</value>
-		<value condition="Control.IsVisible(900) + [$EXP[GameSupport] + Skin.HasSetting(Arcade.Games.Adaptive)]">$LOCALIZE[90003]</value>
+			condition="Control.IsVisible(900) + [Container.Content(Episodes) + Skin.HasSetting(ArcadeEpisodesReversed) | Container.Content(Movies) + Skin.HasSetting(ArcadeMoviesReversed) | Container.Content(TVShows) + Skin.HasSetting(ArcadeTVShowsReversed) | $EXP[GameSupport] + Skin.HasSetting(Arcade.Games.Reversed)]">$LOCALIZE[31707]</value>
+		<value condition="Control.IsVisible(900) + [$EXP[GameSupport] + Skin.HasSetting(Arcade.Games.Adaptive)]">$LOCALIZE[31708]</value>
 		<value
-			condition="Control.IsVisible(900) + [Container.Content(Episodes) + Skin.HasSetting(ArcadeEpisodesBigInfo) | Container.Content(Movies) + Skin.HasSetting(ArcadeMoviesBigInfo) | Container.Content(TVShows) + Skin.HasSetting(ArcadeTVShowsBigInfo) | $EXP[GameSupport] + Skin.HasSetting(Arcade.Games.BigInfo)]">$LOCALIZE[90004]</value>
+			condition="Control.IsVisible(900) + [Container.Content(Episodes) + Skin.HasSetting(ArcadeEpisodesBigInfo) | Container.Content(Movies) + Skin.HasSetting(ArcadeMoviesBigInfo) | Container.Content(TVShows) + Skin.HasSetting(ArcadeTVShowsBigInfo) | $EXP[GameSupport] + Skin.HasSetting(Arcade.Games.BigInfo)]">$LOCALIZE[31709]</value>
 		<value
-			condition="Control.IsVisible(900) + [Container.Content(Episodes) + Skin.HasSetting(ArcadeEpisodesMini) | Container.Content(Movies) + Skin.HasSetting(ArcadeMoviesMini) | Container.Content(TVShows) + Skin.HasSetting(ArcadeTVShowsMini) | $EXP[GameSupport] + Skin.HasSetting(Arcade.Games.Mini)]">$LOCALIZE[90005]</value>
+			condition="Control.IsVisible(900) + [Container.Content(Episodes) + Skin.HasSetting(ArcadeEpisodesMini) | Container.Content(Movies) + Skin.HasSetting(ArcadeMoviesMini) | Container.Content(TVShows) + Skin.HasSetting(ArcadeTVShowsMini) | $EXP[GameSupport] + Skin.HasSetting(Arcade.Games.Mini)]">$LOCALIZE[31710]</value>
 		<value
-			condition="Control.IsVisible(903) + [$EXP[GameSupport] + Skin.HasSetting(CoverflowGamesBasic) | Container.Content(Movies) + Skin.HasSetting(CoverflowMoviesBasic) | Container.Content(TVShows) + Skin.HasSetting(CoverflowTVShowsBasic)]">$LOCALIZE[90301]</value>
-		<value condition="Control.IsVisible(909) + Skin.HasSetting(SaunaBoxshot)">$LOCALIZE[90902]</value>
-		<value condition="Control.IsVisible(909) + Skin.HasSetting(SaunaDouble)">$LOCALIZE[90903]</value>
+			condition="Control.IsVisible(903) + [$EXP[GameSupport] + Skin.HasSetting(CoverflowGamesBasic) | Container.Content(Movies) + Skin.HasSetting(CoverflowMoviesBasic) | Container.Content(TVShows) + Skin.HasSetting(CoverflowTVShowsBasic)]">$LOCALIZE[31713]</value>
+		<value condition="Control.IsVisible(909) + Skin.HasSetting(SaunaBoxshot)">$LOCALIZE[31716]</value>
+		<value condition="Control.IsVisible(909) + Skin.HasSetting(SaunaDouble)">$LOCALIZE[31717]</value>
 		<value>Default</value>
 	</variable>
 	<variable name="ImageLabelVar">
 		<value
-			condition="Control.IsVisible(900) + Skin.HasSetting(ArcadeSnaps) | Control.IsVisible(902) + Skin.HasSetting(KeibertzPlusSnaps) | Control.IsVisible(909) + Skin.HasSetting(SaunaSnaps)">$LOCALIZE[89001]</value>
+			condition="Control.IsVisible(900) + Skin.HasSetting(ArcadeSnaps) | Control.IsVisible(902) + Skin.HasSetting(KeibertzPlusSnaps) | Control.IsVisible(909) + Skin.HasSetting(SaunaSnaps)">$LOCALIZE[31701]</value>
 		<value
-			condition="Control.IsVisible(900) + Skin.HasSetting(ArcadeTitles) | Control.IsVisible(902) + Skin.HasSetting(KeibertzPlusTitles) | Control.IsVisible(909) + Skin.HasSetting(SaunaTitles)">$LOCALIZE[89002]</value>
+			condition="Control.IsVisible(900) + Skin.HasSetting(ArcadeTitles) | Control.IsVisible(902) + Skin.HasSetting(KeibertzPlusTitles) | Control.IsVisible(909) + Skin.HasSetting(SaunaTitles)">$LOCALIZE[31702]</value>
 		<value
-			condition="Control.IsVisible(900) + [Container.Content(Movies) + Skin.HasSetting(Movies_900_Landscape) | Container.Content(TVShows) + Skin.HasSetting(TVShows_900_Landscape)] | Control.IsVisible(902) + [Container.Content(Movies) + Skin.HasSetting(Movies_902_Landscape) | Container.Content(TVShows) + Skin.HasSetting(TVShows_902_Landscape)]">$LOCALIZE[89003]</value>
+			condition="Control.IsVisible(900) + [Container.Content(Movies) + Skin.HasSetting(Movies_900_Landscape) | Container.Content(TVShows) + Skin.HasSetting(TVShows_900_Landscape)] | Control.IsVisible(902) + [Container.Content(Movies) + Skin.HasSetting(Movies_902_Landscape) | Container.Content(TVShows) + Skin.HasSetting(TVShows_902_Landscape)]">$LOCALIZE[31703]</value>
 		<value>$LOCALIZE[20445]</value>
 	</variable>
 	<variable name="2ndImageLabelVar">
-		<value condition="Control.IsVisible(909) + Skin.HasSetting(Sauna2ndSnaps)">$LOCALIZE[89001]</value>
-		<value condition="Control.IsVisible(909) + Skin.HasSetting(Sauna2ndTitles)">$LOCALIZE[89002]</value>
+		<value condition="Control.IsVisible(909) + Skin.HasSetting(Sauna2ndSnaps)">$LOCALIZE[31701]</value>
+		<value condition="Control.IsVisible(909) + Skin.HasSetting(Sauna2ndTitles)">$LOCALIZE[31702]</value>
 		<value>$LOCALIZE[20445]</value>
 	</variable>
 	<variable name="ActualViewMode">
@@ -1101,9 +1101,9 @@
 		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31079])">Shift</value>
 		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[20445])">Fanart</value>
 		<value condition="String.IsEqual(Container.Viewmode,Arcade)">Arcade</value>
-		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[90200])">KeibertzPlus</value>
-		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[90300])">Covereflow</value>
-		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[90900])">Sauna</value>
+		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31711])">KeibertzPlus</value>
+		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31712])">Covereflow</value>
+		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31714])">Sauna</value>
 		<value>List</value>
 	</variable>
 

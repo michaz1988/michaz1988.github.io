@@ -44,8 +44,8 @@
 	<widget name="myfavorites" label="$LOCALIZE[1036]" icon="DefaultFavourites.png" type="favourite" target="videos"><path>favourites://</path></widget>
 	<widget name="weather" label="$LOCALIZE[12600]" icon="DefaultAddonWeather.png" type="custom" target="videos" visible="!String.IsEmpty(Weather.Plugin)"></widget>
 	<widget name="settings" label="$LOCALIZE[5]" icon="DefaultIconSettings.png" type="custom" target="videos"></widget>
-	<widget name="allchannels" label="Live TV" icon="DefaultFolder.png" target="pvr"><path>pvr://channels/tv/*?view=all</path></widget>
-	<widget name="tmdb-trend-filme" label="TheMovieDb Helper - Diese Woche im Trend" icon="DefaultFolder.png" type="movies" target="videos"><path>plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</path></widget>
-	<widget name="tmdb-trend-serien" label="TheMovieDb Helper - Diese Woche im Trend" icon="DefaultFolder.png" type="videos" target="videos"><path>plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</path></widget>
+	<widget name="allchannels" label="$LOCALIZE[31502]" icon="DefaultFolder.png" target="pvr"><path>pvr://channels/tv/*?view=all</path></widget>
+	<widget name="tmdb-trend-filme" label="$LOCALIZE[31620]" icon="DefaultFolder.png" type="movies" target="videos"><path>plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</path></widget>
+	<widget name="tmdb-trend-serien" label="$LOCALIZE[31620]" icon="DefaultFolder.png" type="videos" target="videos"><path>plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</path></widget>
 	<widget name="mysubmenu" label="$LOCALIZE[1034]" icon="DefaultFolder.png" target="videos"><path>$INCLUDE[skinshortcuts-mainmenu-submenu]</path></widget>
 </widgets>

@@ -2,7 +2,7 @@
 <includes>
 	<include name="skinshortcuts-mainmenu">
 		<item id="1">
-			<label>Tv</label>
+			<label>$LOCALIZE[31600]</label>
 			<icon>DefaultTVShows.png</icon>
 			<thumb>special://skin/extras/icons/tv.png</thumb>
 			<onclick>ActivateWindow(TVGuide)</onclick>
@@ -13,14 +13,13 @@
 			<property name="action">ActivateWindow(TVGuide)</property>
 			<property name="path">ActivateWindow(TVGuide)</property>
 			<property name="submenuVisibility">tv</property>
-			<property name="hasSubmenu">True</property>
 			<property name="widget">allchannels</property>
-			<property name="widgetLabel">Live TV</property>
+			<property name="widgetLabel">$LOCALIZE[31502]</property>
 			<property name="widgetPath">pvr://channels/tv/*?view=all</property>
 			<property name="widgetTarget">pvr</property>
 		</item>
 		<item id="2">
-			<label>Filme</label>
+			<label>$LOCALIZE[31601]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -32,13 +31,13 @@
 			<property name="submenuVisibility">filme</property>
 			<property name="hasSubmenu">True</property>
 			<property name="widget">tmdb-trend-filme</property>
-			<property name="widgetLabel">TheMovieDb Helper - Diese Woche im Trend</property>
+			<property name="widgetLabel">$LOCALIZE[31620]</property>
 			<property name="widgetPath">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
 			<property name="widgetType">movies</property>
 			<property name="widgetTarget">videos</property>
 		</item>
 		<item id="3">
-			<label>Serien</label>
+			<label>$LOCALIZE[31602]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/tv.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -50,7 +49,7 @@
 			<property name="submenuVisibility">serien</property>
 			<property name="hasSubmenu">True</property>
 			<property name="widget">tmdb-trend-serien</property>
-			<property name="widgetLabel">TheMovieDb Helper - Diese Woche im Trend</property>
+			<property name="widgetLabel">$LOCALIZE[31620]</property>
 			<property name="widgetPath">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
 			<property name="widgetType">videos</property>
 			<property name="widgetTarget">videos</property>
@@ -73,7 +72,7 @@
 			<property name="widgetTarget">videos</property>
 		</item>
 		<item id="5">
-			<label>Addons</label>
+			<label>$LOCALIZE[31603]</label>
 			<icon>special://skin/extras/icons/addon.png</icon>
 			<thumb>DefaultAddon.png</thumb>
 			<onclick>ActivateWindow(10040)</onclick>
@@ -93,7 +92,7 @@
 			<property name="widgetTarget">videos</property>
 		</item>
 		<item id="6">
-			<label>Einstellungen</label>
+			<label>$LOCALIZE[31604]</label>
 			<icon>DefaultIconSettings.png</icon>
 			<thumb>DefaultIconSettings.png</thumb>
 			<onclick>ActivateWindow(Settings)</onclick>
@@ -110,15 +109,15 @@
 			<property name="widgetTarget">videos</property>
 		</item>
 		<item id="7">
-			<label>Beenden</label>
+			<label>$LOCALIZE[31605]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/power.png</thumb>
-			<onclick>RunPlugin("plugin://plugin.video.tools/beenden")</onclick>
+			<onclick>ActivateWindow(ShutdownMenu)</onclick>
 			<property name="id">$NUMBER[7]</property>
 			<property name="name">beenden</property>
 			<property name="menu">mainmenu</property>
-			<property name="action">RunPlugin("plugin://plugin.video.tools/beenden")</property>
-			<property name="path">RunPlugin("plugin://plugin.video.tools/beenden")</property>
+			<property name="action">ActivateWindow(ShutdownMenu)</property>
+			<property name="path">ActivateWindow(ShutdownMenu)</property>
 			<property name="submenuVisibility">beenden</property>
 			<property name="hasSubmenu">True</property>
 			<property name="widget">mysubmenu</property>
@@ -128,36 +127,8 @@
 		</item>
 	</include>
 	<include name="skinshortcuts-mainmenu-submenu">
-		<item id="1">
-			<label>JOYN TV</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/tv.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=",return)</onclick>
-			<property name="id">$NUMBER[1]</property>
-			<property name="name">joyn-tv</property>
-			<property name="menu">tv</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=",return)</property>
-			<property name="path">plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=</property>
-			<property name="submenuVisibility">joyn-tv</property>
-			<property name="parent">tv</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
-		</item>
-		<item id="2">
-			<label>VAVOO TV</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/tv.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=channels",return)</onclick>
-			<property name="id">$NUMBER[2]</property>
-			<property name="name">vavoo-tv</property>
-			<property name="menu">tv</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=channels",return)</property>
-			<property name="path">plugin://plugin.video.vavooto/?action=channels</property>
-			<property name="submenuVisibility">vavoo-tv</property>
-			<property name="parent">tv</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tv)</visible>
-		</item>
 		<item id="3">
-			<label>TMDBSuche</label>
+			<label>$LOCALIZE[31606]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/search.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -170,50 +141,8 @@
 			<property name="parent">filme</property>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
 		</item>
-		<item id="4">
-			<label>XSTREAM SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0",return)</onclick>
-			<property name="id">$NUMBER[4]</property>
-			<property name="name">xstream-suche</property>
-			<property name="menu">filme</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0",return)</property>
-			<property name="path">plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0</property>
-			<property name="submenuVisibility">xstream-suche</property>
-			<property name="parent">filme</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
-		</item>
-		<item id="5">
-			<label>XSHIP SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xship/?action=moviesSearch",return)</onclick>
-			<property name="id">$NUMBER[5]</property>
-			<property name="name">xship-suche</property>
-			<property name="menu">filme</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xship/?action=moviesSearch",return)</property>
-			<property name="path">plugin://plugin.video.xship/?action=moviesSearch</property>
-			<property name="submenuVisibility">xship-suche</property>
-			<property name="parent">filme</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
-		</item>
-		<item id="6">
-			<label>VAVOO SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular",return)</onclick>
-			<property name="id">$NUMBER[6]</property>
-			<property name="name">vavoo-suche</property>
-			<property name="menu">filme</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular",return)</property>
-			<property name="path">plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular</property>
-			<property name="submenuVisibility">vavoo-suche</property>
-			<property name="parent">filme</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
-		</item>
 		<item id="7">
-			<label>Netflix neueste Filme</label>
+			<label>$LOCALIZE[31607]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -227,7 +156,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
 		</item>
 		<item id="8">
-			<label>Amazon neueste Filme</label>
+			<label>$LOCALIZE[31608]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -241,7 +170,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
 		</item>
 		<item id="9">
-			<label>Disney Plus</label>
+			<label>$LOCALIZE[31609]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -255,7 +184,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
 		</item>
 		<item id="10">
-			<label>Apple TV Plus</label>
+			<label>$LOCALIZE[31610]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -269,7 +198,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),filme)</visible>
 		</item>
 		<item id="11">
-			<label>TMDB SUCHE</label>
+			<label>$LOCALIZE[31606]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/search.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -282,64 +211,8 @@
 			<property name="parent">serien</property>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
 		</item>
-		<item id="12">
-			<label>XSTREAM SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList",return)</onclick>
-			<property name="id">$NUMBER[12]</property>
-			<property name="name">xstream-suche</property>
-			<property name="menu">serien</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList",return)</property>
-			<property name="path">plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList</property>
-			<property name="submenuVisibility">xstream-suche</property>
-			<property name="parent">serien</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
-		</item>
-		<item id="13">
-			<label>S.to SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList",return)</onclick>
-			<property name="id">$NUMBER[13]</property>
-			<property name="name">s-to-suche</property>
-			<property name="menu">serien</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList",return)</property>
-			<property name="path">plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList</property>
-			<property name="submenuVisibility">s-to-suche</property>
-			<property name="parent">serien</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
-		</item>
-		<item id="14">
-			<label>XSHIP SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xship/?action=tvshowsSearch",return)</onclick>
-			<property name="id">$NUMBER[14]</property>
-			<property name="name">xship-suche</property>
-			<property name="menu">serien</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xship/?action=tvshowsSearch",return)</property>
-			<property name="path">plugin://plugin.video.xship/?action=tvshowsSearch</property>
-			<property name="submenuVisibility">xship-suche</property>
-			<property name="parent">serien</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
-		</item>
-		<item id="15">
-			<label>VAVOO SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=series.popular",return)</onclick>
-			<property name="id">$NUMBER[15]</property>
-			<property name="name">vavoo-suche</property>
-			<property name="menu">serien</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=series.popular",return)</property>
-			<property name="path">plugin://plugin.video.vavooto/?action=search&amp;id=series.popular</property>
-			<property name="submenuVisibility">vavoo-suche</property>
-			<property name="parent">serien</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
-		</item>
 		<item id="16">
-			<label>Netflix neueste Serien</label>
+			<label>$LOCALIZE[31611]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -353,7 +226,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
 		</item>
 		<item id="17">
-			<label>Amazon neueste Serien</label>
+			<label>$LOCALIZE[31612]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -367,7 +240,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
 		</item>
 		<item id="18">
-			<label>Disney Plus</label>
+			<label>$LOCALIZE[31609]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -381,7 +254,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
 		</item>
 		<item id="19">
-			<label>Apple TV Plus</label>
+			<label>$LOCALIZE[31610]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -395,7 +268,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),serien)</visible>
 		</item>
 		<item id="20">
-			<label>Suchen</label>
+			<label>$LOCALIZE[31613]</label>
 			<icon>DefaultFolder.png</icon>
 			<thumb>special://skin/extras/icons/search.png</thumb>
 			<onclick>ActivateWindow(10040,addons://search/,return)</onclick>
@@ -409,7 +282,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
 		</item>
 		<item id="21">
-			<label>Aus ZIP-Datei installieren</label>
+			<label>$LOCALIZE[31614]</label>
 			<icon>DefaultFolder.png</icon>
 			<onclick>installfromzip</onclick>
 			<property name="id">$NUMBER[21]</property>
@@ -422,7 +295,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
 		</item>
 		<item id="22">
-			<label>Aus Repository installieren</label>
+			<label>$LOCALIZE[31615]</label>
 			<icon>DefaultFolder.png</icon>
 			<onclick>ActivateWindow(10040,addons://repos/,return)</onclick>
 			<property name="id">$NUMBER[22]</property>
@@ -435,7 +308,7 @@
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
 		</item>
 		<item id="23">
-			<label>Benutzer-Addons</label>
+			<label>$LOCALIZE[31616]</label>
 			<icon>DefaultFolder.png</icon>
 			<onclick>ActivateWindow(10040,"addons://user/",return)</onclick>
 			<property name="id">$NUMBER[23]</property>
@@ -473,20 +346,6 @@
 			<property name="parent">einstellungen</property>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
 		</item>
-		<item id="26">
-			<label>Addon Einstellungen</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>DefaultIconSettings.png</thumb>
-			<onclick>ActivateWindow(Programs,"plugin://plugin.video.tools/setmenu",return)</onclick>
-			<property name="id">$NUMBER[26]</property>
-			<property name="name">addon-einstellungen</property>
-			<property name="menu">einstellungen</property>
-			<property name="action">ActivateWindow(Programs,"plugin://plugin.video.tools/setmenu",return)</property>
-			<property name="path">plugin://plugin.video.tools/setmenu</property>
-			<property name="submenuVisibility">addon-einstellungen</property>
-			<property name="parent">einstellungen</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
-		</item>
 		<item id="27">
 			<label>$LOCALIZE[14111]</label>
 			<icon>special://skin/extras/icons/info.png</icon>
@@ -500,22 +359,8 @@
 			<property name="parent">einstellungen</property>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),einstellungen)</visible>
 		</item>
-		<item id="28">
-			<label>FTP SERVER</label>
-			<icon>DefaultFolder.png</icon>
-			<thumb>special://skin/extras/icons/add.png</thumb>
-			<onclick>RunPlugin("plugin://plugin.video.tools/ftp")</onclick>
-			<property name="id">$NUMBER[28]</property>
-			<property name="name">ftp-server</property>
-			<property name="menu">beenden</property>
-			<property name="action">RunPlugin("plugin://plugin.video.tools/ftp")</property>
-			<property name="path">RunPlugin("plugin://plugin.video.tools/ftp")</property>
-			<property name="submenuVisibility">ftp-server</property>
-			<property name="parent">beenden</property>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),beenden)</visible>
-		</item>
 		<item id="29">
-			<label>Dateimanager</label>
+			<label>$LOCALIZE[31619]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/folder.png</thumb>
 			<onclick>ActivateWindow(FileManager)</onclick>
@@ -554,34 +399,10 @@
 		</item>
 	</include>
 	<include name="skinshortcuts-tv">
-		<item id="1">
-			<label>JOYN TV</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/tv.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=",return)</onclick>
-			<property name="id">$NUMBER[1]</property>
-			<property name="name">joyn-tv</property>
-			<property name="menu">tv</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=",return)</property>
-			<property name="path">plugin://plugin.video.joyn/?mode=channels&amp;tv_show_id=&amp;season_id=&amp;video_id=&amp;stream_type=LIVE&amp;channel_id=&amp;channel_path=&amp;block_id=&amp;fav_type=&amp;title=Live+TV&amp;client_data=&amp;compilation_id=&amp;movie_id=&amp;viewtype=</property>
-			<property name="submenuVisibility">joyn-tv</property>
-		</item>
-		<item id="2">
-			<label>VAVOO TV</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/tv.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=channels",return)</onclick>
-			<property name="id">$NUMBER[2]</property>
-			<property name="name">vavoo-tv</property>
-			<property name="menu">tv</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=channels",return)</property>
-			<property name="path">plugin://plugin.video.vavooto/?action=channels</property>
-			<property name="submenuVisibility">vavoo-tv</property>
-		</item>
 	</include>
 	<include name="skinshortcuts-filme">
 		<item id="1">
-			<label>TMDBSuche</label>
+			<label>$LOCALIZE[31606]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/search.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -592,44 +413,8 @@
 			<property name="path">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
 			<property name="submenuVisibility">tmdbsuche</property>
 		</item>
-		<item id="2">
-			<label>XSTREAM SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0",return)</onclick>
-			<property name="id">$NUMBER[2]</property>
-			<property name="name">xstream-suche</property>
-			<property name="menu">filme</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0",return)</property>
-			<property name="path">plugin://plugin.video.xstream/?site=globalSearch&amp;function=globalSearch&amp;title=Globale+Suche&amp;params=0</property>
-			<property name="submenuVisibility">xstream-suche</property>
-		</item>
-		<item id="3">
-			<label>XSHIP SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xship/?action=moviesSearch",return)</onclick>
-			<property name="id">$NUMBER[3]</property>
-			<property name="name">xship-suche</property>
-			<property name="menu">filme</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xship/?action=moviesSearch",return)</property>
-			<property name="path">plugin://plugin.video.xship/?action=moviesSearch</property>
-			<property name="submenuVisibility">xship-suche</property>
-		</item>
-		<item id="4">
-			<label>VAVOO SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular",return)</onclick>
-			<property name="id">$NUMBER[4]</property>
-			<property name="name">vavoo-suche</property>
-			<property name="menu">filme</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular",return)</property>
-			<property name="path">plugin://plugin.video.vavooto/?action=search&amp;id=movie.popular</property>
-			<property name="submenuVisibility">vavoo-suche</property>
-		</item>
 		<item id="5">
-			<label>Netflix neueste Filme</label>
+			<label>$LOCALIZE[31607]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -641,7 +426,7 @@
 			<property name="submenuVisibility">netflix-neueste-filme</property>
 		</item>
 		<item id="6">
-			<label>Amazon neueste Filme</label>
+			<label>$LOCALIZE[31608]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -653,7 +438,7 @@
 			<property name="submenuVisibility">amazon-neueste-filme</property>
 		</item>
 		<item id="7">
-			<label>Disney Plus</label>
+			<label>$LOCALIZE[31609]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -665,7 +450,7 @@
 			<property name="submenuVisibility">disney-plus</property>
 		</item>
 		<item id="8">
-			<label>Apple TV Plus</label>
+			<label>$LOCALIZE[31610]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -679,7 +464,7 @@
 	</include>
 	<include name="skinshortcuts-serien">
 		<item id="1">
-			<label>TMDB SUCHE</label>
+			<label>$LOCALIZE[31606]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/search.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -690,56 +475,8 @@
 			<property name="path">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
 			<property name="submenuVisibility">tmdb-suche</property>
 		</item>
-		<item id="2">
-			<label>XSTREAM SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList",return)</onclick>
-			<property name="id">$NUMBER[2]</property>
-			<property name="name">xstream-suche</property>
-			<property name="menu">serien</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList",return)</property>
-			<property name="path">plugin://plugin.video.xstream/?site=serienstream_to&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F190.115.18.20%2F&amp;sCont=homeContentGenresList</property>
-			<property name="submenuVisibility">xstream-suche</property>
-		</item>
-		<item id="3">
-			<label>S.to SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList",return)</onclick>
-			<property name="id">$NUMBER[3]</property>
-			<property name="name">s-to-suche</property>
-			<property name="menu">serien</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList",return)</property>
-			<property name="path">plugin://plugin.video.xstream/?site=serienstream&amp;function=showSearch&amp;title=Suche&amp;trumb=&amp;trumb=%2Fstorage%2Femulated%2F0%2FAndroid%2Fdata%2Forg.xbmc.kodi%2Ffiles%2F.kodi%2Faddons%2Fplugin.video.xstream%2Fresources%2Fart%2Fsites%2Fserienstream.png&amp;sUrl=http%3A%2F%2F186.2.175.5&amp;sCont=homeContentGenresList</property>
-			<property name="submenuVisibility">s-to-suche</property>
-		</item>
-		<item id="4">
-			<label>XSHIP SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.xship/?action=tvshowsSearch",return)</onclick>
-			<property name="id">$NUMBER[4]</property>
-			<property name="name">xship-suche</property>
-			<property name="menu">serien</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.xship/?action=tvshowsSearch",return)</property>
-			<property name="path">plugin://plugin.video.xship/?action=tvshowsSearch</property>
-			<property name="submenuVisibility">xship-suche</property>
-		</item>
-		<item id="5">
-			<label>VAVOO SUCHE</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-			<onclick>ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=series.popular",return)</onclick>
-			<property name="id">$NUMBER[5]</property>
-			<property name="name">vavoo-suche</property>
-			<property name="menu">serien</property>
-			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.vavooto/?action=search&amp;id=series.popular",return)</property>
-			<property name="path">plugin://plugin.video.vavooto/?action=search&amp;id=series.popular</property>
-			<property name="submenuVisibility">vavoo-suche</property>
-		</item>
 		<item id="6">
-			<label>Netflix neueste Serien</label>
+			<label>$LOCALIZE[31611]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -751,7 +488,7 @@
 			<property name="submenuVisibility">netflix-neueste-serien</property>
 		</item>
 		<item id="7">
-			<label>Amazon neueste Serien</label>
+			<label>$LOCALIZE[31612]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -763,7 +500,7 @@
 			<property name="submenuVisibility">amazon-neueste-serien</property>
 		</item>
 		<item id="8">
-			<label>Disney Plus</label>
+			<label>$LOCALIZE[31609]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -775,7 +512,7 @@
 			<property name="submenuVisibility">disney-plus</property>
 		</item>
 		<item id="9">
-			<label>Apple TV Plus</label>
+			<label>$LOCALIZE[31610]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
@@ -789,7 +526,7 @@
 	</include>
 	<include name="skinshortcuts-addons">
 		<item id="1">
-			<label>Suchen</label>
+			<label>$LOCALIZE[31613]</label>
 			<icon>DefaultFolder.png</icon>
 			<thumb>special://skin/extras/icons/search.png</thumb>
 			<onclick>ActivateWindow(10040,addons://search/,return)</onclick>
@@ -801,7 +538,7 @@
 			<property name="submenuVisibility">suchen</property>
 		</item>
 		<item id="2">
-			<label>Aus ZIP-Datei installieren</label>
+			<label>$LOCALIZE[31614]</label>
 			<icon>DefaultFolder.png</icon>
 			<onclick>installfromzip</onclick>
 			<property name="id">$NUMBER[2]</property>
@@ -812,7 +549,7 @@
 			<property name="submenuVisibility">aus-zip-datei-installieren</property>
 		</item>
 		<item id="3">
-			<label>Aus Repository installieren</label>
+			<label>$LOCALIZE[31615]</label>
 			<icon>DefaultFolder.png</icon>
 			<onclick>ActivateWindow(10040,addons://repos/,return)</onclick>
 			<property name="id">$NUMBER[3]</property>
@@ -823,7 +560,7 @@
 			<property name="submenuVisibility">aus-repository-installieren</property>
 		</item>
 		<item id="4">
-			<label>Benutzer-Addons</label>
+			<label>$LOCALIZE[31616]</label>
 			<icon>DefaultFolder.png</icon>
 			<onclick>ActivateWindow(10040,"addons://user/",return)</onclick>
 			<property name="id">$NUMBER[4]</property>
@@ -857,18 +594,6 @@
 			<property name="path">ActivateWindow(systeminfo)</property>
 			<property name="submenuVisibility">19033</property>
 		</item>
-		<item id="2">
-			<label>Addon Einstellungen</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb>DefaultIconSettings.png</thumb>
-			<onclick>ActivateWindow(Programs,"plugin://plugin.video.tools/setmenu",return)</onclick>
-			<property name="id">$NUMBER[2]</property>
-			<property name="name">addon-einstellungen</property>
-			<property name="menu">einstellungen</property>
-			<property name="action">ActivateWindow(Programs,"plugin://plugin.video.tools/setmenu",return)</property>
-			<property name="path">plugin://plugin.video.tools/setmenu</property>
-			<property name="submenuVisibility">addon-einstellungen</property>
-		</item>
 		<item id="3">
 			<label>$LOCALIZE[14111]</label>
 			<icon>special://skin/extras/icons/info.png</icon>
@@ -882,20 +607,8 @@
 		</item>
 	</include>
 	<include name="skinshortcuts-beenden">
-		<item id="1">
-			<label>FTP SERVER</label>
-			<icon>DefaultFolder.png</icon>
-			<thumb>special://skin/extras/icons/add.png</thumb>
-			<onclick>RunPlugin("plugin://plugin.video.tools/ftp")</onclick>
-			<property name="id">$NUMBER[1]</property>
-			<property name="name">ftp-server</property>
-			<property name="menu">beenden</property>
-			<property name="action">RunPlugin("plugin://plugin.video.tools/ftp")</property>
-			<property name="path">RunPlugin("plugin://plugin.video.tools/ftp")</property>
-			<property name="submenuVisibility">ftp-server</property>
-		</item>
 		<item id="2">
-			<label>Dateimanager</label>
+			<label>$LOCALIZE[31619]</label>
 			<icon>DefaultShortcut.png</icon>
 			<thumb>special://skin/extras/icons/folder.png</thumb>
 			<onclick>ActivateWindow(FileManager)</onclick>
@@ -1067,7 +780,7 @@
 						<left>270</left>
 						<height>216</height>
 						<font>font16</font>
-						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<label> [COLOR=Alert]$LOCALIZE[31724][/COLOR]</label>
 						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
 					</control>
 				</control>
@@ -1297,7 +1010,7 @@
 						<left>270</left>
 						<height>216</height>
 						<font>font16</font>
-						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<label> [COLOR=Alert]$LOCALIZE[31724][/COLOR]</label>
 						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
 					</control>
 				</control>
@@ -1527,7 +1240,7 @@
 						<left>270</left>
 						<height>216</height>
 						<font>font16</font>
-						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<label> [COLOR=Alert]$LOCALIZE[31724][/COLOR]</label>
 						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
 					</control>
 				</control>
@@ -1757,7 +1470,7 @@
 						<left>270</left>
 						<height>216</height>
 						<font>font16</font>
-						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<label> [COLOR=Alert]$LOCALIZE[31724][/COLOR]</label>
 						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
 					</control>
 				</control>
@@ -1987,7 +1700,7 @@
 						<left>270</left>
 						<height>216</height>
 						<font>font16</font>
-						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<label> [COLOR=Alert]$LOCALIZE[31724][/COLOR]</label>
 						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
 					</control>
 				</control>
@@ -2217,7 +1930,7 @@
 						<left>270</left>
 						<height>216</height>
 						<font>font16</font>
-						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<label> [COLOR=Alert]$LOCALIZE[31724][/COLOR]</label>
 						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
 					</control>
 				</control>
@@ -2449,7 +2162,7 @@
 						<left>270</left>
 						<height>216</height>
 						<font>font16</font>
-						<label> [COLOR=Alert]$LOCALIZE[90916][/COLOR]</label>
+						<label> [COLOR=Alert]$LOCALIZE[31724][/COLOR]</label>
 						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
 					</control>
 				</control>

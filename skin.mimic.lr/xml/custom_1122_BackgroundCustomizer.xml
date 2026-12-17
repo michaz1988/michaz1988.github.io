@@ -89,154 +89,154 @@
                     <onclick>Dialog.Close(1122)</onclick>
                 </item>
                 <item>
-                    <label>(Random Fanart) All media</label>
+                    <label>$LOCALIZE[31650]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,1)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) All movies</label>
+                    <label>$LOCALIZE[31651]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,2)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) All music</label>
+                    <label>$LOCALIZE[31652]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,3)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) All music videos</label>
+                    <label>$LOCALIZE[31653]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,4)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) All pictures</label>
+                    <label>$LOCALIZE[31654]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,5)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) All TV shows</label>
+                    <label>$LOCALIZE[31655]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,6)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) All videos</label>
+                    <label>$LOCALIZE[31656]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,7)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) In progress movies</label>
+                    <label>$LOCALIZE[31657]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,8)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) In progress TV shows</label>
+                    <label>$LOCALIZE[31658]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,9)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) In progress videos</label>
+                    <label>$LOCALIZE[31659]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,10)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) Recent episodes</label>
+                    <label>$LOCALIZE[31660]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,11)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) Recent movies</label>
+                    <label>$LOCALIZE[31661]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,12)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) Recent music</label>
+                    <label>$LOCALIZE[31662]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,13)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) Recent videos</label>
+                    <label>$LOCALIZE[31663]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,14)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Random Fanart) Unwatched movies</label>
+                    <label>$LOCALIZE[31664]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,15)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Image Wall) All albums</label>
+                    <label>$LOCALIZE[31665]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,16)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Image Wall) All movies</label>
+                    <label>$LOCALIZE[31666]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,17)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Image Wall) All movies BW</label>
+                    <label>$LOCALIZE[31667]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,18)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Image Wall) All music</label>
+                    <label>$LOCALIZE[31668]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,19)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Image Wall) All music BW</label>
+                    <label>$LOCALIZE[31669]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,20)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Image Wall) All TV shows</label>
+                    <label>$LOCALIZE[31670]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,21)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>
                     <visible>System.HasAddon(script.skin.helper.service)</visible>
                 </item>
                 <item>
-                    <label>(Image Wall) All TV shows BW</label>
+                    <label>$LOCALIZE[31671]</label>
                     <onclick>Skin.SetString(ItemToEdit.BGType,3)</onclick>
                     <onclick>Skin.SetString(ItemToEdit.MultiFanart,22)</onclick>
                     <onclick>Dialog.Close(1122)</onclick>

@@ -29,15 +29,15 @@
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<itemlayout height="50" width="1150">
 						<control type="label">
-							<width>180</width>
+							<width>230</width>
 							<height>50</height>
 							<font>font15</font>
 							<textcolor>LabelTextColor</textcolor>
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 						<control type="label">
-							<left>180</left>
-							<width>970</width>
+							<left>230</left>
+							<width>920</width>
 							<height>50</height>
 							<font>font15</font>
 							<label>$INFO[ListItem.Label]</label>
@@ -45,15 +45,15 @@
 					</itemlayout>
 					<focusedlayout height="50" width="1150">
 						<control type="label">
-							<width>180</width>
+							<width>230</width>
 							<height>50</height>
 							<font>font15</font>
 							<textcolor>SelectedColor</textcolor>
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 						<control type="label">
-							<left>180</left>
-							<width>970</width>
+							<left>230</left>
+							<width>920</width>
 							<height>50</height>
 							<font>font15</font>
 							<label>$INFO[ListItem.Label]</label>
@@ -91,19 +91,19 @@
 							<label2>$LOCALIZE[572]:</label2>
 							<visible>!String.IsEmpty(ListItem.Studio) + String.IsEmpty(Container(690).ListItem.Studio)</visible>
 						</item>
-						<item><label>$INFO[Container(690).ListItem.OriginalTitle]</label><label2>Originaltitel:</label2><visible>!String.IsEmpty(Container(690).ListItem.OriginalTitle)</visible></item>
-<item><label>$INFO[Container(690).ListItem.Property(status)]</label><label2>Status:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(status))</visible></item>
+						<item><label>$INFO[Container(690).ListItem.OriginalTitle]</label><label2>$LOCALIZE[31630]:</label2><visible>!String.IsEmpty(Container(690).ListItem.OriginalTitle)</visible></item>
+<item><label>$INFO[Container(690).ListItem.Property(status)]</label><label2>$LOCALIZE[126]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(status))</visible></item>
 <item><label>$INFO[Container(690).ListItem.Genre]</label><label2>$LOCALIZE[515]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Genre)</visible></item>
 <item><label>$INFO[Container(690).ListItem.Studio]</label><label2>$LOCALIZE[572]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Studio)</visible></item>
 <item><label>$INFO[Container(690).ListItem.Country]</label><label2>$LOCALIZE[574]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Country)</visible></item>
 <item><label>$INFO[Container(690).ListItem.Director]</label><label2>$LOCALIZE[20339]:</label2><onclick>SetProperty(dirname,$INFO[Container(690).ListItem.Director],home)</onclick><onclick>Dialog.Close(all,true)</onclick><onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=crew_in_both&amp;tmdb_type=person&amp;query=$INFO[Window(home).Property(dirname)]",return)</onclick><visible>!String.IsEmpty(Container(690).ListItem.Director)</visible></item>
 <item><label>$INFO[Container(690).ListItem.Writer]</label><label2>$LOCALIZE[20417]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Writer)</visible></item>
-<item><label>$INFO[Container(690).ListItem.Property(budget)]</label><label2>Budget:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(budget)) + !String.IsEqual(Container(690).ListItem.Property(budget),$0) + !String.IsEqual(Container(690).ListItem.Property(budget),0)</visible></item>
-<item><label>$INFO[Container(690).ListItem.Property(revenue)]</label><label2>Einnahmen:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(revenue)) + !String.IsEqual(Container(690).ListItem.Property(revenue),$0) + !String.IsEqual(Container(690).ListItem.Property(revenue),0)</visible></item>
-<item><label>$INFO[Container(690).ListItem.Property(totalseasons)]</label><label2>Staffeln:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(totalseasons))</visible></item>
-<item><label>$INFO[Container(690).ListItem.Property(totalepisodes)]</label><label2>Episoden:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(totalepisodes))</visible></item>
-<item><label>$INFO[Container(690).ListItem.Property(next_aired)]</label><label2>Nächste Folge:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(next_aired))</visible></item>
-<item><label>$INFO[Container(690).ListItem.Property(set.name)]</label><label2>Kollektion:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(set.name))</visible></item>
+<item><label>$INFO[Container(690).ListItem.Property(budget)]</label><label2>$LOCALIZE[31631]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(budget)) + !String.IsEqual(Container(690).ListItem.Property(budget),$0) + !String.IsEqual(Container(690).ListItem.Property(budget),0)</visible></item>
+<item><label>$INFO[Container(690).ListItem.Property(revenue)]</label><label2>$LOCALIZE[31632]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(revenue)) + !String.IsEqual(Container(690).ListItem.Property(revenue),$0) + !String.IsEqual(Container(690).ListItem.Property(revenue),0)</visible></item>
+<item><label>$INFO[Container(690).ListItem.Property(totalseasons)]</label><label2>$LOCALIZE[31672]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(totalseasons))</visible></item>
+<item><label>$INFO[Container(690).ListItem.Property(totalepisodes)]</label><label2>$LOCALIZE[31673]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(totalepisodes))</visible></item>
+<item><label>$INFO[Container(690).ListItem.Property(next_aired)]</label><label2>$LOCALIZE[31633]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(next_aired))</visible></item>
+<item><label>$INFO[Container(690).ListItem.Property(set.name)]</label><label2>$LOCALIZE[31634]:</label2><visible>!String.IsEmpty(Container(690).ListItem.Property(set.name))</visible></item>
 <item>
 							<label>$INFO[ListItem.Director]</label>
 							<label2>$LOCALIZE[20339]:</label2>
@@ -164,27 +164,27 @@
 						</item>
 						<item>
 							<label>$INFO[ListItem.IsStereoscopic]</label>
-							<label2>$LOCALIZE[90940]:</label2>
+							<label2>$LOCALIZE[31745]:</label2>
 							<visible>ListItem.IsStereoscopic</visible>
 						</item>
 						<item>
 							<label>$INFO[ListItem.VideoCodec]</label>
-							<label2>$LOCALIZE[90941]:</label2>
+							<label2>$LOCALIZE[31746]:</label2>
 							<visible>!String.IsEmpty(ListItem.VideoCodec)</visible>
 						</item>
 						<item>
 							<label>$INFO[ListItem.VideoAspect]</label>
-							<label2>$LOCALIZE[90942]:</label2>
+							<label2>$LOCALIZE[31747]:</label2>
 							<visible>!String.IsEmpty(ListItem.VideoAspect)</visible>
 						</item>
 						<item>
 							<label>$INFO[ListItem.AudioCodec]</label>
-							<label2>$LOCALIZE[90943]:</label2>
+							<label2>$LOCALIZE[31748]:</label2>
 							<visible>!String.IsEmpty(ListItem.AudioCodec)</visible>
 						</item>
 						<item>
 							<label>$INFO[ListItem.AudioChannels]</label>
-							<label2>$LOCALIZE[90944]:</label2>
+							<label2>$LOCALIZE[31749]:</label2>
 							<visible>!String.IsEmpty(ListItem.AudioChannels)</visible>
 						</item>
 					</content>
@@ -729,14 +729,14 @@
 						<label>206</label>
 						<visible>[$EXP[isMovie] | $EXP[isTvshow] | $EXP[isSeason] | $EXP[isEpisode]] + Integer.IsGreater(Container(50).NumItems,0)</visible>
 					</control>
-					<control type="button" id="700"><description>TMDb Crew</description><include>ButtonInfoDialogsCommonValues</include><label>Crew</label><onclick condition="Integer.IsGreater(Container(600).NumItems,0)">SetFocus(600)</onclick><visible>[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + Integer.IsGreater(Container(600).NumItems,0) + !Container(600).IsUpdating + !Container(690).IsUpdating</visible></control>
-					<control type="button" id="701"><description>TMDb Kollektion</description><include>ButtonInfoDialogsCommonValues</include><label>Kollektion</label><onclick condition="Integer.IsGreater(Container(601).NumItems,0)">SetFocus(601)</onclick><visible>!Container(690).IsUpdating + $EXP[isMovie] + !String.IsEmpty(Container(690).ListItem.Property(set.tmdb_id)) + Integer.IsGreater(Container(601).NumItems,0) + !Container(601).IsUpdating</visible></control>
-					<control type="button" id="702"><description>TMDb Staffeln</description><include>ButtonInfoDialogsCommonValues</include><label>Staffeln</label><onclick condition="Integer.IsGreater(Container(602).NumItems,0)">SetFocus(602)</onclick><visible>$EXP[isTvshow] + Integer.IsGreater(Container(602).NumItems,0) + !Container(602).IsUpdating + !Container(690).IsUpdating</visible></control>
-					<control type="button" id="703"><description>TMDb Episoden</description><include>ButtonInfoDialogsCommonValues</include><label>Episoden</label><onclick condition="Integer.IsGreater(Container(603).NumItems,0)">SetFocus(603)</onclick><visible>[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + Integer.IsGreater(Container(603).NumItems,0) + !Container(603).IsUpdating + !Container(690).IsUpdating</visible></control>
-					<control type="button" id="704"><description>TMDb Ähnliche</description><include>ButtonInfoDialogsCommonValues</include><label>Ähnliche</label><onclick condition="Integer.IsGreater(Container(604).NumItems,0)">SetFocus(604)</onclick><visible>[$EXP[isMovie] | $EXP[isTvshow]] + Integer.IsGreater(Container(604).NumItems,0) + !Container(604).IsUpdating + !Container(690).IsUpdating</visible></control>
-					<control type="button" id="705"><description>TMDb Empfehlungen</description><include>ButtonInfoDialogsCommonValues</include><label>Empfehlungen</label><onclick condition="Integer.IsGreater(Container(605).NumItems,0)">SetFocus(605)</onclick><visible>[$EXP[isMovie] | $EXP[isTvshow]] + Integer.IsGreater(Container(605).NumItems,0) + !Container(605).IsUpdating + !Container(690).IsUpdating</visible></control>
-					<control type="button" id="706"><description>TMDb Videos</description><include>ButtonInfoDialogsCommonValues</include><label>Videos</label><onclick condition="Integer.IsGreater(Container(606).NumItems,0)">SetFocus(606)</onclick><visible>[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + Integer.IsGreater(Container(606).NumItems,0) + !Container(606).IsUpdating + !Container(690).IsUpdating</visible></control>
-					<control type="button" id="707"><description>TMDb Kritiken</description><include>ButtonInfoDialogsCommonValues</include><label>Kritiken</label><onclick condition="Integer.IsGreater(Container(607).NumItems,0)">SetFocus(607)</onclick><visible>[$EXP[isMovie] | $EXP[isTvshow]] + Integer.IsGreater(Container(607).NumItems,0) + !Container(607).IsUpdating + !Container(690).IsUpdating</visible></control>
+					<control type="button" id="700"><description>TMDb Crew</description><include>ButtonInfoDialogsCommonValues</include><label>$LOCALIZE[31635]</label><onclick condition="Integer.IsGreater(Container(600).NumItems,0)">SetFocus(600)</onclick><visible>[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + Integer.IsGreater(Container(600).NumItems,0) + !Container(600).IsUpdating + !Container(690).IsUpdating</visible></control>
+					<control type="button" id="701"><description>TMDb Kollektion</description><include>ButtonInfoDialogsCommonValues</include><label>$LOCALIZE[31634]</label><onclick condition="Integer.IsGreater(Container(601).NumItems,0)">SetFocus(601)</onclick><visible>!Container(690).IsUpdating + $EXP[isMovie] + !String.IsEmpty(Container(690).ListItem.Property(set.tmdb_id)) + Integer.IsGreater(Container(601).NumItems,0) + !Container(601).IsUpdating</visible></control>
+					<control type="button" id="702"><description>TMDb Staffeln</description><include>ButtonInfoDialogsCommonValues</include><label>$LOCALIZE[31672]</label><onclick condition="Integer.IsGreater(Container(602).NumItems,0)">SetFocus(602)</onclick><visible>$EXP[isTvshow] + Integer.IsGreater(Container(602).NumItems,0) + !Container(602).IsUpdating + !Container(690).IsUpdating</visible></control>
+					<control type="button" id="703"><description>TMDb Episoden</description><include>ButtonInfoDialogsCommonValues</include><label>$LOCALIZE[31673]</label><onclick condition="Integer.IsGreater(Container(603).NumItems,0)">SetFocus(603)</onclick><visible>[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + Integer.IsGreater(Container(603).NumItems,0) + !Container(603).IsUpdating + !Container(690).IsUpdating</visible></control>
+					<control type="button" id="704"><description>TMDb Ähnliche</description><include>ButtonInfoDialogsCommonValues</include><label>$LOCALIZE[31185]</label><onclick condition="Integer.IsGreater(Container(604).NumItems,0)">SetFocus(604)</onclick><visible>[$EXP[isMovie] | $EXP[isTvshow]] + Integer.IsGreater(Container(604).NumItems,0) + !Container(604).IsUpdating + !Container(690).IsUpdating</visible></control>
+					<control type="button" id="705"><description>TMDb Empfehlungen</description><include>ButtonInfoDialogsCommonValues</include><label>$LOCALIZE[31636]</label><onclick condition="Integer.IsGreater(Container(605).NumItems,0)">SetFocus(605)</onclick><visible>[$EXP[isMovie] | $EXP[isTvshow]] + Integer.IsGreater(Container(605).NumItems,0) + !Container(605).IsUpdating + !Container(690).IsUpdating</visible></control>
+					<control type="button" id="706"><description>TMDb Videos</description><include>ButtonInfoDialogsCommonValues</include><label>$LOCALIZE[3]</label><onclick condition="Integer.IsGreater(Container(606).NumItems,0)">SetFocus(606)</onclick><visible>[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + Integer.IsGreater(Container(606).NumItems,0) + !Container(606).IsUpdating + !Container(690).IsUpdating</visible></control>
+					<control type="button" id="707"><description>TMDb Kritiken</description><include>ButtonInfoDialogsCommonValues</include><label>$LOCALIZE[31637]</label><onclick condition="Integer.IsGreater(Container(607).NumItems,0)">SetFocus(607)</onclick><visible>[$EXP[isMovie] | $EXP[isTvshow]] + Integer.IsGreater(Container(607).NumItems,0) + !Container(607).IsUpdating + !Container(690).IsUpdating</visible></control>
 
 					
 					
