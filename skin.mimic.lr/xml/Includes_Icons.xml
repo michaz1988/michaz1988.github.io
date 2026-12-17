@@ -3,9 +3,6 @@
 
 	<!-- playback controls -->
 
-	<variable name="IconSet">
-		<value>default</value>
-	</variable>
 
 	<variable name="Icon-Circle">
 		<value>&#xF189;</value>
@@ -99,12 +96,6 @@
 	<variable name="Icon-Down">
 		<value>&#xF2FE;</value>
 	</variable>
-	<variable name="Icon-Disable">
-		<value>&#xF313;</value>
-	</variable>
-	<variable name="Icon-Enable">
-		<value>&#xF471;</value>
-	</variable>
 	<variable name="Icon-Delete">
 		<value>&#x00D7;</value>
 	</variable>
@@ -160,13 +151,7 @@
 	<variable name="Icon-Maximize">
 		<value>&#xF1E0;</value><!-- picture with expandish corners -->
 	</variable>
-	<variable name="Icon-Minimize">
-		<value>&#xF1ED;</value><!-- square with expandish corners -->
-	</variable>
 
-	<variable name="Icon-Display">
-		<value>&#xF1E0;</value><!-- picture with expandish corners -->
-	</variable>
 
 	<variable name="Icon-Timer">
 		<value>&#xF219;</value>
@@ -307,12 +292,6 @@
 	</variable>
 	<variable name="Icon-StepForward">
 		<value>&#xF197;</value><!-- plain |>-->
-	</variable>
-	<variable name="Icon-StepBack">
-		<value>&#xF198;</value><!-- plain |>-->
-	</variable>
-	<variable name="Icon-Eject">
-		<value>&#xF199;</value><!-- plain -->
 	</variable>
 
 

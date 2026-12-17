@@ -52,7 +52,6 @@
 		PlayStation 3) | String.IsEqual(ListItem.Property(platform),Sony PlayStation Portable) | String.IsEqual(ListItem.Property(platform),Sony PlayStation Vita)]</expression>
    <expression name="PluginAdvancedLauncher">String.Contains(Container.FolderPath,plugin://plugin.program.advanced.launcher/) |
 		String.Contains(Container.FolderPath,plugin://plugin.program.advanced.emulator.launcher/)</expression>
-   <expression name="isVideoAddon">String.Contains(Container.FolderPath,plugin://plugin.video)</expression>
    <expression name="isMovie">String.IsEqual(ListItem.DBTYPE,movie)</expression>
    <expression name="isVideo">String.IsEqual(ListItem.DBTYPE,video)</expression>
    <expression name="isTvshow">String.IsEqual(ListItem.DBTYPE,tvshow)</expression>
@@ -883,38 +882,6 @@
          </control>
       </definition>
    </include>
-   <include name="OverlayExtendedInfo">
-      <control type="group">
-         <visible>!IsEmpty(ListItem.DBID)</visible>
-         <left>$PARAM[OverlayExtendedLeft]</left>
-         <top>$PARAM[OverlayExtendedTop]</top>
-         <control type="image">
-            <width>60</width>
-            <height>60</height>
-            <texture colordiffuse="FocusColor">overlays/overlaybg.png</texture>
-            <aspectratio align="center" aligny="top">keep</aspectratio>
-         </control>
-         <control type="label">
-            <top>2</top>
-            <left>2</left>
-            <width>56</width>
-            <height>56</height>
-            <align>center</align>
-            <font>IconSmall</font>
-            <label>$VAR[Icon-Circle]</label>
-         </control>
-         <control type="label">
-            <top>2</top>
-            <left>2</left>
-            <width>56</width>
-            <height>56</height>
-            <align>center</align>
-            <font>IconSmall</font>
-            <textcolor>NormalTextColor</textcolor>
-            <label>$VAR[Icon-Play]</label>
-         </control>
-      </control>
-   </include>
    <include name="PlaylistButtons">
       <control type="button" id="614">
          <description>Go to playlist</description>
@@ -1218,66 +1185,6 @@
          <onclick condition="Integer.IsGreater(Container(9013).NumItems,0)">SetFocus(9013)</onclick>
          <onclick condition="!Integer.IsGreater(Container(9013).NumItems,0)">SetFocus(9014)</onclick>
       </control>
-   </include>
-   <include name="AudioDSPPanelContent">
-      <itemlayout height="138" width="860">
-         <control type="image">
-            <top>10</top>
-            <left>10</left>
-            <width>118</width>
-            <height>118</height>
-            <texture>$INFO[ListItem.Icon]</texture>
-            <aspectratio aligny="center" align="center">keep</aspectratio>
-         </control>
-         <control type="label">
-            <left>150</left>
-            <top>10</top>
-            <right>10</right>
-            <height>60</height>
-            <font>font15</font>
-            <selectedcolor>SelectedColor</selectedcolor>
-            <label>$INFO[ListItem.Label2]: $INFO[ListItem.Label]</label>
-         </control>
-         <control type="label">
-            <left>150</left>
-            <top>70</top>
-            <right>10</right>
-            <height>60</height>
-            <selectedcolor>SelectedColor</selectedcolor>
-            <label>$INFO[ListItem.Property(Description)]</label>
-         </control>
-      </itemlayout>
-      <focusedlayout height="138" width="860">
-         <control type="image">
-            <width>100%</width>
-            <height>100%</height>
-            <texture colordiffuse="FocusColor"
-               border="5">listselect_fo.png</texture>
-         </control>
-         <control type="image">
-            <top>10</top>
-            <left>10</left>
-            <width>118</width>
-            <height>118</height>
-            <texture>$INFO[ListItem.Icon]</texture>
-            <aspectratio aligny="center" align="center">keep</aspectratio>
-         </control>
-         <control type="label">
-            <left>150</left>
-            <top>10</top>
-            <right>10</right>
-            <height>60</height>
-            <font>font15</font>
-            <label>$INFO[ListItem.Label2]: $INFO[ListItem.Label]</label>
-         </control>
-         <control type="label">
-            <left>150</left>
-            <top>70</top>
-            <right>10</right>
-            <height>60</height>
-            <label>$INFO[ListItem.Property(Description)]</label>
-         </control>
-      </focusedlayout>
    </include>
    <include name="VideoDebugContent">
       <control type="label">

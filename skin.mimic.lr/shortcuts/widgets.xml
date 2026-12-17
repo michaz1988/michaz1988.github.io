@@ -9,6 +9,13 @@
          target="videos">
          <path>plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</path>
       </widget>
+      <widget name="videoaddons-widget"
+         label="$LOCALIZE[1037]"
+         icon="DefaultAddonVideo.png"
+         type="custom"
+         target="videos">
+         <path>addons://sources/video/</path>
+      </widget>
       <widget name="tmdb-trend-tv"
          label="$LOCALIZE[31620]"
          icon="DefaultTVShows.png"
@@ -742,18 +749,16 @@
    <!-- PVR/Live TV -->
    <group name="pvr-widgets"
       label="$LOCALIZE[14204]"
-      source="pvr"
-      visible="PVR.HasTVChannels | PVR.HasRadioChannels">
+      source="pvr">
       <!-- TV Channels -->
       <group name="pvr-tv-widgets"
-         label="$LOCALIZE[19023]"
-         visible="PVR.HasTVChannels">
+         label="$LOCALIZE[19023]">
          <widget name="pvr-tv-allchannels"
             label="$LOCALIZE[19287]"
             icon="logos/kodi.png"
             type="pvr"
             target="pvr">
-            <path>pvr://channels/tv/*</path>
+            <path>pvr://channels/tv/*?view=all</path>
          </widget>
          <widget name="pvr-tv-lastplayed"
             label="$LOCALIZE[31369]"
@@ -779,14 +784,13 @@
       </group>
       <!-- Radio Channels -->
       <group name="pvr-radio-widgets"
-         label="$LOCALIZE[19024]"
-         visible="PVR.HasRadioChannels">
+         label="$LOCALIZE[19024]">
          <widget name="pvr-radio-allchannels"
             label="$LOCALIZE[19287]"
             icon="logos/kodi.png"
             type="pvr"
             target="pvr">
-            <path>pvr://channels/radio/*</path>
+            <path>pvr://channels/radio/*?view=all</path>
          </widget>
          <widget name="pvr-radio-lastplayed"
             label="$LOCALIZE[31369]"
@@ -976,8 +980,8 @@
       </group>
    </group>
    <!-- Custom Widgets -->
-   <!-- <widget name="customwidget"
-      label=""
+   <widget name="customwidget"
+      label="$LOCALIZE[31645]"
       type="custom"
       slot="widget"
       icon="DefaultFolder.png">
@@ -985,11 +989,11 @@
       <target>videos</target>
    </widget>
    <widget name="customwidget2"
-      label=""
+      label="$LOCALIZE[31646]"
       type="custom"
       slot="widget.2"
       icon="DefaultFolder.png">
       <path>$INCLUDE[skinshortcuts-{menuitem}-customwidget2]</path>
       <target>videos</target>
-   </widget> -->
+   </widget>
 </widgets>

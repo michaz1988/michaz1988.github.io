@@ -40,7 +40,7 @@
 
   <!-- Group -->
   <group name="library" label="Library Fanart" icon="DefaultVideo.png" visible="Library.HasContent(movies)">
-    <background name="movie-fanart" label="Movie Fanart" type="property">
+    <background name="movie-fanart-library" label="Movie Fanart" type="property">
       <path>$INFO[Window(Home).Property(MovieFanart)]</path>
     </background>
   </group>

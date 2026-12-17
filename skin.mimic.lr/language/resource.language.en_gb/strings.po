@@ -16,28 +16,8 @@ msgstr ""
 "Language: en_GB\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgctxt "#31000"
-msgid "Directed by"
-msgstr ""
-
-msgctxt "#31001"
-msgid "Written by"
-msgstr ""
-
-msgctxt "#31002"
-msgid "Show weather/clock/date notification"
-msgstr ""
-
 msgctxt "#31003"
 msgid "LowList"
-msgstr ""
-
-msgctxt "#31004"
-msgid "Working"
-msgstr ""
-
-msgctxt "#31005"
-msgid "Fixed"
 msgstr ""
 
 msgctxt "#31006"
@@ -50,10 +30,6 @@ msgstr ""
 
 msgctxt "#31008"
 msgid "Deselect the views you want to hide"
-msgstr ""
-
-msgctxt "#31009"
-msgid "Colours"
 msgstr ""
 
 msgctxt "#31010"
@@ -76,10 +52,6 @@ msgctxt "#31014"
 msgid "Extras"
 msgstr ""
 
-msgctxt "#31015"
-msgid "Settings"
-msgstr ""
-
 msgctxt "#31016"
 msgid "Poster"
 msgstr ""
@@ -90,10 +62,6 @@ msgstr ""
 
 msgctxt "#31018"
 msgid "Menu position"
-msgstr ""
-
-msgctxt "#31019"
-msgid "Network"
 msgstr ""
 
 msgctxt "#31020"
@@ -112,10 +80,6 @@ msgctxt "#31023"
 msgid "Set single image background"
 msgstr ""
 
-msgctxt "#31024"
-msgid "Reset Skin Settings"
-msgstr ""
-
 msgctxt "#31025"
 msgid "items"
 msgstr ""
@@ -132,64 +96,12 @@ msgctxt "#31028"
 msgid "Ubuntu"
 msgstr ""
 
-msgctxt "#31029"
-msgid "Recent movies"
-msgstr ""
-
-msgctxt "#31030"
-msgid "Recent episodes"
-msgstr ""
-
-msgctxt "#31031"
-msgid "Random movies"
-msgstr ""
-
-msgctxt "#31032"
-msgid "Recommended movies"
-msgstr ""
-
-msgctxt "#31033"
-msgid "Random episodes"
-msgstr ""
-
-msgctxt "#31034"
-msgid "Recommended episodes"
-msgstr ""
-
-msgctxt "#31035"
-msgid "Random songs"
-msgstr ""
-
-msgctxt "#31036"
-msgid "Random albums"
-msgstr ""
-
-msgctxt "#31037"
-msgid "Recent albums"
-msgstr ""
-
-msgctxt "#31038"
-msgid "Recommended albums"
-msgstr ""
-
 msgctxt "#31039"
 msgid "Actions"
 msgstr ""
 
-msgctxt "#31040"
-msgid "Are you sure you want to reset all skin settings? Caution, this will reset all menus, backgrounds, and widgets to their default setting."
-msgstr ""
-
-msgctxt "#31041"
-msgid "Select widget"
-msgstr ""
-
 msgctxt "#31042"
 msgid "Show \"Now Playing\" information blended in the background"
-msgstr ""
-
-msgctxt "#31043"
-msgid "Backup and restore skin settings"
 msgstr ""
 
 msgctxt "#31044"
@@ -204,16 +116,8 @@ msgctxt "#31046"
 msgid "SEEKING"
 msgstr ""
 
-msgctxt "#31047"
-msgid "Best Picture"
-msgstr ""
-
 msgctxt "#31048"
 msgid "Music Visualisation Settings"
-msgstr ""
-
-msgctxt "#31049"
-msgid "IMDb Top 250"
 msgstr ""
 
 msgctxt "#31050"
@@ -268,10 +172,6 @@ msgctxt "#31062"
 msgid "Select lyrics"
 msgstr ""
 
-msgctxt "#31063"
-msgid "Game add-ons"
-msgstr ""
-
 msgctxt "#31064"
 msgid "Hide Reflections"
 msgstr ""
@@ -292,10 +192,6 @@ msgctxt "#31068"
 msgid "Album wall"
 msgstr ""
 
-msgctxt "#31069"
-msgid "Change location"
-msgstr ""
-
 msgctxt "#31070"
 msgid "YouTube"
 msgstr ""
@@ -304,20 +200,12 @@ msgctxt "#31071"
 msgid "Download artwork"
 msgstr ""
 
-msgctxt "#31072"
-msgid "Are you sure you want to delete the Settings menu item? If you delete it, you may not be able to access Settings when using a basic remote."
-msgstr ""
-
 msgctxt "#31073"
 msgid "Updated"
 msgstr ""
 
 msgctxt "#31074"
 msgid "Rating"
-msgstr ""
-
-msgctxt "#31075"
-msgid "Apps"
 msgstr ""
 
 msgctxt "#31076"
@@ -372,14 +260,6 @@ msgctxt "#31088"
 msgid "Logo"
 msgstr ""
 
-msgctxt "#31089"
-msgid "Play item on startup"
-msgstr ""
-
-msgctxt "#31090"
-msgid "Seconds"
-msgstr ""
-
 msgctxt "#31091"
 msgid "Select items"
 msgstr ""
@@ -390,10 +270,6 @@ msgstr ""
 
 msgctxt "#31093"
 msgid "Episode"
-msgstr ""
-
-msgctxt "#31094"
-msgid "List view layout"
 msgstr ""
 
 msgctxt "#31095"
@@ -420,24 +296,8 @@ msgctxt "#31100"
 msgid "Landscape"
 msgstr ""
 
-msgctxt "#31101"
-msgid "Show home fanart overlay"
-msgstr ""
-
 msgctxt "#31102"
 msgid "Background"
-msgstr ""
-
-msgctxt "#31103"
-msgid "N/A"
-msgstr ""
-
-msgctxt "#31104"
-msgid "Info panel"
-msgstr ""
-
-msgctxt "#31105"
-msgid "Resets all skin settings. Caution, this will reset all menus, backgrounds, and widgets to their default setting."
 msgstr ""
 
 msgctxt "#31106"
@@ -452,24 +312,8 @@ msgctxt "#31108"
 msgid "Enable artist biography (if available)"
 msgstr ""
 
-msgctxt "#31109"
-msgid "Reset skin settings"
-msgstr ""
-
-msgctxt "#31110"
-msgid "Set path to music library"
-msgstr ""
-
-msgctxt "#31111"
-msgid "TheMovieDB Helper"
-msgstr ""
-
 msgctxt "#31112"
 msgid "Close"
-msgstr ""
-
-msgctxt "#31113"
-msgid "Genre"
 msgstr ""
 
 msgctxt "#31114"
@@ -486,18 +330,6 @@ msgstr ""
 
 msgctxt "#31117"
 msgid "NotoSans"
-msgstr ""
-
-msgctxt "#31118"
-msgid "Extra fanart"
-msgstr ""
-
-msgctxt "#31119"
-msgid "Add extra fanart"
-msgstr ""
-
-msgctxt "#31120"
-msgid "Add extra fanart for TV shows"
 msgstr ""
 
 msgctxt "#31121"
@@ -528,10 +360,6 @@ msgctxt "#31127"
 msgid "Select View"
 msgstr ""
 
-msgctxt "#31128"
-msgid "Year"
-msgstr ""
-
 msgctxt "#31129"
 msgid "Hide background in full screen visualisation"
 msgstr ""
@@ -548,14 +376,6 @@ msgctxt "#31132"
 msgid "YouTube Browser"
 msgstr ""
 
-msgctxt "#31133"
-msgid "Manage skin settings backups."
-msgstr ""
-
-msgctxt "#31134"
-msgid "Import skin settings from a file."
-msgstr ""
-
 msgctxt "#31135"
 msgid "Enable keyboard auto complete"
 msgstr ""
@@ -566,10 +386,6 @@ msgstr ""
 
 msgctxt "#31137"
 msgid "No results found"
-msgstr ""
-
-msgctxt "#31138"
-msgid "Add colour"
 msgstr ""
 
 msgctxt "#31139"
@@ -586,10 +402,6 @@ msgstr ""
 
 msgctxt "#31142"
 msgid "Level"
-msgstr ""
-
-msgctxt "#31143"
-msgid "Number of main menu items on default home layout"
 msgstr ""
 
 msgctxt "#31144"
@@ -632,10 +444,6 @@ msgctxt "#31153"
 msgid "Select Art"
 msgstr ""
 
-msgctxt "#31154"
-msgid "Lanscape art"
-msgstr ""
-
 msgctxt "#31155"
 msgid "Sort by"
 msgstr ""
@@ -644,20 +452,8 @@ msgctxt "#31156"
 msgid "Sort direction"
 msgstr ""
 
-msgctxt "#31157"
-msgid "Player controls"
-msgstr ""
-
 msgctxt "#31158"
 msgid "Select icons"
-msgstr ""
-
-msgctxt "#31159"
-msgid "Move up"
-msgstr ""
-
-msgctxt "#31160"
-msgid "Move down"
 msgstr ""
 
 msgctxt "#31161"
@@ -684,14 +480,6 @@ msgctxt "#31166"
 msgid "Not installed"
 msgstr ""
 
-msgctxt "#31167"
-msgid "Select background"
-msgstr ""
-
-msgctxt "#31168"
-msgid "EmbuaryInfo"
-msgstr ""
-
 msgctxt "#31169"
 msgid "TheMovieDB via Embuary Info Script"
 msgstr ""
@@ -702,10 +490,6 @@ msgstr ""
 
 msgctxt "#31171"
 msgid "Select Weather Fanart"
-msgstr ""
-
-msgctxt "#31172"
-msgid "ExtendedInfo Script"
 msgstr ""
 
 msgctxt "#31173"
@@ -722,10 +506,6 @@ msgstr ""
 
 msgctxt "#31176"
 msgid "Library Data Provider"
-msgstr ""
-
-msgctxt "#31177"
-msgid "Nextup Service Notification"
 msgstr ""
 
 msgctxt "#31178"
@@ -760,10 +540,6 @@ msgctxt "#31185"
 msgid "Similar"
 msgstr ""
 
-msgctxt "#31186"
-msgid "Results for"
-msgstr ""
-
 msgctxt "#31187"
 msgid "Resolution"
 msgstr ""
@@ -778,10 +554,6 @@ msgstr ""
 
 msgctxt "#31190"
 msgid "Added"
-msgstr ""
-
-msgctxt "#31191"
-msgid "Rated"
 msgstr ""
 
 msgctxt "#31192"
@@ -816,16 +588,8 @@ msgctxt "#31199"
 msgid "Lyrebird is a merging of ideas from Mimic, Cirrus Extended, and assorted other MODs and sources.[CR][CR][B]— Mimic Credits:[/B] Braz, BigNoid, Jeroen, BobCratchett, Phil65, Marcelveldt, & JurialMunkey.[CR][B]— Cirrus Credits:[/B] Paradix, Butchabay, & YoHan.[CR][CR][B]Thanks & Greets:[/B][CR]Wintermute0110, Chrisism, Braz, Paradix, Zachmorris, Garbear, Jondar, Rdyott, Gman12, Rufoo. [CR][CR]And finally, all of the users and people who could be bothered to give Lyrebird the time of day. :)[CR][CR]Support Kodi by donating @ http://kodi.tv/contribute/donate/"
 msgstr ""
 
-msgctxt "#31200"
-msgid "Codec information"
-msgstr ""
-
 msgctxt "#31201"
 msgid "Discover more videos directed by"
-msgstr ""
-
-msgctxt "#31202"
-msgid "ExtendedInfo"
 msgstr ""
 
 msgctxt "#31203"
@@ -892,20 +656,8 @@ msgctxt "#31218"
 msgid "Use Local Actor Images (from .actors)"
 msgstr ""
 
-msgctxt "#31219"
-msgid "Add-Ons"
-msgstr ""
-
 msgctxt "#31220"
 msgid "Audio"
-msgstr ""
-
-msgctxt "#31221"
-msgid "Search local library"
-msgstr ""
-
-msgctxt "#31222"
-msgid "View actor info from TMDb"
 msgstr ""
 
 msgctxt "#31223"
@@ -916,32 +668,8 @@ msgctxt "#31224"
 msgid "LazyTV"
 msgstr ""
 
-msgctxt "#31225"
-msgid "Artwork Downloader"
-msgstr ""
-
-msgctxt "#31226"
-msgid "Rating Update"
-msgstr ""
-
-msgctxt "#31227"
-msgid "Movie playlist statistics"
-msgstr ""
-
-msgctxt "#31228"
-msgid "TV Show playlist statistics"
-msgstr ""
-
-msgctxt "#31229"
-msgid "Musicvideo playlist statistics"
-msgstr ""
-
 msgctxt "#31230"
 msgid "Display"
-msgstr ""
-
-msgctxt "#31231"
-msgid "- Combine main menu and submenu"
 msgstr ""
 
 msgctxt "#31232"
@@ -956,14 +684,6 @@ msgctxt "#31234"
 msgid "Go to playlist"
 msgstr ""
 
-msgctxt "#31235"
-msgid "Limits the number of widget items to 24. May improve performance on low-powered devices."
-msgstr ""
-
-msgctxt "#31236"
-msgid "Limit widget items"
-msgstr ""
-
 msgctxt "#31237"
 msgid "Wide list"
 msgstr ""
@@ -976,14 +696,6 @@ msgctxt "#31239"
 msgid "Displays icons for video resolution, audio/video codecs, etc in certain views."
 msgstr ""
 
-msgctxt "#31240"
-msgid "Studio Icons - Square HD"
-msgstr ""
-
-msgctxt "#31241"
-msgid "Recently watched channels"
-msgstr ""
-
 msgctxt "#31242"
 msgid "Edit Icon"
 msgstr ""
@@ -992,16 +704,8 @@ msgctxt "#31243"
 msgid "Select an icon to be displayed in the home screen header."
 msgstr ""
 
-msgctxt "#31244"
-msgid "Live TV channels"
-msgstr ""
-
 msgctxt "#31245"
 msgid "LowPanel"
-msgstr ""
-
-msgctxt "#31246"
-msgid "Context menu"
 msgstr ""
 
 msgctxt "#31247"
@@ -1082,30 +786,6 @@ msgstr ""
 
 msgctxt "#31266"
 msgid "Player configuration"
-msgstr ""
-
-msgctxt "#31267"
-msgid "Ratings"
-msgstr ""
-
-msgctxt "#31268"
-msgid "User ratings"
-msgstr ""
-
-msgctxt "#31269"
-msgid "Average rating"
-msgstr ""
-
-msgctxt "#31270"
-msgid "Audience score"
-msgstr ""
-
-msgctxt "#31271"
-msgid "Critic reviews"
-msgstr ""
-
-msgctxt "#31272"
-msgid "Tomatometer"
 msgstr ""
 
 msgctxt "#31273"
@@ -1244,10 +924,6 @@ msgctxt "#31306"
 msgid "Mini"
 msgstr ""
 
-msgctxt "#31307"
-msgid "Hide fanart"
-msgstr ""
-
 msgctxt "#31308"
 msgid "NotoSerif"
 msgstr ""
@@ -1264,28 +940,12 @@ msgctxt "#31311"
 msgid "Widgets"
 msgstr ""
 
-msgctxt "#31312"
-msgid "Custom Widget"
-msgstr ""
-
-msgctxt "#31313"
-msgid "Square"
-msgstr ""
-
 msgctxt "#31314"
 msgid "Recent"
 msgstr ""
 
-msgctxt "#31315"
-msgid "Live TV recordings"
-msgstr ""
-
 msgctxt "#31316"
 msgid "Adaptive"
-msgstr ""
-
-msgctxt "#31317"
-msgid "Set fanart path"
 msgstr ""
 
 msgctxt "#31318"
@@ -1328,10 +988,6 @@ msgctxt "#31327"
 msgid "Common Shortcuts"
 msgstr ""
 
-msgctxt "#31328"
-msgid "Recently Added"
-msgstr "#empty strings from id 31329 to 31389"
-
 msgctxt "#31329"
 msgid "Favorites"
 msgstr ""
@@ -1342,10 +998,6 @@ msgstr ""
 
 msgctxt "#31331"
 msgid "Addons"
-msgstr ""
-
-msgctxt "#31332"
-msgid "Add a new menu item below this one"
 msgstr ""
 
 msgctxt "#31333"
@@ -1386,10 +1038,6 @@ msgstr ""
 
 msgctxt "#31342"
 msgid "Reenable this menu item."
-msgstr ""
-
-msgctxt "#31343"
-msgid "Music Artists"
 msgstr ""
 
 msgctxt "#31344"
@@ -1464,14 +1112,6 @@ msgctxt "#31361"
 msgid "Choose Widget"
 msgstr ""
 
-msgctxt "#31362"
-msgid "Widget Layout"
-msgstr ""
-
-msgctxt "#31363"
-msgid "Widget Sort By"
-msgstr ""
-
 msgctxt "#31364"
 msgid "Layout"
 msgstr ""
@@ -1500,76 +1140,12 @@ msgctxt "#31370"
 msgid "Library nodes"
 msgstr ""
 
-msgctxt "#31371"
-msgid "Most Played Songs"
-msgstr ""
-
-msgctxt "#31372"
-msgid "Random Artists"
-msgstr ""
-
-msgctxt "#31373"
-msgid "Recent Artists\""
-msgstr ""
-
-msgctxt "#31374"
-msgid "Unwatched Music Videos"
-msgstr ""
-
-msgctxt "#31375"
-msgid "Most Played"
-msgstr ""
-
-msgctxt "#31376"
-msgid "Random Videos"
-msgstr ""
-
-msgctxt "#31377"
-msgid "In progress episodes"
-msgstr ""
-
-msgctxt "#31378"
-msgid "Unwatched TV shows"
-msgstr ""
-
-msgctxt "#31379"
-msgid "Recent TV shows"
-msgstr ""
-
-msgctxt "#31380"
-msgid "Random TV shows"
-msgstr ""
-
-msgctxt "#31381"
-msgid "Best picture"
-msgstr ""
-
-msgctxt "#31382"
-msgid "Character Art"
-msgstr ""
-
-msgctxt "#31383"
-msgid "Discart"
-msgstr ""
-
 msgctxt "#31384"
 msgid "Clear Logo"
 msgstr ""
 
-msgctxt "#31385"
-msgid "Clear Art"
-msgstr ""
-
 msgctxt "#31386"
 msgid "Thumb"
-msgstr ""
-
-msgctxt "#31387"
-msgid "Guess"
-msgstr ""
-
-msgctxt "#31388"
-msgid "Small Lanscape Thumbs"
 msgstr ""
 
 msgctxt "#31389"
@@ -1624,10 +1200,6 @@ msgctxt "#31411"
 msgid "Sawasdee"
 msgstr ""
 
-msgctxt "#31412"
-msgid "Select section"
-msgstr ""
-
 msgctxt "#31413"
 msgid "Local subtitle available"
 msgstr "#empty strings from id 31414 to 31489"
@@ -1664,21 +1236,9 @@ msgctxt "#31507"
 msgid "Basic layout"
 msgstr "#empty string with id 31508"
 
-msgctxt "#31509"
-msgid "Show now playing music notification"
-msgstr ""
-
-msgctxt "#31510"
-msgid "Show now playing video notification"
-msgstr ""
-
 msgctxt "#31511"
 msgid "Channel Options"
 msgstr "#empty strings from id 31512 to 31549"
-
-msgctxt "#31550"
-msgid "Change Version"
-msgstr "#31551#empty strings from id 31555 to 31900#Weather plugin"
 
 msgctxt "#31901"
 msgid "36 Hour Forecast"
@@ -1736,32 +1296,8 @@ msgctxt "#31919"
 msgid "Projects the visualisation on the background when music is played."
 msgstr "#empty strings from id 31920 to 31921"
 
-msgctxt "#31922"
-msgid "Trending Movies"
-msgstr ""
-
-msgctxt "#31923"
-msgid "Select a shortcut for this item."
-msgstr ""
-
-msgctxt "#31924"
-msgid "Trending TV Shows"
-msgstr ""
-
 msgctxt "#31925"
 msgid "Pick one of the preset backgrounds or set your own images as the menu item's background."
-msgstr ""
-
-msgctxt "#31926"
-msgid "Full Screen"
-msgstr "#empty string with id 31927"
-
-msgctxt "#31928"
-msgid "Still there?"
-msgstr "#empty string with id 31929"
-
-msgctxt "#31930"
-msgid "Continue Watching"
 msgstr ""
 
 msgctxt "#31931"
@@ -1794,10 +1330,6 @@ msgstr ""
 
 msgctxt "#31944"
 msgid "Choose which overlays to show on thumbs in icon based views. Note that the \"Resume\" flag takes precedent over any watched status."
-msgstr ""
-
-msgctxt "#31945"
-msgid "WeblySleek UI"
 msgstr ""
 
 msgctxt "#31946"
@@ -1995,4 +1527,36 @@ msgstr ""
 
 msgctxt "#31677"
 msgid "Sauna"
+msgstr ""
+
+msgctxt "#31639"
+msgid "Last episode"
+msgstr ""
+
+msgctxt "#31640"
+msgid "Series premiere"
+msgstr ""
+
+msgctxt "#31641"
+msgid "Episode type"
+msgstr ""
+
+msgctxt "#31642"
+msgid "Episode status"
+msgstr ""
+
+msgctxt "#31643"
+msgid "Original title (series)"
+msgstr ""
+
+msgctxt "#31644"
+msgid "Aired episodes"
+msgstr ""
+
+msgctxt "#31645"
+msgid "Custom"
+msgstr ""
+
+msgctxt "#31646"
+msgid "Custom (2nd)"
 msgstr ""

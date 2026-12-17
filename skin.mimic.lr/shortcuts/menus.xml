@@ -18,7 +18,7 @@
          <thumb>DefaultIconFavourite.png</thumb>
          <action>ActivateWindow(favouritesbrowser)</action>
       </item>
-      <item name="livetv" submenu="livetv" widget="recent-recordings">
+      <item name="livetv" submenu="livetv" widget="pvr-tv-allchannels">
          <label>$LOCALIZE[31502]</label>
          <action>ActivateWindow(TVGuide)</action>
          <icon>DefaultAddonPVRClient.png</icon>
@@ -26,7 +26,7 @@
       </item>
       <item name="tvshows" submenu="tvshows" widget="tmdb-trend-tv">
          <label>$LOCALIZE[20343]</label>
-         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv",return)</action>
          <icon>DefaultTVShows.png</icon>
       </item>
       <item name="movies"
@@ -34,7 +34,7 @@
          widget="tmdb-trend-movies"
          background="movie-fanart">
          <label>$LOCALIZE[20342]</label>
-         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie",return)</action>
          <icon>DefaultMovies.png</icon>
          <property name="widgetStyle">Panel</property>
       </item>
@@ -55,10 +55,10 @@
          <action>ActivateWindow(Programs,"plugin://plugin.program.advanced.emulator.launcher",return)</action>
          <visible>System.HasAddon(plugin.program.advanced.emulator.launcher)</visible>
       </item>
-      <item name="addons" submenu="addons" widget="">
+      <item name="addons" submenu="addons" widget="videoaddons-widget">
          <label>24001</label>
          <icon>DefaultAddon.png</icon>
-         <action>ActivateWindow(1119)</action>
+         <action>ActivateWindow(addonbrowser)</action>
       </item>
       <item name="script.globalsearch" submenu="" widget="">
          <defaultID>script.globalsearch</defaultID>
@@ -72,7 +72,7 @@
          <icon>DefaultShortcut.png</icon>
          <action>ActivateWindow(pictures,return)</action>
       </item>
-      <item name="settings" submenu="settings" widget="" required="true">
+      <item name="settings" submenu="settings" widget="settings" required="true">
          <label>5</label>
          <icon>DefaultIconSettings.png</icon>
          <action>ActivateWindow(Settings)</action>
@@ -262,7 +262,7 @@
          <thumb />
          <action>UpdateLibrary(music,,true)</action>
       </item>
-      <item name="updatelibrary">
+      <item name="cleanlibrary">
          <label>31947</label>
          <label2>Kodi Command</label2>
          <icon>UpdateMusicLibrary.png</icon>

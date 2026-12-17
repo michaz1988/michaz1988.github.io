@@ -36,7 +36,7 @@
                 <include condition="Window.IsActive(pictures)">PicturesFallback</include>
                 <include condition="Window.IsActive(music) | Window.IsActive(musicplaylist)">MusicFallback</include>
                 <include condition="Window.IsActive(tvchannels) | Window.IsActive(tvrecordings) | Window.IsActive(tvguide) | Window.IsActive(tvtimers) | Window.IsActive(tvtimerrules) | Window.IsActive(tvsearch)">LiveTVFallback</include>
-                <include condition="Window.IsActive(programs) | Window.IsActive(addonbrowser) | Window.IsActive(1119)">AppsFallback</include>
+                <include condition="Window.IsActive(programs) | Window.IsActive(addonbrowser)">AppsFallback</include>
                 <include condition="Window.IsActive(SettingsCategory.xml) | Window.IsActive(systeminfo) | Window.IsActive(skinsettings) | Window.IsActive(settings) | Window.IsActive(filemanager) | Window.IsActive(eventlog) | Window.IsActive(profiles)">SystemFallback</include>
                 <include condition="Window.IsActive(weather)">WeatherFallback</include>
                 <include condition="Window.IsActive(videos) | Window.IsActive(videoplaylist)">VideoFallback</include>
