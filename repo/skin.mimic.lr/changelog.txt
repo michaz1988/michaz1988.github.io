@@ -1,3 +1,13 @@
+2026.12.17.3
+* Video-Info: alle Bilder (Poster, Episodenbild, Hintergrund, Clearlogo, Darsteller) zuerst von TMDb, Ladeanzeige (hochaufgelöst, zentriert) bis die Infos geladen sind
+* Video-Info: dunkler Hintergrund hinter Text und Listen, Standardfarbe wieder Blau
+* Video-Info: zusätzliche TMDb-Angaben (nächste/letzte Folge, Folgentyp/-status, Serienstart, Tagline, ausgestrahlte Episoden); Bewertung, Staffeln, Episoden und nächste Ausstrahlung zuerst, Land/Studio/Regisseur/Autor zuletzt
+* Menü: Einstellungen mit Einstellungs-Widget, Add-ons mit Video-Add-ons-Widget und Klick öffnet den Add-on-Browser, Live-TV mit pvr://channels/tv/*?view=all; Filme/Serien mit schlichtem TMDb-Pfad
+* Widget-Auswahl: PVR immer sichtbar, Benutzerdefiniert wieder verfügbar
+* Neue Symbole bell.png und recording.png (Timer-Liste)
+* Aufgeräumt: KeibertzPlus und Coverflow zusammengefasst, Fenster 1119 entfernt, ungenutzte Includes, Variablen, Ausdrücke, Strings, Texturen und extras/colors entfernt
+* Fehlerbehebungen aus dem Kodi-Log (doppelte Menü-/Hintergrundnamen, Parameterfehler in der Video-Info)
+
 2026.12.17.2
 * Basis: Randalls Skin 10.0.1-beta (V3 skinshortcuts), darauf aufbauend:
 * Video-Info, Reiter und Suche über TheMovieDb Helper statt ExtendedInfo (script.extendedinfo-Fenster entfernt)
