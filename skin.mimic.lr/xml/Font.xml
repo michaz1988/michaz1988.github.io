@@ -1,48 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <fonts>
-	<include file="fonts/GenericFont.xml" />
+
+ 	<include file="fonts/GenericFont.xml"/>
 
 	<fontset id="Default" idloc="31390">
-		<include content="GenericFont">
-			<param name="filename" value="weblysleekuil.ttf" />
-		</include>
+	 	<include file="fonts/weblysleek.xml">weblysleek-font</include>
 	</fontset>
 
 	<fontset id="Arial" idloc="31948">
-		<include content="GenericFont">
-			<param name="filename" value="arial.ttf" />
-			<param name="s10" value="17" />
-			<param name="s12" value="22" />
-			<param name="s12plus" value="24" />
-			<param name="s13" value="26" />
-			<param name="sActor" value="22" />
-			<param name="s14" value="29" />
-			<param name="s15" value="31" />
-			<param name="s16" value="34" />
-			<param name="s18" value="36" />
-			<param name="s30" value="41" />
-			<param name="s32" value="46" />
-			<param name="s36" value="51" />
-			<param name="s48" value="56" />
-			<param name="s52" value="61" />
-			<param name="s54" value="66" />
-			<param name="s60" value="76" />
-			<param name="s12t" value="26" />
-			<param name="s13t" value="29" />
-			<param name="s15t" value="31" />
-			<param name="s35t" value="48" />
-			<param name="sMain" value="51" />
-			<param name="sSub" value="36" />
-			<param name="sBig" value="580" />
-			<param name="sWeather" value="110" />
-			<param name="lsActor" value="1.4" />
-			<param name="ls13tb" value="1.27" />
-			<param name="ls13w" value="1.36" />
-			<param name="ls14tb" value="1.62" />
-			<param name="lsTV" value="1.65" />
-			<param name="ls15tb" value="1.60" />
-		</include>
+	 	<include file="fonts/arial.xml">arial-font</include>
 	</fontset>
 
 	<fontset id="BubblegumSans" idloc="31396">
@@ -76,196 +43,31 @@
 	</fontset>
 
 	<fontset id="Assistant" idloc="31264">
-		<include content="GenericFont">
-			<param name="filename" value="Assistant-Light.ttf" />
-			<param name="s10" value="23" />
-			<param name="s12" value="28" />
-			<param name="s12plus" value="30" />
-			<param name="s14" value="35" />
-			<param name="s15" value="37" />
-			<param name="s16" value="40" />
-			<param name="s18" value="42" />
-			<param name="s30" value="47" />
-			<param name="s32" value="52" />
-			<param name="s36" value="57" />
-			<param name="s48" value="62" />
-			<param name="s52" value="67" />
-			<param name="s54" value="72" />
-			<param name="s60" value="82" />
-			<param name="s12t" value="32" />
-			<param name="s13t" value="35" />
-			<param name="s15t" value="37" />
-			<param name="s35t" value="54" />
-			<param name="sMain" value="57" />
-			<param name="sSub" value="42" />
-			<param name="lsActor" value="1.2" />
-			<param name="ls13tb" value="1.1" />
-			<param name="ls13w" value="1.15" />
-			<param name="ls14tb" value="1.32" />
-			<param name="lsTV" value="1.45" />
-			<param name="ls15tb" value="1.35" />
-		</include>
+	 	<include file="fonts/assistant.xml">assistant-font</include>
 	</fontset>
 
 	<fontset id="Catamaran" idloc="31122">
-		<include content="GenericFont">
-			<param name="filename" value="Catamaran-ExtraLight.ttf" />
-			<param name="lsActor" value="0.77" />
-			<param name="ls13tb" value="0.77" />
-			<param name="ls13w" value="0.8" />
-			<param name="ls14tb" value="1.0" />
-			<param name="lsTV" value="1.23" />
-			<param name="ls15tb" value="1.0" />
-		</include>
+	 	<include file="fonts/catamaran.xml">catamaran-font</include>
 	</fontset>
 
 	<fontset id="Changa" idloc="31139">
-		<include content="GenericFont">
-			<param name="filename" value="Changa-ExtraLight.ttf" />
-			<param name="s10" value="23" />
-			<param name="s12" value="28" />
-			<param name="s12plus" value="30" />
-			<param name="s13" value="32" />
-			<param name="sActor" value="28" />
-			<param name="s14" value="35" />
-			<param name="s15" value="37" />
-			<param name="s16" value="40" />
-			<param name="s18" value="42" />
-			<param name="s30" value="47" />
-			<param name="s32" value="52" />
-			<param name="s36" value="57" />
-			<param name="s48" value="62" />
-			<param name="s52" value="67" />
-			<param name="s54" value="72" />
-			<param name="s60" value="82" />
-			<param name="s12t" value="32" />
-			<param name="s13t" value="35" />
-			<param name="s15t" value="37" />
-			<param name="s35t" value="54" />
-			<param name="sMain" value="57" />
-			<param name="sSub" value="42" />
-			<param name="lsActor" value="0.66" />
-			<param name="ls13tb" value="0.66" />
-			<param name="ls13w" value="0.66" />
-			<param name="ls14tb" value="0.85" />
-			<param name="lsTV" value="0.94" />
-			<param name="ls15tb" value="0.84" />
-		</include>
+	 	<include file="fonts/changa.xml">changa-font</include>
 	</fontset>
 
 	<fontset id="Jaldi" idloc="31077">
-		<include content="GenericFont">
-			<param name="filename" value="Jaldi-Regular.ttf" />
-			<param name="s10" value="23" />
-			<param name="s12" value="28" />
-			<param name="s12plus" value="30" />
-			<param name="s13" value="32" />
-			<param name="sActor" value="28" />
-			<param name="s14" value="35" />
-			<param name="s15" value="37" />
-			<param name="s16" value="40" />
-			<param name="s18" value="42" />
-			<param name="s30" value="47" />
-			<param name="s32" value="52" />
-			<param name="s36" value="57" />
-			<param name="s48" value="62" />
-			<param name="s52" value="67" />
-			<param name="s54" value="72" />
-			<param name="s60" value="82" />
-			<param name="s12t" value="32" />
-			<param name="s13t" value="35" />
-			<param name="s15t" value="37" />
-			<param name="s35t" value="54" />
-			<param name="sMain" value="57" />
-			<param name="sSub" value="42" />
-			<param name="lsActor" value="0.78" />
-			<param name="ls13tb" value="0.78" />
-			<param name="ls13w" value="0.74" />
-			<param name="ls14tb" value="0.92" />
-			<param name="lsTV" value="1.02" />
-			<param name="ls15tb" value="0.92" />
-		</include>
+	 	<include file="fonts/jaldi.xml">jaldi-font</include>
 	</fontset>
 
 	<fontset id="Kanit" idloc="31262">
-		<include content="GenericFont">
-			<param name="filename" value="Kanit-ExtraLight.ttf" />
-			<param name="ls13w" value="0.9" />
-			<param name="ls14tb" value="1.13" />
-			<param name="ls15tb" value="1.10" />
-		</include>
+	 	<include file="fonts/kanit.xml">kanit-font</include>
 	</fontset>
 
 	<fontset id="NotoSans" idloc="31117">
-		<include content="GenericFont">
-			<param name="filename" value="NotoSans-Regular.ttf" />
-			<param name="s10" value="18" />
-			<param name="s12" value="23" />
-			<param name="s12plus" value="25" />
-			<param name="s13" value="27" />
-			<param name="sActor" value="24" />
-			<param name="s14" value="30" />
-			<param name="s15" value="32" />
-			<param name="s16" value="35" />
-			<param name="s18" value="37" />
-			<param name="s30" value="42" />
-			<param name="s32" value="47" />
-			<param name="s36" value="52" />
-			<param name="s48" value="57" />
-			<param name="s52" value="62" />
-			<param name="s54" value="67" />
-			<param name="s60" value="77" />
-			<param name="s12t" value="27" />
-			<param name="s13t" value="30" />
-			<param name="s15t" value="32" />
-			<param name="s35t" value="49" />
-			<param name="sMain" value="52" />
-			<param name="sSub" value="37" />
-			<param name="sBig" value="590" />
-			<param name="sWeather" value="110" />
-			<param name="lsActor" value="1.27" />
-			<param name="ls13tb" value="1.2" />
-			<param name="ls13w" value="1.13" />
-			<param name="ls14tb" value="1.35" />
-			<param name="lsTV" value="1.5" />
-			<param name="ls15tb" value="1.30" />
-		</include>
+	 	<include file="fonts/notosans.xml">notosans-font</include>
 	</fontset>
 
 	<fontset id="NotoSerif" idloc="31308">
-		<include content="GenericFont">
-			<param name="filename" value="NotoSerif-Regular.ttf" />
-			<param name="s10" value="18" />
-			<param name="s12" value="23" />
-			<param name="s12plus" value="25" />
-			<param name="s13" value="27" />
-			<param name="sActor" value="24" />
-			<param name="s14" value="30" />
-			<param name="s15" value="32" />
-			<param name="s16" value="35" />
-			<param name="s18" value="37" />
-			<param name="s30" value="42" />
-			<param name="s32" value="47" />
-			<param name="s36" value="52" />
-			<param name="s48" value="57" />
-			<param name="s52" value="62" />
-			<param name="s54" value="67" />
-			<param name="s60" value="77" />
-			<param name="s12t" value="27" />
-			<param name="s13t" value="30" />
-			<param name="s15t" value="32" />
-			<param name="s35t" value="49" />
-			<param name="sMain" value="52" />
-			<param name="sSub" value="37" />
-			<param name="sBig" value="590" />
-			<param name="sWeather" value="110" />
-			<param name="lsActor" value="1.27" />
-			<param name="ls13tb" value="1.2" />
-			<param name="ls13w" value="1.13" />
-			<param name="ls14tb" value="1.35" />
-			<param name="lsTV" value="1.5" />
-			<param name="ls15tb" value="1.30" />
-		</include>
+	 	<include file="fonts/notoserif.xml">notoserif-font</include>
 	</fontset>
 
 	<fontset id="Roboto2014" idloc="31949">
@@ -311,3 +113,5 @@
 	</fontset>
 
 </fonts>
+
+

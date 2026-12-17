@@ -25,7 +25,7 @@
 					<top>870</top>
 					<width>1920</width>
 					<height>80</height>
-					<colordiffuse>90000000</colordiffuse>
+					<colordiffuse>31320000</colordiffuse>
 					<texture flipy="true">lyretex/gradient_h.png</texture>
 					<aspectratio>stretch</aspectratio>
 				</control>
@@ -58,7 +58,7 @@
 					<top>950</top>
 					<right>0</right>
 					<bottom>0</bottom>
-					<texture colordiffuse="90000000" border="5">menu_fo.png</texture>
+					<texture colordiffuse="31320000" border="5">menu_fo.png</texture>
 				</control>
 			</control>
 		</control>
@@ -788,7 +788,7 @@
 							<top>280</top>
 							<width>470</width>
 							<height>100</height>
-							<colordiffuse>99000000</colordiffuse>
+							<colordiffuse>93132000</colordiffuse>
 							<texture>menu_fo.png</texture>
 							<aspectratio>stretch</aspectratio>
 						</control>
@@ -899,7 +899,7 @@
 								<top>280</top>
 								<width>470</width>
 								<height>100</height>
-								<colordiffuse>99000000</colordiffuse>
+								<colordiffuse>93132000</colordiffuse>
 								<texture>menu_fo.png</texture>
 								<aspectratio>stretch</aspectratio>
 							</control>
@@ -994,31 +994,24 @@
 	<include name="ArcadeOptions">
 		<control type="button" id="90010">
 			<description>Layout Selector (Movies)</description>
-			<label>31704</label>
+			<label>31321</label>
 			<label2>$VAR[LayoutLabelVar]</label2>
 			<include>ButtonCommonValues</include>
-			<onclick>Skin.SelectBool(31704, 31706|Arcade.Default, 31707|ArcadeMoviesReversed, 31709|ArcadeMoviesBigInfo, 31710|ArcadeMoviesMini)</onclick>
+			<onclick>Skin.SelectBool(31321, 31319|Arcade.Default, 31318|ArcadeMoviesReversed, 31310|ArcadeMoviesBigInfo, 31306|ArcadeMoviesMini)</onclick>
 			<visible>Control.IsVisible(900) + [Container.Content(Movies)| Container.Content(sets)]</visible>
 		</control>
 		<control type="button" id="90011">
 			<description>Art Selector (Movies)</description>
-			<label>31700</label>
+			<label>31325</label>
 			<label2>$VAR[ImageLabelVar]</label2>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(ArcadeMoviesBigInfo) + !Skin.HasSetting(ArcadeMoviesMini)</enable>
-			<onclick>Skin.SelectBool(31700, 20445|, 31703|Movies_900_Landscape)</onclick>
+			<onclick>Skin.SelectBool(31325, 20445|, 31322|Movies_900_Landscape)</onclick>
 			<visible>Control.IsVisible(900) + [Container.Content(Movies)| Container.Content(sets)]</visible>
 		</control>
-<!-- 		<control type="radiobutton" id="90012"> -->
-<!-- 			<description>Bright Icons (Movies)</description> -->
-<!-- 			<label>31750</label> -->
-<!-- 			<include>ButtonCommonValues</include> -->
-<!-- 			<onclick>Skin.ToggleSetting(Movies_900_BrightIcons)</onclick> -->
-<!-- 			<visible>Control.IsVisible(900) + [Container.Content(Movies)| Container.Content(sets)]</visible> -->
-<!-- 		</control> -->
 		<control type="radiobutton" id="90013">
 			<description>Hide Star Rating (Movies)</description>
-			<label>31752</label>
+			<label>31207</label>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(ArcadeMoviesBigInfo) + !Skin.HasSetting(ArcadeMoviesMini)</enable>
 			<onclick>Skin.ToggleSetting(Movies_900_HideStars)</onclick>
@@ -1026,7 +1019,7 @@
 		</control>
 		<control type="radiobutton" id="90014">
 			<description>Hide Studio Flags (Movies)</description>
-			<label>31753</label>
+			<label>31206</label>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(ArcadeMoviesBigInfo) + !Skin.HasSetting(ArcadeMoviesMini)</enable>
 			<onclick>Skin.ToggleSetting(Movies_900_HideStudioFlags)</onclick>
@@ -1034,31 +1027,24 @@
 		</control>
 		<control type="button" id="90020">
 			<description>Layout Selector (TV Shows)</description>
-			<label>31704</label>
+			<label>31321</label>
 			<label2>$VAR[LayoutLabelVar]</label2>
 			<include>ButtonCommonValues</include>
-			<onclick>Skin.SelectBool(31704, 31706|Arcade.Default, 31707|ArcadeTVShowsReversed, 31709|ArcadeTVShowsBigInfo, 31710|ArcadeTVShowsMini)</onclick>
+			<onclick>Skin.SelectBool(31321, 31319|Arcade.Default, 31318|ArcadeTVShowsReversed, 31310|ArcadeTVShowsBigInfo, 31306|ArcadeTVShowsMini)</onclick>
 			<visible>Control.IsVisible(900) + [Container.Content(TVShows)| Container.Content(seasons)]</visible>
 		</control>
 		<control type="button" id="90021">
 			<description>Art Selector (TVShows)</description>
-			<label>31700</label>
+			<label>31325</label>
 			<label2>$VAR[ImageLabelVar]</label2>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(ArcadeTVShowsBigInfo) + !Skin.HasSetting(ArcadeTVShowsMini)</enable>
-			<onclick>Skin.SelectBool(31700, 20445|, 31703|TVShows_900_Landscape)</onclick>
+			<onclick>Skin.SelectBool(31325, 20445|, 31322|TVShows_900_Landscape)</onclick>
 			<visible>Control.IsVisible(900) + [Container.Content(TVShows)| Container.Content(seasons)]</visible>
 		</control>
-<!-- 		<control type="radiobutton" id="90022"> -->
-<!-- 			<description>Bright Icons (TVShows)</description> -->
-<!-- 			<label>31750</label> -->
-<!-- 			<include>ButtonCommonValues</include> -->
-<!-- 			<onclick>Skin.ToggleSetting(TVShows_900_BrightIcons)</onclick> -->
-<!-- 			<visible>Control.IsVisible(900) + [Container.Content(TVShows)| Container.Content(seasons)]</visible> -->
-<!-- 		</control> -->
 		<control type="radiobutton" id="90023">
 			<description>Hide Star Rating (TVShows)</description>
-			<label>31752</label>
+			<label>31207</label>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(ArcadeTVShowsBigInfo) + !Skin.HasSetting(ArcadeTVShowsMini)</enable>
 			<onclick>Skin.ToggleSetting(TVShows_900_HideStars)</onclick>
@@ -1066,7 +1052,7 @@
 		</control>
 		<control type="radiobutton" id="90024">
 			<description>Hide Studio Flags (TVShows)</description>
-			<label>31753</label>
+			<label>31206</label>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(ArcadeTVShowsBigInfo) + !Skin.HasSetting(ArcadeTVShowsMini)</enable>
 			<onclick>Skin.ToggleSetting(TVShows_900_HideStudioFlags)</onclick>
@@ -1074,29 +1060,22 @@
 		</control>
 		<control type="button" id="90030">
 			<description>Layout Selector (Episodes)</description>
-			<label>31704</label>
+			<label>31321</label>
 			<label2>$VAR[LayoutLabelVar]</label2>
 			<include>ButtonCommonValues</include>
-			<onclick>Skin.SelectBool(31704, 31706|Arcade.Default, 31707|ArcadeEpisodesReversed, 31709|ArcadeEpisodesBigInfo, 31710|ArcadeEpisodesMini)</onclick>
+			<onclick>Skin.SelectBool(31321, 31319|Arcade.Default, 31318|ArcadeEpisodesReversed, 31310|ArcadeEpisodesBigInfo, 31306|ArcadeEpisodesMini)</onclick>
 			<visible>Control.IsVisible(900) + Container.Content(Episodes)</visible>
 		</control>
-<!-- 		<control type="radiobutton" id="90031"> -->
-<!-- 			<description>Bright Icons (Episodes)</description> -->
-<!-- 			<label>31750</label> -->
-<!-- 			<include>ButtonCommonValues</include> -->
-<!-- 			<onclick>Skin.ToggleSetting(Episodes_900_BrightIcons)</onclick> -->
-<!-- 			<visible>Control.IsVisible(900) + Container.Content(Episodes)</visible> -->
-<!-- 		</control> -->
 		<control type="radiobutton" id="90032">
 			<description>Hide Labels (Episodes)</description>
-			<label>31755</label>
+			<label>31151</label>
 			<include>ButtonCommonValues</include>
 			<onclick>Skin.ToggleSetting(Episodes_900_HideLabels)</onclick>
 			<visible>Control.IsVisible(900) + Container.Content(Episodes)</visible>
 		</control>
 		<control type="radiobutton" id="90033">
 			<description>Hide Star Rating (Episodes)</description>
-			<label>31752</label>
+			<label>31207</label>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(ArcadeEpisodesBigInfo) + !Skin.HasSetting(ArcadeEpisodesMini)</enable>
 			<onclick>Skin.ToggleSetting(Episodes_900_HideStars)</onclick>
@@ -1104,7 +1083,7 @@
 		</control>
 		<control type="radiobutton" id="90034">
 			<description>Hide Studio Flags (Episodes)</description>
-			<label>31753</label>
+			<label>31206</label>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(ArcadeEpisodesBigInfo) + !Skin.HasSetting(ArcadeEpisodesMini)</enable>
 			<onclick>Skin.ToggleSetting(Episodes_900_HideStudioFlags)</onclick>
@@ -1112,31 +1091,24 @@
 		</control>
 		<control type="button" id="90050">
 			<description>Layout Selector (Games)</description>
-			<label>31704</label>
+			<label>31321</label>
 			<label2>$VAR[LayoutLabelVar]</label2>
 			<include>ButtonCommonValues</include>
-			<onclick>Skin.SelectBool(31713, 31706|Arcade.Default, 31707|Arcade.Games.Reversed, 31708|Arcade.Games.Adaptive, 31709|Arcade.Games.BigInfo, 31710|Arcade.Games.Mini)</onclick>
+			<onclick>Skin.SelectBool(31303, 31319|Arcade.Default, 31318|Arcade.Games.Reversed, 31316|Arcade.Games.Adaptive, 31310|Arcade.Games.BigInfo, 31306|Arcade.Games.Mini)</onclick>
 			<visible>$EXP[GameSupport] + Control.IsVisible(900)</visible>
 		</control>
 		<control type="button" id="90051">
 			<description>Art Selector (Games)</description>
-			<label>31700</label>
+			<label>31325</label>
 			<label2>$VAR[ImageLabelVar]</label2>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(Arcade.Games.BigInfo) + !Skin.HasSetting(Arcade.Games.Mini)</enable>
-			<onclick>Skin.SelectBool(31700, 20445|, 31701|ArcadeSnaps, 31702|ArcadeTitles)</onclick>
+			<onclick>Skin.SelectBool(31325, 20445|, 31324|ArcadeSnaps, 31323|ArcadeTitles)</onclick>
 			<visible>Control.IsVisible(900) + $EXP[GameSupport]</visible>
 		</control>
-<!-- 		<control type="radiobutton" id="90052"> -->
-<!-- 			<description>Bright Icons (Games)</description> -->
-<!-- 			<label>31750</label> -->
-<!-- 			<include>ButtonCommonValues</include> -->
-<!-- 			<onclick>Skin.ToggleSetting(Games_900_BrightIcons)</onclick> -->
-<!-- 			<visible>Control.IsVisible(900) + $EXP[GameSupport]</visible> -->
-<!-- 		</control> -->
 		<control type="radiobutton" id="90053">
 			<description>Trailers (Games)</description>
-			<label>31754</label>
+			<label>31179</label>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(Arcade.Games.BigInfo) + !Skin.HasSetting(Arcade.Games.Mini)</enable>
 			<onclick>Skin.ToggleSetting(Arcade.Trailers)</onclick>
@@ -1145,7 +1117,7 @@
 		</control>
 		<control type="radiobutton" id="90054">
 			<description>Hide Star Rating (Games)</description>
-			<label>31752</label>
+			<label>31207</label>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(Arcade.Games.BigInfo) + !Skin.HasSetting(Arcade.Games.Mini)</enable>
 			<onclick>Skin.ToggleSetting(Arcade.Games.HideStars)</onclick>
@@ -1154,7 +1126,7 @@
 		</control>
 		<control type="radiobutton" id="90055">
 			<description>Hide Studio Flags (Games)</description>
-			<label>31753</label>
+			<label>31206</label>
 			<include>ButtonCommonValues</include>
 			<enable>!Skin.HasSetting(Arcade.Games.BigInfo) + !Skin.HasSetting(Arcade.Games.Mini)</enable>
 			<onclick>Skin.ToggleSetting(Arcade.Games.HideStudioFlags)</onclick>
@@ -1318,7 +1290,7 @@
 					<width>200</width>
 					<height>30</height>
 					<align>center</align>
-					<label>31756</label>
+					<label>31148</label>
 					<font>font12</font>
 				</control>
 			</control>
@@ -1341,7 +1313,7 @@
 					<width>200</width>
 					<height>30</height>
 					<align>center</align>
-					<label>31757</label>
+					<label>31147</label>
 					<font>font12</font>
 				</control>
 			</control>
@@ -1364,7 +1336,7 @@
 					<width>200</width>
 					<height>30</height>
 					<align>center</align>
-					<label>31758</label>
+					<label>31146</label>
 					<font>font12</font>
 				</control>
 			</control>
@@ -1387,7 +1359,7 @@
 					<width>200</width>
 					<height>30</height>
 					<align>center</align>
-					<label>31759</label>
+					<label>31145</label>
 					<font>font12</font>
 				</control>
 			</control>
@@ -1722,7 +1694,7 @@
 					<width>200</width>
 					<height>30</height>
 					<align>center</align>
-					<label>31756</label>
+					<label>31148</label>
 					<font>font12</font>
 				</control>
 			</control>
@@ -1745,7 +1717,7 @@
 					<width>200</width>
 					<height>30</height>
 					<align>center</align>
-					<label>31757</label>
+					<label>31147</label>
 					<font>font12</font>
 				</control>
 			</control>
@@ -1768,7 +1740,7 @@
 					<width>200</width>
 					<height>30</height>
 					<align>center</align>
-					<label>31758</label>
+					<label>31146</label>
 					<font>font12</font>
 				</control>
 			</control>
@@ -1791,7 +1763,7 @@
 					<width>200</width>
 					<height>30</height>
 					<align>center</align>
-					<label>31759</label>
+					<label>31145</label>
 					<font>font12</font>
 				</control>
 			</control>
@@ -2158,4 +2130,164 @@
 		</control>
 	</include>
 	<!-- Unused Templates -->
+	<include name="Arcade.Template.Maximum">
+		<control type="image">
+			<left>50</left>
+			<top>140</top>
+			<right>50</right>
+			<bottom>490</bottom>
+			<texture colordiffuse="66000000" border="5">listselect_fo.png</texture>
+		</control>
+		<control type="image">
+			<left>60</left>
+			<top>270</top>
+			<right>60</right>
+			<bottom>570</bottom>
+			<texture colordiffuse="66000000" border="5">listselect_fo.png</texture>
+		</control>
+		<control type="label">
+			<left>90</left>
+			<top>160</top>
+			<width>720</width>
+			<height>36</height>
+			<align>left</align>
+			<aligny>center</aligny>
+			<font>font30</font>
+			<label>$INFO[ListItem.Label]</label>
+			<textcolor>TitleTextColor</textcolor>
+			<scrollspeed>60</scrollspeed>
+			<pauseatend>1500</pauseatend>
+			<scroll>true</scroll>
+		</control>
+		<control type="label">
+			<left>90</left>
+			<top>222</top>
+			<width>1920</width>
+			<height>20</height>
+			<align>left</align>
+			<aligny>center</aligny>
+			<textcolor>NormalTextColor</textcolor>
+			<font>font13</font>
+			<label>[UPPERCASE]$INFO[ListItem.Studio][/UPPERCASE]</label>
+			<scroll>false</scroll>
+		</control>
+		<control type="image">
+			<left>1126.5</left>
+			<top>120</top>
+			<width>562</width>
+			<height>316</height>
+			<fadetime>300</fadetime>
+			<texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+			<aspectratio>stretch</aspectratio>
+			<bordertexture border="6" colordiffuse="BorderDiffuse">listselect_fo.png</bordertexture>
+			<bordersize>6</bordersize>
+		</control>
+		<control type="image">
+			<camera x="1403" y="114" />
+			<left>1126.5</left>
+			<top>436</top>
+			<width>562</width>
+			<height>316</height>
+			<texture background="true" colordiffuse="15FFFFFF" flipy="true">$INFO[ListItem.Art(fanart)]</texture>
+			<aspectratio>stretch</aspectratio>
+			<bordersize>6</bordersize>
+			<animation type="Conditional" condition="true" reversible="false">
+				<effect type="rotatex" center="436,0" end="100" time="0" />
+			</animation>
+		</control>
+		<control type="textbox">
+			<left>100</left>
+			<top>320</top>
+			<width>840</width>
+			<height>140</height>
+			<font>font12</font>
+			<align>justify</align>
+			<textcolor>NormalTextColor</textcolor>
+			<label>$INFO[ListItem.Plot]</label>
+			<autoscroll time="2000" delay="3000" repeat="5000">!Skin.HasSetting(Disable.AutoScroll)</autoscroll>
+		</control>
+		<control type="image">
+			<description>Studio Flags</description>
+			<left>100</left>
+			<top>520</top>
+			<width>80</width>
+			<height>55</height>
+			<texture colordiffuse="TitleTextColor">resource://resource.images.gamestudios.grayscale/$INFO[ListItem.Studio,,.png]</texture>
+			<aspectratio align="center" aligny="center">keep</aspectratio>
+		</control>
+		<control type="label">
+			<left>220</left>
+			<top>535</top>
+			<width>1920</width>
+			<height>20</height>
+			<align>left</align>
+			<aligny>center</aligny>
+			<textcolor>NormalTextColor</textcolor>
+			<font>font12</font>
+			<label>[COLOR=LabelTextColor]$LOCALIZE[31128]:[/COLOR] [COLOR=TitleTextColor]$INFO[ListItem.Year][/COLOR] [COLOR=NormalTextColor]•[/COLOR] [COLOR=LabelTextColor]$LOCALIZE[31113]:[/COLOR] [COLOR=AltTextColor]$INFO[ListItem.Genre][/COLOR] [COLOR=NormalTextColor]•[/COLOR]
+				[COLOR=LabelTextColor]$LOCALIZE[31074]:[/COLOR] [COLOR=TitleTextColor]$INFO[ListItem.Rating][/COLOR]</label>
+			<scroll>false</scroll>
+		</control>
+		<control type="image">
+			<camera x="990" y="390" />
+			<left>990</left>
+			<top>258</top>
+			<width>412</width>
+			<height>232</height>
+			<texture background="true" diffuse="diffuse/thumbnail.png">$INFO[ListItem.Art(snap)]</texture>
+			<aspectratio>stretch</aspectratio>
+			<bordertexture border="6" colordiffuse="BorderDiffuse">listselect_fo.png</bordertexture>
+			<bordersize>6</bordersize>
+			<animation type="Conditional" condition="Container.OnNext | Container.OnPrevious" reversible="false">
+				<effect type="fade" end="0" time="0" />
+			</animation>
+			<animation type="Conditional" condition="true" reversible="false">
+				<effect type="rotatey" center="990,0" end="-45" time="0" />
+			</animation>
+			<animation type="Conditional" condition="!Container.OnNext" reversible="false">
+				<effect type="fade" start="0" end="100" delay="300" time="600" />
+				<effect type="slide" center="auto" start="-100" end="0" time="600" />
+			</animation>
+			<animation type="Conditional" condition="!Container.OnPrevious" reversible="false">
+				<effect type="fade" start="0" end="100" delay="300" time="600" />
+				<effect type="slide" center="auto" start="100" end="0" time="600" />
+			</animation>
+		</control>
+		<control type="image">
+			<camera x="1800" y="390" />
+			<left>1418</left>
+			<top>258</top>
+			<width>412</width>
+			<height>232</height>
+			<texture background="true" diffuse="diffuse/thumbnail.png">$INFO[ListItem.Art(title)]</texture>
+			<aspectratio>stretch</aspectratio>
+			<bordertexture border="6" flipx="true">lyretex\casetest.png</bordertexture>
+			<bordersize>6</bordersize>
+			<animation type="Conditional" condition="Container.OnNext | Container.OnPrevious" reversible="false">
+				<effect type="fade" end="0" time="0" />
+			</animation>
+			<animation type="Conditional" condition="true" reversible="false">
+				<effect type="rotatey" center="1830,0" end="45" time="0" />
+			</animation>
+			<animation type="Conditional" condition="!Container.OnNext" reversible="false">
+				<effect type="fade" start="0" end="100" delay="300" time="600" />
+				<effect type="slide" center="auto" start="-100" end="0" time="600" />
+			</animation>
+			<animation type="Conditional" condition="!Container.OnPrevious" reversible="false">
+				<effect type="fade" start="0" end="100" delay="300" time="600" />
+				<effect type="slide" center="auto" start="100" end="0" time="600" />
+			</animation>
+		</control>
+		<control type="image">
+			<description>Star Rating</description>
+			<left>1620</left>
+			<top>528</top>
+			<width>200</width>
+			<height>36</height>
+			<align>left</align>
+			<aligny>center</aligny>
+			<texture background="true" colordiffuse="TitleTextColor">$INFO[ListItem.Rating,starrating/,.png]</texture>
+			<aspectratio align="right" aligny="center">keep</aspectratio>
+		</control>
+	</include>
 </includes>

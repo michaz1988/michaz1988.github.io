@@ -32,7 +32,7 @@
 		</font>
 		<font>
 			<name>lyrics1b</name>
-			<filename>Blogger_Sans-Bold.ttf</filename>
+			<filename>lyrics/Blogger_Sans-Bold.ttf</filename>
 			<linespacing>1.0</linespacing>
 			<size>70</size>
 		</font>
@@ -44,7 +44,7 @@
 		</font>
 		<font>
 			<name>lyrics2b</name>
-			<filename>Days.ttf</filename>
+			<filename>lyrics/Days.ttf</filename>
 			<linespacing>0.85</linespacing>
 			<size>62</size>
 		</font>
@@ -62,7 +62,7 @@
 		</font>
 		<font>
 			<name>lyrics4</name>
-			<filename>MontserratAlternates-Bold.ttf</filename>
+			<filename>lyrics/MontserratAlternates-Bold.ttf</filename>
 			<linespacing>0.8</linespacing>
 			<size>60</size>
 		</font>
@@ -75,12 +75,12 @@
 		<font>
 			<name>lyrics5</name>
 			<style>uppercase</style>
-			<filename>PassionOne-Regular.ttf</filename>
+			<filename>lyrics/PassionOne-Regular.ttf</filename>
 			<size>140</size>
 		</font>
 		<font>
 			<name>lyrics5b</name>
-			<filename>Blogger_Sans-Bold.ttf</filename>
+			<filename>lyrics/Blogger_Sans-Bold.ttf</filename>
 			<linespacing>1.0</linespacing>
 			<size>70</size>
 		</font>
@@ -94,7 +94,7 @@
 		</font>
 		<font>
 			<name>lyrics6b</name>
-			<filename>MontserratAlternates-Bold.ttf</filename>
+			<filename>lyrics/MontserratAlternates-Bold.ttf</filename>
 			<linespacing>0.8</linespacing>
 			<size>60</size>
 		</font>
@@ -119,7 +119,7 @@
 		</font>
 		<font>
 			<name>lyrics8b</name>
-			<filename>BubblegumSans-Regular.ttf</filename>
+			<filename>lyrics/BubblegumSans-Regular.ttf</filename>
 			<linespacing>0.9</linespacing>
 			<size>70</size>
 		</font>
@@ -146,56 +146,56 @@
 		</font>
 		<font>
 			<name>lyrics9d</name>
-			<filename>Days.ttf</filename>
+			<filename>lyrics/Days.ttf</filename>
 			<linespacing>0.85</linespacing>
 			<size>60</size>
 		</font>
 		<font>
 			<name>lyrics0</name>
 			<style>uppercase</style>
-			<filename>PassionOne-Regular.ttf</filename>
+			<filename>lyrics/PassionOne-Regular.ttf</filename>
 			<size>125</size>
 		</font>
 		<font>
 			<name>lyrics0a</name>
 			<style>uppercase</style>
-			<filename>PassionOne-Regular.ttf</filename>
+			<filename>lyrics/PassionOne-Regular.ttf</filename>
 			<size>175</size>
 		</font>
 		<font>
 			<name>lyrics0b</name>
 			<style>uppercase</style>
-			<filename>PassionOne-Regular.ttf</filename>
+			<filename>lyrics/PassionOne-Regular.ttf</filename>
 			<size>225</size>
 		</font>
 		<font>
 			<name>lyrics0c</name>
-			<filename>BubblegumSans-Regular.ttf</filename>
+			<filename>lyrics/BubblegumSans-Regular.ttf</filename>
 			<linespacing>0.85</linespacing>
 			<size>70</size>
 		</font>
 		<font>
 			<name>lyrics1s</name>
-			<filename>BubblegumSans-Regular.ttf</filename>
+			<filename>lyrics/BubblegumSans-Regular.ttf</filename>
 			<linespacing>1.15</linespacing>
 			<size>76</size>
 		</font>
 		<font>
 			<name>lyrics3s</name>
-			<filename>Blogger_Sans-Bold.ttf</filename>
+			<filename>lyrics/Blogger_Sans-Bold.ttf</filename>
 			<linespacing>0.9</linespacing>
 			<aspect>1.1</aspect>
 			<size>92</size>
 		</font>
 		<font>
 			<name>lyrics5s</name>
-			<filename>Days.ttf</filename>
+			<filename>lyrics/Days.ttf</filename>
 			<linespacing>0.8</linespacing>
 			<size>80</size>
 		</font>
 		<font>
 			<name>lyrics7s</name>
-			<filename>MontserratAlternates-Bold.ttf</filename>
+			<filename>lyrics/MontserratAlternates-Bold.ttf</filename>
 			<style>bold</style>
 			<linespacing>0.75</linespacing>
 			<size>72</size>

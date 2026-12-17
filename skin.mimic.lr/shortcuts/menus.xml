@@ -1,186 +1,398 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <menus>
-	<menu name="mainmenu" container="9000">
-		<item name="tv" widget="allchannels">
-			<label>$LOCALIZE[31600]</label>
-			<icon>DefaultTVShows.png</icon>
-			<action>ActivateWindow(TVGuide)</action>
-			<visible>System.HasPVRAddon</visible>
-			<thumb>special://skin/extras/icons/tv.png</thumb>
-		</item>
-		<item name="filme" widget="tmdb-trend-filme" submenu="filme">
-			<label>$LOCALIZE[31601]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>special://skin/extras/icons/video.png</thumb>
-		</item>
-		<item name="serien" widget="tmdb-trend-serien" submenu="serien">
-			<label>$LOCALIZE[31602]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>special://skin/extras/icons/tv.png</thumb>
-		</item>
-		<item name="favoriten" widget="myfavorites">
-			<label>$LOCALIZE[1036]</label>
-			<icon>special://skin/extras/icons/favourite.png</icon>
-			<action>ActivateWindow(favouritesbrowser)</action>
-			<thumb>DefaultIconFavourite.png</thumb>
-		</item>
-		<item name="addons" widget="videoaddons" submenu="addons">
-			<label>$LOCALIZE[31603]</label>
-			<icon>special://skin/extras/icons/addon.png</icon>
-			<action>ActivateWindow(10040)</action>
-			<property name="widgetSortBy">lastused</property>
-			<property name="widgetSortDirection">descending</property>
-			<thumb>DefaultAddon.png</thumb>
-		</item>
-		<item name="einstellungen" widget="settings" submenu="einstellungen" required="true">
-			<label>$LOCALIZE[31604]</label>
-			<icon>DefaultIconSettings.png</icon>
-			<action>ActivateWindow(Settings)</action>
-			<thumb>DefaultIconSettings.png</thumb>
-		</item>
-		<item name="beenden" widget="mysubmenu" submenu="beenden">
-			<label>$LOCALIZE[31605]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(ShutdownMenu)</action>
-			<thumb>special://skin/extras/icons/power.png</thumb>
-		</item>
-	</menu>
-	<menu name="quicknav" container="9013">
-		<allow widgets="false" backgrounds="false" submenus="false" />
-		<item name="7">
-			<label>$LOCALIZE[7]</label>
-			<icon>special://skin/extras/icons/file.png</icon>
-			<action>ActivateWindow(FileManager)</action>
-		</item>
-		<item name="14111">
-			<label>$LOCALIZE[14111]</label>
-			<icon>special://skin/extras/icons/info.png</icon>
-			<action>ActivateWindow(EventLog,events://,return)</action>
-		</item>
-	</menu>
-	<submenu name="filme">
-		<item name="tmdbsuche">
-			<label>$LOCALIZE[31606]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-		</item>
-		<item name="netflix-neueste-filme">
-			<label>$LOCALIZE[31607]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>special://skin/extras/icons/video.png</thumb>
-		</item>
-		<item name="amazon-neueste-filme">
-			<label>$LOCALIZE[31608]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>special://skin/extras/icons/video.png</thumb>
-		</item>
-		<item name="disney-plus">
-			<label>$LOCALIZE[31609]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
-		</item>
-		<item name="apple-tv-plus">
-			<label>$LOCALIZE[31610]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
-		</item>
-	</submenu>
-	<submenu name="serien">
-		<item name="tmdb-suche">
-			<label>$LOCALIZE[31606]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-		</item>
-		<item name="netflix-neueste-serien">
-			<label>$LOCALIZE[31611]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>special://skin/extras/icons/video.png</thumb>
-		</item>
-		<item name="amazon-neueste-serien">
-			<label>$LOCALIZE[31612]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>special://skin/extras/icons/video.png</thumb>
-		</item>
-		<item name="disney-plus">
-			<label>$LOCALIZE[31609]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
-		</item>
-		<item name="apple-tv-plus">
-			<label>$LOCALIZE[31610]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
-		</item>
-	</submenu>
-	<submenu name="addons">
-		<item name="suchen">
-			<label>$LOCALIZE[31613]</label>
-			<icon>DefaultFolder.png</icon>
-			<action>ActivateWindow(10040,addons://search/,return)</action>
-			<thumb>special://skin/extras/icons/search.png</thumb>
-		</item>
-		<item name="aus-zip-datei-installieren">
-			<label>$LOCALIZE[31614]</label>
-			<icon>DefaultFolder.png</icon>
-			<action>installfromzip</action>
-		</item>
-		<item name="aus-repository-installieren">
-			<label>$LOCALIZE[31615]</label>
-			<icon>DefaultFolder.png</icon>
-			<action>ActivateWindow(10040,addons://repos/,return)</action>
-		</item>
-		<item name="benutzer-addons">
-			<label>$LOCALIZE[31616]</label>
-			<icon>DefaultFolder.png</icon>
-			<action>ActivateWindow(10040,"addons://user/",return)</action>
-		</item>
-		<item name="1043">
-			<label>$LOCALIZE[1043]</label>
-			<icon>special://skin/extras/icons/program.png</icon>
-			<action>ActivateWindow(Programs,Addons,return)</action>
-		</item>
-	</submenu>
-	<submenu name="einstellungen">
-		<item name="19033">
-			<label>$LOCALIZE[19033]</label>
-			<icon>DefaultHardDisk.png</icon>
-			<action>ActivateWindow(systeminfo)</action>
-		</item>
-		<item name="14111">
-			<label>$LOCALIZE[14111]</label>
-			<icon>special://skin/extras/icons/info.png</icon>
-			<action>ActivateWindow(EventLog,events://,return)</action>
-		</item>
-		<item name="13009">
-			<label>$LOCALIZE[13009]</label>
-			<icon>special://skin/extras/icons/power.png</icon>
-			<action>Quit</action>
-			<disabled>true</disabled>
-		</item>
-	</submenu>
-	<submenu name="beenden">
-		<item name="dateimanager">
-			<label>$LOCALIZE[31619]</label>
-			<icon>DefaultShortcut.png</icon>
-			<action>ActivateWindow(FileManager)</action>
-			<thumb>special://skin/extras/icons/folder.png</thumb>
-		</item>
-	</submenu>
+   <menu name="mainmenu" container="9000">
+      <!-- <allow> is optional, all attributes default to true -->
+      <allow widgets="true" backgrounds="true" submenus="true"/>
+      <defaults widget="default-widget" background="default-bg">
+         <action when="before">Dialog.Close(all,true)</action>
+         <property name="widgetStyle">Panel</property>
+      </defaults>
+      <item name="weather" submenu="" widget="">
+         <label>12600</label>
+         <icon>DefaultAddonWeather.png</icon>
+         <action condition="!String.IsEmpty(Weather.Plugin)">ActivateWindow(Weather)</action>
+         <action condition="String.IsEmpty(Weather.Plugin)">ReplaceWindow(servicesettings,weather)</action>
+      </item>
+      <item name="favorites" submenu="" widget="">
+         <label>1036</label>
+         <icon>DefaultIconFavourite.png</icon>
+         <thumb>DefaultIconFavourite.png</thumb>
+         <action>ActivateWindow(favouritesbrowser)</action>
+      </item>
+      <item name="livetv" submenu="livetv" widget="recent-recordings">
+         <label>$LOCALIZE[31502]</label>
+         <action>ActivateWindow(TVGuide)</action>
+         <icon>DefaultAddonPVRClient.png</icon>
+         <visible>System.HasPVRAddon</visible>
+      </item>
+      <item name="tvshows" submenu="tvshows" widget="tmdb-trend-tv">
+         <label>$LOCALIZE[20343]</label>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <icon>DefaultTVShows.png</icon>
+      </item>
+      <item name="movies"
+         submenu="movies"
+         widget="tmdb-trend-movies"
+         background="movie-fanart">
+         <label>$LOCALIZE[20342]</label>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie&amp;tmdb_type=None&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <icon>DefaultMovies.png</icon>
+         <property name="widgetStyle">Panel</property>
+      </item>
+      <item name="music" submenu="music" widget="">
+         <defaultID>music</defaultID>
+         <label>10502</label>
+         <icon>DefaultMusicAlbums.png</icon>
+         <action>ActivateWindow(music,musicdb://albums/,return)</action>
+      </item>
+      <item name="musicvideos" submenu="musicvideos" widget="">
+         <label>20389</label>
+         <icon>DefaultMusicVideos.png</icon>
+         <action>ActivateWindow(Videos,videodb://musicvideos/titles/,return)</action>
+      </item>
+      <item name="games" submenu="" widget="">
+         <label>15016</label>
+         <icon>DefaultGames.png</icon>
+         <action>ActivateWindow(Programs,"plugin://plugin.program.advanced.emulator.launcher",return)</action>
+         <visible>System.HasAddon(plugin.program.advanced.emulator.launcher)</visible>
+      </item>
+      <item name="addons" submenu="addons" widget="">
+         <label>24001</label>
+         <icon>DefaultAddon.png</icon>
+         <action>ActivateWindow(1119)</action>
+      </item>
+      <item name="script.globalsearch" submenu="" widget="">
+         <defaultID>script.globalsearch</defaultID>
+         <label>137</label>
+         <icon>DefaultIconSearch.png</icon>
+         <action condition="System.HasAddon(script.globalsearch)">RunAddon(script.globalsearch)</action>
+         <action condition="!System.HasAddon(script.globalsearch)">InstallAddon(script.globalsearch)</action>
+      </item>
+      <item name="pictures" submenu="pictures" widget="">
+         <label>$LOCALIZE[10002]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(pictures,return)</action>
+      </item>
+      <item name="settings" submenu="settings" widget="" required="true">
+         <label>5</label>
+         <icon>DefaultIconSettings.png</icon>
+         <action>ActivateWindow(Settings)</action>
+      </item>
+      <item name="shutdownmenu" submenu="shutdownmenu" widget="">
+         <label>$LOCALIZE[31174]</label>
+         <icon>DefaultIconPower.png</icon>
+         <action>ActivateWindow(shutdownmenu)</action>
+      </item>
+   </menu>
+   <submenu name="movies">
+      <allow widgets="true"/>
+      <item name="tmdb-tmdbsuche">
+         <label>$LOCALIZE[31606]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <thumb>special://skin/extras/icons/search.png</thumb>
+      </item>
+      <item name="tmdb-netflix-neueste-filme">
+         <label>$LOCALIZE[31607]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <thumb>special://skin/extras/icons/video.png</thumb>
+      </item>
+      <item name="tmdb-amazon-neueste-filme">
+         <label>$LOCALIZE[31608]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <thumb>special://skin/extras/icons/video.png</thumb>
+      </item>
+      <item name="tmdb-disney-plus">
+         <label>$LOCALIZE[31609]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+      </item>
+      <item name="tmdb-apple-tv-plus">
+         <label>$LOCALIZE[31610]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+      </item>
+      <item name="all">
+         <label>$LOCALIZE[342]</label>
+         <action>ActivateWindow(Videos,videodb://movies/)</action>
+      </item>
+      <item name="recentlyadded">
+         <label>31314</label>
+         <icon>DefaultFolder.png</icon>
+         <action>ActivateWindow(Videos,videodb://recentlyaddedmovies/,return)</action>
+      </item>
+      <!-- 		<item name="inprogress"> -->
+      <!-- 			<label>575</label> -->
+      <!-- 			<icon>DefaultFolder.png</icon> -->
+      <!-- 			<action>ActivateWindow(Videos,library://video/movies/inprogressmovies,return) -->
+      <!-- 			</action> -->
+      <!-- 		</item> -->
+      <item name="sets">
+         <label>20434</label>
+         <icon>special://skin/extras/icons/set.png</icon>
+         <action>ActivateWindow(Videos,videodb://movies/sets/,return)</action>
+      </item>
+      <item name="genres">
+         <label>135</label>
+         <icon>DefaultGenre.png</icon>
+         <action>ActivateWindow(Videos,videodb://movies/genres/,return)</action>
+      </item>
+      <item name="library">
+         <label>14022</label>
+         <icon>DefaultVideo.png</icon>
+         <action>ActivateWindow(Videos,videodb://movies/)</action>
+      </item>
+      <item name="updatevideolibrary">
+         <label>31946</label>
+         <icon>UpdateVideoLibrary.png</icon>
+         <action>UpdateLibrary(video,,true)</action>
+      </item>
+      <item name="cleanvideolibary">
+         <label>31947</label>
+         <icon>special://skin/extras/icons/wand.png</icon>
+         <action>CleanLibrary(video,true)</action>
+      </item>
+   </submenu>
+   <submenu name="settings">
+      <item name="systeminfo">
+         <label>19033</label>
+         <label2>Common menu item</label2>
+         <icon>special://skin/extras/icons/info.png</icon>
+         <thumb />
+         <action>ActivateWindow(systeminfo)</action>
+      </item>
+      <item name="filemanager">
+         <label>7</label>
+         <label2>Common menu item</label2>
+         <icon>special://skin/extras/icons/file.png</icon>
+         <thumb />
+         <action>ActivateWindow(FileManager)</action>
+      </item>
+      <item name="eventlog">
+         <label>14111</label>
+         <label2>Common menu item</label2>
+         <icon>special://skin/extras/icons/warning.png</icon>
+         <thumb />
+         <action>ActivateWindow(EventLog,events://,return)</action>
+      </item>
+      <item name="quit">
+         <label>13009</label>
+         <label2>Kodi Command</label2>
+         <icon>Quit.png</icon>
+         <thumb />
+         <action>Quit</action>
+      </item>
+   </submenu>
+   <submenu name="musicvideos">
+      <allow widgets="true"/>
+      <item name="partymode">
+         <label>589</label>
+         <label2>Common menu item</label2>
+         <icon>DefaultMusicVideos.png</icon>
+         <thumb />
+         <action>PlayerControl(PartyMode(Video))</action>
+      </item>
+      <item name="recentmusicvideos">
+         <label>31314</label>
+         <label2>Videos</label2>
+         <icon>DefaultRecentlyAddedEpisodes.png</icon>
+         <thumb />
+         <action>ActivateWindow(Videos,videodb://recentlyaddedmusicvideos/,return)</action>
+      </item>
+      <!-- 		<item name="inprogressmusicvideos"> -->
+      <!-- 			<label>575</label> -->
+      <!-- 			<label2>Custom item</label2> -->
+      <!-- 			<icon>DefaultFolder.png</icon> -->
+      <!-- 			<thumb /> -->
+      <!-- 			<action>ActivateWindow(Videos,library://video/musicvideos/inprogressmusicvideos.xml/,return) -->
+      <!-- 			</action> -->
+      <!-- 		</item> -->
+      <item name="genres">
+         <label>135</label>
+         <label2>TV shows</label2>
+         <icon>DefaultGenre.png</icon>
+         <thumb />
+         <action>ActivateWindow(Videos,videodb://musicvideos/genres/,return)</action>
+      </item>
+      <item name="musicvideos">
+         <label>14022</label>
+         <label2>Custom item</label2>
+         <icon>DefaultVideo.png</icon>
+         <thumb />
+         <action>ActivateWindow(Videos,videodb://musicvideos/)</action>
+      </item>
+   </submenu>
+   <submenu name="music">
+      <allow widgets="true"/>
+      <item name="partymode">
+         <label>589</label>
+         <label2>Common menu item</label2>
+         <icon>special://skin/extras/icons/musicdisc.png</icon>
+         <thumb />
+         <action>PlayerControl(PartyMode)</action>
+      </item>
+      <item name="recentlyadded">
+         <label>31314</label>
+         <label2>Music</label2>
+         <icon>DefaultMusicRecentlyAdded.png</icon>
+         <thumb />
+         <action>ActivateWindow(music,musicdb://recentlyaddedalbums/,return)</action>
+      </item>
+      <item name="genres">
+         <label>135</label>
+         <label2>Music</label2>
+         <icon>DefaultShortcut.png</icon>
+         <thumb />
+         <action>ActivateWindow(Music,&quot;library://music/genres.xml/&quot;,return)</action>
+      </item>
+      <item name="music">
+         <label>14022</label>
+         <label2>Custom item</label2>
+         <icon>DefaultMusicAlbums.png</icon>
+         <thumb />
+         <action>ActivateWindow(Music,root)</action>
+      </item>
+      <item name="updatelibrary">
+         <label>31946</label>
+         <label2>Kodi Command</label2>
+         <icon>UpdateMusicLibrary.png</icon>
+         <thumb />
+         <action>UpdateLibrary(music,,true)</action>
+      </item>
+      <item name="updatelibrary">
+         <label>31947</label>
+         <label2>Kodi Command</label2>
+         <icon>UpdateMusicLibrary.png</icon>
+         <thumb />
+         <action>CleanLibrary(music,true)</action>
+      </item>
+   </submenu>
+   <submenu name="livetv">
+      <allow widgets="true"/>
+      <item name="tvguide">
+         <label>22020</label>
+         <label2>32017</label2>
+         <icon>DefaultTVShows.png</icon>
+         <action>ActivateWindow(TVGuide)</action>
+      </item>
+      <item name="tvrecordings">
+         <label>19163</label>
+         <label2>32017</label2>
+         <icon>DefaultTVShows.png</icon>
+         <action>ActivateWindow(TVRecordings)</action>
+      </item>
+      <item name="tvtimers">
+         <label>19040</label>
+         <label2>32017</label2>
+         <icon>DefaultTVShows.png</icon>
+         <action>ActivateWindow(TVTimers)</action>
+      </item>
+      <item name="tvtimerrules">
+         <label>31326</label>
+         <label2>32017</label2>
+         <icon>DefaultTVShows.png</icon>
+         <action>ActivateWindow(TVTimerRules)</action>
+      </item>
+      <item name="tvsearch">
+         <label>137</label>
+         <label2>32017</label2>
+         <icon>DefaultTVShows.png</icon>
+         <action>ActivateWindow(TVSearch)</action>
+      </item>
+   </submenu>
+   <submenu name="tvshows">
+      <allow widgets="true"/>
+      <item name="tmdb-tmdb-suche">
+         <label>$LOCALIZE[31606]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <thumb>special://skin/extras/icons/search.png</thumb>
+      </item>
+      <item name="tmdb-netflix-neueste-serien">
+         <label>$LOCALIZE[31611]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <thumb>special://skin/extras/icons/video.png</thumb>
+      </item>
+      <item name="tmdb-amazon-neueste-serien">
+         <label>$LOCALIZE[31612]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <thumb>special://skin/extras/icons/video.png</thumb>
+      </item>
+      <item name="tmdb-disney-plus">
+         <label>$LOCALIZE[31609]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+      </item>
+      <item name="tmdb-apple-tv-plus">
+         <label>$LOCALIZE[31610]</label>
+         <icon>DefaultShortcut.png</icon>
+         <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
+         <thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+      </item>
+      <item name="tvshows-recentlyaddedepisodes">
+         <label>31314</label>
+         <icon>DefaultRecentlyAddedEpisodes.png</icon>
+         <action>ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</action>
+      </item>
+      <item name="tvshows-inprogress">
+         <label>575</label>
+         <icon>DefaultFolder.png</icon>
+         <action>ActivateWindow(Videos,library://video/tvshows/inprogressshows.xml/,return)</action>
+      </item>
+      <item name="tvshows-genres">
+         <label>135</label>
+         <icon>DefaultGenre.png</icon>
+         <action>ActivateWindow(Videos,videodb://tvshows/genres/,return)</action>
+      </item>
+      <item name="tvshows-library">
+         <label>14022</label>
+         <icon>DefaultVideo.png</icon>
+         <action>ActivateWindow(Videos,videodb://tvshows/)</action>
+      </item>
+   </submenu>
+   <submenu name="addons">
+      <allow widgets="true"/>
+      <item name="video-addons">
+         <defaultID>1037</defaultID>
+         <label>1037</label>
+         <icon>special://skin/extras/icons/addon.png</icon>
+         <thumb />
+         <action>ActivateWindow(Videos,addons://sources/video/,return)</action>
+      </item>
+      <item name="music-addons">
+         <defaultID>1038</defaultID>
+         <label>1038</label>
+         <label2>Music</label2>
+         <icon>special://skin/extras/icons/addon.png</icon>
+         <thumb />
+         <action>ActivateWindow(MusicLibrary,Addons,return)</action>
+      </item>
+      <item name="picture-addons">
+         <defaultID>1039</defaultID>
+         <label>1039</label>
+         <label2>Pictures</label2>
+         <icon>DefaultAddonPicture.png</icon>
+         <thumb />
+         <action>ActivateWindow(Pictures,Addons,return)</action>
+      </item>
+      <item name="program-addons">
+         <defaultID>1043</defaultID>
+         <label>1043</label>
+         <label2>Programs</label2>
+         <icon>special://skin/extras/icons/program.png</icon>
+         <thumb />
+         <action>ActivateWindow(Programs,Addons,return)</action>
+      </item>
+   </submenu>
    <groupings>
       <!-- Common Shortcuts -->
-      <group name="common" label="$LOCALIZE[31327]" icon="DefaultFolder.png">
+      <group name="common" label="31327" icon="DefaultFolder.png">
          <shortcut name="video-library"
             label="$LOCALIZE[3]"
             type="$LOCALIZE[3]"
@@ -206,13 +418,13 @@
             <action>ActivateWindow(Music,musicdb://,return)</action>
          </shortcut>
          <shortcut name="music-artists"
-            label="$LOCALIZE[133]"
+            label="133"
             type="$LOCALIZE[2]"
             icon="DefaultMusicArtists.png">
             <action>ActivateWindow(Music,musicdb://artists/,return)</action>
          </shortcut>
          <shortcut name="music-albums"
-            label="$LOCALIZE[132]"
+            label="132"
             type="$LOCALIZE[2]"
             icon="DefaultMusicAlbums.png">
             <action>ActivateWindow(Music,musicdb://albums/,return)</action>
@@ -313,7 +525,7 @@
             <action>PlayerControl(PartyMode)</action>
          </shortcut>
          <shortcut name="partymode-video"
-            label="$LOCALIZE[31344]"
+            label="31344"
             type="$LOCALIZE[589]"
             icon="DefaultPartyMode.png">
             <action>PlayerControl(PartyMode(Video))</action>
@@ -362,7 +574,7 @@
             <action>System.ExecWait("/usr/sbin/rebootfromnand")</action>
             <action>Reboot()</action>
          </shortcut>
-         <shortcut name="globalsearch" label="$LOCALIZE[137]" icon="DefaultIconSearch.png">
+         <shortcut name="globalsearch" label="137" icon="DefaultIconSearch.png">
             <action condition="System.HasAddon(script.globalsearch)">RunAddon(script.globalsearch)</action>
             <action condition="!System.HasAddon(script.globalsearch)">InstallAddon(script.globalsearch)</action>
          </shortcut>
@@ -612,6 +824,10 @@
                <action>ActivateWindow(Videos,special://videoplaylists/,return)</action>
             </shortcut>
             <content source="playlists" target="video"/>
+            <content source="playlists"
+               target="video"
+               path="special://skin/extras/playlists/"
+               folder="Skin Playlists"/>
          </group>
       </group>
       <!-- Music Library -->
@@ -736,6 +952,10 @@
                <action>ActivateWindow(Music,special://musicplaylists/,return)</action>
             </shortcut>
             <content source="playlists" target="music"/>
+            <content source="playlists"
+               target="music"
+               path="special://skin/extras/playlists/"
+               folder="Skin Playlists"/>
          </group>
       </group>
       <!-- Video Library Nodes -->
@@ -962,12 +1182,47 @@
          type="text"
          for="action"/>
    </groupings>
-	<icons>
-		<source label="Mimic">special://skin/extras/icons/</source>
-		<source label="$LOCALIZE[20153]">browse</source>
-	</icons>
-	<overrides>
-		<action replace="ActivateWindow(Favourites)">ActivateWindow(favouritesbrowser)</action>
-	</overrides>
-	<contextmenu enableOn="211" />
+   <groupingsx>
+      <group name="common" label="31327" icon="DefaultShortcut.png">
+         <shortcut name="movies" label="342" icon="DefaultMovies.png">
+            <action>ActivateWindow(Videos,videodb://movies/)</action>
+         </shortcut>
+         <shortcut name="tvshows" label="31151" icon="DefaultTVShows.png">
+            <action>ActivateWindow(Videos,videodb://tvshows/)</action>
+         </shortcut>
+         <shortcut name="globalsearch" label="137" icon="DefaultIconSearch.png">
+            <action condition="System.HasAddon(script.globalsearch)">RunAddon(script.globalsearch)</action>
+            <action condition="!System.HasAddon(script.globalsearch)">InstallAddon(script.globalsearch)</action>
+         </shortcut>
+      </group>
+      <group name="library" label="14022" icon="DefaultFolder.png">
+         <content source="nodes" target="videos"/>
+         <content source="nodes" target="music"/>
+         <!-- <content source="nodes" target="library"/> -->
+      </group>
+      <!-- <group name="playlists" label="136" icon="Defaultlaylist">
+         <content source="playlists"/>
+      </group> -->
+      <group name="commands" label="31330">
+         <content source="commands"/>
+      </group>
+      <group name="addons" label="31331">
+         <content source="addons"/>
+      </group>
+      <group name="favorites" label="31329">
+         <content source="favourites"/>
+      </group>
+   </groupingsx>
+   <icons>
+      <source label="Skin Icons">special://skin/extras/icons/</source>
+      <source label="Browse...">browse</source>
+   </icons>
+   <!-- <dialogs>
+      <subdialog buttonID="800" mode="widget1" setfocus="309"/>
+      <subdialog buttonID="801" mode="widget2" setfocus="309" suffix=".2"/>
+   </dialogs> -->
+   <overrides>
+      <action replace="ActivateWindow(favourites)">ActivateWindow(favouritesbrowser)</action>
+   </overrides>
+   <contextmenu>true</contextmenu>
 </menus>

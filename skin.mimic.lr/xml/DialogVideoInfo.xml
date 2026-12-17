@@ -164,27 +164,27 @@
 						</item>
 						<item>
 							<label>$INFO[ListItem.IsStereoscopic]</label>
-							<label2>$LOCALIZE[31745]:</label2>
+							<label2>$LOCALIZE[31214]:</label2>
 							<visible>ListItem.IsStereoscopic</visible>
 						</item>
 						<item>
 							<label>$INFO[ListItem.VideoCodec]</label>
-							<label2>$LOCALIZE[31746]:</label2>
+							<label2>$LOCALIZE[31213]:</label2>
 							<visible>!String.IsEmpty(ListItem.VideoCodec)</visible>
 						</item>
 						<item>
 							<label>$INFO[ListItem.VideoAspect]</label>
-							<label2>$LOCALIZE[31747]:</label2>
+							<label2>$LOCALIZE[31212]:</label2>
 							<visible>!String.IsEmpty(ListItem.VideoAspect)</visible>
 						</item>
 						<item>
 							<label>$INFO[ListItem.AudioCodec]</label>
-							<label2>$LOCALIZE[31748]:</label2>
+							<label2>$LOCALIZE[31211]:</label2>
 							<visible>!String.IsEmpty(ListItem.AudioCodec)</visible>
 						</item>
 						<item>
 							<label>$INFO[ListItem.AudioChannels]</label>
-							<label2>$LOCALIZE[31749]:</label2>
+							<label2>$LOCALIZE[31210]:</label2>
 							<visible>!String.IsEmpty(ListItem.AudioChannels)</visible>
 						</item>
 					</content>
