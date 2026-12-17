@@ -22,12 +22,10 @@
 			<width>1074</width>
 			<height>540</height>
 			<itemgap>0</itemgap>
-			<pagecontrol>6</pagecontrol>
 			<onup>90200</onup>
 			<ondown>9001</ondown>
 			<onleft>9001</onleft>
 			<onright>9001</onright>
-			<onright>6</onright>
 			<control type="button" id="90201">
 				<description>Background Type</description>
 				<width>1074</width>

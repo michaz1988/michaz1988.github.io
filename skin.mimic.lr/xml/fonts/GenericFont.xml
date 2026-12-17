@@ -1,167 +1,196 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 	<include name="GenericFont">
-		<param name="filename"/>
+		<param name="filename" />
+		<param name="s10" default="21" />
+		<param name="s12" default="26" />
+		<param name="s12plus" default="28" />
+		<param name="s13" default="30" />
+		<param name="sActor" default="26" />
+		<param name="s14" default="33" />
+		<param name="s15" default="35" />
+		<param name="s16" default="38" />
+		<param name="s18" default="40" />
+		<param name="s30" default="45" />
+		<param name="s32" default="50" />
+		<param name="s36" default="55" />
+		<param name="s48" default="60" />
+		<param name="s52" default="65" />
+		<param name="s54" default="70" />
+		<param name="s60" default="80" />
+		<param name="s12t" default="30" />
+		<param name="s13t" default="33" />
+		<param name="s15t" default="35" />
+		<param name="s35t" default="52" />
+		<param name="sMain" default="55" />
+		<param name="sSub" default="40" />
+		<param name="sBig" default="600" />
+		<param name="sWeather" default="120" />
+		<param name="lsActor" default="1.0" />
+		<param name="ls13tb" default="1.0" />
+		<param name="ls13w" default="1.0" />
+		<param name="ls14tb" default="1.25" />
+		<param name="lsTV" default="1.25" />
+		<param name="ls15tb" default="1.25" />
 		<definition>
-				<font>
-					<name>font10</name>
-					<filename>$PARAM[filename]</filename>
-					<size>21</size>
-				</font>
-				<font>
-					<name>font12</name>
-					<filename>$PARAM[filename]</filename>
-					<size>26</size>
-				</font>
-				<font>
-					<name>font12plus</name>
-					<filename>$PARAM[filename]</filename>
-					<size>28</size>
-				</font>
-				<font>
-					<name>font13</name>
-					<filename>$PARAM[filename]</filename>
-					<size>30</size>
-				</font>
-				<font>
-					<name>font_Actor</name>
-					<filename>$PARAM[filename]</filename>
-					<size>26</size>
-					<linespacing>1.0</linespacing>
-				</font>
-				<font>
-					<name>font13_textbox</name>
-					<filename>$PARAM[filename]</filename>
-					<size>30</size>
-					<linespacing>1.0</linespacing>
-				</font>
-				<font>
-					<name>font13_widget</name>
-					<filename>$PARAM[filename]</filename>
-					<size>30</size>
-					<linespacing>1.0</linespacing>
-				</font>
-				<font>
-					<name>font14</name>
-					<filename>$PARAM[filename]</filename>
-					<size>33</size>
-				</font>
-				<font>
-					<name>font14_textbox</name>
-					<filename>$PARAM[filename]</filename>
-					<size>33</size>
-					<linespacing>1.25</linespacing>
-				</font>
-				<font>
-					<name>font_TextViewer</name>
-					<filename>$PARAM[filename]</filename>
-					<size>33</size>
-					<linespacing>1.25</linespacing>
-				</font>
-				<font>
-					<name>font15</name>
-					<filename>$PARAM[filename]</filename>
-					<size>35</size>
-				</font>
-				<font>
-					<name>font15_textbox</name>
-					<filename>$PARAM[filename]</filename>
-					<size>35</size>
-					<linespacing>1.25</linespacing>
-				</font>
-				<font>
-					<name>font16</name>
-					<filename>$PARAM[filename]</filename>
-					<size>38</size>
-				</font>
-				<font>
-					<name>font18</name>
-					<filename>$PARAM[filename]</filename>
-					<size>40</size>
-				</font>
-				<font>
-					<name>font30</name>
-					<filename>$PARAM[filename]</filename>
-					<size>45</size>
-				</font>
-				<font>
-					<name>font32</name>
-					<filename>$PARAM[filename]</filename>
-					<size>50</size>
-				</font>
-				<font>
-					<name>font36</name>
-					<filename>$PARAM[filename]</filename>
-					<size>55</size>
-				</font>
-				<font>
-					<name>font48</name>
-					<filename>$PARAM[filename]</filename>
-					<size>60</size>
-				</font>
-				<font>
-					<name>font52</name>
-					<filename>$PARAM[filename]</filename>
-					<size>65</size>
-				</font>
-				<font>
-					<name>font54</name>
-					<filename>$PARAM[filename]</filename>
-					<size>70</size>
-				</font>
-				<font>
-					<name>font60</name>
-					<filename>$PARAM[filename]</filename>
-					<size>80</size>
-				</font>
-				<font>
-					<name>font12_title</name>
-					<filename>$PARAM[filename]</filename>
-					<style>uppercase</style>
-					<size>30</size>
-				</font>
-				<font>
-					<name>font13_title</name>
-					<filename>$PARAM[filename]</filename>
-					<style>uppercase</style>
-					<size>33</size>
-				</font>
-				<font>
-					<name>font15_title</name>
-					<filename>$PARAM[filename]</filename>
-					<style>uppercase</style>
-					<size>35</size>
-				</font>
-				<font>
-					<name>font35_title</name>
-					<filename>$PARAM[filename]</filename>
-					<style>uppercase</style>
-					<size>52</size>
-				</font>
-				<font>
-					<name>MainMenuFont</name>
-					<filename>$PARAM[filename]</filename>
-					<linespacing>0</linespacing>
-					<size>55</size>
-				</font>
-				<font>
-					<name>SubMenuFont</name>
-					<filename>$PARAM[filename]</filename>
-					<linespacing>0</linespacing>
-					<size>40</size>
-				</font>
-				<font>
-					<name>BigAssFont</name>
-					<filename>$PARAM[filename]</filename>
-					<size>600</size>
-				</font>
-				<font>
-					<name>WeatherTempFont</name>
-					<filename>$PARAM[filename]</filename>
-					<size>120</size>
-				</font>
-				<include>CommonFonts</include>
+			<font>
+				<name>font10</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s10]</size>
+			</font>
+			<font>
+				<name>font12</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s12]</size>
+			</font>
+			<font>
+				<name>font12plus</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s12plus]</size>
+			</font>
+			<font>
+				<name>font13</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s13]</size>
+			</font>
+			<font>
+				<name>font_Actor</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[sActor]</size>
+				<linespacing>$PARAM[lsActor]</linespacing>
+			</font>
+			<font>
+				<name>font13_textbox</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s13]</size>
+				<linespacing>$PARAM[ls13tb]</linespacing>
+			</font>
+			<font>
+				<name>font13_widget</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s13]</size>
+				<linespacing>$PARAM[ls13w]</linespacing>
+			</font>
+			<font>
+				<name>font14</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s14]</size>
+			</font>
+			<font>
+				<name>font14_textbox</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s14]</size>
+				<linespacing>$PARAM[ls14tb]</linespacing>
+			</font>
+			<font>
+				<name>font_TextViewer</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s14]</size>
+				<linespacing>$PARAM[lsTV]</linespacing>
+			</font>
+			<font>
+				<name>font15</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s15]</size>
+			</font>
+			<font>
+				<name>font15_textbox</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s15]</size>
+				<linespacing>$PARAM[ls15tb]</linespacing>
+			</font>
+			<font>
+				<name>font16</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s16]</size>
+			</font>
+			<font>
+				<name>font18</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s18]</size>
+			</font>
+			<font>
+				<name>font30</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s30]</size>
+			</font>
+			<font>
+				<name>font32</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s32]</size>
+			</font>
+			<font>
+				<name>font36</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s36]</size>
+			</font>
+			<font>
+				<name>font48</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s48]</size>
+			</font>
+			<font>
+				<name>font52</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s52]</size>
+			</font>
+			<font>
+				<name>font54</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s54]</size>
+			</font>
+			<font>
+				<name>font60</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[s60]</size>
+			</font>
+			<font>
+				<name>font12_title</name>
+				<filename>$PARAM[filename]</filename>
+				<style>uppercase</style>
+				<size>$PARAM[s12t]</size>
+			</font>
+			<font>
+				<name>font13_title</name>
+				<filename>$PARAM[filename]</filename>
+				<style>uppercase</style>
+				<size>$PARAM[s13t]</size>
+			</font>
+			<font>
+				<name>font15_title</name>
+				<filename>$PARAM[filename]</filename>
+				<style>uppercase</style>
+				<size>$PARAM[s15t]</size>
+			</font>
+			<font>
+				<name>font35_title</name>
+				<filename>$PARAM[filename]</filename>
+				<style>uppercase</style>
+				<size>$PARAM[s35t]</size>
+			</font>
+			<font>
+				<name>MainMenuFont</name>
+				<filename>$PARAM[filename]</filename>
+				<linespacing>0</linespacing>
+				<size>$PARAM[sMain]</size>
+			</font>
+			<font>
+				<name>SubMenuFont</name>
+				<filename>$PARAM[filename]</filename>
+				<linespacing>0</linespacing>
+				<size>$PARAM[sSub]</size>
+			</font>
+			<font>
+				<name>BigAssFont</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[sBig]</size>
+			</font>
+			<font>
+				<name>WeatherTempFont</name>
+				<filename>$PARAM[filename]</filename>
+				<size>$PARAM[sWeather]</size>
+			</font>
+			<include>CommonFonts</include>
 		</definition>
 	</include>
 </includes>
-	

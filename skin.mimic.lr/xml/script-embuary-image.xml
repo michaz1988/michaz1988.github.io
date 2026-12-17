@@ -44,9 +44,9 @@
 			<width>1920</width>
 			<orientation>horizontal</orientation>
 			<showonepage>false</showonepage>
-			<texturesliderbackground colordiffuse="50000000">white.jpg</texturesliderbackground>
-			<texturesliderbar colordiffuse="ffffffff">white.jpg</texturesliderbar>
-			<texturesliderbarfocus colordiffuse="ffffffff">white.jpg</texturesliderbarfocus>
+			<texturesliderbackground colordiffuse="50000000">colors/white.png</texturesliderbackground>
+			<texturesliderbar colordiffuse="ffffffff">colors/white.png</texturesliderbar>
+			<texturesliderbarfocus colordiffuse="ffffffff">colors/white.png</texturesliderbarfocus>
 			<animation effect="fade" time="300" start="100" end="0" condition="System.IdleTime(2)">Conditional</animation>
 		</control>
 	</controls>

@@ -18,7 +18,7 @@
 			<include content="DialogBackgroundCommons">
 				<param name="DialogBackgroundWidth" value="1520" />
 				<param name="DialogBackgroundHeight" value="870" />
-				<param name="DialogHeaderLabel" value="$LOCALIZE[-]" />
+				<param name="DialogHeaderLabel" value="" />
 				<param name="DialogHeaderId" value="2" />
 			</include>
 
@@ -49,14 +49,13 @@
 					<top>20</top>
 					<left>20</left>
 					<height>580</height>
-					<onleft>9001</onleft>
+					<onleft>101</onleft>
 					<onright>60</onright>
 					<pagecontrol>60</pagecontrol>
 					<scrolltime>200</scrolltime>
 					<include content="DefaultSimpleListLayout">
 						<param name="width" value="640" />
 						<param name="height" value="80" />
-						<param name="list_id" value="50" />
 						<param name="align" value="left" />
 					</include>
 				</control>
@@ -78,9 +77,9 @@
 				<right>40</right>
 				<height>44</height>
 				<scroll>true</scroll>
-				<font>font20_title</font>
+				<font>font15_title</font>
 				<textcolor>99FFFFFF</textcolor>
-				<shadowcolor>text_shadow</shadowcolor>
+				<shadowcolor>black</shadowcolor>
 				<haspath>false</haspath>
 				<label>$INFO[Container(50).ListItem.FileNameAndPath]</label>
 				<animation effect="fade" start="0" end="100" time="300" delay="300">WindowOpen</animation>
@@ -94,7 +93,7 @@
 				<top>50</top>
 				<width>300</width>
 				<height>800</height>
-				<onleft condition="Integer.IsGreater(Container(50).NumItems,0)">100</onleft>
+				<onleft condition="Integer.IsGreater(Container(50).NumItems,0)">50</onleft>
 				<align>center</align>
 				<aligny>top</aligny>
 				<scrolltime tween="quadratic">200</scrolltime>

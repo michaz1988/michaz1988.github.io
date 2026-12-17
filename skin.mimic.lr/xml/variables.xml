@@ -15,10 +15,6 @@
 		<value>.jpg</value>
 	</variable>
 
-	<variable name="WeatherFanArtSingleImage_Current">
-		<value>$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value>
-	</variable>
-
 	<variable name="GlobalBackgroundVar">
 		<value condition="!String.IsEmpty(Container.ListItem.Art(fanart)) + !Skin.HasSetting(Disable.Fanart)">$INFO[Container.ListItem.Art(fanart)]</value>
 		<value condition="!String.IsEmpty(Container.Art(set.fanart))">$INFO[Container.Art(set.fanart)]</value>
@@ -95,17 +91,6 @@
 	</variable>
 
 
-	<variable name="BreadcrumbsInfoVar">
-		<value condition="String.IsEqual(ListItem.DBTYPE,episode)">$INFO[ListItem.Season,,x]$INFO[ListItem.Episode,,. ]$INFO[ListItem.Title]</value>
-		<value condition="String.IsEqual(ListItem.DBTYPE,artist) + !String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value>
-		<value condition="String.IsEqual(ListItem.DBTYPE,album) + !String.IsEmpty(ListItem.Album)">$INFO[ListItem.Album]</value>
-		<value condition="String.IsEqual(ListItem.DBTYPE,song) + !String.IsEmpty(ListItem.Title)">$INFO[ListItem.TrackNumber,,. ]$INFO[ListItem.Title]</value>
-		<value condition="!String.IsEmpty(ListItem.Album)">$INFO[ListItem.Album]</value>
-		<value condition="!String.IsEmpty(ListItem.Title) + Integer.IsGreaterThan(ListItem.TrackNumber,0)">$INFO[ListItem.TrackNumber,,. ]$INFO[ListItem.Title]</value>
-		<value condition="!String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value>
-		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
-		<value>$INFO[ListItem.Label]</value>
-	</variable>
 	<variable name="BreadcrumbsVar">
 		<value condition="Window.IsActive(filemanager)">$LOCALIZE[7]</value>
 		<value condition="Window.IsActive(weather)">$LOCALIZE[8]</value>
@@ -168,11 +153,6 @@
 		<value condition="!String.IsEmpty(Container(50).ListItem.Art(poster))">$INFO[Container(50).ListItem.Art(poster)]</value>
 		<value condition="!String.IsEmpty(Container(50).ListItem.Art(thumb))">$INFO[Container(50).ListItem.Art(thumb)]</value>
 	</variable>
-	<variable name="VideoVersionFileVar">
-		<value condition="Control.HasFocus(50)">$INFO[Container(50).ListItem.FileNameAndPath]</value>
-		<value>$INFO[ListItem.FileNameAndPath]</value>
-	</variable>
-
 
 	<variable name="ArtFanart">
 		<value condition="ListItem.IsParentFolder">DefaultFolderBack.png</value>
@@ -226,17 +206,9 @@
 		<value condition="String.IsEqual(ListItem.Property(TotalEpisodes),1)">$LOCALIZE[20359]</value>
 		<value>$LOCALIZE[20360]</value>
 	</variable>
-	<variable name="OneOrMoreSeasonsExtVar">
-		<value condition="String.IsEqual(Window.Property(TotalSeasons),1)">$LOCALIZE[20373]</value>
-		<value>$LOCALIZE[33054]</value>
-	</variable>
-	<variable name="OneOrMoreEpisodesExtVar">
-		<value condition="String.IsEqual(Window.Property(TotalEpisodes),1)">$LOCALIZE[20359]</value>
-		<value>$LOCALIZE[20360]</value>
-	</variable>
 	<variable name="VideoInfoPlotVar">
 		<value condition="Skin.HasSetting(VideoInfoPlotToggle) + !String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>
-		<value condition="!String.IsEmpty(Container(690).ListItem.Plot)">$INFO[Container(690).ListItem.Plot]</value>
+		<value condition="Window.IsVisible(movieinformation) + !String.IsEmpty(Container(690).ListItem.Plot)">$INFO[Container(690).ListItem.Plot]</value>
 		<value condition="!String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
 		<value>$LOCALIZE[15063]</value>
 	</variable>
@@ -570,7 +542,7 @@
 		<value
 			condition="String.Contains(ListItem.mpaa,Germany:16) | String.Contains(ListItem.mpaa,ab 16) | String.IsEqual(ListItem.mpaa,16) | String.Contains(ListItem.mpaa,FSK 16) | String.Contains(ListItem.mpaa,Rated 16)">flags/mpaa/FSK-16.png</value>
 		<value
-			condition="String.Contains(ListItem.mpaa,Germany:6)| String.Contains(ListItem.mpaa,ab 6) | String.IsEqual(ListItem.mpaa,6) | String.Contains(ListItem.mpaa,FSK 16) | String.Contains(ListItem.mpaa,Rated 6)">flags/mpaa/FSK-6.png</value>
+			condition="String.Contains(ListItem.mpaa,Germany:6)| String.Contains(ListItem.mpaa,ab 6) | String.IsEqual(ListItem.mpaa,6) | String.Contains(ListItem.mpaa,FSK 6) | String.Contains(ListItem.mpaa,Rated 6)">flags/mpaa/FSK-6.png</value>
 		<value
 			condition="String.Contains(ListItem.mpaa,Germany:12) | String.Contains(ListItem.mpaa,ab 12) | String.IsEqual(ListItem.mpaa,12) | String.Contains(ListItem.mpaa,FSK 12) | String.Contains(ListItem.mpaa,Rated 12)">flags/mpaa/FSK-12.png</value>
 		<value
@@ -605,88 +577,10 @@
 		<value condition="String.Contains(ListItem.mpaa,Australia:R)">flags/mpaa/australia_R.png</value>
 		<value>$INFO[ListItem.MPAA,flags/mpaa/,.png]</value>
 	</variable>
-	<variable name="VideoRatingFlagVar">
-		<value condition="String.Contains(VideoPlayer.mpaa,US:G) | String.Contains(VideoPlayer.mpaa,USA:G) | String.Contains(VideoPlayer.mpaa,Rated G)">flags/mpaa/G.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,PG-13)">flags/mpaa/PG-13.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Rated PG) | String.IsEqual(VideoPlayer.Mpaa,PG)">flags/mpaa/PG.png</value>
-		<value
-			condition="String.Contains(VideoPlayer.mpaa,US:R) | String.Contains(VideoPlayer.mpaa,USA:R) | String.Contains(VideoPlayer.mpaa,Rated R) | String.IsEqual(VideoPlayer.mpaa,R)">flags/mpaa/R.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,US:NC-17)| String.Contains(VideoPlayer.mpaa,USA:NC-17)| String.Contains(VideoPlayer.mpaa,Rated NC-17)">flags/mpaa/NC-17.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,UK:U)">flags/mpaa/BBFC_U_Certificate_UK.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,UK:PG)">flags/mpaa/BBFC_PG_Certificate_UK.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,UK:12A)">flags/mpaa/BBFC_12A_Certificate_UK.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,UK:12)">flags/mpaa/BBFC_12_Certificate_UK.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,UK:15)">flags/mpaa/BBFC_15_Certificate_UK.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,UK:18)">flags/mpaa/BBFC_18_Certificate_UK.png</value>
-		<value
-			condition="String.Contains(VideoPlayer.mpaa,Germany:16) | String.Contains(VideoPlayer.mpaa,ab 16) | String.IsEqual(VideoPlayer.mpaa,16) | String.Contains(VideoPlayer.mpaa,FSK 16) | String.Contains(VideoPlayer.mpaa,Rated 16)">flags/mpaa/FSK-16.png</value>
-		<value
-			condition="String.Contains(VideoPlayer.mpaa,Germany:6)| String.Contains(VideoPlayer.mpaa,ab 6) | String.IsEqual(VideoPlayer.mpaa,6) | String.Contains(VideoPlayer.mpaa,FSK 16) | String.Contains(VideoPlayer.mpaa,Rated 6)">flags/mpaa/FSK-6.png</value>
-		<value
-			condition="String.Contains(VideoPlayer.mpaa,Germany:12) | String.Contains(VideoPlayer.mpaa,ab 12) | String.IsEqual(VideoPlayer.mpaa,12) | String.Contains(VideoPlayer.mpaa,FSK 12) | String.Contains(VideoPlayer.mpaa,Rated 12)">flags/mpaa/FSK-12.png</value>
-		<value
-			condition="String.Contains(VideoPlayer.mpaa,Germany:18) | String.Contains(VideoPlayer.mpaa,ab 18) | String.IsEqual(VideoPlayer.mpaa,18) | String.Contains(VideoPlayer.mpaa,FSK 18) | String.Contains(VideoPlayer.mpaa,Rated 18)">flags/mpaa/FSK-18.png</value>
-		<value
-			condition="String.Contains(VideoPlayer.mpaa,Germany)|String.Contains(VideoPlayer.mpaa,FSK)| String.Contains(VideoPlayer.mpaa,o.A)| String.Contains(VideoPlayer.mpaa,Rated 0)">flags/mpaa/FSK-0</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,besorolás alatt)">flags/mpaa/HU_BA.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,korhatárra való tekintett nélkül megtekintetheto)">flags/mpaa/HU_KN.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,12 éven aluliak számára a megtekintése nagykorú felügyelete mellett ajánlott)">flags/mpaa/HU_12.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,16 éven aluliak számára nem ajánlott)">flags/mpaa/HU_16.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,18 éven aluliak számára nem ajánlott)">flags/mpaa/HU_18.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,France:U) | String.Contains(VideoPlayer.mpaa,partir de 3 ans) | String.Contains(VideoPlayer.mpaa,partir de 6 ans)">flags/mpaa/csaU.png</value>
-		<value
-			condition="String.Contains(VideoPlayer.mpaa,France:-10) | String.Contains(VideoPlayer.mpaa,Interdit aux moins de 10 ans) | String.Contains(VideoPlayer.mpaa,des propos ou des images peuvent heurter)">flags/mpaa/csa10.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,France:-12) | String.Contains(VideoPlayer.mpaa,Interdit aux moins de 12 ans)">flags/mpaa/csa12.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,France:-16) | String.Contains(VideoPlayer.mpaa,Interdit aux moins de 16 ans)">flags/mpaa/csa16.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,France:-18) | String.Contains(VideoPlayer.mpaa,Interdit aux moins de 18 ans)">flags/mpaa/csa18.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,전체)">flags/mpaa/KR_Certificate_All.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,12세)">flags/mpaa/KR_Certificate_12.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,15세)">flags/mpaa/KR_Certificate_15.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,불가)">flags/mpaa/KR_Certificate_18.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,제한)">flags/mpaa/KR_Certificate_R.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Brazil:Livre) | String.Contains(VideoPlayer.mpaa,Livre)">flags/mpaa/MPAA_Brazil_Livre.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Brazil:10) | String.Contains(VideoPlayer.mpaa,10 anos)">flags/mpaa/MPAA_Brazil_10.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Brazil:12) | String.Contains(VideoPlayer.mpaa,12 anos)">flags/mpaa/MPAA_Brazil_12.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Brazil:14) | String.Contains(VideoPlayer.mpaa,14 anos)">flags/mpaa/MPAA_Brazil_14.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Brazil:16) | String.Contains(VideoPlayer.mpaa,16 anos)">flags/mpaa/MPAA_Brazil_16.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Brazil:18) | String.Contains(VideoPlayer.mpaa,18 anos)">flags/mpaa/MPAA_Brazil_18.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Australia:G)">flags/mpaa/australia_G.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Australia:MA)">flags/mpaa/australia_MA.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Australia:M)">flags/mpaa/australia_M.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Australia:PG)">flags/mpaa/australia_PG.png</value>
-		<value condition="String.Contains(VideoPlayer.mpaa,Australia:R)">flags/mpaa/australia_R.png</value>
-		<value>$INFO[VideoPlayer.MPAA,flags/mpaa/,.png]</value>
-	</variable>
 	<variable name="VizArtistInfoVar">
 		<value condition="Skin.HasSetting(Enable.VizInfo)">$LOCALIZE[31106]</value>
 		<value condition="Skin.HasSetting(Enable.VizPersistent)">$LOCALIZE[31107]</value>
 		<value>$LOCALIZE[1223]</value>
-	</variable>
-
-	<variable name="NowPlayingArtThumb">
-		<value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + !String.IsEmpty(Window(weather).Property(Current.FanartCode))">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</value>
-		<value condition="[VideoPlayer.Content(movies) | VideoPlayer.Content(musicvideos)] + !String.IsEmpty(Player.Art(poster))">$INFO[Player.Art(poster)]</value>
-		<value condition="VideoPlayer.Content(episodes) + !String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
-		<value condition="VideoPlayer.Content(livetv) + !String.IsEmpty(VideoPlayer.Cover)">$INFO[VideoPlayer.Cover]</value>
-		<value condition="VideoPlayer.Content(livetv) + !String.IsEmpty(Player.Art(thumb))">$INFO[Player.Art(thumb)]</value>
-		<value condition="VideoPlayer.Content(livetv)">DefaultAddonPVRClient.png</value>
-		<value condition="[Player.Playing | Player.HasVideo | Player.HasAudio] + !String.IsEmpty(Player.Art(thumb))">$INFO[Player.Art(thumb)]</value>
-		<value condition="[Player.Playing | Player.HasVideo | Player.HasAudio] + String.IsEmpty(Player.Art(thumb))">DefaultVideo.png</value>
-		<value condition="!String.IsEmpty(Weather.Plugin) + !Weather.IsFetched">DefaultAddonNone.png</value>
-		<value>DefaultIconClock.png</value>
-	</variable>
-
-	<variable name="HomeNowPlayingArtThumb">
-		<value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + !String.IsEmpty(Window(weather).Property(Current.FanartCode))">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</value>
-		<value condition="[VideoPlayer.Content(movies) | VideoPlayer.Content(musicvideos)] + !String.IsEmpty(Player.Art(poster))">$INFO[Player.Art(poster)]</value>
-		<value condition="VideoPlayer.Content(episodes) + !String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
-		<value condition="VideoPlayer.Content(livetv) + !String.IsEmpty(VideoPlayer.Cover)">$INFO[VideoPlayer.Cover]</value>
-		<value condition="VideoPlayer.Content(livetv) + !String.IsEmpty(Player.Art(thumb))">$INFO[Player.Art(thumb)]</value>
-		<value condition="VideoPlayer.Content(livetv)">DefaultAddonPVRClient.png</value>
-		<value condition="[Player.Playing | Player.HasVideo | Player.HasAudio] + !String.IsEmpty(Player.Art(thumb))">$INFO[Player.Art(thumb)]</value>
-		<value condition="[Player.Playing | Player.HasVideo | Player.HasAudio] + String.IsEmpty(Player.Art(thumb))">DefaultVideo.png</value>
-		<value condition="!String.IsEmpty(Weather.Plugin) + !Weather.IsFetched">DefaultAddonNone.png</value>
-		<value>DefaultIconClock.png</value>
 	</variable>
 
 	<variable name="SortDirection">
@@ -710,28 +604,6 @@
 	</variable>
 
 
-	<variable name="WidgetIconLabel">
-		<value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetIcon))">$INFO[Container(211).ListItem.Property(widgetIcon)]</value>
-		<value>$LOCALIZE[21371]</value>
-	</variable>
-	<variable name="WidgetSortByLabel">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetSortBy),date)">$LOCALIZE[552]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetSortBy),lastplayed)">$LOCALIZE[568]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetSortBy),lastused)">$LOCALIZE[12012]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetSortBy),sorttitle)">$LOCALIZE[551]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetSortBy),rating)">$LOCALIZE[563]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetSortBy),year)">$LOCALIZE[562]</value>
-		<value>$LOCALIZE[16018]</value>
-	</variable>
-	<variable name="WidgetSortDirectionLabel">
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetSortDirection),ascending)">$LOCALIZE[584]</value>
-		<value condition="String.IsEqual(Container(211).ListItem.Property(widgetSortDirection),descending)">$LOCALIZE[585]</value>
-		<value>$LOCALIZE[16018]</value>
-	</variable>
-	<variable name="WidgetLimitLabel">
-		<value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLimit))">$INFO[Container(211).ListItem.Property(widgetLimit)]</value>
-		<value>$LOCALIZE[16018]</value>
-	</variable>
 	<variable name="HeaderIcon">
 		<value condition="Player.Muted">DefaultIconMute.png</value>
 		<value condition="Window.IsVisible(movieinformation)">DefaultAddonInfoProvider.png</value>
@@ -949,28 +821,6 @@
 			condition="!String.IsEmpty(Player.Title) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Time]</value>
 	</variable>
 
-	<variable name="TopbarNowPlayingAlbum">
-		<!-- <value condition="VideoPlayer.Content(livetv) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.ChannelName]</value> -->
-		<value
-			condition="VideoPlayer.Content(livetv) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.ChannelName]</value>
-		<!-- <value condition="VideoPlayer.Content(episodes) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.TvShowTitle]</value> -->
-		<value
-			condition="VideoPlayer.Content(episodes) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.TvShowTitle]</value>
-		<!-- <value condition="VideoPlayer.Content(movies) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Genre]</value> -->
-		<value
-			condition="VideoPlayer.Content(movies) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Genre]</value>
-		<!-- <value condition="VideoPlayer.Content(musicvideos) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]"></value> -->
-		<value
-			condition="VideoPlayer.Content(musicvideos) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]"></value>
-		<!-- <value condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) 
-			| Window.IsVisible(favouritesbrowser)]">$INFO[MusicPlayer.Album]</value> -->
-		<value
-			condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[MusicPlayer.Album]</value>
-		<!-- <value condition="!String.IsEmpty(Player.Title) + [ Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[Player.Duration]</value> -->
-		<value
-			condition="!String.IsEmpty(Player.Title) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Duration]</value>
-	</variable>
-
 	<variable name="TopbarNowPlayingArtistAlbum">
 		<!-- <value condition="VideoPlayer.Content(livetv) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.ChannelNumber,,: 
 			]$INFO[VideoPlayer.ChannelName]</value> -->
@@ -998,54 +848,6 @@
 	</variable>
 
 
-	<variable name="TopbarFadeLabel1">
-		<value
-			condition="VideoPlayer.Content(episodes) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Season]$INFO[VideoPlayer.Episode,X,. ]$INFO[Player.Title]</value>
-		<value
-			condition="VideoPlayer.Content(episodes) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Season]$INFO[VideoPlayer.Episode,X,. ]$INFO[Player.Title]</value>
-		<value
-			condition="[Player.Playing | Player.HasAudio | Player.HasVideo] + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Title]</value>
-		<value
-			condition="[Player.Playing | Player.HasAudio | Player.HasVideo] + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[Player.Title]</value>
-		<value
-			condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + !String.IsEmpty(Weather.Plugin) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[Weather.Temperature,, • ][LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
-		<value
-			condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + String.IsEmpty(Weather.Plugin) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">[LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
-		<value
-			condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + !String.IsEmpty(Weather.Plugin) + Window.IsVisible(extendedprogressdialog) +  [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Weather.Temperature,, • ][LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
-		<value
-			condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + String.IsEmpty(Weather.Plugin) + Window.IsVisible(extendedprogressdialog) +  [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">[LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
-	</variable>
-	<variable name="TopbarFadeLabel2">
-		<value
-			condition="VideoPlayer.Content(livetv) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.ChannelNumber,,: ]$INFO[VideoPlayer.ChannelName]</value>
-		<value
-			condition="VideoPlayer.Content(livetv) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.ChannelNumber,,: ]$INFO[VideoPlayer.ChannelName]</value>
-		<value
-			condition="VideoPlayer.Content(episodes) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Premiered,, • ]$INFO[VideoPlayer.TvShowTitle]</value>
-		<value
-			condition="VideoPlayer.Content(episodes) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Premiered,, • ]$INFO[VideoPlayer.TvShowTitle]</value>
-		<value
-			condition="VideoPlayer.Content(movies) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre, • ]</value>
-		<value
-			condition="VideoPlayer.Content(movies) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre, • ]</value>
-		<value
-			condition="VideoPlayer.Content(musicvideos) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Artist]</value>
-		<value
-			condition="VideoPlayer.Content(musicvideos) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Artist]</value>
-		<value
-			condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[MusicPlayer.Artist]$INFO[MusicPlayer.Album, • ]</value>
-		<value
-			condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[MusicPlayer.Artist]$INFO[MusicPlayer.Album, • ]</value>
-		<value
-			condition="!String.IsEmpty(Player.Title) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[Player.Time] / $INFO[Player.Duration]</value>
-		<value
-			condition="!String.IsEmpty(Player.Title) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Time] / $INFO[Player.Duration]</value>
-		<value
-			condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[System.Date]</value>
-		<value
-			condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[System.Date]</value>
-	</variable>
 	<variable name="AddonDisclaimer">
 		<value condition="!String.IsEmpty(ListItem.AddonDisclaimer)">[COLOR=LabelTextColor]$LOCALIZE[24052]: [/COLOR][CR]$INFO[ListItem.AddonDisclaimer]</value>
 	</variable>
@@ -1278,11 +1080,6 @@
 		<value condition="Control.IsVisible(909) + Skin.HasSetting(Sauna2ndTitles)">$LOCALIZE[89002]</value>
 		<value>$LOCALIZE[20445]</value>
 	</variable>
-	<variable name="MovementLabelVar">
-		<value condition="!Skin.HasSetting(SaunaVertical)">Horizontal</value>
-		<value condition="Skin.HasSetting(SaunaVertical)">Vertical</value>
-	</variable>
-
 	<variable name="ActualViewMode">
 		<!-- <value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[19032])">PVR Guide List</value> -->
 		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[535])">List</value>
@@ -1308,10 +1105,6 @@
 		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[90300])">Covereflow</value>
 		<value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[90900])">Sauna</value>
 		<value>List</value>
-	</variable>
-
-	<variable name="DbType">
-		<value>$INFO[ListItem.DBTYPE]</value>
 	</variable>
 
 
@@ -1729,97 +1522,27 @@
 		<value condition="String.IsEqual(ListItem.DBTYPE,season)">&amp;season=$INFO[ListItem.Season]</value>
 	</variable>
 	<variable name="TmdbList600">
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie]] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie]] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie]]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [!String.IsEmpty(ListItem.UniqueID(tmdb))] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [!String.IsEmpty(ListItem.UniqueID(tmdb))] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [!String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
+		<value condition="$EXP[isMovie] | $EXP[isTvshow] | $EXP[isSeason] | $EXP[isEpisode]">plugin://plugin.video.themoviedb.helper/?info=crew&amp;$VAR[TmdbParams]$VAR[TmdbEpisodeParams]</value>
 	</variable>
 	<variable name="TmdbList601">
 		<value condition="!Container(690).IsUpdating + $EXP[isMovie] + !String.IsEmpty(Container(690).ListItem.Property(set.tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=collection&amp;tmdb_type=movie&amp;tmdb_id=$INFO[Container(690).ListItem.UniqueID(tmdb)]</value>
 	</variable>
 	<variable name="TmdbList602">
-		<value condition="[$EXP[isTvshow]] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isTvshow]] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)]">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]</value>
-		<value condition="[$EXP[isTvshow]] + [$EXP[isMovie]]">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
-		<value condition="[$EXP[isTvshow]] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))]">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]</value>
-		<value condition="[$EXP[isTvshow]] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]</value>
-		<value condition="[$EXP[isTvshow]] + [!String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isTvshow]]">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
+		<value condition="$EXP[isTvshow]">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;$VAR[TmdbParams]</value>
 	</variable>
 	<variable name="TmdbList603">
-		<value condition="[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isMovie]]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [!String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]&amp;season=$INFO[ListItem.Season]</value>
+		<value condition="$EXP[isSeason] | $EXP[isEpisode]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;$VAR[TmdbParams]&amp;season=$INFO[ListItem.Season]</value>
 	</variable>
 	<variable name="TmdbList604">
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=similar&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)]">plugin://plugin.video.themoviedb.helper/?info=similar&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [$EXP[isMovie]]">plugin://plugin.video.themoviedb.helper/?info=similar&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))]">plugin://plugin.video.themoviedb.helper/?info=similar&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=similar&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [!String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=similar&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]]">plugin://plugin.video.themoviedb.helper/?info=similar&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
+		<value condition="$EXP[isMovie] | $EXP[isTvshow]">plugin://plugin.video.themoviedb.helper/?info=similar&amp;$VAR[TmdbParams]</value>
 	</variable>
 	<variable name="TmdbList605">
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [$EXP[isMovie]]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [!String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
+		<value condition="$EXP[isMovie] | $EXP[isTvshow]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;$VAR[TmdbParams]</value>
 	</variable>
 	<variable name="TmdbList606">
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [$EXP[isMovie]] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [$EXP[isMovie]] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [$EXP[isMovie]]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [!String.IsEmpty(ListItem.UniqueID(tmdb))] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [!String.IsEmpty(ListItem.UniqueID(tmdb))] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [!String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [$EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)] + [String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]&amp;season=$INFO[ListItem.Season]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season)]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
+		<value condition="$EXP[isMovie] | $EXP[isTvshow] | $EXP[isSeason]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;$VAR[TmdbParams]$VAR[TmdbEpisodeParams]</value>
 	</variable>
 	<variable name="TmdbList607">
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [$EXP[isMovie] + !String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=reviews&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [$EXP[isMovie] + String.StartsWith(ListItem.IMDBNumber,tt)]">plugin://plugin.video.themoviedb.helper/?info=reviews&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [$EXP[isMovie]]">plugin://plugin.video.themoviedb.helper/?info=reviews&amp;tmdb_type=movie&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [[String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))]">plugin://plugin.video.themoviedb.helper/?info=reviews&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]">plugin://plugin.video.themoviedb.helper/?info=reviews&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]] + [!String.IsEmpty(ListItem.UniqueID(tmdb))]">plugin://plugin.video.themoviedb.helper/?info=reviews&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
-		<value condition="[$EXP[isMovie] | $EXP[isTvshow]]">plugin://plugin.video.themoviedb.helper/?info=reviews&amp;tmdb_type=tv&amp;year=$INFO[ListItem.Year]&amp;query=$INFO[ListItem.Title]</value>
+		<value condition="$EXP[isMovie] | $EXP[isTvshow]">plugin://plugin.video.themoviedb.helper/?info=reviews&amp;$VAR[TmdbParams]</value>
 	</variable>
 </includes>

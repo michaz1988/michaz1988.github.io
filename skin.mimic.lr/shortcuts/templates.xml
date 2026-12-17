@@ -328,14 +328,14 @@
 						<top>10</top>
 						<right>10</right>
 						<bottom>10</bottom>
-						<texture colordiffuse="BackgroundDiffuse" border="5">listselect_fo.png</texture>
+						<texture colordiffuse="BorderDiffuse" border="5">listselect_fo.png</texture>
 					</control>
 					<control type="image">
 						<left>20</left>
 						<top>20</top>
 						<right>20</right>
 						<height>310</height>
-						<texture colordiffuse="BorderColor" border="5">thumbnail_bg.png</texture>
+						<texture colordiffuse="ItemDiffuse" border="5">thumbnail_bg.png</texture>
 					</control>
 					<control type="image">
 						<top>20</top>

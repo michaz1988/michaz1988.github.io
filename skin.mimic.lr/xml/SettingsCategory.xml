@@ -111,8 +111,8 @@
 			<colorwidth>150</colorwidth>
 			<colorheight>76</colorheight>
 			<texturecolormask>color-button-box.png</texturecolormask>
-			<texturecolordisabledmask colordiffuse="disabled">color-button-box.png</texturecolordisabledmask>
-			<disabledcolor>disabled</disabledcolor>
+			<texturecolordisabledmask colordiffuse="DisabledColor">color-button-box.png</texturecolordisabledmask>
+			<disabledcolor>DisabledColor</disabledcolor>
 			<align>left</align>
 			<aligny>center</aligny>
 <!-- 			<pulseonselect>no</pulseonselect> -->

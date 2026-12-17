@@ -368,34 +368,6 @@
 		</control>		
 		</control>
 	</include>
-	<include name="SaunaLayoutMini">
-		<control type="label">
-			<left>0</left>
-			<top>255</top>
-			<width>1920</width>
-			<height>80</height>
-			<align>center</align>
-			<aligny>center</aligny>
-			<font>font60</font>
-			<label>$INFO[ListItem.Label]</label>
-			<textcolor>TitleTextColor</textcolor>
-			<scrollspeed>60</scrollspeed>
-			<pauseatend>1500</pauseatend>
-			<scroll>true</scroll>
-		</control>
-		<control type="label">
-			<left>0</left>
-			<top>365</top>
-			<width>1920</width>
-			<height>55</height>
-			<align>center</align>
-			<aligny>center</aligny>
-			<textcolor>AltTextColor</textcolor>
-			<font>font36</font>
-			<label>[UPPERCASE]$INFO[ListItem.Year]  [COLOR=TitleTextColor]•[/COLOR]  $INFO[ListItem.Genre][/UPPERCASE]</label>
-			<scroll>false</scroll>
-		</control>
-	</include>
 	<include name="SaunaLayoutBoxshot">
 		<control type="image">
 			<left>60</left>
@@ -453,7 +425,7 @@
 			<top>330</top>
 			<width>780</width>
 			<height>210</height>
-			<font>font11</font>
+			<font>font10</font>
 			<align>left</align>
 			<textcolor>TitleTextColor</textcolor>
 			<label>$INFO[ListItem.Plot]</label>

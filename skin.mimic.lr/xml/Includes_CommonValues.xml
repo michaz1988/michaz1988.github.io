@@ -68,15 +68,6 @@
         <texturenofocus>blank.png</texturenofocus>
         <onclick>noop</onclick>
     </include>
-    <include name="SettingsPanelButtonsValues">
-        <height>90</height>
-        <width>1256</width>
-        <textoffsetx>15</textoffsetx>
-        <textoffsety>-4</textoffsety>
-        <aligny>top</aligny>
-        <font>font15</font>
-        <onclick>noop</onclick>
-    </include>
     <!-- Media Flags -->
     <include name="MediaFlagVars">
 <!-- 		<width>130</width> -->
@@ -290,4 +281,150 @@
 		</definition>
     </include>
     
+	<include name="VideoInfoTmdbPanel">
+		<left>-3</left>
+		<top>565</top>
+		<width>1156</width>
+		<height>450</height>
+		<onleft>$PARAM[id]</onleft>
+		<onright>$PARAM[id]</onright>
+		<onup>9000</onup>
+		<ondown>9000</ondown>
+		<orientation>horizontal</orientation>
+		<scrolltime tween="quadratic" easing="out">300</scrolltime>
+	</include>
+	<include name="VideoInfoTmdbPoster">
+		<itemlayout height="450" width="289">
+			<control type="group">
+				<top>32</top>
+				<control type="image">
+					<left>6</left>
+					<top>6</top>
+					<width>277</width>
+					<height>406</height>
+					<aspectratio align="center" aligny="center">scale</aspectratio>
+					<texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art($PARAM[art])]</texture>
+				</control>
+				<control type="image">
+					<left>6</left>
+					<top>317</top>
+					<width>277</width>
+					<height>95</height>
+					<texture colordiffuse="BB000000" border="5">diffuse/actor-label.png</texture>
+				</control>
+				<control type="textbox">
+					<left>16</left>
+					<top>319</top>
+					<width>257</width>
+					<height>90</height>
+					<font>font_Actor</font>
+					<label>$PARAM[label]</label>
+				</control>
+			</control>
+		</itemlayout>
+		<focusedlayout height="450" width="289">
+			<control type="group">
+				<top>32</top>
+				<include>PanelFocusedItemZoom</include>
+				<control type="image">
+					<visible>Control.HasFocus($PARAM[id])</visible>
+					<left>0</left>
+					<top>0</top>
+					<width>289</width>
+					<height>418</height>
+					<texture colordiffuse="FocusColor" border="5">listselect_fo.png</texture>
+				</control>
+				<control type="image">
+					<left>6</left>
+					<top>6</top>
+					<width>277</width>
+					<height>406</height>
+					<aspectratio align="center" aligny="center">scale</aspectratio>
+					<texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art($PARAM[art])]</texture>
+				</control>
+				<control type="image">
+					<left>6</left>
+					<top>317</top>
+					<width>277</width>
+					<height>95</height>
+					<texture colordiffuse="BB000000" border="5">diffuse/actor-label.png</texture>
+				</control>
+				<control type="textbox">
+					<left>16</left>
+					<top>319</top>
+					<width>257</width>
+					<height>90</height>
+					<font>font_Actor</font>
+					<label>$PARAM[label]</label>
+				</control>
+			</control>
+		</focusedlayout>
+	</include>
+	<include name="VideoInfoTmdbThumb">
+		<itemlayout height="450" width="578">
+			<control type="group">
+				<top>32</top>
+				<control type="image">
+					<left>6</left>
+					<top>6</top>
+					<width>566</width>
+					<height>319</height>
+					<aspectratio align="center" aligny="center">scale</aspectratio>
+					<texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art($PARAM[art])]</texture>
+				</control>
+				<control type="image">
+					<left>6</left>
+					<top>230</top>
+					<width>566</width>
+					<height>95</height>
+					<texture colordiffuse="BB000000" border="5">diffuse/actor-label.png</texture>
+				</control>
+				<control type="textbox">
+					<left>16</left>
+					<top>232</top>
+					<width>546</width>
+					<height>90</height>
+					<font>font_Actor</font>
+					<label>$PARAM[label]</label>
+				</control>
+			</control>
+		</itemlayout>
+		<focusedlayout height="450" width="578">
+			<control type="group">
+				<top>32</top>
+				<include>PanelFocusedItemZoom</include>
+				<control type="image">
+					<visible>Control.HasFocus($PARAM[id])</visible>
+					<left>0</left>
+					<top>0</top>
+					<width>578</width>
+					<height>331</height>
+					<texture colordiffuse="FocusColor" border="5">listselect_fo.png</texture>
+				</control>
+				<control type="image">
+					<left>6</left>
+					<top>6</top>
+					<width>566</width>
+					<height>319</height>
+					<aspectratio align="center" aligny="center">scale</aspectratio>
+					<texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art($PARAM[art])]</texture>
+				</control>
+				<control type="image">
+					<left>6</left>
+					<top>230</top>
+					<width>566</width>
+					<height>95</height>
+					<texture colordiffuse="BB000000" border="5">diffuse/actor-label.png</texture>
+				</control>
+				<control type="textbox">
+					<left>16</left>
+					<top>232</top>
+					<width>546</width>
+					<height>90</height>
+					<font>font_Actor</font>
+					<label>$PARAM[label]</label>
+				</control>
+			</control>
+		</focusedlayout>
+	</include>
 </includes>

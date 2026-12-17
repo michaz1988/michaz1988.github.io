@@ -234,7 +234,7 @@
 			<label>$INFO[PVR.ChannelNumberInput]</label>
             <textcolor>NormalTextColor</textcolor>
 			<shadowcolor>black</shadowcolor>
-			<align>top</align>
+			<aligny>top</aligny>
 			<font>font54</font>
 			<visible>!String.IsEmpty(PVR.ChannelNumberInput)</visible>
 		</control>

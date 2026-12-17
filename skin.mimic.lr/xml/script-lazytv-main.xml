@@ -43,8 +43,8 @@
                 <height>792</height>
                 <onleft>655</onleft>
                 <onright>60</onright>
-                <onup>51</onup>
-                <ondown>51</ondown>
+                <onup>655</onup>
+                <ondown>655</ondown>
                 <pagecontrol>60</pagecontrol>
                 <preloaditems>2</preloaditems>
                 <viewtype label="31021">icons</viewtype>

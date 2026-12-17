@@ -41,7 +41,7 @@
 							<width>200</width>
 							<height>50</height>
 							<font>font15</font>
-							<textcolor>labelTextColor</textcolor>
+							<textcolor>LabelTextColor</textcolor>
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 						<control type="label">
@@ -197,7 +197,7 @@
 					<textcolor>DisabledColor</textcolor>
 					<align>right</align>
 					<label>$INFO[Container(50).NumItems,, $LOCALIZE[31025] • ]$INFO[Container(50).CurrentPage]$INFO[Container(50).NumPages,/]</label>
-					<visible>Control.IsVisible(50) + Integer.IsGreater(Container(50).NumItems,0) + !Control.IsVisible(150)</visible>
+					<visible>Control.IsVisible(50) + Integer.IsGreater(Container(50).NumItems,0)</visible>
 					<animation effect="fade" start="0" end="100" time="300" tween="sine" easing="inout">Visible</animation>
 				</control>
 			</control>

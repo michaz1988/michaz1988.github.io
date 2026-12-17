@@ -1,17 +1,160 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 	<!-- xml -->
-	<include file="keibertzplus/keibertzplus_poster.xml" />
-	<include file="keibertzplus/keibertzplus_square.xml" />
-	<include file="keibertzplus/keibertzplus_bluray.xml" />
-	<include file="keibertzplus/keibertzplus_wide.xml" />
-	<include file="keibertzplus/keibertzplus_slim.xml" />
-	<include file="keibertzplus/keibertzplus_3ds.xml" />
 	<!-- expressions -->
 <!-- 	<expression name="KeibertzPlusBrightIcons">Container.Content(Episodes) + !Skin.HasSetting(Episodes_902_BrightIcons) | [Container.Content(Movies)| Container.Content(sets)] + !Skin.HasSetting(Movies_902_BrightIcons) | [Container.Content(TVShows)| Container.Content(seasons)] + !Skin.HasSetting(TVShows_902_BrightIcons) | $EXP[GameSupport] + !Skin.HasSetting(Games_902_BrightIcons)</expression> -->
 	<expression name="KeibertzPlusHideLabels">Container.Content(Episodes) + !Skin.HasSetting(Episodes_902_HideLabels) | [Container.Content(Movies)| Container.Content(sets)] + !Skin.HasSetting(Movies_902_HideLabels) | [Container.Content(TVShows)| Container.Content(seasons)] + !Skin.HasSetting(TVShows_902_HideLabels) | $EXP[GameSupport] + !Skin.HasSetting(Games_902_HideLabels)</expression>
 	<expression name="KeibertzPlusHideReflections">Container.Content(Episodes) + !Skin.HasSetting(Episodes_902_HideReflections) | [Container.Content(Movies)| Container.Content(sets)] + !Skin.HasSetting(Movies_902_HideReflections) | [Container.Content(TVShows)| Container.Content(seasons)] + !Skin.HasSetting(TVShows_902_HideReflections) | $EXP[GameSupport] + !Skin.HasSetting(Games_902_HideReflections)</expression>
-	<expression name="KeibertzPlusStaticIcons">[Container.Content(TVShows)| Container.Content(seasons)] + !Skin.HasSetting(TVShows_902_StaticIcons) | [Container.Content(Movies)| Container.Content(sets)] + !Skin.HasSetting(Movies_902_StaticIcons) | [Container.Content(TVShows)| Container.Content(seasons)] + !Skin.HasSetting(TVShows_902_StaticIcons) | $EXP[GameSupport] + !Skin.HasSetting(Games_902_StaticIcons)</expression>
+	<expression name="KeibertzPlusStaticIcons">Container.Content(Episodes) + !Skin.HasSetting(Episodes_902_StaticIcons) | [Container.Content(Movies)| Container.Content(sets)] + !Skin.HasSetting(Movies_902_StaticIcons) | [Container.Content(TVShows)| Container.Content(seasons)] + !Skin.HasSetting(TVShows_902_StaticIcons) | $EXP[GameSupport] + !Skin.HasSetting(Games_902_StaticIcons)</expression>
+	<include name="KeibertzPlus_Icon">
+		<param name="bordersize" default="10" />
+		<param name="bordertexture" default="" />
+		<param name="colordiffuse" default="BorderDiffuse" />
+		<param name="diffuse" default="false" />
+		<param name="flipy" default="false" />
+		<param name="texture" default="" />
+		<param name="texturecolor" default="false" />
+		<param name="textureborder" default="0" />
+		<param name="top" default="0" />
+		<param name="width" default="300" />
+		<param name="height" default="450" />
+		<definition>
+			<left>0</left>
+			<top>$PARAM[top]</top>
+			<width>$PARAM[width]</width>
+			<height>$PARAM[height]</height>
+			<texture background="true" border="$PARAM[textureborder]" colordiffuse="$PARAM[texturecolor]" diffuse="$PARAM[diffuse]" flipy="$PARAM[flipy]">$PARAM[texture]</texture>
+			<bordersize>$PARAM[bordersize]</bordersize>
+			<bordertexture border="5" colordiffuse="$PARAM[colordiffuse]" diffuse="$PARAM[diffuse]">$PARAM[bordertexture]</bordertexture>
+		</definition>
+	</include>
+	<include name="KeibertzPlus_Includes">
+		<animation effect="slide" start="0,0" end="$PARAM[slide],0" time="0" condition="$PARAM[slidecond]" reversible="true">Conditional</animation>
+		<itemlayout width="$PARAM[w]" height="640" condition="$PARAM[cond]">
+			<control type="group">
+				<visible>$EXP[KeibertzPlusHideReflections]</visible>
+				<control type="image">
+					<include content="KeibertzPlus_Icon">
+<param name="width">$PARAM[iw]</param>
+<param name="height">$PARAM[ih]</param>
+<param name="texture">$INFO[ListItem.Art($PARAM[art])]</param>
+						<param name="top">552</param>
+						<param name="diffuse">diffuse/generic-diffuse.png</param>
+						<param name="flipy">true</param>
+					</include>
+				</control>
+				<control type="image">
+					<include content="KeibertzPlus_Icon">
+<param name="width">$PARAM[iw]</param>
+<param name="height">$PARAM[ih]</param>
+						<param name="top">552</param>
+						<param name="texture">overlays/icon-overlay.png</param>
+						<param name="diffuse">diffuse/generic-diffuse.png</param>
+						<param name="flipy">true</param>
+					</include>
+  						<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+			</control>
+			<control type="image">
+				<include content="KeibertzPlus_Icon">
+<param name="width">$PARAM[iw]</param>
+<param name="height">$PARAM[ih]</param>
+<param name="texture">$INFO[ListItem.Art($PARAM[art])]</param>
+<param name="top">$PARAM[icontop]</param>
+					<param name="diffuse">diffuse/$PARAM[fanart]</param>
+				</include>
+			</control>
+			<control type="image">
+				<include content="KeibertzPlus_Icon">
+<param name="width">$PARAM[iw]</param>
+<param name="height">$PARAM[ih]</param>
+<param name="top">$PARAM[icontop]</param>
+					<param name="texture">overlays/icon-overlay.png</param>
+					<param name="diffuse">diffuse/$PARAM[fanart]</param>
+				</include>
+  						<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+			</control>
+			<include content="KeibertzPlusCommonLabel">
+				<param name="top">$PARAM[labeltop]</param>
+				<param name="width">$PARAM[labelw]</param>
+			</include>
+			<include content="OverlayIcons">
+				<param name="OverlayLeft" value="10"/>
+				<param name="OverlayTop" value="130" />
+			</include>
+
+		</itemlayout>
+		<focusedlayout width="$PARAM[w]" height="640" condition="$PARAM[cond]">
+			<control type="group">
+				<animation effect="zoom" center="$PARAM[zoomx],550" start="100" end="115" time="400" tween="cubic" easing="out" condition="$EXP[KeibertzPlusStaticIcons]" reversible="false">Focus</animation>
+				<animation effect="zoom" center="$PARAM[zoomx],550" start="115" end="100" time="200" tween="cubic" easing="in" condition="$EXP[KeibertzPlusStaticIcons]" reversible="false">UnFocus</animation>
+				<control type="group">
+					<visible>$EXP[KeibertzPlusHideReflections]</visible>
+					<control type="image">
+						<include content="KeibertzPlus_Icon">
+<param name="width">$PARAM[iw]</param>
+<param name="height">$PARAM[ih]</param>
+<param name="texture">$INFO[ListItem.Art($PARAM[art])]</param>
+							<param name="top">552</param>
+							<param name="diffuse">diffuse/generic-diffuse.png</param>
+							<param name="flipy">true</param>
+						</include>
+					</control>
+					<control type="image">
+						<include content="KeibertzPlus_Icon">
+<param name="width">$PARAM[iw]</param>
+<param name="height">$PARAM[ih]</param>
+							<param name="top">552</param>
+							<param name="texture">overlays/icon-overlay.png</param>
+							<param name="diffuse">diffuse/generic-diffuse.png</param>
+							<param name="flipy">true</param>
+						</include>
+						<animation effect="fade" start="100" end="0" time="400" reversible="true">Focus</animation>
+						<animation effect="fade" start="0" end="100" time="200">UnFocus</animation>
+  						<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+					</control>
+				</control>
+				<control type="image">
+					<include content="KeibertzPlus_Icon">
+<param name="width">$PARAM[iw]</param>
+<param name="height">$PARAM[ih]</param>
+<param name="top">$PARAM[icontop]</param>
+						<param name="bordersize">0</param>
+						<param name="texture">listselect_fo.png</param>
+						<param name="textureborder">5</param>
+						<param name="texturecolor">FocusColor</param>
+					</include>
+					<animation effect="fade" start="0" end="100" time="200" reversible="true">Focus</animation>
+					<animation effect="fade" start="100" end="0" time="200">UnFocus</animation>
+				</control>
+				<control type="image">
+					<include content="KeibertzPlus_Icon">
+<param name="width">$PARAM[iw]</param>
+<param name="height">$PARAM[ih]</param>
+<param name="texture">$INFO[ListItem.Art($PARAM[art])]</param>
+<param name="top">$PARAM[icontop]</param>
+						<param name="diffuse">diffuse/$PARAM[fanart]</param>
+					</include>
+				</control>
+				<control type="image">
+					<include content="KeibertzPlus_Icon">
+<param name="width">$PARAM[iw]</param>
+<param name="height">$PARAM[ih]</param>
+<param name="top">$PARAM[icontop]</param>
+						<param name="texture">overlays/icon-overlay.png</param>
+						<param name="diffuse">diffuse/$PARAM[fanart]</param>
+					</include>
+					<animation effect="fade" start="100" end="0" time="400" reversible="true">Focus</animation>
+					<animation effect="fade" start="0" end="100" time="200">UnFocus</animation>
+  						<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<include content="OverlayIcons">
+					<param name="OverlayLeft" value="10"/>
+					<param name="OverlayTop" value="130" />
+				</include>
+			</control>
+		</focusedlayout>
+	</include>
 	<!-- keibertzplus_label -->
 	<include name="KeibertzPlusCommonLabel">
 		<definition>
@@ -52,13 +195,96 @@
 				<preloaditems>2</preloaditems>
 				<scrolltime tween="sine" easing="out">400</scrolltime>
 				<viewtype label="$LOCALIZE[90200]">list</viewtype>
-				<include>KeibertzPlus_Square_Includes</include>
-<!-- 				<include>KeibertzPlus_Fanart_Includes</include> -->
-				<include>KeibertzPlus_Bluray_Includes</include>
-				<include>KeibertzPlus_Wide_Includes</include>
-				<include>KeibertzPlus_Slim_Includes</include>
-				<include>KeibertzPlus_3ds_Includes</include>
-				<include>KeibertzPlus_Poster_Includes</include>
+				<include content="KeibertzPlus_Includes">
+					<param name="w" value="400" />
+					<param name="iw" value="400" />
+					<param name="ih" value="400" />
+					<param name="icontop" value="170" />
+					<param name="art" value="thumb" />
+					<param name="slide" value="-100" />
+					<param name="fanart" value="fanart-square.png" />
+					<param name="zoomx" value="200" />
+					<param name="labeltop" value="130" />
+					<param name="labelw" value="370" />
+					<param name="slidecond" value="$EXP[DetectSquare]" />
+					<param name="cond" value="$EXP[GameSupport] + [$EXP[DetectSquare]]" />
+					<param name="icontop" value="170" />
+				</include>
+				<include content="KeibertzPlus_Includes">
+					<param name="w" value="340" />
+					<param name="iw" value="340" />
+					<param name="ih" value="390" />
+					<param name="icontop" value="180" />
+					<param name="art" value="poster" />
+					<param name="slide" value="-40" />
+					<param name="fanart" value="fanart-poster.png" />
+					<param name="zoomx" value="150" />
+					<param name="labeltop" value="140" />
+					<param name="labelw" value="310" />
+					<param name="slidecond" value="$EXP[DetectBluray]" />
+					<param name="cond" value="$EXP[GameSupport] + [$EXP[DetectBluray]]" />
+					<param name="icontop" value="180" />
+				</include>
+				<include content="KeibertzPlus_Includes">
+					<param name="w" value="490" />
+					<param name="iw" value="490" />
+					<param name="ih" value="360" />
+					<param name="icontop" value="210" />
+					<param name="art" value="thumb" />
+					<param name="slide" value="-190" />
+					<param name="fanart" value="fanart-landscape.png" />
+					<param name="zoomx" value="200" />
+					<param name="labeltop" value="170" />
+					<param name="labelw" value="370" />
+					<param name="slidecond" value="$EXP[DetectWide]" />
+					<param name="cond" value="$EXP[GameSupport] + [$EXP[DetectWide]]" />
+					<param name="icontop" value="210" />
+				</include>
+				<include content="KeibertzPlus_Includes">
+					<param name="w" value="270" />
+					<param name="iw" value="270" />
+					<param name="ih" value="470" />
+					<param name="icontop" value="100" />
+					<param name="art" value="poster" />
+					<param name="slide" value="35" />
+					<param name="fanart" value="fanart-poster.png" />
+					<param name="zoomx" value="135" />
+					<param name="labeltop" value="60" />
+					<param name="labelw" value="240" />
+					<param name="slidecond" value="$EXP[DetectSlim]" />
+					<param name="cond" value="$EXP[DetectSlim]" />
+					<param name="icontop" value="100" />
+				</include>
+				<include content="KeibertzPlus_Includes">
+					<param name="w" value="400" />
+					<param name="iw" value="400" />
+					<param name="ih" value="360" />
+					<param name="icontop" value="210" />
+					<param name="art" value="poster" />
+					<param name="slide" value="-100" />
+					<param name="fanart" value="fanart-square.png" />
+					<param name="zoomx" value="200" />
+					<param name="labeltop" value="170" />
+					<param name="labelw" value="370" />
+					<param name="slidecond" value="$EXP[Detect3ds]" />
+					<param name="cond" value="$EXP[GameSupport] + [$EXP[Detect3ds]]" />
+					<param name="icontop" value="210" />
+				</include>
+				<include content="KeibertzPlus_Includes">
+					<param name="w" value="300" />
+					<param name="iw" value="300" />
+					<param name="ih" value="450" />
+					<param name="icontop" value="120" />
+					<param name="art" value="poster" />
+					<param name="slide" value="0" />
+					<param name="slidecond" value="false" />
+					<param name="fanart" value="fanart-poster.png" />
+					<param name="zoomx" value="150" />
+					<param name="labeltop" value="80" />
+					<param name="labelw" value="270" />
+					<param name="cond" value="[Container.Content(Movies)| Container.Content(sets)] | [Container.Content(TVShows)| Container.Content(seasons)] | $EXP[GameSupport] + [!$EXP[DetectSquare] + !$EXP[DetectSlim] + !$EXP[DetectWide] + !$EXP[DetectBluray] + !$EXP[Detect3ds]]" />
+					<param name="icontop" value="120" />
+				</include>
 			</control>
 		</control>
 		<control type="group">

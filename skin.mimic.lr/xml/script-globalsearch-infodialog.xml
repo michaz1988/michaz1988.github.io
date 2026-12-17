@@ -908,7 +908,7 @@
                 </control>
             </control>
             
-            <control type="group" id="190">
+            <control type="group">
                 <left>2</left>
                 <top>510</top>
                 <control type="grouplist" id="190">

@@ -57,10 +57,10 @@
 	</variable>
 
 	<variable name="VolumeIconVar">
-		<value condition="Integer.IsGreater(Control.GetLabel(29999),66)">$VAR[Icon-AudioHigh]</value>
-		<value condition="Integer.IsGreater(Control.GetLabel(29999),33)">$VAR[Icon-AudioLow]</value>
-		<value condition="player.passthrough">$VAR[Icon-AudioPassThrough]</value>
 		<value condition="Player.Muted">$VAR[Icon-AudioMute]</value>
+		<value condition="Player.Passthrough">$VAR[Icon-AudioPassThrough]</value>
+		<value condition="Integer.IsGreater(Control.GetLabel(29999),66)">$VAR[Icon-AudioHigh]</value>
+		<value condition="Integer.IsGreater(Control.GetLabel(29999),33)">$VAR[Icon-AudioMedium]</value>
 		<value>$VAR[Icon-AudioLow]</value>
 	</variable>
 

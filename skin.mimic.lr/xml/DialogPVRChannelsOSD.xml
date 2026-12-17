@@ -170,8 +170,8 @@
                 <height>1044</height>
                 <onleft>11</onleft>
                 <onright>NextChannelGroup</onright>
-                <ondown>61</ondown>
-                <onup>61</onup>
+                <ondown>60</ondown>
+                <onup>60</onup>
                 <orientation>vertical</orientation>
             </control>
         </control>

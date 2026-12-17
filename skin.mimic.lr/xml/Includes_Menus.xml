@@ -739,64 +739,6 @@
 
 		</definition>
 	</include>
-	<include name="ButtonMenuList">
-		<left>0</left>
-		<top>80</top>
-		<width>600</width>
-		<height>700</height>
-		<onleft>9000</onleft>
-		<onright>9000</onright>
-		<onup>9000</onup>
-		<ondown>9000</ondown>
-		<orientation>vertical</orientation>
-		<itemlayout height="70" width="600">
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>600</width>
-				<height>70</height>
-				<texture colordiffuse="TitleTextColor">colors/white.png</texture>
-			</control>
-			<control type="label">
-				<left>0</left>
-				<textoffsetx>20</textoffsetx>
-				<top>0</top>
-				<width>600</width>
-				<height>70</height>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textcolor>DisabledColor</textcolor>
-				<label>$INFO[ListItem.Label]</label>
-			</control>
-		</itemlayout>
-		<focusedlayout height="70" width="600">
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>600</width>
-				<height>70</height>
-				<texture colordiffuse="TitleTextColor">colors/white.png</texture>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>600</width>
-				<height>70</height>
-				<texture colordiffuse="FocusColor">colors/white.png</texture>
-			</control>
-			<control type="label">
-				<left>0</left>
-				<textoffsetx>20</textoffsetx>
-				<top>0</top>
-				<width>600</width>
-				<height>70</height>
-				<align>center</align>
-				<aligny>center</aligny>
-				<label>$INFO[ListItem.Label]</label>
-			</control>
-		</focusedlayout>
-	</include>
-
 
 
 </includes>

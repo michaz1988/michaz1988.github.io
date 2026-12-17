@@ -65,7 +65,7 @@
 				<top>0</top>
 				<width>110%</width>
 				<height>170</height>
-				<texture>frame/InfoBar.png</texture>
+				<texture colordiffuse="AA000000">colors/black.png</texture>
 			</control>
 			<control type="group">
 				<left>35</left>
@@ -102,11 +102,11 @@
 				<effect type="fade" start="0" end="100" time="300" tween="sine" easing="out" />
 				<effect type="slide" start="320" end="0" time="400" tween="cubic" easing="out" />
 			</animation>
-			<animation type="WindowCLose"  condition="!Skin.HasSetting(Disable.Animations)+[String.IsEmpty(Window(home).Property(script.embuary.info-nextcall))]">
+			<animation type="WindowClose"  condition="!Skin.HasSetting(Disable.Animations)+[String.IsEmpty(Window(home).Property(script.embuary.info-nextcall))]">
 				<effect type="fade" start="100" end="0" time="300" tween="sine" easing="out" />
 				<effect type="slide" start="0" end="320" time="300" tween="cubic" easing="out" />
 			</animation>
-			<animation type="WindowCLose"  condition="!Skin.HasSetting(Disable.Animations)+[!String.IsEmpty(Window(home).Property(script.embuary.info-nextcall))]">
+			<animation type="WindowClose"  condition="!Skin.HasSetting(Disable.Animations)+[!String.IsEmpty(Window(home).Property(script.embuary.info-nextcall))]">
 				<effect type="fade" start="100" end="0" time="0" tween="sine" easing="out" />
 			</animation>
 
@@ -130,7 +130,7 @@
 						<top>-20</top>
 						<width>540</width>
 						<height>790</height>
-						<texture>dialogs/dialog-bg-nobo.png</texture>
+						<texture>dialogs/dialog-bg.png</texture>
 						<bordertexture border="21">overlays/shadow.png</bordertexture>
 						<bordersize>20</bordersize>
 					</control>

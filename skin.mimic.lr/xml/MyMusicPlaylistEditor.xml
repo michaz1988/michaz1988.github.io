@@ -60,9 +60,9 @@
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>821</left>
+                        <left>630</left>
                         <top>0</top>
-                        <width>821</width>
+                        <width>176</width>
                         <height>60</height>
                         <font>font14</font>
                         <textoffsetx>15</textoffsetx>
@@ -81,15 +81,15 @@
                         <include>VisibleFadeEffect</include>
                     </control>
                     <control type="label">
-                        <width>821</width>
+                        <width>620</width>
                         <height>60</height>
                         <font>font14</font>
                         <textoffsetx>15</textoffsetx>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>821</left>
-                        <width>821</width>
+                        <left>630</left>
+                        <width>176</width>
                         <height>60</height>
                         <font>font14</font>
                         <textoffsetx>15</textoffsetx>
@@ -129,8 +129,8 @@
                 <onleft>100</onleft>
                 <onright>SetProperty(MediaMenu,True,home)</onright>
                 <onright>SetFocus(9050)</onright>
-                <ondown>21</ondown>
-                <onup>21</onup>
+                <ondown>9000</ondown>
+                <onup>9000</onup>
                 <orientation>vertical</orientation>
             </control>
             <control type="list" id="100">
@@ -156,9 +156,9 @@
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>821</left>
+                        <left>630</left>
                         <top>0</top>
-                        <width>821</width>
+                        <width>176</width>
                         <height>60</height>
                         <font>font14</font>
                         <textoffsetx>15</textoffsetx>
@@ -177,15 +177,15 @@
                         <include>VisibleFadeEffect</include>
                     </control>
                     <control type="label">
-                        <width>821</width>
+                        <width>620</width>
                         <height>60</height>
                         <font>font14</font>
                         <textoffsetx>15</textoffsetx>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <left>821</left>
-                        <width>821</width>
+                        <left>630</left>
+                        <width>176</width>
                         <height>60</height>
                         <font>font14</font>
                         <textoffsetx>15</textoffsetx>

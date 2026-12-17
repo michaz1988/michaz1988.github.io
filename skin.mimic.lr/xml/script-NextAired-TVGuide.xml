@@ -291,7 +291,7 @@
                     <include>ButtonCommonValues</include>
                     <label>5</label>
                 </control>
-                <control type="button" id="203">
+                <control type="button">
                     <description>Actions label</description>
                     <textwidth>352</textwidth>
                     <font>font13_title</font>
