@@ -1,3 +1,9 @@
+2026.12.17
+- Texturen bereinigt (Textures.xbt von 10 MB auf 5,5 MB) und Schriften vereinheitlicht, doppelte Schriftdateien entfernt
+- Video-Info: TMDb-Reiter laden nur noch einmal, Info-Felder (Jahr, FSK, Laufzeit, Bewertung) kommen zuerst vom TMDb Helper
+- Ansichten KeibertzPlus und Coverflow zusammengefasst (ca. 9.000 Zeilen weniger, Darstellung unverändert)
+- Fehler behoben: Animations-Tippfehler, fehlende Texturen und Farben, falsche Fokus-Navigation, abgeschnittene Zeilen in Untertitel- und Playlist-Dialog, Lautstärke-Icon, FSK-Symbole
+
 9.2.8
 - Ladeanimation und Reiter nur noch, wenn es Daten gibt
 - Staffeln- und Episoden-Reiter repariert
