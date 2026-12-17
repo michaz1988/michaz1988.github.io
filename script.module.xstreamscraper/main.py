@@ -5,8 +5,7 @@ from resources.lib import addonTools
 
 def main():
 	if not xbmcaddon.Addon().getSetting("firststart") == "true":
-		addonTools.repair(True)
-		xbmcaddon.Addon().setSetting("firststart", "true")
+		if addonTools.repair(True): xbmcaddon.Addon().setSetting("firststart", "true")
 	else: addonTools.repair()
 	from urllib.parse import parse_qsl
 	params = dict(parse_qsl(sys.argv[2][1:]))

@@ -17,6 +17,9 @@ def setup_tmdb_helper():
 	helper.setSetting("default_player_movies", "xstream.json play_movie")
 	helper.setSetting("default_player_episodes", "xstream.json play_episode")
 
+def xstream_plugin_db():
+	return os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon(XSTREAM_ID).getAddonInfo("profile")), "pluginDB")
+
 def repair(force=False):
 	addon = xbmcaddon.Addon()
 	new_xml = [
@@ -37,7 +40,10 @@ def repair(force=False):
 	settingsxml = os.path.join(xbmcvfs.translatePath(addon.getAddonInfo("path")), "resources", "settings.xml")
 	profilepath = xbmcvfs.translatePath(addon.getAddonInfo("profile"))
 	if not os.path.exists(profilepath): os.makedirs(profilepath)
-	xstreampluginDB = os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon(XSTREAM_ID).getAddonInfo("profile")), "pluginDB")
+	xstreampluginDB = xstream_plugin_db()
+	if not os.path.exists(xstreampluginDB):
+		xbmc.log("[xStream Scraper] xStream pluginDB noch nicht vorhanden: %s" % xstreampluginDB, xbmc.LOGINFO)
+		return False
 	scraperpluginDB = os.path.join(profilepath, "pluginDB")
 	if not os.path.exists(scraperpluginDB) or not os.path.exists(settingsxml):
 		firststart = True
@@ -51,3 +57,4 @@ def repair(force=False):
 		with open(settingsxml, 'w', encoding='utf-8') as f: f.write('\n'.join(new_xml))
 	if firststart or force:
 		setup_tmdb_helper()
+	return True
