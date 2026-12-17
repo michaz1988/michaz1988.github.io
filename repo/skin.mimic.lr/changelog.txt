@@ -1,25 +1,13 @@
-2026.12.17.1
-- Menü: nur noch TMDb Helper und Standardeinträge, Beenden öffnet das normale Kodi-Beenden-Menü
-- Deutsche Übersetzung (strings.po) ergänzt, feste Texte durch Sprachstrings ersetzt
-- Skin-Strings liegen komplett im Kodi-Bereich 31000-31999 (89xxx/90xxx umnummeriert), damit alle Beschriftungen angezeigt werden
-- Video-Info: Reiter Staffeln/Episoden und Zeile Episoden repariert, breitere Beschriftungsspalte
+2026.12.17.2
+* Basis: Randalls Skin 10.0.1-beta (V3 skinshortcuts), darauf aufbauend:
+* Video-Info, Reiter und Suche über TheMovieDb Helper statt ExtendedInfo (script.extendedinfo-Fenster entfernt)
+* Menü: Filme und Serien mit TMDb-Einträgen (Suche, Netflix, Amazon, Disney+, Apple TV+) und TMDb-Trend-Widget
+* Deutsche Übersetzung (language/resource.language.de_de), feste Texte durch Sprachstrings ersetzt
+* Fehlerbehebungen: Animationstypen (Conditonal/Condition), WindowCLose, nicht vorhandene Texturen und Schriften, Navigations-IDs, FSK-6-Symbol, Lautstärke-Symbol
+* Texturen wieder als Textures.xbt
 
-2026.12.17
-- Texturen bereinigt (Textures.xbt von 10 MB auf 5,5 MB) und Schriften vereinheitlicht, doppelte Schriftdateien entfernt
-- Video-Info: TMDb-Reiter laden nur noch einmal, Info-Felder (Jahr, FSK, Laufzeit, Bewertung) kommen zuerst vom TMDb Helper
-- Ansichten KeibertzPlus und Coverflow zusammengefasst (ca. 9.000 Zeilen weniger, Darstellung unverändert)
-- Fehler behoben: Animations-Tippfehler, fehlende Texturen und Farben, falsche Fokus-Navigation, abgeschnittene Zeilen in Untertitel- und Playlist-Dialog, Lautstärke-Icon, FSK-Symbole
-
-9.2.8
-- Ladeanimation und Reiter nur noch, wenn es Daten gibt
-- Staffeln- und Episoden-Reiter repariert
-- Trailer über YouTube, Budget/Einnahmen bei 0 ausgeblendet
-
-9.2.2
-- Angepasst an Kodi 22 und script.skinshortcuts v3
-- Video-Infos und neue Reiter über TheMovieDb Helper (statt ExtendedInfo)
-- Schauspieler- und Regisseur-Suche funktioniert ohne Bibliothek
-- Standard-Farbschema Blau, neues Standardmenü
+10.0.1
+* integrate new V3 version of skin.shortcuts
 
 8.2.2
 * fix weather maps when the weather provider uses layers
