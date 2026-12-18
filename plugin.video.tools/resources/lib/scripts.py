@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import io, os, re, shutil, sys, tempfile, threading, time, zipfile
+from resources.lib.strings import L
 
 import requests
 import xbmc, xbmcaddon, xbmcgui, xbmcplugin
@@ -189,7 +190,7 @@ class FtpWindow(xbmcgui.WindowXML):
             self.close()
         elif controlID == self.BACKGROUND_BUTTON_ID:
             self.run_in_background = True
-            xbmcNotify('FTP SERVER', 'FTP-Server läuft im Hintergrund',
+            xbmcNotify('FTP SERVER', L(30211),
                        xbmcgui.NOTIFICATION_INFO)
             self.close()
 
@@ -219,7 +220,7 @@ class Downloader:
 		self.progress_dialog = xbmcgui.DialogProgress()
 		
 	def download(self, url, place=None):
-		self.progress_dialog.create("TOOLS", "Starte Download...")
+		self.progress_dialog.create("TOOLS", L(30212))
 		self.progress_dialog.update(0)
 		f = io.BytesIO() if place == None else open(place, 'wb')
 		response = requests.get(url, headers={'user-agent': 'Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36'' (KHTML, like Gecko) Chrome/35.0.1916.153 Safari''/537.36 SE 2.X MetaSr 1.0'}, stream=True)
@@ -270,7 +271,7 @@ class Unpacker:
 			or os.path.commonpath((output_root, destination)) != output_root
 			or mode == 0o120000
 		):
-			raise ValueError('Ungültiger Pfad im Build: %s' % member.filename)
+			raise ValueError(L(30210) % member.filename)
 		return destination
 
 	@staticmethod
@@ -293,7 +294,7 @@ class Unpacker:
 				os.remove(temporary_path)
 
 	def unpack(self, _in, _out):
-		self.progress_dialog.create("TOOLS", "Entpacken läuft...")
+		self.progress_dialog.create("TOOLS", L(30213))
 		self.progress_dialog.update(0)
 		count = 0
 		size = 0
@@ -301,7 +302,7 @@ class Unpacker:
 			with zipfile.ZipFile(_in, 'r') as zin:
 				items = zin.infolist()
 				if not items:
-					raise ValueError('Das Build-Archiv ist leer.')
+					raise ValueError(L(30240))
 				destinations = [self._destination(_out, item) for item in items]
 				nFiles = float(len(items))
 				zipsize = convert_size(sum(item.file_size for item in items))
@@ -337,18 +338,18 @@ def advancedSettings():
 	BUFFER_F   =  re.sub('[^0-9]','',FREEMEM)
 	BUFFER_F   = int(BUFFER_F) / 3 *0.9
 	BUFFERSIZE = BUFFER_F * 1024 * 1024
-	choice = dialog.yesno('Tool','Buffer Fix:\nOptimaler Buffer bei deinem System:	   ' + str(BUFFERSIZE) + ' Byte   /   ' + str(BUFFER_F) + ' MB\nWie wilst du optimieren?', yeslabel='Automatisch',nolabel='Selbst eingeben')
+	choice = dialog.yesno('Tool',L(30100) % (str(BUFFERSIZE), str(BUFFER_F)), yeslabel=L(30103),nolabel=L(30104))
 	if choice == 1: 
 		with open(XML_FILE, "w") as f:
 			xml_data = xml_data_advSettings_New(str(BUFFERSIZE))
 			f.write(xml_data)
-			dialog.ok('Kodi','Buffer wurde auf ' + str(int(BUFFER_F)) + ' MB eingestellt.\nKodi wird beendet, damit Die Einstellung wirksam wird. Bitte neu starten.')
+			dialog.ok('Kodi',L(30101) % str(int(BUFFER_F)))
 	elif choice == 0:
-		BUFFERSIZE = _get_keyboard( default=str(BUFFERSIZE), heading="Buffer In Bytes eingeben")
+		BUFFERSIZE = _get_keyboard( default=str(BUFFERSIZE), heading=L(30241))
 		with open(XML_FILE, "w") as f:
 			xml_data = xml_data_advSettings_New(str(BUFFERSIZE))
 			f.write(xml_data)
-			dialog.ok('Tools','Buffer wurde manuell eingestellt.\nKodi wird beendet, damit Die Einstellung wirksam wird. Bitte neu starten.')
+			dialog.ok('Tools',L(30102))
 	os._exit(1)
 
 def _get_keyboard( default="", heading="", hidden=False ):

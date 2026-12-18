@@ -13,7 +13,7 @@ if __name__ == "__main__":
 		"get_genres": lambda: stalker.get_genres(),
 		"choose_portal": lambda: stalker.choose_portal(),
 		"new_mac": lambda: stalker.new_mac(),
-		"clear_lite_cache": lambda: (del_cache("lite_channels"), dialog.notification("VAVOO.TO", "LiteTV Cache gelöscht", xbmcgui.NOTIFICATION_INFO, 2000)),
+		"clear_lite_cache": lambda: (del_cache("lite_channels"), dialog.notification("VAVOO.TO", L(30209), xbmcgui.NOTIFICATION_INFO, 2000)),
 		"clear": lambda: clear(),
 		"delete_search": lambda: delete_search(params),
 		"channels": lambda: vjlive.channels(params.get('items'), params.get('type'), params.get('group'), params.get('letter')),
@@ -34,5 +34,5 @@ if __name__ == "__main__":
 	elif action in vjackson.ACTIONS:
 		getattr(vjackson, action)(params)
 	else:
-			log("Unbekannte action: %s" % action)
+			log(L(30563) % action)
 			vjackson.menu(params)

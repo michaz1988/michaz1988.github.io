@@ -21,7 +21,7 @@ _FALLBACK_GENRES = {
 	"series": ["Action & Adventure", "Animation", "Komödie", "Krimi", "Dokumentarfilm", "Drama", "Familie", "Kids", "Mystery",
 		"News", "Reality", "Sci-Fi & Fantasy", "Soap", "Talk", "War & Politics", "Western"],
 }
-_NOUN = {"series": "Serien", "movie": "Filme"}
+_NOUN = {"series": L(30101), "movie": L(30100)}
 # TMDb-Trends kennen keine Filter: mit Genre/Jahr/Sprache nur diese Sortierungen
 _FILTER_SORTS = ("popularity", "releaseDate")
 # Per Plugin-URL aufrufbare Funktionen (main.py ruft nur diese auf)
@@ -31,44 +31,44 @@ ACTIONS = frozenset(("menu", "indexMovie", "indexSerie", "live", "group_tv", "a_
 def menu(params):
 	set_content("files")
 	addDir2("Live", "DefaultAddonPVRClient", "live")
-	addDir2("Filme", "DefaultMovies", "indexMovie")
-	addDir2("Serien", "DefaultTVShows", "indexSerie")
-	addDir2("Suche", "DefaultAddonsSearch", "global_search", id="global")
+	addDir2(L(30100), "DefaultMovies", "indexMovie")
+	addDir2(L(30101), "DefaultTVShows", "indexSerie")
+	addDir2(L(30102), "DefaultAddonsSearch", "global_search", id="global")
 	end()
 
 def indexMovie(params):
 	set_content("movies")
-	addDir2("Beliebte Filme", "DefaultMovies", "show", id="movie.popular")
-	addDir2("Angesagte Filme", "DefaultMovies", "show", id="movie.trending")
-	addDir2("Angesagte Filme der Woche", "DefaultMovies", "show", id="movie.trending", sort="trendingWeek", title="Angesagte Filme der Woche")
-	addDir2("Deutsche Filme", "DefaultMovies", "show", id="movie.popular", lang="de", title="Deutsche Filme")
-	addDir2("Neue deutsche Filme", "DefaultRecentlyAddedMovies", "show", id="movie.popular", sort="releaseDate", lang="de", title="Neue deutsche Filme")
+	addDir2(L(30103), "DefaultMovies", "show", id="movie.popular")
+	addDir2(L(30104), "DefaultMovies", "show", id="movie.trending")
+	addDir2(L(30105), "DefaultMovies", "show", id="movie.trending", sort="trendingWeek", title=L(30105))
+	addDir2(L(30106), "DefaultMovies", "show", id="movie.popular", lang="de", title=L(30106))
+	addDir2(L(30107), "DefaultRecentlyAddedMovies", "show", id="movie.popular", sort="releaseDate", lang="de", title=L(30107))
 	addDir2("Genres", "DefaultGenre", "genres", id="movie.popular")
-	addDir2("Nach Jahr", "DefaultYear", "years", id="movie.popular")
-	addDir2("Suche", "DefaultAddonsSearch", "search", id="movie.popular")
-	addDir2("Personensuche", "DefaultActor", "person_search", id="person")
+	addDir2(L(30108), "DefaultYear", "years", id="movie.popular")
+	addDir2(L(30102), "DefaultAddonsSearch", "search", id="movie.popular")
+	addDir2(L(30109), "DefaultActor", "person_search", id="person")
 	end()
 
 def indexSerie(params):
 	set_content("tvshows")
-	addDir2("Beliebte Serien", "DefaultTVShows", "show", id="series.popular")
-	addDir2("Angesagte Serien", "DefaultTVShows", "show", id="series.trending")
-	addDir2("Angesagte Serien der Woche", "DefaultTVShows", "show", id="series.trending", sort="trendingWeek", title="Angesagte Serien der Woche")
-	addDir2("Deutsche Serien", "DefaultTVShows", "show", id="series.popular", lang="de", title="Deutsche Serien")
+	addDir2(L(30110), "DefaultTVShows", "show", id="series.popular")
+	addDir2(L(30111), "DefaultTVShows", "show", id="series.trending")
+	addDir2(L(30112), "DefaultTVShows", "show", id="series.trending", sort="trendingWeek", title=L(30112))
+	addDir2(L(30113), "DefaultTVShows", "show", id="series.popular", lang="de", title=L(30113))
 	addDir2("Genres", "DefaultGenre", "genres", id="series.popular")
-	addDir2("Nach Jahr", "DefaultYear", "years", id="series.popular")
-	addDir2("Suche", "DefaultAddonsSearch", "search", id="series.popular")
-	addDir2("Personensuche", "DefaultActor", "person_search", id="person")
+	addDir2(L(30108), "DefaultYear", "years", id="series.popular")
+	addDir2(L(30102), "DefaultAddonsSearch", "search", id="series.popular")
+	addDir2(L(30109), "DefaultActor", "person_search", id="person")
 	end()
 
 def live(params):
 	try: lines = json.loads(getSetting("favs"))
 	except (TypeError, ValueError):
 		lines = []
-	if len(lines)>0: addDir2("Live - Favoriten", "DefaultAddonPVRClient", "favchannels")
-	addDir2("Live - Alle", "DefaultAddonPVRClient", "channels")
-	addDir2("Live - A bis Z", "DefaultAddonPVRClient", "a_z_tv")
-	addDir2("Live - Gruppen", "DefaultAddonPVRClient", "group_tv")
+	if len(lines)>0: addDir2(L(30114), "DefaultAddonPVRClient", "favchannels")
+	addDir2(L(30115), "DefaultAddonPVRClient", "channels")
+	addDir2(L(30116), "DefaultAddonPVRClient", "a_z_tv")
+	addDir2(L(30117), "DefaultAddonPVRClient", "group_tv")
 	end()
 
 def group_tv(params):
@@ -119,7 +119,7 @@ def _safe_listitem(params):
 	try:
 		return createListItem(dict(params))
 	except Exception:
-		log("ListItem %s fehlgeschlagen:\n%s" % (params.get("id"), format_exc()))
+		log(L(30564) % (params.get("id"), format_exc()))
 		return None
 
 def _catalog_kind(params):
@@ -136,9 +136,9 @@ def _item_context(urlparams):
 	base = {"action": "show", "id": "%s.catalog" % mtype}
 	update = lambda p: "Container.Update(%s)" % url_for(p)
 	return [
-		("Empfohlen", update(dict(base, catalog="recommendations_%s_%s" % (mtype, tmdb_id), title="Empfohlen: %s" % name))),
-		("Ähnlich", update(dict(base, catalog="similar_%s_%s" % (mtype, tmdb_id), title="Ähnlich: %s" % name))),
-		("Besetzung", update({"action": "cast", "id": vid, "title": name})),
+		(L(30118), update(dict(base, catalog="recommendations_%s_%s" % (mtype, tmdb_id), title=L(30121) % name))),
+		(L(30119), update(dict(base, catalog="similar_%s_%s" % (mtype, tmdb_id), title=L(30122) % name))),
+		(L(30120), update({"action": "cast", "id": vid, "title": name})),
 	]
 
 def show(params):
@@ -146,7 +146,7 @@ def show(params):
 	data = catalog_list(params)
 	next, data = data["next"], data["data"]
 	noun = _NOUN.get(kind)
-	cat = params.get("title") or params.get("genre") or ("Suchergebnisse" if params.get("search") else ("Beliebte %s" % noun if "popular" in params["id"] else "Angesagte %s" % noun))
+	cat = params.get("title") or params.get("genre") or (L(30123) if params.get("search") else (L(30124) % noun if "popular" in params["id"] else L(30125) % noun))
 	set_content({"series": "tvshows", "movie": "movies"}.get(kind, "videos"))
 	set_category(cat)
 	paramslist = [{"action": "get" if e["id"].startswith("movie") else "seasons", "id": e["id"], "n": e["name"]} for e in data]
@@ -165,7 +165,7 @@ def show(params):
 		isFolder = o.getProperty("IsPlayable") != "true"
 		cm = _item_context(urlparams)
 		if not isFolder:
-			cm.insert(0, ("Manuelle Stream Auswahl", "RunPlugin(%s&manual=true)" % url_for(urlparams)))
+			cm.insert(0, (L(30146), "RunPlugin(%s&manual=true)" % url_for(urlparams)))
 		o.addContextMenuItems(cm)
 		add(urlparams, o, isFolder)
 	_add_next(params, "show", next)
@@ -225,7 +225,7 @@ def _cursor(params):
 
 def _add_next(params, action, cursor):
 	if cursor:
-		addDir(">>> Weiter", dict(params, action=action, cursor=cursor))
+		addDir(L(30126), dict(params, action=action, cursor=cursor))
 
 def _search_history(params, heading, target_id, list_action, icon, run):
 	"""Suchverlauf: ohne Verlauf (oder bei 'Neue Suche') Tastatur, sonst Liste der bisherigen Suchen."""
@@ -243,10 +243,10 @@ def _search_history(params, heading, target_id, list_action, icon, run):
 		set_cache(key, history, False)
 		run(para)
 	else:
-		addDir2("Neue Suche", "DefaultAddonsSearch", params["action"], id=params["id"], newsearch=True)
+		addDir2(L(30127), "DefaultAddonsSearch", params["action"], id=params["id"], newsearch=True)
 		for query, search_params in history.items():
-			cm = [("Suchverlauf löschen", "RunPlugin(%s?action=delete_search&id=%s)" % (sys.argv[0], params["id"])),
-				("Suche löschen", "RunPlugin(%s?action=delete_search&id=%s&single=%s)" % (sys.argv[0], params["id"], quote_plus(query)))]
+			cm = [(L(30147), "RunPlugin(%s?action=delete_search&id=%s)" % (sys.argv[0], params["id"])),
+				(L(30148), "RunPlugin(%s?action=delete_search&id=%s&single=%s)" % (sys.argv[0], params["id"], quote_plus(query)))]
 			if not isinstance(search_params, dict):
 				search_params = {"id": search_params}
 			addDir2(query, icon, list_action, context=cm, **search_params)
@@ -254,21 +254,21 @@ def _search_history(params, heading, target_id, list_action, icon, run):
 
 def search(params):
 	kind = _catalog_kind(params)
-	_search_history(dict(params, action="search"), "VAVOO.TO - %s SUCHE" % ("SERIEN" if kind == "series" else "FILM"),
+	_search_history(dict(params, action="search"), L(30128) % (L(30129) if kind == "series" else L(30130)),
 		"tmdb.%s" % kind, "show", "DefaultAddonsSearch", show)
 
 def global_search(params):
-	_search_history(dict(params, action="global_search"), "VAVOO.TO - SUCHE", "global", "global_results", "DefaultAddonsSearch", global_results)
+	_search_history(dict(params, action="global_search"), L(30131), "global", "global_results", "DefaultAddonsSearch", global_results)
 
 def global_results(params):
 	"""Suche in Filmen, Serien und Personen (mhub.mx), parallel; je Bereich ein Ordner mit Trefferzahl."""
 	query = params["search"]
 	set_content("files")
-	set_category("Suche: %s" % query)
+	set_category(L(30133) % query)
 	entries = (
-		("Filme", "DefaultMovies", "show", {"id": "tmdb.movie", "search": query}),
-		("Serien", "DefaultTVShows", "show", {"id": "tmdb.series", "search": query}),
-		("Personen", "DefaultActor", "persons", {"id": "person", "search": query}),
+		(L(30100), "DefaultMovies", "show", {"id": "tmdb.movie", "search": query}),
+		(L(30101), "DefaultTVShows", "show", {"id": "tmdb.series", "search": query}),
+		(L(30134), "DefaultActor", "persons", {"id": "person", "search": query}),
 	)
 	with ThreadPoolExecutor(max_workers=len(entries)) as executor:
 		futures = [executor.submit(person_list if action == "persons" else catalog_list, target) for _, _, action, target in entries]
@@ -277,7 +277,7 @@ def global_results(params):
 		try:
 			res = f.result()
 		except Exception:
-			log("Suche %s fehlgeschlagen:\n%s" % (label, format_exc()))
+			log(L(30559) % (label, format_exc()))
 			continue
 		if not res["data"]:
 			continue
@@ -285,7 +285,7 @@ def global_results(params):
 		count = "%s+" % len(res["data"]) if res.get("next") else len(res["data"])
 		addDir2("%s (%s)" % (label, count), icon, action, **target)
 	if not found:
-		showFailedNotification("Keine Treffer für %s" % query)
+		showFailedNotification(L(30145) % query)
 		return
 	end()
 
@@ -301,7 +301,7 @@ def _catalog_filter_values(kind, filter_id):
 				features = c.get("features") or {}
 				filters[c.get("id")] = {f.get("id"): f.get("values") or [] for f in features.get("filter") or [] if isinstance(f, dict)}
 		except Exception:
-			log("mhub-Manifest fehlgeschlagen:\n%s" % format_exc())
+			log(L(30565) % format_exc())
 		# auch ein Fehlschlag wird (kurz) gecacht, damit nicht jedes Oeffnen auf den Timeout wartet
 		set_cache("mhub_tmdb_filters", filters, 24 if filters else 1)
 	values = (filters.get(kind) or {}).get(filter_id) or []
@@ -327,7 +327,7 @@ def years(params):
 	end()
 
 def person_search(params):
-	_search_history(dict(params, action="person_search"), "VAVOO.TO - PERSONENSUCHE", "person", "persons", "DefaultActor", persons)
+	_search_history(dict(params, action="person_search"), L(30132), "person", "persons", "DefaultActor", persons)
 
 def _person_dir(meta, name, image, catalog_id, label=None, plot=None):
 	"""Ordner fuer eine Person: oeffnet ihre Filme und Serien (mhub-Katalog person_<id>)."""
@@ -351,7 +351,7 @@ def person_list(params):
 
 def persons(params):
 	set_content("videos")
-	set_category("Personen: %s" % params.get("search", ""))
+	set_category(L(30135) % params.get("search", ""))
 	from vavoo import meta
 	res = person_list(params)
 	for p in res["data"]:
@@ -364,9 +364,9 @@ def cast(params):
 	from vavoo import meta
 	item = meta.mhub_item(params["id"]) or {}
 	set_content("videos")
-	set_category("Besetzung: %s" % (params.get("title") or item.get("name") or ""))
+	set_category(L(30136) % (params.get("title") or item.get("name") or ""))
 	people = {} # Reihenfolge: Regie, Drehbuch, Besetzung
-	groups = (("director", "Regie"), ("author", "Drehbuch" if params["id"].startswith("movie") else "Idee"), ("cast", None))
+	groups = (("director", L(30137)), ("author", L(30138) if params["id"].startswith("movie") else L(30139)), ("cast", None))
 	for key, job in groups:
 		for p in item.get(key) or []:
 			catalog_id = (p.get("directory") or {}).get("catalogId")
@@ -377,7 +377,7 @@ def cast(params):
 			if role and role not in entry["roles"]:
 				entry["roles"].append(role)
 	if not people:
-		showFailedNotification("Keine Besetzung gefunden")
+		showFailedNotification(L(30140))
 		return
 	for catalog_id, p in people.items():
 		roles = ", ".join(p["roles"])
@@ -394,10 +394,10 @@ def seasons(params):
 		return _seasons_tmdb(params)
 	from vavoo import meta
 	set_content("seasons")
-	set_category("Staffeln")
+	set_category(L(30143))
 	item, _seasons = meta.seasons_of(params["id"])
 	if not _seasons:
-		showFailedNotification("Keine Staffeln gefunden")
+		showFailedNotification(L(30141))
 		return
 	if len(_seasons) == 1:
 		params["s"] = str(_seasons[0]["season"])
@@ -413,12 +413,12 @@ def episodes(params):
 		return _episodes_tmdb(params)
 	from vavoo import meta
 	set_content("episodes")
-	set_category("Staffel %s/Episoden" % params["s"])
+	set_category(L(30144) % params["s"])
 	season = int(params["s"])
 	item = meta.mhub_item(params["id"]) or {}
 	_episodes = meta.season_episodes(params["id"], season, item)
 	if not _episodes:
-		showFailedNotification("Keine Episoden gefunden")
+		showFailedNotification(L(30142))
 		return
 	# TMDb nur, wenn mhub Inhaltsangaben fehlen (mhub hat nur die deutschen; TMDb faellt auf Englisch zurueck)
 	tmdb_episodes = meta.tmdb_season_episodes(params["id"], season) if any(not e.get("description") for e in _episodes) else {}
@@ -426,17 +426,17 @@ def episodes(params):
 	for episode in _episodes:
 		params["e"] = str(episode["episode"])
 		o = meta.episode_listitem(item, episode, tmdb_episodes.get(episode["episode"]))
-		o.addContextMenuItems([("Manuelle Stream Auswahl", "RunPlugin(%s&manual=true)" % url_for(params))])
+		o.addContextMenuItems([(L(30146), "RunPlugin(%s&manual=true)" % url_for(params))])
 		add(params, o)
 	end()
 
 def _seasons_tmdb(params):
 	set_content("seasons")
-	set_category("Staffeln")
+	set_category(L(30143))
 	data = get_meta(params)
 	_seasons = data["seasons"] if data else []
 	if not _seasons:
-		showFailedNotification("Keine Staffeln gefunden")
+		showFailedNotification(L(30141))
 		return
 	if len(_seasons) == 1:
 		params["s"] = str(_seasons[0]["season_number"])
@@ -450,11 +450,11 @@ def _seasons_tmdb(params):
 
 def _episodes_tmdb(params):
 	set_content("episodes")
-	set_category("Staffel %s/Episoden" %params["s"])
+	set_category(L(30144) %params["s"])
 	data = get_meta(params)
 	count = data["infos"].get("sortepisode") or 0 if data else 0
 	if not count:
-		showFailedNotification("Keine Episoden gefunden")
+		showFailedNotification(L(30142))
 		return
 	params["action"] = "get"
 	paramslist = [dict(params, e=str(i)) for i in range(1, count + 1)]
@@ -464,7 +464,7 @@ def _episodes_tmdb(params):
 	for p, f in zip(paramslist, futures):
 		o = f.result()
 		if not o: continue
-		o.addContextMenuItems([("Manuelle Stream Auswahl", "RunPlugin(%s&manual=true)" % url_for(p))])
+		o.addContextMenuItems([(L(30146), "RunPlugin(%s&manual=true)" % url_for(p))])
 		add(p, o)
 	end()
 
@@ -496,7 +496,7 @@ def _resolve_mhub_vod(mirror):
 			return None # mhub nicht erreichbar: weitere Formen wuerden nur auf dasselbe Zeitlimit warten
 		resolved = _mhub_vod_result(mirror, res)
 		if resolved:
-			xbmc.log("VAVOOTO: Ueber mhub aufgeloest: %s -> %s" % (variant, resolved), xbmc.LOGINFO)
+			xbmc.log(L(30722) % (variant, resolved), xbmc.LOGINFO)
 			return resolved
 	return None
 
@@ -540,7 +540,7 @@ def resolve(mirror):
 	mhub = lambda: _resolve_mhub_vod(mirror) # loggt selbst, mit welcher Link-Form es geklappt hat
 	def resolveurl():
 		url = _resolve_with_resolveurl(mirror)
-		if url: xbmc.log("VAVOOTO: Ueber ResolveURL aufgeloest: %s -> %s" % (_mirror_url(mirror), url), xbmc.LOGINFO)
+		if url: xbmc.log(L(30723) % (_mirror_url(mirror), url), xbmc.LOGINFO)
 		return url
 	mode = getSetting("vod_resolver") or "0"
 	if mode == "1":
@@ -581,7 +581,7 @@ def _check_hls_segment(url, text, headers):
 	for _ in range(3): # Master -> Media -> Segment
 		uri, is_master = _first_hls_uri(text, url)
 		if not uri:
-			raise Exception("HLS-Playlist ohne Eintraege")
+			raise Exception(L(30724))
 		res = request("GET", uri, headers=headers, stream=True, timeout=(4, 6), retries=0, verify=False)
 		try:
 			res.raise_for_status()
@@ -624,12 +624,12 @@ def checkstream(url):
 		is_hls_body = b"#EXTM3U" in chunk[:512]
 		if is_hls or "mpegurl" in ctype:
 			if not is_hls_body:
-				raise Exception("Ungueltige HLS-Playlist")
+				raise Exception(L(30562))
 			text = chunk.decode("utf-8", "ignore")
 			if len(chunk) >= 2048: text += _read_playlist(res)
 			_check_hls_segment(res.url or newurl, text, headers)
 		elif "text" in ctype and not is_hls_body:
-			raise Exception("Keine Videodatei")
+			raise Exception(L(30561))
 	except Exception:
 		log(format_exc())
 		return
@@ -674,7 +674,7 @@ def get_subtitles(params):
 				raw_subs = res.get("subtitles") or []
 				break
 		except Exception:
-			log("get_subtitles %s fehlgeschlagen:\n%s" % (path, format_exc()))
+			log(L(30725) % (path, format_exc()))
 	de_urls, en_urls = [], []
 	seen = set()
 	for sub in raw_subs:
@@ -744,7 +744,7 @@ def get(params):
 	find = True if params.get("find") == "true" else False
 	mirrors = get_mirrors(params)
 	if not mirrors:
-		log("Keine Mirrors gefunden")
+		log(L(30560))
 		if not find:
 			resolve_failed()
 			showFailedNotification()
@@ -775,7 +775,7 @@ def get(params):
 			resolve_failed()
 			return showFailedNotification("Stream not resolvable or down")
 		else:
-			log("Spiele :%s" % streamurl)
+			log(L(30566) % streamurl)
 			o = ListItem(getInfoLabel("ListItem.Title"))
 			o.setProperty("IsPlayable", "true")
 			is_hls = ".m3u8" in streamurl.lower() or (isinstance(chosen_mirror, dict) and chosen_mirror.get("resolved_format") == "hls")
@@ -802,7 +802,7 @@ def get(params):
 				subs = hoster_de + hoster_en
 			try: extra_subs = sub_future.result() if sub_future else []
 			except Exception:
-				log("get_subtitles fehlgeschlagen:\n%s" % format_exc())
+				log(L(30726) % format_exc())
 				extra_subs = []
 			for sub_url in extra_subs:
 				if sub_url not in subs: subs.append(sub_url)

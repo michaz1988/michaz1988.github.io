@@ -54,7 +54,7 @@ def mhub_item(vid):
 	try:
 		data = mhub_tmdb_get("/item/%s/tmdb:%s.json" % (kind, tmdb_id), timeout=10, retries=1)
 	except Exception:
-		log("mhub item %s fehlgeschlagen: %s" % (vid, format_exc()))
+		log(L(30708) % (vid, format_exc()))
 		data = None
 	if isinstance(data, dict) and data.get("id"):
 		set_cache(key, data, ITEM_CACHE_HOURS)
@@ -113,7 +113,7 @@ def season_episodes(vid, season, item=None):
 	try:
 		data = mhub_tmdb_get("/catalog/video/season_%s_%s.json" % (tmdb_id, season), timeout=10, retries=1) or {}
 	except Exception:
-		log("mhub Staffel %s/%s fehlgeschlagen: %s" % (vid, season, format_exc()))
+		log(L(30557) % (vid, season, format_exc()))
 		data = {}
 	items = _sorted_episodes(data.get("items"))
 	if items:
@@ -127,7 +127,7 @@ def _tmdb_season_request(tmdb_id, season, language):
 	try:
 		data = request_json("GET", url, params=params, timeout=10, retries=1)
 	except Exception:
-		log("TMDb Staffel %s/%s (%s) fehlgeschlagen: %s" % (tmdb_id, season, language, format_exc()))
+		log(L(30558) % (tmdb_id, season, language, format_exc()))
 		return {}
 	return data if isinstance(data, dict) and data.get("episodes") else {}
 
@@ -230,7 +230,7 @@ def season_listitem(item, season):
 	poster = _img((season.get("images") or {}).get("poster"), "w342") or series_art["poster"]
 	infos = {
 		"mediatype": "season",
-		"title": season.get("name") or "Staffel %s" % season["season"],
+		"title": season.get("name") or L(30157) % season["season"],
 		"tvshowtitle": item.get("name"),
 		"season": season["season"],
 		"plot": item.get("description"),
@@ -251,7 +251,7 @@ def episode_listitem(item, episode, tmdb_episode):
 	tmdb_episode = tmdb_episode or {}
 	series_art = _series_art(item)
 	s, e = episode["season"], episode["episode"]
-	title = episode.get("name") or tmdb_episode.get("name") or "Staffel %s Episode %s" % (s, e)
+	title = episode.get("name") or tmdb_episode.get("name") or L(30156) % (s, e)
 	thumb = _img((episode.get("images") or {}).get("thumbnail"), "w300")
 	crew = tmdb_episode.get("crew") or []
 	director = _unique(c.get("name") for c in crew if c.get("job") == "Director")

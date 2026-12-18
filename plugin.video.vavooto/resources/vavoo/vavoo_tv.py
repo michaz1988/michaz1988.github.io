@@ -21,7 +21,7 @@ def vavoo_groups():
 							seen.add(tag)
 							groups.append(tag)
 	except Exception:
-		log("vavoo_groups fehlgeschlagen:\n%s" % format_exc())
+		log(L(30721) % format_exc())
 	if groups:
 		groups = sorted(set(groups))
 		set_cache("vav_groups", groups, 6)
@@ -40,7 +40,7 @@ def choose():
 		for a in b:
 			if a in groups: oldgroups.append(a)
 		preselect = [groups.index(oldgroup) for oldgroup in oldgroups]
-	indicies = selectDialog(groups, "Choose VAVOO Groups", True, preselect)
+	indicies = selectDialog(groups, L(30179), True, preselect)
 	if not indicies:
 		return []
 	group = [groups[i] for i in indicies]

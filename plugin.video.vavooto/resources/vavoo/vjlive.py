@@ -171,7 +171,7 @@ def test_m3u8(url, headers=None, verify=True):
 			probe = _read_probe(response)
 			has_audio = _mpeg_ts_has_audio(probe)
 			if has_audio is False:
-				raise ValueError("MPEG-TS enthält keine verwertbaren Audiodaten")
+				raise ValueError(L(30522))
 			return True
 
 		playlist_url = url
@@ -180,10 +180,10 @@ def test_m3u8(url, headers=None, verify=True):
 			response.close()
 			response = None
 			if "#EXTM3U" not in text[:1024]:
-				raise ValueError("Ungültige M3U8-Playlist")
+				raise ValueError(L(30523))
 			entries = [line.strip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
 			if not entries:
-				raise ValueError("M3U8 enthält keine Medien-URL")
+				raise ValueError(L(30524))
 			target = urljoin(playlist_url, entries[0])
 			if ("#EXT-X-STREAM-INF" in text or ".m3u8" in target.lower()) and level < 2:
 				playlist_url = target
@@ -197,13 +197,13 @@ def test_m3u8(url, headers=None, verify=True):
 			response.raise_for_status()
 			probe = _read_probe(response)
 			if not probe:
-				raise ValueError("M3U8-Mediensegment ist leer")
+				raise ValueError(L(30525))
 			has_audio = _mpeg_ts_has_audio(probe)
 			if has_audio is False:
-				raise ValueError("M3U8-Mediensegment enthält keine verwertbaren Audiodaten")
+				raise ValueError(L(30526))
 			return True
 	except Exception as exc:
-		log("M3U8-Streamtest fehlgeschlagen: %s" % exc)
+		log(L(30727) % exc)
 		return False
 	finally:
 		if response is not None:
@@ -226,8 +226,8 @@ def _resolve_stalker(link, channel, source):
 				return get_stalker_proxy_url(stream, headers, link), None
 			return stream, _header_string(headers)
 	except Exception as exc:
-		log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s" % (channel, source, exc))
-	log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
+		log(L(30515) % (channel, source, exc))
+	log(L(30514) % (channel, source))
 	return None, None
 
 def resolve_link(link):
@@ -239,14 +239,14 @@ def resolve_link(link):
 			try:
 				stream_url, headers = resolve_lite_stream(link)
 				if not stream_url:
-					log("Quelle übersprungen: %s (%s), Auflösung lieferte keine URL" % (channel, source))
+					log(L(30517) % (channel, source))
 					return None, None
 				if test_m3u8(stream_url, headers=dict(parse_qsl(headers)) if headers else None):
-					log("Quelle verfügbar: %s (%s), Streamtest OK" % (channel, source))
+					log(L(30518) % (channel, source))
 					return stream_url, headers
-				log("Quelle übersprungen: %s (%s), Streamtest fehlgeschlagen" % (channel, source))
+				log(L(30516) % (channel, source))
 			except Exception as exc:
-				log("Quelle übersprungen: %s (%s), Auflösung fehlgeschlagen: %s" % (channel, source, exc))
+				log(L(30519) % (channel, source, exc))
 			return None, None
 		return _resolve_stalker(link, channel, source)
 	elif not is_vavoo_live_link(link):
@@ -261,8 +261,8 @@ def resolve_link(link):
 					return get_vavoo_proxy_url(streamurl, link), None
 				return streamurl, _header_string(hdrs)
 		except Exception as exc:
-			log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s" % (channel, source, exc))
-		log("Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen" % (channel, source))
+			log(L(30515) % (channel, source, exc))
+		log(L(30514) % (channel, source))
 		return None, None
 
 def get_stalker_channels(genres=False):
@@ -271,19 +271,19 @@ def get_stalker_channels(genres=False):
 	if not cacheOk:
 		url, mac = get_cache_or_setting("stalkerurl"), get_cache_or_setting("mac")
 		if not url or not mac:
-			dialog.notification('VAVOO.TO', 'Kein Stalkerportal gewählt, deaktiviere Stalker', xbmcgui.NOTIFICATION_ERROR, 2000)
+			dialog.notification('VAVOO.TO', L(30160), xbmcgui.NOTIFICATION_ERROR, 2000)
 			setSetting("stalker", "false")
 			return {}
 		portal = StalkerPortal(url, mac)
 		check = portal.check()
 		if check == "IP BLOCKED":
-			dialog.notification('VAVOO.TO', 'IP BLOCKED anderes Portal auswählen, deaktiviere Stalker', xbmcgui.NOTIFICATION_ERROR, 2000)
+			dialog.notification('VAVOO.TO', L(30161), xbmcgui.NOTIFICATION_ERROR, 2000)
 			setSetting("stalker", "false")
 			return {}
 		if check != True:
 			m = new_mac(True)
 			if m == False:
-				dialog.notification('VAVOO.TO', 'Keine funktionierende Mac gefunden, anderes Portal auswählen, deaktiviere Stalker', xbmcgui.NOTIFICATION_ERROR, 2000)
+				dialog.notification('VAVOO.TO', L(30162), xbmcgui.NOTIFICATION_ERROR, 2000)
 				setSetting("stalker", "false")
 				return {}
 		cacheOk, chan = get_cache("sta_channels")
@@ -371,11 +371,11 @@ def _int_setting(key, default):
 		return default
 
 def handle_wait(kanal):
-	progress.create("Abbrechen zur manuellen Auswahl", "STARTE  : %s" % kanal)
+	progress.create(L(30163), L(30164) % kanal)
 	time_to_wait = max(0, _int_setting("count", 5)) + 1
 	for secs in range(1, time_to_wait):
 		secs_left = time_to_wait - secs
-		progress.update(int(secs / time_to_wait * 100), "STARTE  : %s\nStarte Stream in  : %s" % (kanal, secs_left))
+		progress.update(int(secs / time_to_wait * 100), L(30165) % (kanal, secs_left))
 		monitor.waitForAbort(1)
 		if (progress.iscanceled()):
 			progress.close()
@@ -403,7 +403,7 @@ def livePlay(name, type=None, group=None, retry='0', idx=None):
 	try:
 		m = getchannels(type, group).get(name)
 	except Exception:
-		log("livePlay: Kanalliste nicht abrufbar\n%s" % format_exc())
+		log(L(30527) % format_exc())
 		m = None
 	if not m:
 		# waehrend eines Auto-Retry keinen Dialog aufpoppen lassen
@@ -443,7 +443,7 @@ def livePlay(name, type=None, group=None, retry='0', idx=None):
 			sel = selectDialog(["STREAM %s (%s)" % (x, get_stream_source(m[x - 1])) for x in range(1, n + 1)])
 			if sel < 0: return resolve_failed()
 			i = sel
-	log("Live-TV %s: starte Quelle %s/%s (%s)%s" % (name, i + 1, n, get_stream_source(m[i]), " (Auto-Retry)" if is_retry else ""))
+	log(L(30520) % (name, i + 1, n, get_stream_source(m[i]), " (Auto-Retry)" if is_retry else ""))
 	# Ab hier gilt dieser Sender als aktuelle Live-Sitzung; ein noch laufender
 	# Waechter eines vorherigen Senders sieht die neue Kennung und gibt auf.
 	session = uuid.uuid4().hex
@@ -454,11 +454,11 @@ def livePlay(name, type=None, group=None, retry='0', idx=None):
 	for _ in range(n):
 		url, headers = resolve_link(m[i])
 		if url: break
-		log("Live-TV %s: Quelle %s/%s (%s) übersprungen; versuche nächste Quelle" % (name, i + 1, n, get_stream_source(m[i])))
+		log(L(30521) % (name, i + 1, n, get_stream_source(m[i])))
 		i = (i + 1) % n
 	if not url:
 		resolve_failed()
-		showFailedNotification("Keine funktionierende Quelle")
+		showFailedNotification(L(30166))
 		return
 
 	# nur bei nutzer-initiiertem Start merken, nicht bei jedem Failover-Hop
@@ -474,7 +474,7 @@ def livePlay(name, type=None, group=None, retry='0', idx=None):
 		from vavoo.player import LivePlayer
 		live_player = LivePlayer()
 	o, url = _live_listitem(name, url, headers, i, n, get_stream_source(m[i]))
-	log("Spiele %s" % url.split("|", 1)[0])
+	log(L(30728) % url.split("|", 1)[0])
 	set_resolved(o)
 	if not live_player:
 		return
@@ -530,7 +530,7 @@ def _live_listitem(name, url, headers, i, n, src):
 	"""ListItem fuer eine aufgeloeste Live-Quelle; liefert (ListItem, Pfad)."""
 	# Titel/Plot NACH der Aufloesung -> zeigt die tatsaechlich verwendete Quelle
 	title = "%s (%s/%s %s)" % (name, i + 1, n, src) if n > 1 else ("%s (%s)" % (name, src) if src else name)
-	plot_title = "[B]%s[/B] - Stream %s von %s (%s)" % (name, i + 1, n, src) if n > 1 else ("[B]%s[/B] (%s)" % (name, src) if src else "[B]%s[/B]" % name)
+	plot_title = L(30176) % (name, i + 1, n, src) if n > 1 else ("[B]%s[/B] (%s)" % (name, src) if src else "[B]%s[/B]" % name)
 	o = ListItem(name)
 	# Live-TV laeuft ueber inputstream.ffmpegdirect, immer im Timeshift-Modus:
 	# Ohne ihn bleibt bei direktem MPEG-TS die Abspielzeit (getTime) stehen.
@@ -626,7 +626,7 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 		percent = int(min(100, attempt * 100 / max(1, max_retries)))
 		if state["dlg"] is None:
 			dlg = DialogProgress()
-			dlg.create("VAVOO.TO - Streamwechsel", text)
+			dlg.create(L(30167), text)
 			state["dlg"] = dlg
 		state["dlg"].update(percent, text)
 
@@ -638,7 +638,7 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 			return "cancelled"
 		return None
 
-	reasons = {"stalled": "hängt", "ended": "ist abgebrochen", "startup_failed": "startet nicht"}
+	reasons = {"stalled": L(30168), "ended": L(30169), "startup_failed": L(30170)}
 	try:
 		while True:
 			# Waehrend die naechste Quelle startet, bleibt der Dialog offen und kann
@@ -647,7 +647,7 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 				stall_seconds=stall_seconds, startup_seconds=startup_seconds,
 				check=check, on_started=close_dialog)
 			if result == "cancelled":
-				log("Live-TV %s: Streamwechsel vom Nutzer abgebrochen" % name)
+				log(L(30729) % name)
 				close_dialog()
 				_close_proxy_session(state["url"])
 				live_player.stop_and_settle()
@@ -655,21 +655,21 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 			if result not in reasons:
 				# "stopped" / "replaced" / "abort" -> Nutzer hat beendet oder gewechselt.
 				# Proxy-Session freigeben, damit Kodi den alten Stream sofort schliesst.
-				log("Live-TV kein Retry noetig: %s" % result)
+				log(L(30528) % result)
 				_close_proxy_session(state["url"])
 				return
 			# Ein Nutzer-Stopp kann Kodi beim Schliessen lange blockieren; sein Event
 			# kommt dann erst nach dem Stillstand-Urteil. Vor jedem Wechsel daher
 			# ausstehende Events abholen und bei einem Stopp nichts mehr tun.
 			if live_player.user_stop_pending():
-				log("Live-TV %s: Stopp nach %s erkannt, kein Wechsel" % (name, result))
+				log(L(30529) % (name, result))
 				_close_proxy_session(state["url"])
 				return
 			if not (want_retry and attempt < max_retries):
-				log("Live-TV Retry erschoepft/deaktiviert (%s)" % result)
+				log(L(30730) % result)
 				close_dialog()
 				if want_retry and n > 1:
-					dialog.notification("VAVOO.TO", "Alle Quellen fehlgeschlagen", xbmcgui.NOTIFICATION_WARNING, 3000)
+					dialog.notification("VAVOO.TO", L(30175), xbmcgui.NOTIFICATION_WARNING, 3000)
 				return
 
 			# Ab hier wird die alte Quelle nicht mehr gebraucht: Session sofort beenden.
@@ -678,8 +678,8 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 			# Neuladen der Playlist beendet das frueher.
 			_close_proxy_session(state["url"])
 			attempt += 1
-			failed = "Stream %s/%s (%s) %s." % (i + 1, n, get_stream_source(m[i]), reasons[result])
-			show_dialog("%s\nWechsle zur nächsten Quelle ..." % failed)
+			failed = L(30171) % (i + 1, n, get_stream_source(m[i]), reasons[result])
+			show_dialog(L(30172) % failed)
 			# Das Oeffnen des Dialogs wartet, bis Kodi einen laufenden Stopp fertig
 			# geschlossen hat; erst danach kommt dessen Event an. Das Stillstand-Urteil
 			# kann waehrend dieser Blockade gefallen sein -> hier erneut pruefen.
@@ -687,7 +687,7 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 			# es ebenfalls ein Stopp von aussen.
 			if live_player.user_stop_pending(1.0) or not (
 					live_player.isPlaying() or live_player.ended or live_player.error):
-				log("Live-TV %s: Stopp nach %s erkannt (nach Blockade), kein Wechsel" % (name, result))
+				log(L(30530) % (name, result))
 				close_dialog()
 				return
 			settled = live_player.stop_and_settle()
@@ -706,32 +706,32 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 			for _ in range(n):
 				i = (i + 1) % n
 				src = get_stream_source(m[i])
-				log("Live-TV-Stream %s -> naechste Quelle %s/%s (%s) (Versuch %s/%s)" % (result, i + 1, n, src, attempt, max_retries))
-				show_dialog("%s\nPrüfe Stream %s/%s (%s) ..." % (failed, i + 1, n, src))
+				log(L(30531) % (result, i + 1, n, src, attempt, max_retries))
+				show_dialog(L(30174) % (failed, i + 1, n, src))
 				reason, url, headers = _resolve_cancelable(m[i], check_switch)
 				if reason:
-					log("Live-TV %s: Streamwechsel beendet (%s)" % (name, reason))
+					log(L(30731) % (name, reason))
 					return
 				if url:
 					break
-				log("Live-TV %s: Quelle %s/%s (%s) übersprungen; versuche nächste Quelle" % (name, i + 1, n, src))
+				log(L(30521) % (name, i + 1, n, src))
 			if not url:
 				close_dialog()
-				showFailedNotification("Keine funktionierende Quelle")
+				showFailedNotification(L(30166))
 				return
 
 			o, play_url = _live_listitem(name, url, headers, i, n, src)
 			reason = check_switch()
 			if reason:
-				log("Live-TV %s: Streamwechsel beendet (%s)" % (name, reason))
+				log(L(30731) % (name, reason))
 				return
-			show_dialog("%s\nStarte Stream %s/%s (%s) ..." % (failed, i + 1, n, src))
+			show_dialog(L(30173) % (failed, i + 1, n, src))
 			live_player.reset()
-			log("Spiele %s" % play_url.split("|", 1)[0])
+			log(L(30728) % play_url.split("|", 1)[0])
 			state["url"] = play_url
 			live_player.play(play_url, o)
 	except Exception:
-		log("Live-TV %s: Streamwechsel fehlgeschlagen\n%s" % (name, format_exc()))
+		log(L(30732) % (name, format_exc()))
 	finally:
 		close_dialog()
 
@@ -752,12 +752,12 @@ def _channel_item(name, count, favorite, param, fav_list=False):
 	iconimage = "https://michaz1988.github.io/logos/%s" % img if img in chanicons else "DefaultTVShows.png"
 	o.setArt({"icon": iconimage, "thumb": iconimage, "poster": iconimage})
 	if favorite:
-		plot = "[COLOR gold]Liste der eigenen Live Favoriten[/COLOR]" if fav_list else "[COLOR gold]TV Favorit[/COLOR]"
-		cm = [("von TV Favoriten entfernen", "RunPlugin(%s)" % url_for({"action": "delTvFavorit", "name": name}))]
+		plot = L(30152) if fav_list else L(30153)
+		cm = [(L(30158), "RunPlugin(%s)" % url_for({"action": "delTvFavorit", "name": name}))]
 	else:
 		plot = ""
-		cm = [("zu TV Favoriten hinzufügen", "RunPlugin(%s)" % url_for({"action": "addTvFavorit", "name": name}))]
-	cm.append(("Einstellungen", "RunPlugin(%s)" % url_for({"action": "settings"})))
+		cm = [(L(30159), "RunPlugin(%s)" % url_for({"action": "addTvFavorit", "name": name}))]
+	cm.append((L(30150), "RunPlugin(%s)" % url_for({"action": "settings"})))
 	o.addContextMenuItems(cm)
 	ListItemInfoTag(o, 'video').set_info({"title": title, "plot": plot})
 	o.setProperty("IsPlayable", "true")

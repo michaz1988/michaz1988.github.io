@@ -49,7 +49,7 @@
                     <left>260</left>
                     <width>1400</width>
                     <height>100</height>
-                    <label>FTP SERVER gestartet, Adresse:</label>
+                    <label>$ADDON[plugin.video.tools 30237]</label>
                     <align>center</align>
                 </control>
                 <control type="label" id="100">
@@ -71,7 +71,7 @@
                     <left>590</left>
                     <width>340</width>
                     <align>center</align>
-                    <label>BEENDEN</label>
+                    <label>$ADDON[plugin.video.tools 30238]</label>
                     <onup>100</onup>
                     <ondown>100</ondown>
                     <onleft>302</onleft>
@@ -81,7 +81,7 @@
                     <left>990</left>
                     <width>340</width>
                     <align>center</align>
-                    <label>RUN IN BACKGROUND</label>
+                    <label>$ADDON[plugin.video.tools 30239]</label>
                     <onup>100</onup>
                     <ondown>100</ondown>
                     <onleft>301</onleft>

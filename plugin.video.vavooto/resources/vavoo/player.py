@@ -214,7 +214,7 @@ class LivePlayer(player):
                             result = self._confirm_stall(1.0, check)
                             if result != "stalled" or self.isPlayingVideo():
                                 if result == "stalled":
-                                    xbmc.log("VAVOOTO: Live-Stillstand erkannt (Zeit steht seit %.1f s, puffert=%s)"
+                                    xbmc.log(L(30709)
                                         % (frozen, getCondVisibility("Player.Caching")), xbmc.LOGINFO)
                                 return result
                             # Player waehrend der Wartezeit verschwunden -> wie unten behandeln

@@ -29,6 +29,10 @@ def exists(*args):
 
 addon = xbmcaddon.Addon("plugin.video.vavooto")
 addonInfo = addon.getAddonInfo
+
+def L(string_id):
+	return addon.getLocalizedString(string_id)
+
 addonID = "plugin.video.vavooto"
 addonpath = translatePath(addonInfo('path'))
 lib_path = os.path.join(addonpath, "resources", "lib")
@@ -304,7 +308,7 @@ def _request_auth_signature(payload_builder, headers, source, deadline, urls):
 	while True:
 		remaining = deadline - time.time()
 		if remaining < 3:
-			log("MediaHubMX signature source %s: Zeitbudget erschoepft nach %s Versuchen" % (source, attempt))
+			log(L(30715) % (source, attempt))
 			return None, None
 		attempt += 1
 		url = urls[(attempt - 1) % len(urls)]
@@ -323,9 +327,9 @@ def _request_auth_signature(payload_builder, headers, source, deadline, urls):
 			if valid_until:
 				log("Received valid MediaHubMX signature from %s, valid for %s seconds" % (source, int((valid_until - time.time() * 1000) / 1000)))
 				return signature, valid_until
-			log("Rejected invalid or expired MediaHubMX signature from %s (Versuch %s)" % (source, attempt))
+			log(L(30716) % (source, attempt))
 		except Exception:
-			log("MediaHubMX signature source %s Versuch %s fehlgeschlagen: %s" % (source, attempt, repr(sys.exc_info()[1])[:150]))
+			log(L(30717) % (source, attempt, repr(sys.exc_info()[1])[:150]))
 
 def getAuthSignature():
 	cached_signature = home.getProperty(_AUTH_SIGNATURE_PROPERTY)
@@ -548,7 +552,7 @@ def mhub_geil_get(subaddon, path, params=None, timeout=10, retries=1):
 				return True, res
 			except requests.RequestException as exc:
 				last_exc = exc
-				log("mhub_geil_get %s%s fehlgeschlagen: %s" % (addon_url, path, repr(exc)[:150]))
+				log(L(30718) % (addon_url, path, repr(exc)[:150]))
 		return False, None
 
 	ok_res, val = _try_bases(_get_geil_endpoints(refresh=False))
@@ -597,7 +601,7 @@ def get_vod_url_patterns():
 			if isinstance(manifest, dict) and isinstance(manifest.get("urlPatterns"), list):
 				patterns = [p for p in manifest["urlPatterns"] if isinstance(p, str) and p]
 		except Exception:
-			log("get_vod_url_patterns fehlgeschlagen:\n%s" % format_exc())
+			log(L(30719) % format_exc())
 		if patterns:
 			set_cache("vod_urlpatterns", patterns, 6)
 		else:
@@ -888,7 +892,7 @@ def get_meta(param):
 		if cacheOk and isinstance(data, dict): return data
 		try: data = request_json("GET", url, params=url_params, timeout=10, retries=1)
 		except Exception:
-			log("TMDb %s fehlgeschlagen:\n%s" % (url, format_exc()))
+			log(L(30720) % (url, format_exc()))
 			return {}
 		if not isinstance(data, dict) or data.get("success") is False: return {}
 		set_cache(cache_key, data, META_CACHE_HOURS)
@@ -973,7 +977,7 @@ def get_meta(param):
 		_episodes = meta.get("episodes") or []
 		episode = next((i for i in _episodes if i["episode_number"] == int(param["e"])), None)
 		if episode is None: return
-		_meta["title"] = episode["name"] if episode.get("name") else "Staffel:%s Episode:%s" % (param["s"], param["e"])
+		_meta["title"] = episode["name"] if episode.get("name") else L(30155) % (param["s"], param["e"])
 		if episode.get("overview") and episode.get("name"):
 			_meta["plot"] = episode.get("overview")
 		else:
@@ -1032,7 +1036,7 @@ def log(msg, header=""):
 		text = "<%s>" % type(msg).__name__
 	xbmc.log("####VAVOOTO#### %s%s" % ("%s " % header if header else "", text), xbmc.LOGDEBUG)
 
-def showFailedNotification(msg="Keine Streams gefunden"):
+def showFailedNotification(msg=L(30149)):
 	log(msg)
 	dialog.notification("VAVOO.TO", msg, addonInfo("icon"), 5000)
 	sys.exit()
@@ -1043,10 +1047,10 @@ def addDir(name, params, iconimage="DefaultFolder.png", isFolder=True, context=N
 	liz = ListItem(name)
 	liz.setArt({"icon":iconimage, "thumb":iconimage})
 	plot = " "
-	if not context: context.append(("Einstellungen", "RunPlugin(%s?action=settings)" % sys.argv[0]))
-	if name == "TV Favoriten (Live)":
-		plot = "[COLOR gold]Liste der eigenen Live Favoriten[/COLOR]"
-		context.append(("Alle Favoriten entfernen", "RunPlugin(%s?action=delallTvFavorit)" % sys.argv[0]))
+	if not context: context.append((L(30150), "RunPlugin(%s?action=settings)" % sys.argv[0]))
+	if name == L(30154):
+		plot = L(30152)
+		context.append((L(30151), "RunPlugin(%s?action=delallTvFavorit)" % sys.argv[0]))
 	liz.addContextMenuItems(context)
 	infoLabels={"title": name, "plot": plot}
 	info_tag = ListItemInfoTag(liz, 'video')

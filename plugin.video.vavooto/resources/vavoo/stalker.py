@@ -174,13 +174,13 @@ class StalkerPortal:
 					blocked = response.status_code == 403 or "IP adresiniz engellenmistir." in a
 					failed = response.status_code >= 400 or blocked or "js" not in a
 				except Exception as e:
-					log("Erster Portalversuch fehlgeschlagen: %s" % repr(e)[:150])
+					log(L(30710) % repr(e)[:150])
 					a = ""
 					blocked = False
 					failed = True
 					neterr = _stalker_net_error(e)
 				if failed and self.headers.get("User-Agent") != BROWSER_UA:
-					log("Zweiter Versuch mit Chrome User-Agent")
+					log(L(30512))
 					chrome_headers = dict(self.headers)
 					chrome_headers["User-Agent"] = BROWSER_UA
 					try:
@@ -192,12 +192,12 @@ class StalkerPortal:
 							self.headers = chrome_headers
 							neterr = False
 					except Exception as e:
-						log("Chrome-Versuch fehlgeschlagen: %s" % repr(e)[:150])
+						log(L(30711) % repr(e)[:150])
 						a = ""
 						failed = True
 						neterr = neterr or _stalker_net_error(e)
 				if blocked:
-					log("Abbruch: Portal blockiert")
+					log(L(30712))
 					if block_on_403 and self.persist:
 						_set_blocked()
 					return "IP BLOCKED"
@@ -393,7 +393,7 @@ class StalkerPortal:
 			if not account_info or not isinstance(account_info, dict):
 				if self._net_error:
 					return "NETWORK"
-				setSetting("account_info", ""); self.last_reason = "keine Account-Infos"; return "ACCOUNT Infos Empty"
+				setSetting("account_info", ""); self.last_reason = L(30200); return "ACCOUNT Infos Empty"
 			log(account_info)
 			phone = account_info.get("phone")
 			if phone:
@@ -402,7 +402,7 @@ class StalkerPortal:
 				except Exception:
 					expired = False
 				if expired:
-					self._blacklist(); setSetting("account_info", ""); self.last_reason = "Account abgelaufen"; return "ACCOUNT Expired"
+					self._blacklist(); setSetting("account_info", ""); self.last_reason = L(30199); return "ACCOUNT Expired"
 			setSetting("account_info", ",".join("%s:%s" % (k, v) for k, v in account_info.items()))
 
 			# Gruppen ZUERST: eine MAC, deren Portal keine der automatisch
@@ -414,14 +414,14 @@ class StalkerPortal:
 				return "IP BLOCKED"
 			if not g:
 				if self._net_error: return "NETWORK"
-				self.last_reason = "keine Sendergruppen"; return "No Genres"
+				self.last_reason = L(30197); return "No Genres"
 
 			active = _preselected_group_ids(g)
 			if not active:
 				# Keine der vorausgewaehlten Gruppen am Portal vorhanden -> fuer den
 				# Nutzer nutzlos; MAC NICHT verbrennen, weiter mit der naechsten.
-				log("Stalker check: keine der vorausgewaehlten Gruppen vorhanden")
-				self.last_reason = "keine vorausgewaehlten Gruppen"
+				log(L(30509))
+				self.last_reason = L(30198)
 				return "No Groups"
 
 			# Faellt channels() auf get_ordered_list zurueck, reicht fuer den Stream-Test
@@ -434,8 +434,8 @@ class StalkerPortal:
 					return "NETWORK"
 				# Auch der Fallback liefert nichts -> MAC/Token ok, aber Portal
 				# gedrosselt/ueberlastet. MAC NICHT verbrennen.
-				log("Stalker check: Account ok, aber Senderliste leer (Portal gedrosselt?)")
-				self.last_reason = "leere Senderliste (Portal gedrosselt?)"
+				log(L(30713))
+				self.last_reason = L(30201)
 				return "No Channels"
 
 			# Stream-Test: bis zu 5 zufaellige Sender aus den vorausgewaehlten Gruppen
@@ -468,9 +468,9 @@ class StalkerPortal:
 					if _stalker_net_error(e) or self._net_error:
 						return "NETWORK"
 			if not stream_ok:
-				log("Stalker check: Portal/Login ok, aber kein Test-Stream abspielbar (%s)" % repr(last_err)[:120])
-				detail = last_err if isinstance(last_err, str) else (type(last_err).__name__ if last_err else "kein Stream")
-				self.last_reason = "Stream nicht abspielbar (%s)" % detail
+				log(L(30513) % repr(last_err)[:120])
+				detail = last_err if isinstance(last_err, str) else (type(last_err).__name__ if last_err else L(30203))
+				self.last_reason = L(30202) % detail
 				return "No Stream"
 
 			# Senderliste erst nach bestandenem Stream-Test cachen.
@@ -501,7 +501,7 @@ class StalkerPortal:
 			return [_chan_entry(a) for a in data]
 		if not genre_ids or self._net_error:
 			return []
-		log("get_all_channels leer -> Fallback: Sender je Gruppe laden")
+		log(L(30501))
 		return self._channels_by_genres(genre_ids, max_pages)
 
 	def _channels_by_genres(self, genre_ids, max_pages=50):
@@ -539,7 +539,7 @@ class StalkerPortal:
 				if not data or per <= 0 or page * per >= total:
 					self.complete_groups.add(gid)
 					break
-		log("Fallback get_ordered_list: %s Sender aus %s Gruppen geladen" % (len(out), len(genre_ids)))
+		log(L(30506) % (len(out), len(genre_ids)))
 		return out
 
 	def get_tv_stream_url(self, channel):
@@ -563,14 +563,14 @@ def get_genres():
 	portal = StalkerPortal(get_cache_or_setting("stalkerurl"), get_cache_or_setting("mac"))
 	gruppen = portal.genres(cached=True)
 	if not isinstance(gruppen, dict) or not gruppen:
-		log("Keine Stalker-Gruppen vom Portal erhalten")
+		log(L(30502))
 		return []
 	for title, groupid in  gruppen.items():
 		titles.append(title.encode("utf-8", "ignore").decode("ascii", "ignore"))
 		ids.append(groupid)
 	chosen = _preselected_group_ids(gruppen)
 	preselect = [index for index, groupid in enumerate(ids) if str(groupid) in chosen]
-	indicies = selectDialog(titles, "Choose Groups", True, preselect)
+	indicies = selectDialog(titles, L(30178), True, preselect)
 	if indicies:
 		group = [ids[i] for i in indicies]
 		set_cache("stalker_groups", group)
@@ -585,7 +585,7 @@ def get_stalker_groups():
 		gOk, portal_genres = get_cache("sta_genres")
 		if gOk and isinstance(portal_genres, dict) and portal_genres:
 			if not (set(str(g) for g in chosen) & set(str(gid) for gid in portal_genres.values())):
-				log("Gespeicherte Stalker-Gruppen passen nicht zum Portal -> verworfen")
+				log(L(30510))
 				del_cache("stalker_groups")
 				return get_genres()
 		return chosen
@@ -633,7 +633,7 @@ def choose_portal():
 		a.append(key)
 		b.append(value)
 		c.append("%s, %s mac" % (urlsplit(key).hostname, len(value)))
-	indicies = selectDialog(c, "Stalkerurl auswählen")
+	indicies = selectDialog(c, L(30177))
 	if indicies >=0: check_portal(a[indicies], b[indicies])
 
 def new_mac(silent=False):
@@ -642,7 +642,7 @@ def new_mac(silent=False):
 	maclists = get_maclists()
 	maclist = maclists.get(url)
 	if not maclist:
-		log("Keine MAC-Liste für URL: %s" % url)
+		log(L(30507) % url)
 		return False
 	return check_portal(url, maclist, silent)
 	
@@ -695,7 +695,7 @@ def _endpoint_from_portal_js(c_root, headers=None):
 	except Exception as exc:
 		# Transportfehler kann auch bei lebendem Host auftreten (JS langsam/gesperrt,
 		# /portal.php aber erreichbar) -> nicht als tot werten, Aufrufer prueft /portal.php.
-		log("Portal-JS nicht erreichbar: %s" % repr(exc)[:120])
+		log(L(30511) % repr(exc)[:120])
 		return None, "NETWORK"
 	code = getattr(r, "status_code", 0)
 	text = getattr(r, "text", "") or ""
@@ -713,7 +713,7 @@ def _endpoint_from_portal_js(c_root, headers=None):
 		ep = base + suffix
 	else:
 		ep = base + path + suffix
-	log("Stalker-Lade-Adresse aus xpcom.common.js gelesen: %s" % ep)
+	log(L(30503) % ep)
 	return ep, "OK"
 
 def discover_endpoint(url, maclist, prog=None):
@@ -731,7 +731,7 @@ def discover_endpoint(url, maclist, prog=None):
 	headers = StalkerPortal(url, mac, persist=False, endpoint=base + "/portal.php").headers
 
 	if prog is not None:
-		prog.update(3, "Lese Portal-Adresse\n%s" % c_root)
+		prog.update(3, L(30184) % c_root)
 	ep, reason = _endpoint_from_portal_js(c_root, headers)
 	ep_from_js = bool(ep)
 	if not ep:
@@ -745,7 +745,7 @@ def discover_endpoint(url, maclist, prog=None):
 		return None
 
 	if prog is not None:
-		prog.update(10, "Pruefe Portal-Adresse\n%s" % ep)
+		prog.update(10, L(30185) % ep)
 	status = _probe_endpoint(url, mac, ep)
 	if status == "BLOCKED":
 		return "IP BLOCKED"
@@ -753,13 +753,13 @@ def discover_endpoint(url, maclist, prog=None):
 	# wenn diese eine MAC (noch) kein Token liefert.
 	if status == "OK" or (ep_from_js and status == "INVALID"):
 		set_cache({"id": "stalker_endpoint", "url": url}, ep, 24)
-		log("Stalker-Lade-Adresse bestaetigt: %s" % ep)
+		log(L(30714) % ep)
 		return ep
 	if status == "NETWORK":
-		log("Stalker-Host nicht erreichbar: %s" % base)
+		log(L(30508) % base)
 		return "NETWORK"
 	# erreichbar, aber kein Token und keine Adresse aus der Portal-JS -> unbrauchbar
-	log("Portal nennt keine nutzbare Lade-Adresse: %s" % url)
+	log(L(30504) % url)
 	return None
 
 def check_portal(url, maclist, silent=False):
@@ -773,24 +773,24 @@ def check_portal(url, maclist, silent=False):
 	for key in ("sta_channels", "sta_channels_groups", "sta_genres"):
 		del_cache(key)
 	if silent == False:
-		progress.create("TESTE STALKER MAC ADRESSEN", "Pruefe Mac Adressen ...")
-	setSetting("portal_ok", "Teste Portal-Adresse ...")
+		progress.create(L(30180), L(30181))
+	setSetting("portal_ok", L(30182))
 	# Zuerst die Stalker-Adresse pruefen: passenden Portal-Pfad aus der Liste finden.
 	# Ein Treffer wird gecacht, danach nutzen alle StalkerPortal-Instanzen diesen Pfad.
 	del_cache({"id": "stalker_endpoint", "url": url})
 	endpoint = discover_endpoint(url, maclist, prog=(None if silent else progress))
 	if endpoint == "IP BLOCKED":
 		if silent == False: progress.close()
-		dialog.notification("VAVOO.TO", "IP BLOCKED - anderes Portal waehlen, Stalker deaktiviert", xbmcgui.NOTIFICATION_ERROR, 3000)
+		dialog.notification("VAVOO.TO", L(30186), xbmcgui.NOTIFICATION_ERROR, 3000)
 		_set_blocked()
 		return False
 	if endpoint == "NETWORK":
 		if silent == False:
 			progress.close()
-			dialog.notification("VAVOO.TO", "Stalker-Portal nicht erreichbar - Netzwerk pruefen", xbmcgui.NOTIFICATION_WARNING, 3000)
-		setSetting("portal_ok", "Portal nicht erreichbar")
+			dialog.notification("VAVOO.TO", L(30187), xbmcgui.NOTIFICATION_WARNING, 3000)
+		setSetting("portal_ok", L(30188))
 		return False
-	setSetting("portal_ok", "Teste Mac Adressen ...")
+	setSetting("portal_ok", L(30183))
 	try:
 		budget = max(1, int(getSetting("stalker_retry")))
 	except (TypeError, ValueError):
@@ -802,13 +802,13 @@ def check_portal(url, maclist, silent=False):
 	pace = _stalker_pace()
 	checks = 0
 	reason = ""
-	REASON_FALLBACK = {"No Stream": "Stream nicht abspielbar", "No Channels": "leere Senderliste", "No Genres": "keine Sendergruppen", "No Groups": "keine vorausgewaehlten Gruppen", "ACCOUNT Expired": "Account abgelaufen", "ACCOUNT Infos Empty": "keine Account-Infos"}
+	REASON_FALLBACK = {"No Stream": L(30195), "No Channels": L(30196), "No Genres": L(30197), "No Groups": L(30198), "ACCOUNT Expired": L(30199), "ACCOUNT Infos Empty": L(30200)}
 	# Weiche Fehler: MAC/Login ok, aber das Portal liefert nicht -> MAC NICHT verbrennen.
 	# Meldung, wenn ALLE weichen Fehler denselben Grund haben (sonst: kein Stream).
 	SOFT_MSG = {
-		"No Stream": "Login ok - kein Stream abspielbar (Geo/IP/Portal)",
-		"No Channels": "Login ok - Portal liefert keine Senderliste (ueberlastet?)",
-		"No Groups": "Login ok - keine der vorausgewaehlten Gruppen am Portal",
+		"No Stream": L(30204),
+		"No Channels": L(30205),
+		"No Groups": L(30206),
 	}
 	soft = []    # (mac, chk)
 	saw_expired = False
@@ -825,9 +825,9 @@ def check_portal(url, maclist, silent=False):
 			progress.close(); return False
 		checks += 1
 		if silent == False:
-			detail = ("\nvorige MAC: %s" % reason) if reason else ""
-			progress.update(min(99, int(checks * 100 / max(budget, 1))), "Teste MAC %s/%s\n%s%s" % (checks, budget, mac, detail))
-		setSetting("portal_ok", "Teste MAC %s/%s%s" % (checks, budget, (" - zuvor: %s" % reason) if reason else ""))
+			detail = (L(30191) % reason) if reason else ""
+			progress.update(min(99, int(checks * 100 / max(budget, 1))), L(30192) % (checks, budget, mac, detail))
+		setSetting("portal_ok", L(30190) % (checks, budget, (L(30193) % reason) if reason else ""))
 		setSetting("mac", mac)
 		set_cache("mac", mac)
 		if checks > 1 and pace and monitor.waitForAbort(pace):
@@ -840,13 +840,13 @@ def check_portal(url, maclist, silent=False):
 			return True
 		if chk == "IP BLOCKED":
 			if silent == False: progress.close()
-			dialog.notification("VAVOO.TO", "IP BLOCKED - anderes Portal waehlen, Stalker deaktiviert", xbmcgui.NOTIFICATION_ERROR, 3000)
+			dialog.notification("VAVOO.TO", L(30186), xbmcgui.NOTIFICATION_ERROR, 3000)
 			return False
 		if chk == "NETWORK":
 			if silent == False:
 				progress.close()
-				dialog.notification("VAVOO.TO", "Stalker-Portal nicht erreichbar", xbmcgui.NOTIFICATION_WARNING, 3000)
-			setSetting("portal_ok", "Portal nicht erreichbar")
+				dialog.notification("VAVOO.TO", L(30189), xbmcgui.NOTIFICATION_WARNING, 3000)
+			setSetting("portal_ok", L(30188))
 			return False
 		reason = portal.last_reason or REASON_FALLBACK.get(chk, chk)
 		if chk == "ACCOUNT Expired":
@@ -858,7 +858,7 @@ def check_portal(url, maclist, silent=False):
 				# erst nach 3 MACs ohne passende Gruppen abbrechen.
 				break
 			if silent == False:
-				progress.update(min(99, int(checks * 100 / max(budget, 1))), "Login ok - weiter: %s  %s/%s" % (reason, checks, budget))
+				progress.update(min(99, int(checks * 100 / max(budget, 1))), L(30194) % (reason, checks, budget))
 			continue
 		# No Genres / ACCOUNT Expired / ACCOUNT Infos Empty (check() hat ggf. schon geblacklistet)
 		if mac not in faultymaclist:
@@ -877,9 +877,9 @@ def check_portal(url, maclist, silent=False):
 		if silent == False:
 			dialog.notification("VAVOO.TO", msg, xbmcgui.NOTIFICATION_WARNING, 4000)
 	elif saw_expired:
-		setSetting("portal_ok", "Nur abgelaufene Mac Adressen")
+		setSetting("portal_ok", L(30207))
 	else:
-		setSetting("portal_ok", "Keine gueltige Mac")
-	log("check_portal: keine funktionierende Mac (checks=%s no_stream=%s)" % (checks, len(soft)))
+		setSetting("portal_ok", L(30208))
+	log(L(30505) % (checks, len(soft)))
 	return False
 

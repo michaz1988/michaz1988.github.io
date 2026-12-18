@@ -2,6 +2,7 @@
 """Mark oversized thumbnail caches and clean them before Kodi exits."""
 
 import os
+from resources.lib.strings import L
 import shutil
 
 import xbmc
@@ -33,7 +34,7 @@ def directory_exceeds_limit(path, limit=THUMBNAIL_LIMIT):
 				total += os.path.getsize(file_path)
 			except OSError as error:
 				xbmc.log(
-					'Thumbnail-Datei konnte nicht geprüft werden: %s' % error,
+					L(30214) % error,
 					xbmc.LOGDEBUG,
 				)
 			if total > limit:
@@ -68,7 +69,7 @@ def check_at_startup(thumbnail_path=None, marker_path=None):
 		return True
 	if directory_exceeds_limit(thumbnail_path):
 		set_marker(marker_path)
-		xbmc.log('Thumbnail-Cache überschreitet 50 MiB; Marker wurde gesetzt.', xbmc.LOGINFO)
+		xbmc.log(L(30215), xbmc.LOGINFO)
 		return True
 	return False
 
@@ -91,12 +92,12 @@ def cleanup_before_exit(thumbnail_path=None, packages_path=None, marker_path=Non
 			_remove_directory(thumbnail_path)
 			if os.path.lexists(marker_path):
 				os.remove(marker_path)
-			xbmc.log('Markierter Thumbnail-Cache wurde vor dem Beenden gelöscht.', xbmc.LOGINFO)
+			xbmc.log(L(30216), xbmc.LOGINFO)
 		except OSError as error:
-			xbmc.log('Thumbnail-Cache konnte nicht gelöscht werden: %s' % error, xbmc.LOGERROR)
+			xbmc.log(L(30217) % error, xbmc.LOGERROR)
 
 	try:
 		_remove_directory(packages_path)
-		xbmc.log('Addon-Paketcache wurde vor dem Beenden gelöscht.', xbmc.LOGINFO)
+		xbmc.log(L(30218), xbmc.LOGINFO)
 	except OSError as error:
-		xbmc.log('Addon-Paketcache konnte nicht gelöscht werden: %s' % error, xbmc.LOGERROR)
+		xbmc.log(L(30219) % error, xbmc.LOGERROR)

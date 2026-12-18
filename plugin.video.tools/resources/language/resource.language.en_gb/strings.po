@@ -1,0 +1,584 @@
+# Tools strings
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.video.tools\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "Addon Summary"
+msgid "Tools for setting up and maintaining Kodi"
+msgstr ""
+
+msgctxt "Addon Description"
+msgid "Tool collection for Kodi settings, builds, backups, network functions, repository tests and maintenance tasks."
+msgstr ""
+
+msgctxt "#30100"
+msgid "Buffer fix:\nOptimal buffer for your system:	   %s bytes   /   %s MB\nHow do you want to optimise?"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Buffer set to %s MB.\nKodi will now quit so the setting takes effect. Please restart."
+msgstr ""
+
+msgctxt "#30102"
+msgid "Buffer set manually.\nKodi will now quit so the setting takes effect. Please restart."
+msgstr ""
+
+msgctxt "#30103"
+msgid "Automatic"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Enter manually"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#30106"
+msgid "100 Continue"
+msgstr ""
+
+msgctxt "#30107"
+msgid "101 Switching Protocols"
+msgstr ""
+
+msgctxt "#30108"
+msgid "102 Processing"
+msgstr ""
+
+msgctxt "#30109"
+msgid "200 [COLOR green]OK[/COLOR]"
+msgstr ""
+
+msgctxt "#30110"
+msgid "201 Created"
+msgstr ""
+
+msgctxt "#30111"
+msgid "202 Accepted"
+msgstr ""
+
+msgctxt "#30112"
+msgid "203 Non-Authoritative Information"
+msgstr ""
+
+msgctxt "#30113"
+msgid "204 No Content"
+msgstr ""
+
+msgctxt "#30114"
+msgid "205 Reset Content"
+msgstr ""
+
+msgctxt "#30115"
+msgid "206 Partial Content"
+msgstr ""
+
+msgctxt "#30116"
+msgid "207 Multi-Status"
+msgstr ""
+
+msgctxt "#30117"
+msgid "208 Already Reported"
+msgstr ""
+
+msgctxt "#30118"
+msgid "226 IM Used"
+msgstr ""
+
+msgctxt "#30119"
+msgid "300 Multiple Choices"
+msgstr ""
+
+msgctxt "#30120"
+msgid "301 Moved Permanently"
+msgstr ""
+
+msgctxt "#30121"
+msgid "302 Found"
+msgstr ""
+
+msgctxt "#30122"
+msgid "303 See Other"
+msgstr ""
+
+msgctxt "#30123"
+msgid "304 Not Modified"
+msgstr ""
+
+msgctxt "#30124"
+msgid "305 Use Proxy"
+msgstr ""
+
+msgctxt "#30125"
+msgid "307 Temporary Redirect"
+msgstr ""
+
+msgctxt "#30126"
+msgid "308 Permanent Redirect"
+msgstr ""
+
+msgctxt "#30127"
+msgid "400 Bad Request"
+msgstr ""
+
+msgctxt "#30128"
+msgid "401 Unauthorized"
+msgstr ""
+
+msgctxt "#30129"
+msgid "402 Payment Required"
+msgstr ""
+
+msgctxt "#30130"
+msgid "403 [COLOR red]Forbidden[/COLOR]"
+msgstr ""
+
+msgctxt "#30131"
+msgid "404 [COLOR red]Not Found (offline)[/COLOR]"
+msgstr ""
+
+msgctxt "#30132"
+msgid "405 Method Not Allowed"
+msgstr ""
+
+msgctxt "#30133"
+msgid "406 Not Acceptable"
+msgstr ""
+
+msgctxt "#30134"
+msgid "407 Proxy Authentication Required"
+msgstr ""
+
+msgctxt "#30135"
+msgid "408 Request Timeout"
+msgstr ""
+
+msgctxt "#30136"
+msgid "409 Conflict"
+msgstr ""
+
+msgctxt "#30137"
+msgid "410 Gone"
+msgstr ""
+
+msgctxt "#30138"
+msgid "411 Length Required"
+msgstr ""
+
+msgctxt "#30139"
+msgid "412 Precondition Failed"
+msgstr ""
+
+msgctxt "#30140"
+msgid "413 Payload Too Large"
+msgstr ""
+
+msgctxt "#30141"
+msgid "414 URI Too Long"
+msgstr ""
+
+msgctxt "#30142"
+msgid "415 Unsupported Media Type"
+msgstr ""
+
+msgctxt "#30143"
+msgid "416 Range Not Satisfiable"
+msgstr ""
+
+msgctxt "#30144"
+msgid "417 Expectation Failed"
+msgstr ""
+
+msgctxt "#30145"
+msgid "418 I'm a teapot"
+msgstr ""
+
+msgctxt "#30146"
+msgid "421 Misdirected Request"
+msgstr ""
+
+msgctxt "#30147"
+msgid "422 Unprocessable Entity"
+msgstr ""
+
+msgctxt "#30148"
+msgid "423 Locked"
+msgstr ""
+
+msgctxt "#30149"
+msgid "424 Failed Dependency"
+msgstr ""
+
+msgctxt "#30150"
+msgid "426 Upgrade Required"
+msgstr ""
+
+msgctxt "#30151"
+msgid "428 Precondition Required"
+msgstr ""
+
+msgctxt "#30152"
+msgid "429 Too Many Requests"
+msgstr ""
+
+msgctxt "#30153"
+msgid "431 Request Header Fields Too Large"
+msgstr ""
+
+msgctxt "#30154"
+msgid "444 Connection Closed Without Response"
+msgstr ""
+
+msgctxt "#30155"
+msgid "451 Unavailable For Legal Reasons"
+msgstr ""
+
+msgctxt "#30156"
+msgid "499 Client Closed Request"
+msgstr ""
+
+msgctxt "#30157"
+msgid "500 Internal Server Error"
+msgstr ""
+
+msgctxt "#30158"
+msgid "501 Not Implemented"
+msgstr ""
+
+msgctxt "#30159"
+msgid "502 [COLOR red]Bad Gateway[/COLOR]"
+msgstr ""
+
+msgctxt "#30160"
+msgid "503 Service Unavailable"
+msgstr ""
+
+msgctxt "#30161"
+msgid "504 Gateway Timeout"
+msgstr ""
+
+msgctxt "#30162"
+msgid "505 HTTP Version Not Supported"
+msgstr ""
+
+msgctxt "#30163"
+msgid "506 Variant Also Negotiates"
+msgstr ""
+
+msgctxt "#30164"
+msgid "507 Insufficient Storage"
+msgstr ""
+
+msgctxt "#30165"
+msgid "508 Loop Detected"
+msgstr ""
+
+msgctxt "#30166"
+msgid "510 Not Extended"
+msgstr ""
+
+msgctxt "#30167"
+msgid "511 Network Authentication Required"
+msgstr ""
+
+msgctxt "#30168"
+msgid "599 [COLOR red]Network Connect Timeout Error[/COLOR]"
+msgstr ""
+
+msgctxt "#30169"
+msgid "Thumbnail check at startup failed: %s"
+msgstr ""
+
+msgctxt "#30170"
+msgid "Kodi is quitting"
+msgstr ""
+
+msgctxt "#30171"
+msgid "Preparing data ..."
+msgstr ""
+
+msgctxt "#30172"
+msgid "Create backup"
+msgstr ""
+
+msgctxt "#30173"
+msgid "Create build"
+msgstr ""
+
+msgctxt "#30174"
+msgid "Restore backup"
+msgstr ""
+
+msgctxt "#30175"
+msgid "Checking backup ..."
+msgstr ""
+
+msgctxt "#30176"
+msgid "Install build?"
+msgstr ""
+
+msgctxt "#30177"
+msgid "Copying add-ons and user data ..."
+msgstr ""
+
+msgctxt "#30178"
+msgid "Cleaning build ..."
+msgstr ""
+
+msgctxt "#30179"
+msgid "Finalising archive ..."
+msgstr ""
+
+msgctxt "#30180"
+msgid "%s finished"
+msgstr ""
+
+msgctxt "#30181"
+msgid "Saved to:\n%s"
+msgstr ""
+
+msgctxt "#30182"
+msgid "Is the backup in:\n%s"
+msgstr ""
+
+msgctxt "#30183"
+msgid "Replacing user data ..."
+msgstr ""
+
+msgctxt "#30184"
+msgid "Restoring add-ons ..."
+msgstr ""
+
+msgctxt "#30185"
+msgid "Backup restored."
+msgstr ""
+
+msgctxt "#30186"
+msgid "Install build"
+msgstr ""
+
+msgctxt "#30187"
+msgid "Apply Kodi settings"
+msgstr ""
+
+msgctxt "#30188"
+msgid "Show IP"
+msgstr ""
+
+msgctxt "#30189"
+msgid "Test repositories"
+msgstr ""
+
+msgctxt "#30190"
+msgid "Quit"
+msgstr ""
+
+msgctxt "#30191"
+msgid "Buffer fix"
+msgstr ""
+
+msgctxt "#30192"
+msgid "Remove thumbnails"
+msgstr ""
+
+msgctxt "#30193"
+msgid "ALL SETTINGS"
+msgstr ""
+
+msgctxt "#30194"
+msgid "%s - Settings"
+msgstr ""
+
+msgctxt "#30195"
+msgid "Local IP: %s"
+msgstr ""
+
+msgctxt "#30196"
+msgid "Remove all thumbnails?"
+msgstr ""
+
+msgctxt "#30197"
+msgid "Settings applied. Restart Kodi for the PVR settings to take effect."
+msgstr ""
+
+msgctxt "#30198"
+msgid "Creating %s ..."
+msgstr ""
+
+msgctxt "#30199"
+msgid "Backup not found:\n%s"
+msgstr ""
+
+msgctxt "#30200"
+msgid "not available"
+msgstr ""
+
+msgctxt "#30201"
+msgid "Archive could not be created:\n%s"
+msgstr ""
+
+msgctxt "#30202"
+msgid "Backup could not be restored:\n%s"
+msgstr ""
+
+msgctxt "#30203"
+msgid "Done"
+msgstr ""
+
+msgctxt "#30204"
+msgid "IP addresses"
+msgstr ""
+
+msgctxt "#30205"
+msgid "Invalid path in backup: %s"
+msgstr ""
+
+msgctxt "#30206"
+msgid "The backup must contain the folders addons and userdata."
+msgstr ""
+
+msgctxt "#30207"
+msgid "Old backup data could not be removed: %s"
+msgstr ""
+
+msgctxt "#30208"
+msgid "Add-on name for %s could not be read: %s"
+msgstr ""
+
+msgctxt "#30209"
+msgid "Restoring backup failed: %s"
+msgstr ""
+
+msgctxt "#30210"
+msgid "Invalid path in build: %s"
+msgstr ""
+
+msgctxt "#30211"
+msgid "FTP server is running in the background"
+msgstr ""
+
+msgctxt "#30212"
+msgid "Starting download..."
+msgstr ""
+
+msgctxt "#30213"
+msgid "Extracting..."
+msgstr ""
+
+msgctxt "#30214"
+msgid "Thumbnail file could not be checked: %s"
+msgstr ""
+
+msgctxt "#30215"
+msgid "Thumbnail cache exceeds 50 MiB; marker set."
+msgstr ""
+
+msgctxt "#30216"
+msgid "Marked thumbnail cache was deleted before quitting."
+msgstr ""
+
+msgctxt "#30217"
+msgid "Thumbnail cache could not be deleted: %s"
+msgstr ""
+
+msgctxt "#30218"
+msgid "Add-on package cache was deleted before quitting."
+msgstr ""
+
+msgctxt "#30219"
+msgid "Add-on package cache could not be deleted: %s"
+msgstr ""
+
+msgctxt "#30220"
+msgid "Preparing speed test …"
+msgstr ""
+
+msgctxt "#30221"
+msgid "Loading configuration …"
+msgstr ""
+
+msgctxt "#30222"
+msgid "Unknown provider"
+msgstr ""
+
+msgctxt "#30223"
+msgid "Loading server list …\n%s"
+msgstr ""
+
+msgctxt "#30224"
+msgid "Finding best server …"
+msgstr ""
+
+msgctxt "#30225"
+msgid "Unknown"
+msgstr ""
+
+msgctxt "#30226"
+msgid "Testing download …\n%s (%s)"
+msgstr ""
+
+msgctxt "#30227"
+msgid "Testing upload …\n%s (%s)"
+msgstr ""
+
+msgctxt "#30228"
+msgid "Speed test finished."
+msgstr ""
+
+msgctxt "#30229"
+msgid "%s\nCurrent: %.2f Mbit/s"
+msgstr ""
+
+msgctxt "#30230"
+msgid "The speed test failed:\n%s"
+msgstr ""
+
+msgctxt "#30231"
+msgid "Speed test cancelled by user."
+msgstr ""
+
+msgctxt "#30232"
+msgid "Speed test failed: %s"
+msgstr ""
+
+msgctxt "#30233"
+msgid "REPO STATUS TEST!\nPLEASE WAIT ..."
+msgstr ""
+
+msgctxt "#30234"
+msgid "TESTING REPO:\n"
+msgstr ""
+
+msgctxt "#30235"
+msgid "TESTING REPO\n:"
+msgstr ""
+
+msgctxt "#30236"
+msgid " = [COLOR red]Unknown status code (( "
+msgstr ""
+
+msgctxt "#30237"
+msgid "FTP SERVER started, address:"
+msgstr ""
+
+msgctxt "#30238"
+msgid "QUIT"
+msgstr ""
+
+msgctxt "#30239"
+msgid "RUN IN BACKGROUND"
+msgstr ""
+
+msgctxt "#30240"
+msgid "The build archive is empty."
+msgstr ""
+
+msgctxt "#30241"
+msgid "Enter buffer in bytes"
+msgstr ""

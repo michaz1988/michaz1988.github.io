@@ -10,9 +10,9 @@ NYDUS_LIVE_URL = NYDUS_BASE_URL + "/stream/live/"
 NYDUS_EMBED_URL = NYDUS_BASE_URL + "/stream/embedplayer_hq.php?id=%s"
 
 CATEGORIES = (
-    {"slug": "de", "label": "Deutsche TV", "category_id": 1},
-    {"slug": "at", "label": "Österreichische TV", "category_id": 61},
-    {"slug": "ch", "label": "Schweizer TV", "category_id": 100},
+    {"slug": "de", "label": L(30210), "category_id": 1},
+    {"slug": "at", "label": L(30211), "category_id": 61},
+    {"slug": "ch", "label": L(30212), "category_id": 100},
 )
 
 NYDUS_AUSTRIA_IDS = {"orf-1", "orf-2", "servus-tv"}
@@ -152,7 +152,7 @@ def _load_nydus_channels():
 
             channels.append({
                 "name": name,
-                "group": slug_to_label.get(cat_slug, "Deutsche TV"),
+                "group": slug_to_label.get(cat_slug, L(30210)),
                 "group_slug": cat_slug,
                 "source": "lite",
                 "stream_type": "nydus",
@@ -183,7 +183,7 @@ def _resolve_nydus_hd(nydus_id):
         m_atob = (re.search(r"drawIFR2\(\s*atob\(\s*['\"]([^'\"]+)", s1)
                   or re.search(r"atob\(\s*['\"]([^'\"]+)", s1))
         if not m_atob:
-            log("LiteTV Nydus %s: keine Player-URL in der Embed-Seite gefunden" % nydus_id)
+            log(L(30500) % nydus_id)
             return None, None
         iframe_url = base64.b64decode(m_atob.group(1)).decode("utf-8", errors="ignore")
 

@@ -107,7 +107,7 @@ def close_session(sid):
             sess = sessions.get(sid)
         if sess is not None:
             sess.stop.set()
-    log("Proxy-Session %s beendet (%s offene Verbindungen getrennt)" % (sid, len(conns)))
+    log(L(30700) % (sid, len(conns)))
 
 
 def get_httpx():
@@ -144,10 +144,10 @@ def _reresolve_vavoo(src_b64):
     try:
         fresh, _ = resolve_vavoo_live(vavoo_link, timeout=8, retries=0)
         if fresh:
-            log("VAVOO Proxy: Quelle neu aufgeloest")
+            log(L(30533))
         return fresh or ""
     except Exception as exc:
-        _neterr("VAVOO Proxy Re-Resolve fehlgeschlagen", exc)
+        _neterr(L(30547), exc)
         return ""
 
 
@@ -266,7 +266,7 @@ class VavooSession:
             seq = _media_sequence(r.text)
             if seq is not None and seq == self._last_seq:
                 if time.time() - self._seq_since > max(20.0, 3 * self.target_duration):
-                    log("VAVOO Proxy: Playlist eingefroren (seq=%s) -> Re-Resolve" % seq)
+                    log(L(30701) % seq)
                     bad = True
             elif seq != self._last_seq:
                 self._last_seq = seq
@@ -326,7 +326,7 @@ class VavooSession:
                 if r.status_code == 200 and r.content:
                     data = r.content
         except Exception as exc:
-            _neterr("VAVOO Proxy Segment-Download fehlgeschlagen", exc)
+            _neterr(L(30548), exc)
         if data is not None:
             self._cache_put(seg_url, data)
         with self.lock:
@@ -413,7 +413,7 @@ def _register_vavoo_session(m3u8_url, vavoo_link):
     try:
         sess._fetch_playlist()
     except Exception:
-        log("VAVOO Proxy Priming fehlgeschlagen:\n%s" % format_exc())
+        log(L(30702) % format_exc())
     sess.start()
     return sid
 
@@ -606,10 +606,10 @@ class StalkerTsSession:
                 return False
             self.stream_url = fresh_url
             self.headers = self._clean_headers(fresh_headers)
-            log("Stalker TS Proxy: temporaeren Link neu aufgeloest")
+            log(L(30703))
             return True
         except Exception as exc:
-            _neterr("Stalker TS Proxy Re-Resolve fehlgeschlagen", exc)
+            _neterr(L(30549), exc)
             return False
 
     def _run(self):
@@ -657,9 +657,9 @@ class StalkerTsSession:
                         if not resumed and now - resume_started < STALKER_RESUME_TIMEOUT:
                             continue
                         if resumed:
-                            log("Stalker TS Proxy: Wiederholung bis zum letzten Video-PTS uebersprungen")
+                            log(L(30544))
                         else:
-                            log("Stalker TS Proxy: PTS-Suche nach Timeout fortgesetzt")
+                            log(L(30545))
                         resume_pts = None
                         segment_started = now
                     complete = (len(buffer) // 188) * 188
@@ -695,8 +695,8 @@ class StalkerTsSession:
                 # Ausschnitt wiederholen. Deshalb fuer denselben Sender nach
                 # jedem EOF zuerst einen frischen create_link anfordern.
                 refreshed = self._reresolve()
-                log("Stalker TS Proxy: Upstream-Ende, Reconnect %s (%s)" % (
-                    reconnects, "frischer Link" if refreshed else "bestehender Link"
+                log(L(30704) % (
+                    reconnects, L(30554) if refreshed else L(30555)
                 ))
                 delay = 0.2 if refreshed else 1.0
             else:
@@ -895,12 +895,12 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                 else:
                     self._respond_bytes(r.read(), ctype)
         except Exception as exc:
-            _neterr("Proxy Passthrough Fehler", exc)
+            _neterr(L(30535), exc)
             if headers_sent:
                 # Body schon unterwegs -> keine Fehlerseite hinterherschreiben
                 self.close_connection = True
             else:
-                self._fail(502, "Upstream Fehler")
+                self._fail(502, "Upstream error")
 
     def _serve_session_segment(self, sess, seg_url):
         """Cache-Hit: sofort. Miss: waehrend des Downloads durchstreamen (kein
@@ -953,12 +953,12 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                 if len(buf) == total:
                     sess._cache_put(seg_url, bytes(buf))
         except Exception as exc:
-            _neterr("Segment-Stream Fehler", exc)
+            _neterr(L(30536), exc)
             if headers_sent:
                 # Body schon unterwegs -> keine Fehlerseite hinterherschreiben
                 self.close_connection = True
             else:
-                self._fail(504, "Segment nicht verfuegbar")
+                self._fail(504, "Segment not available")
 
     # ---- Router ----
     def _route(self):
@@ -967,7 +967,7 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
             params = dict(parse_qsl(parsed.query))
             target_url = params.get("url", "")
             if target_url and not _signed(target_url, params.get("sig")):
-                self._fail(403, "Unbekannte Ziel-URL")
+                self._fail(403, "Unknown target URL")
                 return
             ref = params.get("ref", "")
             try:
@@ -978,11 +978,11 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
             if parsed.path == "/stalker_live.m3u8":
                 sess = _get_stalker_session(params.get("sid", ""))
                 if sess is None:
-                    self._fail(404, "Stalker Session nicht gefunden")
+                    self._fail(404, "Stalker session not found")
                     return
                 text = sess.get_playlist(self.server.server_address[1])
                 if not text:
-                    self._fail(503, "Noch keine TS-Daten")
+                    self._fail(503, "No TS data yet")
                     return
                 self._respond_text(text, "application/vnd.apple.mpegurl")
                 return
@@ -995,7 +995,7 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                     seq = -1
                 data = sess.get_segment(seq) if sess is not None else None
                 if data is None:
-                    self._fail(404, "Segment nicht gefunden")
+                    self._fail(404, "Segment not found")
                     return
                 self._respond_bytes(data, "video/MP2T")
                 return
@@ -1010,8 +1010,8 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                 try:
                     r = client.get(target_url, headers=headers)
                 except Exception as exc:
-                    _neterr("Nydus Playlist Fehler", exc)
-                    self._fail(502, "Upstream nicht verfuegbar")
+                    _neterr(L(30542), exc)
+                    self._fail(502, "Upstream not available")
                     return
                 port = self.server.server_address[1]
                 lines = []
@@ -1032,8 +1032,8 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                 try:
                     r = client.get(target_url, headers=headers)
                 except Exception as exc:
-                    _neterr("Nydus Segment Fehler", exc)
-                    self._fail(502, "Upstream nicht verfuegbar")
+                    _neterr(L(30546), exc)
+                    self._fail(502, "Upstream not available")
                     return
                 ts_data = decode_foobarx(r.text, ext, offset)
                 self._respond_bytes(ts_data, "video/MP2T")
@@ -1045,7 +1045,7 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                 if sess is not None:
                     text, base = sess.get_playlist()
                     if not text:
-                        self._fail(502, "Upstream nicht verfuegbar")
+                        self._fail(502, "Upstream not available")
                         return
                     out = []
                     for line in text.splitlines():
@@ -1074,7 +1074,7 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                         except Exception:
                             r = None
                 if r is None:
-                    self._fail(502, "Upstream nicht verfuegbar")
+                    self._fail(502, "Upstream not available")
                     return
                 out = []
                 for line in r.text.splitlines():
@@ -1105,7 +1105,7 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                         return
                     # ohne Session nur Segmente, die dieser Proxy selbst ausgegeben hat
                     if not _signed(seg_url, params.get("sig")):
-                        self._fail(403, "Unbekanntes Segment")
+                        self._fail(403, "Unknown segment")
                         return
                     self._passthrough(client, seg_url, seg_headers, "video/MP2T")
                     return
@@ -1114,12 +1114,12 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
             else:
                 self._fail(404, "Not Found")
         except _NET_ERR as exc:
-            _neterr("Proxy Verbindungsabbruch", exc)
+            _neterr(L(30551), exc)
             self.close_connection = True
         except Exception as exc:
             # httpx-Fehler sind keine OSError -> hier per Name abfangen, kein Traceback
             if exc.__class__.__module__.split(".")[0] in ("httpx", "httpcore", "h2", "requests", "urllib3", "ssl"):
-                _neterr("Proxy Netzfehler", exc)
+                _neterr(L(30553), exc)
             else:
                 log("UnifiedLiveProxyHandler exception:\n%s" % format_exc())
             self._fail(500, "Internal Error")
@@ -1137,7 +1137,7 @@ class UnifiedLiveProxyHandler(BaseHTTPRequestHandler):
                     _sid_conns.setdefault(sid, set()).add(self.connection)
             if closed:
                 # vom Addon beendet -> ffmpeg soll aufgeben, nicht neu verbinden
-                self._fail(410, "Session beendet")
+                self._fail(410, "Session ended")
                 self.close_connection = True
                 return
         try:
@@ -1169,7 +1169,7 @@ class ThreadedProxyServer(socketserver.ThreadingMixIn, HTTPServer):
         exc = sys.exc_info()[1]
         if isinstance(exc, (ConnectionError, BrokenPipeError, TimeoutError, OSError, ValueError)):
             return
-        log("Proxy Server-Fehler:\n%s" % format_exc())
+        log(L(30534) % format_exc())
 
 
 def ensure_proxy():
@@ -1184,11 +1184,11 @@ def ensure_proxy():
                 t.start()
                 _proxy_server = server
                 _proxy_port = port
-                log("Live HLS Proxy Server gestartet auf Port %s" % port)
+                log(L(30705) % port)
                 return _proxy_port
             except Exception:
                 pass
-        log("Live HLS Proxy Server konnte auf keinem Port gestartet werden")
+        log(L(30532))
         return 19888
 
 
@@ -1210,7 +1210,7 @@ def get_vavoo_proxy_url(m3u8_url, vavoo_link=""):
         # kann der Fallback-Zweig die Quelle neu aufloesen.
         return f"http://127.0.0.1:{port}/vavoo_live.m3u8?sid={sid}{extra}"
     except Exception:
-        log("VAVOO Proxy Session-Setup fehlgeschlagen:\n%s" % format_exc())
+        log(L(30706) % format_exc())
     return f"http://127.0.0.1:{port}/vavoo_live.m3u8?url={quote_plus(m3u8_url)}&sig={_sign(m3u8_url)}{extra}"
 
 
@@ -1223,7 +1223,7 @@ def get_stalker_proxy_url(stream_url, headers=None, channel=None):
         sid = _register_stalker_session(stream_url, headers, channel)
         return f"http://127.0.0.1:{port}/stalker_live.m3u8?sid={sid}"
     except Exception:
-        log("Stalker TS Proxy Session-Setup fehlgeschlagen:\n%s" % format_exc())
+        log(L(30707) % format_exc())
         return stream_url
 
 

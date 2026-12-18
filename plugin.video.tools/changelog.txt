@@ -1,0 +1,4 @@
+2026.12.18
+- Alle sichtbaren Texte und Logmeldungen in Sprachdateien (strings.po) ausgelagert: Englisch als Basis, Deutsch als Übersetzung.
+- FTP-Oberfläche, Menüs, Dialoge und Repo-Test verwenden jetzt String-IDs.
+- Add-on-Beschreibung über die Sprachdateien, addon.xml enthält nur noch die englische Fassung.

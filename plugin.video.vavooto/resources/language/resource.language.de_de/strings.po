@@ -1,0 +1,1056 @@
+# VAVOO.TO strings
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.video.vavooto\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "Addon Summary"
+msgid "VAVOO.TO video add-on"
+msgstr "VAVOO.TO Video-Add-on"
+
+msgctxt "Addon Description"
+msgid "Video add-on for live TV, movies and series with VAVOO, Stalker and LiteTV sources."
+msgstr "Video-Add-on für Live-TV, Filme und Serien mit VAVOO-, Stalker- und LiteTV-Quellen."
+
+msgctxt "#30001"
+msgid "Source priority"
+msgstr "Quellen-Vorrang (Priorität)"
+
+msgctxt "#30002"
+msgid "IPTV autoplay"
+msgstr "IPTV-Autoplay"
+
+msgctxt "#30003"
+msgid "Countdown time"
+msgstr "Countdown-Zeit"
+
+msgctxt "#30004"
+msgid "Show number of streams in title"
+msgstr "Anzahl Streams im Titel anzeigen"
+
+msgctxt "#30005"
+msgid "Test M3U8 before playback"
+msgstr "M3U8 vor der Wiedergabe testen"
+
+msgctxt "#30006"
+msgid "Reconnect live TV automatically when the stream drops"
+msgstr "Live-TV bei Streamabbruch automatisch neu verbinden"
+
+msgctxt "#30007"
+msgid "Reconnect attempts (at least the number of sources)"
+msgstr "Neuverbindungsversuche (mind. Anzahl Quellen)"
+
+msgctxt "#30008"
+msgid "Stream stall: abort after (ms)"
+msgstr "Stream-Stillstand: Abbruch nach (Millisek.)"
+
+msgctxt "#30009"
+msgid "Stream start: abort after (sec.)"
+msgstr "Stream-Start: Abbruch nach (Sek.)"
+
+msgctxt "#30010"
+msgid "Use channel filter"
+msgstr "Kanalfilter verwenden"
+
+msgctxt "#30011"
+msgid "Remove all favourites"
+msgstr "Alle Favoriten entfernen"
+
+msgctxt "#30012"
+msgid "Use LiteTV (2ix2 / Nydus)"
+msgstr "LiteTV (2ix2 / Nydus) verwenden"
+
+msgctxt "#30013"
+msgid "Clear LiteTV cache"
+msgstr "LiteTV-Cache leeren"
+
+msgctxt "#30014"
+msgid "Use VAVOO TV"
+msgstr "VAVOO TV verwenden"
+
+msgctxt "#30015"
+msgid "Use VAVOO HLS proxy (more stable playback)"
+msgstr "VAVOO-HLS-Proxy verwenden (stabilere Wiedergabe)"
+
+msgctxt "#30016"
+msgid "VAVOO proxy: prefetch segments (buffer against dropouts)"
+msgstr "VAVOO-Proxy: Segmente vorausladen (Puffer gegen Aussetzer)"
+
+msgctxt "#30017"
+msgid "VAVOO channel group selection"
+msgstr "VAVOO-Kanalgruppen-Auswahl"
+
+msgctxt "#30018"
+msgid "Use Stalker portal"
+msgstr "Stalker-Portal verwenden"
+
+msgctxt "#30019"
+msgid "Play Stalker TS as HLS with reconnect"
+msgstr "Stalker-TS als HLS mit Reconnect wiedergeben"
+
+msgctxt "#30020"
+msgid "STALKER portal selection"
+msgstr "STALKER-Portal-Auswahl"
+
+msgctxt "#30021"
+msgid "New MAC address"
+msgstr "Neue MAC-Adresse"
+
+msgctxt "#30022"
+msgid "STALKER channel group selection"
+msgstr "STALKER-Kanalgruppen-Auswahl"
+
+msgctxt "#30023"
+msgid "STALKER portal check retries"
+msgstr "STALKER-Portal-Check: Wiederholungen"
+
+msgctxt "#30024"
+msgid "STALKER TV cache in hours"
+msgstr "STALKER-TV-Cache in Std."
+
+msgctxt "#30025"
+msgid "STALKER portal"
+msgstr "STALKER-Portal"
+
+msgctxt "#30026"
+msgid "STALKER MAC"
+msgstr "STALKER-MAC"
+
+msgctxt "#30027"
+msgid "STALKER portal check"
+msgstr "STALKER-Portal-Check"
+
+msgctxt "#30028"
+msgid "Account info"
+msgstr "Account-Info"
+
+msgctxt "#30029"
+msgid "STALKER pause between requests (sec.)"
+msgstr "STALKER-Pause zwischen Anfragen (Sek.)"
+
+msgctxt "#30030"
+msgid "Extra info (load movies &amp; series fully from TMDb, slower)"
+msgstr "Extra-Infos (Filme &amp; Serien vollständig von TMDb laden, langsamer)"
+
+msgctxt "#30031"
+msgid "VOD stream resolution"
+msgstr "VOD-Stream-Auflösung"
+
+msgctxt "#30032"
+msgid "Stream selection"
+msgstr "Stream-Auswahl"
+
+msgctxt "#30033"
+msgid "Automatically try next similar stream"
+msgstr "Automatisch nächsten ähnlichen Stream versuchen"
+
+msgctxt "#30034"
+msgid "Max stream quality"
+msgstr "Max. Stream-Qualität"
+
+msgctxt "#30035"
+msgid "Test streams"
+msgstr "Streams testen"
+
+msgctxt "#30036"
+msgid "Delete search history"
+msgstr "Suchverlauf löschen"
+
+msgctxt "#30037"
+msgid "Debug logging"
+msgstr "Debug-Protokollierung"
+
+msgctxt "#30038"
+msgid "Compress cache"
+msgstr "Cache komprimieren"
+
+msgctxt "#30039"
+msgid "Clear cache"
+msgstr "Cache löschen"
+
+msgctxt "#30040"
+msgid "Auto"
+msgstr "Auto"
+
+msgctxt "#30041"
+msgid "Countdown"
+msgstr "Countdown"
+
+msgctxt "#30042"
+msgid "Manual"
+msgstr "Manuell"
+
+msgctxt "#30043"
+msgid "APK / MediaHub (fallback: ResolveURL)"
+msgstr "APK / MediaHub (Ersatz: ResolveURL)"
+
+msgctxt "#30044"
+msgid "APK / MediaHub only (without ResolveURL)"
+msgstr "Nur APK / MediaHub (ohne ResolveURL)"
+
+msgctxt "#30045"
+msgid "ResolveURL (fallback: APK / MediaHub)"
+msgstr "ResolveURL (Ersatz: APK / MediaHub)"
+
+msgctxt "#30046"
+msgid "Hoster"
+msgstr "Hoster"
+
+msgctxt "#30047"
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgctxt "#30100"
+msgid "Movies"
+msgstr "Filme"
+
+msgctxt "#30101"
+msgid "Series"
+msgstr "Serien"
+
+msgctxt "#30102"
+msgid "Search"
+msgstr "Suche"
+
+msgctxt "#30103"
+msgid "Popular movies"
+msgstr "Beliebte Filme"
+
+msgctxt "#30104"
+msgid "Trending movies"
+msgstr "Angesagte Filme"
+
+msgctxt "#30105"
+msgid "Trending movies this week"
+msgstr "Angesagte Filme der Woche"
+
+msgctxt "#30106"
+msgid "German movies"
+msgstr "Deutsche Filme"
+
+msgctxt "#30107"
+msgid "New German movies"
+msgstr "Neue deutsche Filme"
+
+msgctxt "#30108"
+msgid "By year"
+msgstr "Nach Jahr"
+
+msgctxt "#30109"
+msgid "Person search"
+msgstr "Personensuche"
+
+msgctxt "#30110"
+msgid "Popular series"
+msgstr "Beliebte Serien"
+
+msgctxt "#30111"
+msgid "Trending series"
+msgstr "Angesagte Serien"
+
+msgctxt "#30112"
+msgid "Trending series this week"
+msgstr "Angesagte Serien der Woche"
+
+msgctxt "#30113"
+msgid "German series"
+msgstr "Deutsche Serien"
+
+msgctxt "#30114"
+msgid "Live - Favourites"
+msgstr "Live - Favoriten"
+
+msgctxt "#30115"
+msgid "Live - All"
+msgstr "Live - Alle"
+
+msgctxt "#30116"
+msgid "Live - A to Z"
+msgstr "Live - A bis Z"
+
+msgctxt "#30117"
+msgid "Live - Groups"
+msgstr "Live - Gruppen"
+
+msgctxt "#30118"
+msgid "Recommended"
+msgstr "Empfohlen"
+
+msgctxt "#30119"
+msgid "Similar"
+msgstr "Ähnlich"
+
+msgctxt "#30120"
+msgid "Cast"
+msgstr "Besetzung"
+
+msgctxt "#30121"
+msgid "Recommended: %s"
+msgstr "Empfohlen: %s"
+
+msgctxt "#30122"
+msgid "Similar: %s"
+msgstr "Ähnlich: %s"
+
+msgctxt "#30123"
+msgid "Search results"
+msgstr "Suchergebnisse"
+
+msgctxt "#30124"
+msgid "Popular %s"
+msgstr "Beliebte %s"
+
+msgctxt "#30125"
+msgid "Trending %s"
+msgstr "Angesagte %s"
+
+msgctxt "#30126"
+msgid ">>> Next"
+msgstr ">>> Weiter"
+
+msgctxt "#30127"
+msgid "New search"
+msgstr "Neue Suche"
+
+msgctxt "#30128"
+msgid "VAVOO.TO - %s SEARCH"
+msgstr "VAVOO.TO - %s SUCHE"
+
+msgctxt "#30129"
+msgid "SERIES"
+msgstr "SERIEN"
+
+msgctxt "#30130"
+msgid "MOVIE"
+msgstr "FILM"
+
+msgctxt "#30131"
+msgid "VAVOO.TO - SEARCH"
+msgstr "VAVOO.TO - SUCHE"
+
+msgctxt "#30132"
+msgid "VAVOO.TO - PERSON SEARCH"
+msgstr "VAVOO.TO - PERSONENSUCHE"
+
+msgctxt "#30133"
+msgid "Search: %s"
+msgstr "Suche: %s"
+
+msgctxt "#30134"
+msgid "People"
+msgstr "Personen"
+
+msgctxt "#30135"
+msgid "People: %s"
+msgstr "Personen: %s"
+
+msgctxt "#30136"
+msgid "Cast: %s"
+msgstr "Besetzung: %s"
+
+msgctxt "#30137"
+msgid "Director"
+msgstr "Regie"
+
+msgctxt "#30138"
+msgid "Writer"
+msgstr "Drehbuch"
+
+msgctxt "#30139"
+msgid "Creator"
+msgstr "Idee"
+
+msgctxt "#30140"
+msgid "No cast found"
+msgstr "Keine Besetzung gefunden"
+
+msgctxt "#30141"
+msgid "No seasons found"
+msgstr "Keine Staffeln gefunden"
+
+msgctxt "#30142"
+msgid "No episodes found"
+msgstr "Keine Episoden gefunden"
+
+msgctxt "#30143"
+msgid "Seasons"
+msgstr "Staffeln"
+
+msgctxt "#30144"
+msgid "Season %s/Episodes"
+msgstr "Staffel %s/Episoden"
+
+msgctxt "#30145"
+msgid "No results for %s"
+msgstr "Keine Treffer für %s"
+
+msgctxt "#30146"
+msgid "Manual stream selection"
+msgstr "Manuelle Stream-Auswahl"
+
+msgctxt "#30147"
+msgid "Delete search history"
+msgstr "Suchverlauf löschen"
+
+msgctxt "#30148"
+msgid "Delete search"
+msgstr "Suche löschen"
+
+msgctxt "#30149"
+msgid "No streams found"
+msgstr "Keine Streams gefunden"
+
+msgctxt "#30150"
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgctxt "#30151"
+msgid "Remove all favourites"
+msgstr "Alle Favoriten entfernen"
+
+msgctxt "#30152"
+msgid "[COLOR gold]List of your own live favourites[/COLOR]"
+msgstr "[COLOR gold]Liste der eigenen Live-Favoriten[/COLOR]"
+
+msgctxt "#30153"
+msgid "[COLOR gold]TV favourite[/COLOR]"
+msgstr "[COLOR gold]TV-Favorit[/COLOR]"
+
+msgctxt "#30154"
+msgid "TV favourites (live)"
+msgstr "TV-Favoriten (Live)"
+
+msgctxt "#30155"
+msgid "Season:%s Episode:%s"
+msgstr "Staffel:%s Episode:%s"
+
+msgctxt "#30156"
+msgid "Season %s Episode %s"
+msgstr "Staffel %s Episode %s"
+
+msgctxt "#30157"
+msgid "Season %s"
+msgstr "Staffel %s"
+
+msgctxt "#30158"
+msgid "Remove from TV favourites"
+msgstr "Von TV-Favoriten entfernen"
+
+msgctxt "#30159"
+msgid "Add to TV favourites"
+msgstr "Zu TV-Favoriten hinzufügen"
+
+msgctxt "#30160"
+msgid "No Stalker portal selected, disabling Stalker"
+msgstr "Kein Stalker-Portal gewählt, Stalker wird deaktiviert"
+
+msgctxt "#30161"
+msgid "IP BLOCKED, select another portal, disabling Stalker"
+msgstr "IP GESPERRT, anderes Portal auswählen, Stalker wird deaktiviert"
+
+msgctxt "#30162"
+msgid "No working MAC found, select another portal, disabling Stalker"
+msgstr "Keine funktionierende MAC gefunden, anderes Portal auswählen, Stalker wird deaktiviert"
+
+msgctxt "#30163"
+msgid "Cancel for manual selection"
+msgstr "Abbrechen zur manuellen Auswahl"
+
+msgctxt "#30164"
+msgid "STARTING: %s"
+msgstr "STARTE: %s"
+
+msgctxt "#30165"
+msgid "STARTING: %s\nStarting stream in: %s"
+msgstr "STARTE: %s\nStream startet in: %s"
+
+msgctxt "#30166"
+msgid "No working source"
+msgstr "Keine funktionierende Quelle"
+
+msgctxt "#30167"
+msgid "VAVOO.TO - Stream switch"
+msgstr "VAVOO.TO - Streamwechsel"
+
+msgctxt "#30168"
+msgid "is stalled"
+msgstr "hängt"
+
+msgctxt "#30169"
+msgid "has ended"
+msgstr "ist abgebrochen"
+
+msgctxt "#30170"
+msgid "does not start"
+msgstr "startet nicht"
+
+msgctxt "#30171"
+msgid "Stream %s/%s (%s) %s."
+msgstr "Stream %s/%s (%s) %s."
+
+msgctxt "#30172"
+msgid "%s\nSwitching to the next source ..."
+msgstr "%s\nWechsle zur nächsten Quelle ..."
+
+msgctxt "#30173"
+msgid "%s\nStarting stream %s/%s (%s) ..."
+msgstr "%s\nStarte Stream %s/%s (%s) ..."
+
+msgctxt "#30174"
+msgid "%s\nChecking stream %s/%s (%s) ..."
+msgstr "%s\nPrüfe Stream %s/%s (%s) ..."
+
+msgctxt "#30175"
+msgid "All sources failed"
+msgstr "Alle Quellen fehlgeschlagen"
+
+msgctxt "#30176"
+msgid "[B]%s[/B] - Stream %s of %s (%s)"
+msgstr "[B]%s[/B] - Stream %s von %s (%s)"
+
+msgctxt "#30177"
+msgid "Select Stalker URL"
+msgstr "Stalker-URL auswählen"
+
+msgctxt "#30178"
+msgid "Choose groups"
+msgstr "Gruppen auswählen"
+
+msgctxt "#30179"
+msgid "Choose VAVOO groups"
+msgstr "VAVOO-Gruppen auswählen"
+
+msgctxt "#30180"
+msgid "TESTING STALKER MAC ADDRESSES"
+msgstr "STALKER-MAC-ADRESSEN WERDEN GETESTET"
+
+msgctxt "#30181"
+msgid "Checking MAC addresses ..."
+msgstr "MAC-Adressen werden geprüft ..."
+
+msgctxt "#30182"
+msgid "Testing portal address ..."
+msgstr "Portal-Adresse wird getestet ..."
+
+msgctxt "#30183"
+msgid "Testing MAC addresses ..."
+msgstr "MAC-Adressen werden getestet ..."
+
+msgctxt "#30184"
+msgid "Reading portal address\n%s"
+msgstr "Portal-Adresse wird gelesen\n%s"
+
+msgctxt "#30185"
+msgid "Checking portal address\n%s"
+msgstr "Portal-Adresse wird geprüft\n%s"
+
+msgctxt "#30186"
+msgid "IP BLOCKED - select another portal, Stalker disabled"
+msgstr "IP GESPERRT - anderes Portal wählen, Stalker deaktiviert"
+
+msgctxt "#30187"
+msgid "Stalker portal unreachable - check network"
+msgstr "Stalker-Portal nicht erreichbar - Netzwerk prüfen"
+
+msgctxt "#30188"
+msgid "Portal unreachable"
+msgstr "Portal nicht erreichbar"
+
+msgctxt "#30189"
+msgid "Stalker portal unreachable"
+msgstr "Stalker-Portal nicht erreichbar"
+
+msgctxt "#30190"
+msgid "Testing MAC %s/%s%s"
+msgstr "MAC %s/%s wird getestet%s"
+
+msgctxt "#30191"
+msgid "\nprevious MAC: %s"
+msgstr "\nvorige MAC: %s"
+
+msgctxt "#30192"
+msgid "Testing MAC %s/%s\n%s%s"
+msgstr "MAC %s/%s wird getestet\n%s%s"
+
+msgctxt "#30193"
+msgid " - previously: %s"
+msgstr " - zuvor: %s"
+
+msgctxt "#30194"
+msgid "Login OK - continuing: %s  %s/%s"
+msgstr "Login OK - weiter: %s  %s/%s"
+
+msgctxt "#30195"
+msgid "Stream not playable"
+msgstr "Stream nicht abspielbar"
+
+msgctxt "#30196"
+msgid "empty channel list"
+msgstr "leere Senderliste"
+
+msgctxt "#30197"
+msgid "no channel groups"
+msgstr "keine Sendergruppen"
+
+msgctxt "#30198"
+msgid "no preselected groups"
+msgstr "keine vorausgewählten Gruppen"
+
+msgctxt "#30199"
+msgid "Account expired"
+msgstr "Account abgelaufen"
+
+msgctxt "#30200"
+msgid "no account info"
+msgstr "keine Account-Infos"
+
+msgctxt "#30201"
+msgid "empty channel list (portal throttled?)"
+msgstr "leere Senderliste (Portal gedrosselt?)"
+
+msgctxt "#30202"
+msgid "Stream not playable (%s)"
+msgstr "Stream nicht abspielbar (%s)"
+
+msgctxt "#30203"
+msgid "no stream"
+msgstr "kein Stream"
+
+msgctxt "#30204"
+msgid "Login OK - no stream playable (geo/IP/portal)"
+msgstr "Login OK - kein Stream abspielbar (Geo/IP/Portal)"
+
+msgctxt "#30205"
+msgid "Login OK - portal returns no channel list (overloaded?)"
+msgstr "Login OK - Portal liefert keine Senderliste (überlastet?)"
+
+msgctxt "#30206"
+msgid "Login OK - none of the preselected groups on the portal"
+msgstr "Login OK - keine der vorausgewählten Gruppen am Portal"
+
+msgctxt "#30207"
+msgid "Only expired MAC addresses"
+msgstr "Nur abgelaufene MAC-Adressen"
+
+msgctxt "#30208"
+msgid "No valid MAC"
+msgstr "Keine gültige MAC"
+
+msgctxt "#30209"
+msgid "LiteTV cache cleared"
+msgstr "LiteTV-Cache gelöscht"
+
+msgctxt "#30210"
+msgid "German TV"
+msgstr "Deutsches TV"
+
+msgctxt "#30211"
+msgid "Austrian TV"
+msgstr "Österreichisches TV"
+
+msgctxt "#30212"
+msgid "Swiss TV"
+msgstr "Schweizer TV"
+
+msgctxt "#30500"
+msgid "LiteTV Nydus %s: no player URL found in the embed page"
+msgstr "LiteTV Nydus %s: keine Player-URL in der Embed-Seite gefunden"
+
+msgctxt "#30501"
+msgid "get_all_channels empty -> fallback: load channels per group"
+msgstr "get_all_channels leer -> Fallback: Sender je Gruppe laden"
+
+msgctxt "#30502"
+msgid "No Stalker groups received from the portal"
+msgstr "Keine Stalker-Gruppen vom Portal erhalten"
+
+msgctxt "#30503"
+msgid "Stalker load address read from xpcom.common.js: %s"
+msgstr "Stalker-Lade-Adresse aus xpcom.common.js gelesen: %s"
+
+msgctxt "#30504"
+msgid "Portal gives no usable load address: %s"
+msgstr "Portal nennt keine nutzbare Lade-Adresse: %s"
+
+msgctxt "#30505"
+msgid "check_portal: no working MAC (checks=%s no_stream=%s)"
+msgstr "check_portal: keine funktionierende Mac (checks=%s no_stream=%s)"
+
+msgctxt "#30506"
+msgid "Fallback get_ordered_list: loaded %s channels from %s groups"
+msgstr "Fallback get_ordered_list: %s Sender aus %s Gruppen geladen"
+
+msgctxt "#30507"
+msgid "No MAC list for URL: %s"
+msgstr "Keine MAC-Liste für URL: %s"
+
+msgctxt "#30508"
+msgid "Stalker host unreachable: %s"
+msgstr "Stalker-Host nicht erreichbar: %s"
+
+msgctxt "#30509"
+msgid "Stalker check: none of the preselected groups available"
+msgstr "Stalker check: keine der vorausgewaehlten Gruppen vorhanden"
+
+msgctxt "#30510"
+msgid "Saved Stalker groups do not match the portal -> discarded"
+msgstr "Gespeicherte Stalker-Gruppen passen nicht zum Portal -> verworfen"
+
+msgctxt "#30511"
+msgid "Portal JS unreachable: %s"
+msgstr "Portal-JS nicht erreichbar: %s"
+
+msgctxt "#30512"
+msgid "Second attempt with Chrome user agent"
+msgstr "Zweiter Versuch mit Chrome User-Agent"
+
+msgctxt "#30513"
+msgid "Stalker check: portal/login OK, but no test stream playable (%s)"
+msgstr "Stalker check: Portal/Login ok, aber kein Test-Stream abspielbar (%s)"
+
+msgctxt "#30514"
+msgid "Source skipped: %s (%s), resolving or stream test failed"
+msgstr "Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen"
+
+msgctxt "#30515"
+msgid "Source skipped: %s (%s), resolving or stream test failed: %s"
+msgstr "Quelle übersprungen: %s (%s), Auflösung oder Streamtest fehlgeschlagen: %s"
+
+msgctxt "#30516"
+msgid "Source skipped: %s (%s), stream test failed"
+msgstr "Quelle übersprungen: %s (%s), Streamtest fehlgeschlagen"
+
+msgctxt "#30517"
+msgid "Source skipped: %s (%s), resolving returned no URL"
+msgstr "Quelle übersprungen: %s (%s), Auflösung lieferte keine URL"
+
+msgctxt "#30518"
+msgid "Source available: %s (%s), stream test OK"
+msgstr "Quelle verfügbar: %s (%s), Streamtest OK"
+
+msgctxt "#30519"
+msgid "Source skipped: %s (%s), resolving failed: %s"
+msgstr "Quelle übersprungen: %s (%s), Auflösung fehlgeschlagen: %s"
+
+msgctxt "#30520"
+msgid "Live TV %s: starting source %s/%s (%s)%s"
+msgstr "Live-TV %s: starte Quelle %s/%s (%s)%s"
+
+msgctxt "#30521"
+msgid "Live TV %s: source %s/%s (%s) skipped; trying next source"
+msgstr "Live-TV %s: Quelle %s/%s (%s) übersprungen; versuche nächste Quelle"
+
+msgctxt "#30522"
+msgid "MPEG-TS contains no usable audio data"
+msgstr "MPEG-TS enthält keine verwertbaren Audiodaten"
+
+msgctxt "#30523"
+msgid "Invalid M3U8 playlist"
+msgstr "Ungültige M3U8-Playlist"
+
+msgctxt "#30524"
+msgid "M3U8 contains no media URL"
+msgstr "M3U8 enthält keine Medien-URL"
+
+msgctxt "#30525"
+msgid "M3U8 media segment is empty"
+msgstr "M3U8-Mediensegment ist leer"
+
+msgctxt "#30526"
+msgid "M3U8 media segment contains no usable audio data"
+msgstr "M3U8-Mediensegment enthält keine verwertbaren Audiodaten"
+
+msgctxt "#30527"
+msgid "livePlay: channel list not available\n%s"
+msgstr "livePlay: Kanalliste nicht abrufbar\n%s"
+
+msgctxt "#30528"
+msgid "Live TV: no retry needed: %s"
+msgstr "Live-TV kein Retry noetig: %s"
+
+msgctxt "#30529"
+msgid "Live TV %s: stop detected after %s, no switch"
+msgstr "Live-TV %s: Stopp nach %s erkannt, kein Wechsel"
+
+msgctxt "#30530"
+msgid "Live TV %s: stop detected after %s (after block), no switch"
+msgstr "Live-TV %s: Stopp nach %s erkannt (nach Blockade), kein Wechsel"
+
+msgctxt "#30531"
+msgid "Live TV stream %s -> next source %s/%s (%s) (attempt %s/%s)"
+msgstr "Live-TV-Stream %s -> naechste Quelle %s/%s (%s) (Versuch %s/%s)"
+
+msgctxt "#30532"
+msgid "Live HLS proxy server could not be started on any port"
+msgstr "Live HLS Proxy Server konnte auf keinem Port gestartet werden"
+
+msgctxt "#30533"
+msgid "VAVOO proxy: source re-resolved"
+msgstr "VAVOO Proxy: Quelle neu aufgeloest"
+
+msgctxt "#30534"
+msgid "Proxy server error:\n%s"
+msgstr "Proxy Server-Fehler:\n%s"
+
+msgctxt "#30535"
+msgid "Proxy passthrough error"
+msgstr "Proxy Passthrough Fehler"
+
+msgctxt "#30536"
+msgid "Segment stream error"
+msgstr "Segment-Stream Fehler"
+
+msgctxt "#30537"
+msgid "Upstream error"
+msgstr "Upstream Fehler"
+
+msgctxt "#30538"
+msgid "Segment not available"
+msgstr "Segment nicht verfuegbar"
+
+msgctxt "#30539"
+msgid "Stalker session not found"
+msgstr "Stalker Session nicht gefunden"
+
+msgctxt "#30540"
+msgid "No TS data yet"
+msgstr "Noch keine TS-Daten"
+
+msgctxt "#30541"
+msgid "Segment not found"
+msgstr "Segment nicht gefunden"
+
+msgctxt "#30542"
+msgid "Nydus playlist error"
+msgstr "Nydus Playlist Fehler"
+
+msgctxt "#30543"
+msgid "Upstream not available"
+msgstr "Upstream nicht verfuegbar"
+
+msgctxt "#30544"
+msgid "Stalker TS proxy: repeat skipped up to the last video PTS"
+msgstr "Stalker TS Proxy: Wiederholung bis zum letzten Video-PTS uebersprungen"
+
+msgctxt "#30545"
+msgid "Stalker TS proxy: PTS search continued after timeout"
+msgstr "Stalker TS Proxy: PTS-Suche nach Timeout fortgesetzt"
+
+msgctxt "#30546"
+msgid "Nydus segment error"
+msgstr "Nydus Segment Fehler"
+
+msgctxt "#30547"
+msgid "VAVOO proxy re-resolve failed"
+msgstr "VAVOO Proxy Re-Resolve fehlgeschlagen"
+
+msgctxt "#30548"
+msgid "VAVOO proxy segment download failed"
+msgstr "VAVOO Proxy Segment-Download fehlgeschlagen"
+
+msgctxt "#30549"
+msgid "Stalker TS proxy re-resolve failed"
+msgstr "Stalker TS Proxy Re-Resolve fehlgeschlagen"
+
+msgctxt "#30550"
+msgid "Unknown target URL"
+msgstr "Unbekannte Ziel-URL"
+
+msgctxt "#30551"
+msgid "Proxy connection aborted"
+msgstr "Proxy Verbindungsabbruch"
+
+msgctxt "#30552"
+msgid "Session ended"
+msgstr "Session beendet"
+
+msgctxt "#30553"
+msgid "Proxy network error"
+msgstr "Proxy Netzfehler"
+
+msgctxt "#30554"
+msgid "fresh link"
+msgstr "frischer Link"
+
+msgctxt "#30555"
+msgid "existing link"
+msgstr "bestehender Link"
+
+msgctxt "#30556"
+msgid "Unknown segment"
+msgstr "Unbekanntes Segment"
+
+msgctxt "#30557"
+msgid "mhub season %s/%s failed: %s"
+msgstr "mhub Staffel %s/%s fehlgeschlagen: %s"
+
+msgctxt "#30558"
+msgid "TMDb season %s/%s (%s) failed: %s"
+msgstr "TMDb Staffel %s/%s (%s) fehlgeschlagen: %s"
+
+msgctxt "#30559"
+msgid "Search %s failed:\n%s"
+msgstr "Suche %s fehlgeschlagen:\n%s"
+
+msgctxt "#30560"
+msgid "No mirrors found"
+msgstr "Keine Mirrors gefunden"
+
+msgctxt "#30561"
+msgid "No video file"
+msgstr "Keine Videodatei"
+
+msgctxt "#30562"
+msgid "Invalid HLS playlist"
+msgstr "Ungueltige HLS-Playlist"
+
+msgctxt "#30563"
+msgid "Unknown action: %s"
+msgstr "Unbekannte action: %s"
+
+msgctxt "#30564"
+msgid "ListItem %s failed:\n%s"
+msgstr "ListItem %s fehlgeschlagen:\n%s"
+
+msgctxt "#30565"
+msgid "mhub manifest failed:\n%s"
+msgstr "mhub-Manifest fehlgeschlagen:\n%s"
+
+msgctxt "#30566"
+msgid "Playing: %s"
+msgstr "Spiele :%s"
+
+msgctxt "#30700"
+msgid "Proxy session %s ended (%s open connections closed)"
+msgstr "Proxy-Session %s beendet (%s offene Verbindungen getrennt)"
+
+msgctxt "#30701"
+msgid "VAVOO proxy: playlist frozen (seq=%s) -> re-resolve"
+msgstr "VAVOO Proxy: Playlist eingefroren (seq=%s) -> Re-Resolve"
+
+msgctxt "#30702"
+msgid "VAVOO proxy priming failed:\n%s"
+msgstr "VAVOO Proxy Priming fehlgeschlagen:\n%s"
+
+msgctxt "#30703"
+msgid "Stalker TS proxy: temporary link re-resolved"
+msgstr "Stalker TS Proxy: temporaeren Link neu aufgeloest"
+
+msgctxt "#30704"
+msgid "Stalker TS proxy: upstream ended, reconnect %s (%s)"
+msgstr "Stalker TS Proxy: Upstream-Ende, Reconnect %s (%s)"
+
+msgctxt "#30705"
+msgid "Live HLS proxy server started on port %s"
+msgstr "Live HLS Proxy Server gestartet auf Port %s"
+
+msgctxt "#30706"
+msgid "VAVOO proxy session setup failed:\n%s"
+msgstr "VAVOO Proxy Session-Setup fehlgeschlagen:\n%s"
+
+msgctxt "#30707"
+msgid "Stalker TS proxy session setup failed:\n%s"
+msgstr "Stalker TS Proxy Session-Setup fehlgeschlagen:\n%s"
+
+msgctxt "#30708"
+msgid "mhub item %s failed: %s"
+msgstr "mhub item %s fehlgeschlagen: %s"
+
+msgctxt "#30709"
+msgid "VAVOOTO: live stall detected (time frozen for %.1f s, caching=%s)"
+msgstr "VAVOOTO: Live-Stillstand erkannt (Zeit steht seit %.1f s, puffert=%s)"
+
+msgctxt "#30710"
+msgid "First portal attempt failed: %s"
+msgstr "Erster Portalversuch fehlgeschlagen: %s"
+
+msgctxt "#30711"
+msgid "Chrome attempt failed: %s"
+msgstr "Chrome-Versuch fehlgeschlagen: %s"
+
+msgctxt "#30712"
+msgid "Aborted: portal blocked"
+msgstr "Abbruch: Portal blockiert"
+
+msgctxt "#30713"
+msgid "Stalker check: account OK, but channel list empty (portal throttled?)"
+msgstr "Stalker check: Account ok, aber Senderliste leer (Portal gedrosselt?)"
+
+msgctxt "#30714"
+msgid "Stalker load address confirmed: %s"
+msgstr "Stalker-Lade-Adresse bestaetigt: %s"
+
+msgctxt "#30715"
+msgid "MediaHubMX signature source %s: time budget exhausted after %s attempts"
+msgstr "MediaHubMX signature source %s: Zeitbudget erschoepft nach %s Versuchen"
+
+msgctxt "#30716"
+msgid "Rejected invalid or expired MediaHubMX signature from %s (attempt %s)"
+msgstr "Rejected invalid or expired MediaHubMX signature from %s (Versuch %s)"
+
+msgctxt "#30717"
+msgid "MediaHubMX signature source %s attempt %s failed: %s"
+msgstr "MediaHubMX signature source %s Versuch %s fehlgeschlagen: %s"
+
+msgctxt "#30718"
+msgid "mhub_geil_get %s%s failed: %s"
+msgstr "mhub_geil_get %s%s fehlgeschlagen: %s"
+
+msgctxt "#30719"
+msgid "get_vod_url_patterns failed:\n%s"
+msgstr "get_vod_url_patterns fehlgeschlagen:\n%s"
+
+msgctxt "#30720"
+msgid "TMDb %s failed:\n%s"
+msgstr "TMDb %s fehlgeschlagen:\n%s"
+
+msgctxt "#30721"
+msgid "vavoo_groups failed:\n%s"
+msgstr "vavoo_groups fehlgeschlagen:\n%s"
+
+msgctxt "#30722"
+msgid "VAVOOTO: resolved via mhub: %s -> %s"
+msgstr "VAVOOTO: Ueber mhub aufgeloest: %s -> %s"
+
+msgctxt "#30723"
+msgid "VAVOOTO: resolved via ResolveURL: %s -> %s"
+msgstr "VAVOOTO: Ueber ResolveURL aufgeloest: %s -> %s"
+
+msgctxt "#30724"
+msgid "HLS playlist without entries"
+msgstr "HLS-Playlist ohne Eintraege"
+
+msgctxt "#30725"
+msgid "get_subtitles %s failed:\n%s"
+msgstr "get_subtitles %s fehlgeschlagen:\n%s"
+
+msgctxt "#30726"
+msgid "get_subtitles failed:\n%s"
+msgstr "get_subtitles fehlgeschlagen:\n%s"
+
+msgctxt "#30727"
+msgid "M3U8 stream test failed: %s"
+msgstr "M3U8-Streamtest fehlgeschlagen: %s"
+
+msgctxt "#30728"
+msgid "Playing %s"
+msgstr "Spiele %s"
+
+msgctxt "#30729"
+msgid "Live TV %s: stream switch cancelled by user"
+msgstr "Live-TV %s: Streamwechsel vom Nutzer abgebrochen"
+
+msgctxt "#30730"
+msgid "Live TV retry exhausted/disabled (%s)"
+msgstr "Live-TV Retry erschoepft/deaktiviert (%s)"
+
+msgctxt "#30731"
+msgid "Live TV %s: stream switch finished (%s)"
+msgstr "Live-TV %s: Streamwechsel beendet (%s)"
+
+msgctxt "#30732"
+msgid "Live TV %s: stream switch failed\n%s"
+msgstr "Live-TV %s: Streamwechsel fehlgeschlagen\n%s"

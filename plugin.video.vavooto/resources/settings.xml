@@ -1,54 +1,54 @@
 <settings> 
   <category label="TV">
-    <setting default="0" id="live_priority" label="Quellen-Vorrang (Priorität)" type="enum" values="VAVOO > Stalker > LiteTV|LiteTV > VAVOO > Stalker|Stalker > VAVOO > LiteTV|LiteTV > Stalker > VAVOO|VAVOO > LiteTV > Stalker|Stalker > LiteTV > VAVOO" />
-    <setting default="0" id="auto" label="IPTV Autoplay" type="enum" values="Auto|Countdown|Manuell" />
-    <setting default="5" id="count" label="Countdown Zeit" type="number" option="int" visible="eq(-1,1)" />
-    <setting default="false" id="stream_count" type="bool" label="Anzahl Streams in Title anzeigen"/>
-    <setting default="true" id="live_m3u8_test" type="bool" label="M3U8 vor der Wiedergabe testen"/>
-    <setting default="true" id="live_auto_retry" type="bool" label="Live-TV bei Streamabbruch automatisch neu verbinden"/>
-    <setting default="3" id="live_retry_count" type="number" option="int" label="Neuverbindungsversuche (mind. Anzahl Quellen)" visible="eq(-1,true)"/>
-    <setting default="500" id="live_stall_ms" type="number" option="int" label="Stream-Stillstand: Abbruch nach (Millisek.)" visible="eq(-2,true)"/>
-    <setting default="12" id="live_startup_seconds" type="number" option="int" label="Stream-Start: Abbruch nach (Sek.)" visible="eq(-3,true)"/>
-    <setting default="true" id="filter" type="bool" label="Kanalfilter verwenden"/>
-    <setting label="Alle Favoriten entfernen" type="action" action="RunPlugin(plugin://plugin.video.vavooto/?action=delallTvFavorit)"/>
+    <setting default="0" id="live_priority" label="30001" type="enum" values="VAVOO > Stalker > LiteTV|LiteTV > VAVOO > Stalker|Stalker > VAVOO > LiteTV|LiteTV > Stalker > VAVOO|VAVOO > LiteTV > Stalker|Stalker > LiteTV > VAVOO" />
+    <setting default="0" id="auto" label="30002" type="enum" lvalues="30040|30041|30042" />
+    <setting default="5" id="count" label="30003" type="number" option="int" visible="eq(-1,1)" />
+    <setting default="false" id="stream_count" type="bool" label="30004"/>
+    <setting default="true" id="live_m3u8_test" type="bool" label="30005"/>
+    <setting default="true" id="live_auto_retry" type="bool" label="30006"/>
+    <setting default="3" id="live_retry_count" type="number" option="int" label="30007" visible="eq(-1,true)"/>
+    <setting default="500" id="live_stall_ms" type="number" option="int" label="30008" visible="eq(-2,true)"/>
+    <setting default="12" id="live_startup_seconds" type="number" option="int" label="30009" visible="eq(-3,true)"/>
+    <setting default="true" id="filter" type="bool" label="30010"/>
+    <setting label="30011" type="action" action="RunPlugin(plugin://plugin.video.vavooto/?action=delallTvFavorit)"/>
   </category>
   <category label="LITETV">
-    <setting default="true" id="lite" type="bool" label="LiteTV (2ix2 / Nydus) verwenden"/>
-    <setting label="LiteTV Cache leeren" type="action" visible="eq(-1,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=clear_lite_cache)"/>
+    <setting default="true" id="lite" type="bool" label="30012"/>
+    <setting label="30013" type="action" visible="eq(-1,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=clear_lite_cache)"/>
   </category>
   <category label="VAVOO">
-    <setting default="true" id="vavoo" type="bool" label="VAVOO TV verwenden"/>
-    <setting default="false" id="vavoo_hls_proxy" type="bool" label="VAVOO HLS Proxy verwenden (Stabilere Wiedergabe)" visible="eq(-1,true)"/>
-    <setting default="true" id="vavoo_proxy_prefetch" type="bool" label="VAVOO Proxy: Segmente vorausladen (Puffer gegen Aussetzer)" visible="eq(-1,true)"/>
-    <setting label="VAVOO Kanalgruppen Auswahl" type="action" visible="eq(-3,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=choose)"/>
+    <setting default="true" id="vavoo" type="bool" label="30014"/>
+    <setting default="false" id="vavoo_hls_proxy" type="bool" label="30015" visible="eq(-1,true)"/>
+    <setting default="true" id="vavoo_proxy_prefetch" type="bool" label="30016" visible="eq(-1,true)"/>
+    <setting label="30017" type="action" visible="eq(-3,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=choose)"/>
   </category>
   <category label="STALKER">
-    <setting default="true" id="stalker" type="bool" label="Stalkerportal verwenden"/>
-    <setting default="true" id="stalker_ts_hls_proxy" type="bool" label="Stalker TS als HLS mit Reconnect wiedergeben" visible="eq(-1,true)"/>
-    <setting label="STALKER Portal Auswahl" type="action" visible="eq(-2,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=choose_portal)"/>
-    <setting label="Neue Mac Adresse" type="action" visible="eq(-3,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=new_mac)"/>
-    <setting label="STALKER Kanalgruppen Auswahl" type="action" visible="eq(-4,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=get_genres)"/>
-    <setting label="STALKER Portal Check Retries" type="number" id="stalker_retry" default="10" visible="eq(-5,true)"/>
-    <setting default="5" id="stalk_cache" label="STALKER TV Cache in Std" type="number" option="int" visible="eq(-6,true)" />
-    <setting label="STALKER Portal" type="text" id="stalkerurl" default="http://a01.live:8080/c/" visible="eq(-7,true)"/>
-    <setting label="STALKER Mac" type="text" id="mac" default="00:2a:01:93:ed:80" visible="eq(-8,true)"/>
-    <setting label="STALKER Portal Check" type="text" id="portal_ok" default="" visible="eq(-9,true)" enable="false"/>
-    <setting label="Account Info" type="text" id="account_info" default="" visible="eq(-10,true)" enable="false"/>
-    <setting default="2" id="stalker_pace" label="STALKER Pause zwischen Anfragen (Sek.)" type="number" option="int" visible="eq(-11,true)"/>
+    <setting default="true" id="stalker" type="bool" label="30018"/>
+    <setting default="true" id="stalker_ts_hls_proxy" type="bool" label="30019" visible="eq(-1,true)"/>
+    <setting label="30020" type="action" visible="eq(-2,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=choose_portal)"/>
+    <setting label="30021" type="action" visible="eq(-3,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=new_mac)"/>
+    <setting label="30022" type="action" visible="eq(-4,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=get_genres)"/>
+    <setting label="30023" type="number" id="stalker_retry" default="10" visible="eq(-5,true)"/>
+    <setting default="5" id="stalk_cache" label="30024" type="number" option="int" visible="eq(-6,true)" />
+    <setting label="30025" type="text" id="stalkerurl" default="http://a01.live:8080/c/" visible="eq(-7,true)"/>
+    <setting label="30026" type="text" id="mac" default="00:2a:01:93:ed:80" visible="eq(-8,true)"/>
+    <setting label="30027" type="text" id="portal_ok" default="" visible="eq(-9,true)" enable="false"/>
+    <setting label="30028" type="text" id="account_info" default="" visible="eq(-10,true)" enable="false"/>
+    <setting default="2" id="stalker_pace" label="30029" type="number" option="int" visible="eq(-11,true)"/>
   </category>
   <category label="VIDEO">
-    <setting default="false" id="extra_infos" type="bool" label="Extra Infos (Filme &amp; Serien vollständig von TMDb laden, langsamer)"/>
-    <setting default="0" id="vod_resolver" label="VOD Stream-Auflösung" type="enum" values="APK / MediaHub (Fallback: ResolveURL)|Nur APK / MediaHub (ohne ResolveURL)|ResolveURL (Fallback: APK / MediaHub)" />
-    <setting default="1" id="stream_select" label="Stream Auswahl" type="enum" values="Hoster|Automatisch" />
-    <setting default="true" id="auto_try_next_stream" type="bool" visible="eq(-1,0)" label="Automatisch nächsten ähnlichen Stream versuchen"/>
-    <setting default="0" id="stream_quali" label="Max Stream Qualität" type="enum" values="1080p|720p|480p" />
-    <setting default="true" id="stream_check" type="bool" label="Streams Testen"/>
-    <setting label="Suchverlauf löschen" type="action" action="RunPlugin(plugin://plugin.video.vavooto/?action=delete_search&amp;id=all)"/>
+    <setting default="false" id="extra_infos" type="bool" label="30030"/>
+    <setting default="0" id="vod_resolver" label="30031" type="enum" lvalues="30043|30044|30045" />
+    <setting default="1" id="stream_select" label="30032" type="enum" lvalues="30046|30047" />
+    <setting default="true" id="auto_try_next_stream" type="bool" visible="eq(-1,0)" label="30033"/>
+    <setting default="0" id="stream_quali" label="30034" type="enum" values="1080p|720p|480p" />
+    <setting default="true" id="stream_check" type="bool" label="30035"/>
+    <setting label="30036" type="action" action="RunPlugin(plugin://plugin.video.vavooto/?action=delete_search&amp;id=all)"/>
   </category>
   <category label="DEBUG">
-    <setting default="false" id="debug" type="bool" label="Debug Logging"/>
-    <setting default="true" id="comp" type="bool" label="Cache komprimieren"/>
-    <setting label="Cache löschen" type="action" action="RunPlugin(plugin://plugin.video.vavooto/?action=clear)"/>
+    <setting default="false" id="debug" type="bool" label="30037"/>
+    <setting default="true" id="comp" type="bool" label="30038"/>
+    <setting label="30039" type="action" action="RunPlugin(plugin://plugin.video.vavooto/?action=clear)"/>
     <setting id="favs" type="text" default="[]" visible="false"/>
   </category>
 </settings>
