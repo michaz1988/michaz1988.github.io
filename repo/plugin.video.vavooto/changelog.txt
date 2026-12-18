@@ -1,3 +1,8 @@
+2026.12.18
+- Alle sichtbaren Texte und Logmeldungen in Sprachdateien (strings.po) ausgelagert: Englisch als Basis, Deutsch als Übersetzung.
+- Einstellungen, Menüs, Dialoge und Benachrichtigungen verwenden jetzt String-IDs.
+- Add-on-Beschreibung über die Sprachdateien, addon.xml enthält nur noch die englische Fassung.
+
 2026.12.15
 - STALKER TV: Schlägt die Token-Erneuerung mit einer Portal-Sperre (IP BLOCKED) fehl, bricht die Anfrage sofort ab, ohne den eigentlichen Portal-Aufruf noch auszuführen.
 - STALKER TV: Die Portal-Sperre wird zentral in der Anfrage-Methode gesetzt (bei Watchdog und „create_link" ausdrücklich deaktiviert); Probe-Instanzen nutzen durchgängig „persist=False" und speichern weder Token noch defekte MACs oder Sperren.

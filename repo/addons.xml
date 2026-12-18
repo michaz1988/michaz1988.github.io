@@ -56,7 +56,7 @@
     </extension>
 </addon>
 
-<addon id="plugin.video.tools" name="Tools" version="2026.08.29.1" provider-name="Michaz">
+<addon id="plugin.video.tools" name="Tools" version="2026.12.18" provider-name="Michaz">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests"/>
@@ -67,15 +67,15 @@
     </extension>
     <extension point="xbmc.service" library="service.py" start="startup" />
     <extension point="xbmc.addon.metadata">
-        <summary lang="de_DE">Werkzeuge zur Einrichtung und Wartung von Kodi</summary>
-        <description lang="de_DE">Werkzeugsammlung für Kodi-Einstellungen, Builds, Backups, Netzwerkfunktionen, Repository-Tests und Wartungsaufgaben.</description>
+        <summary lang="en_GB">Tools for setting up and maintaining Kodi</summary>
+        <description lang="en_GB">Tool collection for Kodi settings, builds, backups, network functions, repository tests and maintenance tasks.</description>
         <assets>
             <icon>icon.png</icon>
         </assets>
     </extension>
 </addon>
 
-<addon id="plugin.video.vavooto" name="VAVOO.TO" version="2026.12.15" provider-name="kasi,michaz">
+<addon id="plugin.video.vavooto" name="VAVOO.TO" version="2026.12.18" provider-name="kasi,michaz">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="script.module.requests"/>
@@ -92,8 +92,8 @@
 	</extension>
 	<extension point="xbmc.python.module" library="resources" />
 	<extension point="xbmc.addon.metadata">
-		<summary lang="de_DE">VAVOO.TO Video Add-on</summary>
-		<description lang="de_DE">Video-Add-on für Live-TV, Filme und Serien mit VAVOO-, Stalker- und LiteTV-Quellen.</description>
+		<summary lang="en_GB">VAVOO.TO video add-on</summary>
+		<description lang="en_GB">Video add-on for live TV, movies and series with VAVOO, Stalker and LiteTV sources.</description>
 		<platform>all</platform>
 		<assets>
 			<icon>icon.png</icon>
