@@ -1,0 +1,52 @@
+# xStream Scraper strings
+msgid ""
+msgstr ""
+"Project-Id-Version: script.module.xstreamscraper\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30001"
+msgid "Setup"
+msgstr ""
+
+msgctxt "#30002"
+msgid "VIDEO"
+msgstr ""
+
+msgctxt "#30003"
+msgid "VAVOO"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Scraper"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Set up TMDb Helper"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Stream selection"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Hosters"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Automatic"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Automatically try the next similar stream"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Show progress in the background"
+msgstr ""
+
+msgctxt "#30016"
+msgid "Vavoo"
+msgstr ""

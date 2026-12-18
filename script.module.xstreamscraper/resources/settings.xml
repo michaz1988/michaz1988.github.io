@@ -1,32 +1,33 @@
 <settings>
- <category label="Einrichten">
-  <setting label="TMDB-HELPER einrichten" type="action" action="RunPlugin(plugin://script.module.xstreamscraper/?action=true)"/>
+ <category label="30001">
+  <setting label="30010" type="action" action="RunPlugin(plugin://script.module.xstreamscraper/?action=true)"/>
  </category>
- <category label="VIDEO">
-  <setting default="1" id="stream_select" label="Stream Auswahl" type="enum" values="Hoster|Automatisch"/>
-  <setting default="true" id="auto_try_next_stream" type="bool" subsetting="true" visible="eq(-1,0)" label="Automatisch nächsten ähnlichen Stream versuchen"/>
-  <setting default="false" id="progress_background" type="bool" label="Fortschritt im Hintergrund anzeigen"/>
+ <category label="30002">
+  <setting default="1" id="stream_select" label="30011" type="enum" lvalues="30012|30013"/>
+  <setting default="true" id="auto_try_next_stream" type="bool" subsetting="true" visible="eq(-1,0)" label="30014"/>
+  <setting default="false" id="progress_background" type="bool" label="30015"/>
  </category>
- <category label="VAVOO">
-  <setting default="true" id="vavoo" label="Vavoo" type="bool"/>
+ <category label="30003">
+  <setting default="true" id="vavoo" label="30016" type="bool"/>
  </category>
- <category label="Scraper">
-  <setting default="false" id="aniworld" label="AniWorld" type="bool"/>
+ <category label="30004">
+  <setting default="true" id="animetoast" label="AnimeToast" type="bool"/>
+  <setting default="true" id="aniworld" label="AniWorld" type="bool"/>
+  <setting default="true" id="api_site" label="API Site" type="bool"/>
+  <setting default="true" id="burningseries" label="BurningSeries" type="bool"/>
   <setting default="true" id="einschalten" label="Einschalten" type="bool"/>
+  <setting default="true" id="filmo" label="Filmo" type="bool"/>
   <setting default="true" id="filmpalast" label="FilmPalast" type="bool"/>
+  <setting default="true" id="flixitv" label="Flixitv" type="bool"/>
   <setting default="true" id="hdfilme" label="HD Filme" type="bool"/>
   <setting default="false" id="internetarchive" label="Internet Archive" type="bool"/>
+  <setting default="true" id="kellerkino" label="Kellerkino" type="bool"/>
   <setting default="true" id="kinoger" label="KinoGer" type="bool"/>
-  <setting default="true" id="kkiste" label="KKiste" type="bool"/>
   <setting default="true" id="megakino" label="Megakino" type="bool"/>
+  <setting default="true" id="moflix-stream" label="Moflix-Stream" type="bool"/>
+  <setting default="true" id="movie2k" label="Movie2k" type="bool"/>
   <setting default="true" id="netzkino" label="NetzKino" type="bool"/>
   <setting default="true" id="serienstream" label="SerienStream" type="bool"/>
   <setting default="true" id="streamcloud" label="Streamcloud" type="bool"/>
-  <setting default="true" id="topstreamfilm" label="Topstreamfilm" type="bool"/>
-  <setting default="false" id="animetoast" label="AnimeToast" type="bool"/>
-  <setting default="true" id="api_sites" label="API Seite" type="bool"/>
-  <setting default="false" id="burningseries" label="BurningSeries" type="bool"/>
-  <setting default="true" id="fhdfilme" label="FHD Filme" type="bool"/>
-  <setting default="true" id="moflix-stream" label="Moflix-Stream" type="bool"/>
  </category>
 </settings>

@@ -25,7 +25,7 @@ def main():
 		addonTools.setup_tmdb_helper()
 	else: 
 		xbmcplugin.setContent(int(sys.argv[1]), "files")
-		xbmcplugin.addDirectoryItem(int(sys.argv[1]), "%s?action=true" %sys.argv[0], ListItem("TMDB-HELPER einrichten"), False)
+		xbmcplugin.addDirectoryItem(int(sys.argv[1]), "%s?action=true" %sys.argv[0], ListItem(xbmcaddon.Addon().getLocalizedString(30010)), False)
 		xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=True, cacheToDisc=True)
 
 if __name__ == '__main__':
