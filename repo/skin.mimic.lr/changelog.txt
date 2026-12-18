@@ -1,3 +1,6 @@
+2026.12.18
+* Widget-Auswahl: eigener Widget-Pfad und Widget-Name per Tastatur eingebbar; Menü-Navigation berücksichtigt den eigenen Pfad
+
 2026.12.17.3
 * Video-Info: alle Bilder (Poster, Episodenbild, Hintergrund, Clearlogo, Darsteller) zuerst von TMDb, Ladeanzeige (hochaufgelöst, zentriert) bis die Infos geladen sind
 * Video-Info: dunkler Hintergrund hinter Text und Listen, Standardfarbe wieder Blau
