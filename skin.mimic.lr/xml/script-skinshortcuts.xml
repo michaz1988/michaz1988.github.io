@@ -269,6 +269,26 @@
                <!--                     <visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible> -->
             </control>
 
+            <control type="button" id="506">
+               <description>Eigener Widget-Pfad</description>
+               <width>1316</width>
+               <height>90</height>
+               <textoffsetx>30</textoffsetx>
+               <font>font15</font>
+               <label>- $LOCALIZE[31645]</label>
+               <label2>$INFO[Container(211).ListItem.Property(widgetPath)]</label2>
+            </control>
+
+            <control type="button" id="507">
+               <description>Eigener Widget-Name</description>
+               <width>1316</width>
+               <height>90</height>
+               <textoffsetx>30</textoffsetx>
+               <font>font15</font>
+               <label>- $LOCALIZE[31646]</label>
+               <label2>$INFO[Container(211).ListItem.Property(widgetLabel)]</label2>
+            </control>
+
             <control type="button" id="501">
                <description>Widget Layout</description>
                <width>1316</width>

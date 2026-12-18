@@ -55,7 +55,7 @@
             <top>-3</top>
             <width>1728</width>
             <height>90</height>
-            <onup condition="!String.IsEmpty(Container(9000).ListItem.Property(widget))">9003</onup>
+            <onup condition="!String.IsEmpty(Container(9000).ListItem.Property(widget)) | !String.IsEmpty(Container(9000).ListItem.Property(widgetPath))">9003</onup>
             <ondown>9010</ondown>
             <pagecontrol />
             <scrolltime tween="quadratic" easing="out">300</scrolltime>
@@ -291,7 +291,7 @@
                <top>98</top>
                <width>430</width>
                <height>760</height>
-               <onright condition="!String.IsEmpty(Container(9000).ListItem.Property(widget))">9003</onright>
+               <onright condition="!String.IsEmpty(Container(9000).ListItem.Property(widget)) | !String.IsEmpty(Container(9000).ListItem.Property(widgetPath))">9003</onright>
                <onleft>9010</onleft>
                <!-- 					<onleft condition="!Skin.HasSetting(Enable.CombineMenus)">9010</onleft> -->
                <ondown>9000</ondown>

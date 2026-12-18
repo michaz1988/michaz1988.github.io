@@ -980,20 +980,5 @@
       </group>
    </group>
    <!-- Custom Widgets -->
-   <widget name="customwidget"
-      label="$LOCALIZE[31645]"
-      type="custom"
-      slot="widget"
-      icon="DefaultFolder.png">
-      <path>$INCLUDE[skinshortcuts-{menuitem}-customwidget]</path>
-      <target>videos</target>
-   </widget>
-   <widget name="customwidget2"
-      label="$LOCALIZE[31646]"
-      type="custom"
-      slot="widget.2"
-      icon="DefaultFolder.png">
-      <path>$INCLUDE[skinshortcuts-{menuitem}-customwidget2]</path>
-      <target>videos</target>
-   </widget>
+   <!-- Eigene Pfade: Buttons 506/507 in properties.xml (Texteingabe) -->
 </widgets>

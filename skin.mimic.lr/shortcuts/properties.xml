@@ -11,6 +11,9 @@
    <!-- Widget -->
    <property name="widget" type="widget" templateonly="false"/>
    <property name="widgetTarget" templateonly="false"/>
+   <!-- Eigener Widget-Pfad und -Name per Tastatur -->
+   <property name="widgetPath" type="text" templateonly="false"/>
+   <property name="widgetLabel" type="text" templateonly="false"/>
    <property name="widgetSource" templateonly="false"/>
    <!-- Widget Layout -->
    <property name="widgetLayout" requires="widgetPath">
@@ -135,6 +138,8 @@
             property="widget"
             rename="true"
             title="$LOCALIZE[31361]"/>
+         <button id="506" property="widgetPath" type="text" title="$LOCALIZE[31645]"/>
+         <button id="507" property="widgetLabel" type="text" title="$LOCALIZE[31646]"/>
          <!-- Widget style options -->
          <button id="501"
             property="widgetLayout"

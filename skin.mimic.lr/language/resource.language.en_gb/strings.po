@@ -1554,9 +1554,9 @@ msgid "Aired episodes"
 msgstr ""
 
 msgctxt "#31645"
-msgid "Custom"
+msgid "Custom widget path"
 msgstr ""
 
 msgctxt "#31646"
-msgid "Custom (2nd)"
+msgid "Custom widget name"
 msgstr ""

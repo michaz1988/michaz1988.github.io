@@ -1,0 +1,2003 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<includes>
+	<include name="skinshortcuts-mainmenu">
+		<item id="1">
+			<label>12600</label>
+			<icon>DefaultAddonWeather.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick condition="!String.IsEmpty(Weather.Plugin)">ActivateWindow(Weather)</onclick>
+			<onclick condition="String.IsEmpty(Weather.Plugin)">ReplaceWindow(servicesettings,weather)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">weather</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(Weather)</property>
+			<property name="path">ActivateWindow(Weather)</property>
+			<property name="submenuVisibility">weather</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="widget">default-widget</property>
+			<property name="background">default-bg</property>
+		</item>
+		<item id="2">
+			<label>1036</label>
+			<icon>DefaultIconFavourite.png</icon>
+			<thumb>DefaultIconFavourite.png</thumb>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(favouritesbrowser)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">favorites</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(favouritesbrowser)</property>
+			<property name="path">ActivateWindow(favouritesbrowser)</property>
+			<property name="submenuVisibility">favorites</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="widget">default-widget</property>
+			<property name="background">default-bg</property>
+		</item>
+		<item id="3">
+			<label>$LOCALIZE[31502]</label>
+			<icon>DefaultAddonPVRClient.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(TVGuide)</onclick>
+			<visible>System.HasPVRAddon</visible>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">livetv</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(TVGuide)</property>
+			<property name="path">ActivateWindow(TVGuide)</property>
+			<property name="submenuVisibility">livetv</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="background">default-bg</property>
+			<property name="widget">pvr-tv-allchannels</property>
+			<property name="widgetLabel">$LOCALIZE[19287]</property>
+			<property name="widgetPath">pvr://channels/tv/*?view=all</property>
+			<property name="widgetType">pvr</property>
+			<property name="widgetTarget">pvr</property>
+			<property name="widgetSource">pvr</property>
+		</item>
+		<item id="4">
+			<label>$LOCALIZE[20343]</label>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv",return)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">tvshows</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=dir_tv</property>
+			<property name="submenuVisibility">tvshows</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="background">default-bg</property>
+			<property name="widget">tmdb-trend-tv</property>
+			<property name="widgetLabel">$LOCALIZE[31620]</property>
+			<property name="widgetPath">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="widgetType">tvshows</property>
+			<property name="widgetTarget">videos</property>
+		</item>
+		<item id="5">
+			<label>$LOCALIZE[20342]</label>
+			<icon>DefaultMovies.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie",return)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">movies</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=dir_movie</property>
+			<property name="submenuVisibility">movies</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="widget">tmdb-trend-movies</property>
+			<property name="background">movie-fanart</property>
+			<property name="widgetLabel">$LOCALIZE[31620]</property>
+			<property name="widgetPath">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="widgetType">movies</property>
+			<property name="widgetTarget">videos</property>
+			<property name="backgroundLabel">Movie Fanart</property>
+			<property name="backgroundPath">$INFO[Window(Home).Property(MovieFanart)]</property>
+			<property name="backgroundType">property</property>
+		</item>
+		<item id="6">
+			<label>10502</label>
+			<icon>DefaultMusicAlbums.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(music,musicdb://albums/,return)</onclick>
+			<property name="id">$NUMBER[6]</property>
+			<property name="name">music</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(music,musicdb://albums/,return)</property>
+			<property name="path">musicdb://albums/</property>
+			<property name="submenuVisibility">music</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="widget">default-widget</property>
+			<property name="background">default-bg</property>
+		</item>
+		<item id="7">
+			<label>20389</label>
+			<icon>DefaultMusicVideos.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(Videos,videodb://musicvideos/titles/,return)</onclick>
+			<property name="id">$NUMBER[7]</property>
+			<property name="name">musicvideos</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(Videos,videodb://musicvideos/titles/,return)</property>
+			<property name="path">videodb://musicvideos/titles/</property>
+			<property name="submenuVisibility">musicvideos</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="widget">default-widget</property>
+			<property name="background">default-bg</property>
+		</item>
+		<item id="8">
+			<label>15016</label>
+			<icon>DefaultGames.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(Programs,"plugin://plugin.program.advanced.emulator.launcher",return)</onclick>
+			<visible>System.HasAddon(plugin.program.advanced.emulator.launcher)</visible>
+			<property name="id">$NUMBER[8]</property>
+			<property name="name">games</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(Programs,"plugin://plugin.program.advanced.emulator.launcher",return)</property>
+			<property name="path">plugin://plugin.program.advanced.emulator.launcher</property>
+			<property name="submenuVisibility">games</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="widget">default-widget</property>
+			<property name="background">default-bg</property>
+		</item>
+		<item id="9">
+			<label>24001</label>
+			<icon>DefaultAddon.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(addonbrowser)</onclick>
+			<property name="id">$NUMBER[9]</property>
+			<property name="name">addons</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(addonbrowser)</property>
+			<property name="path">ActivateWindow(addonbrowser)</property>
+			<property name="submenuVisibility">addons</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="background">default-bg</property>
+			<property name="widget">videoaddons-widget</property>
+			<property name="widgetLabel">$LOCALIZE[1037]</property>
+			<property name="widgetPath">addons://sources/video/</property>
+			<property name="widgetType">custom</property>
+			<property name="widgetTarget">videos</property>
+		</item>
+		<item id="10">
+			<label>137</label>
+			<icon>DefaultIconSearch.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick condition="System.HasAddon(script.globalsearch)">RunAddon(script.globalsearch)</onclick>
+			<onclick condition="!System.HasAddon(script.globalsearch)">InstallAddon(script.globalsearch)</onclick>
+			<property name="id">$NUMBER[10]</property>
+			<property name="name">script.globalsearch</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">RunAddon(script.globalsearch)</property>
+			<property name="path">plugin://script.globalsearch/</property>
+			<property name="submenuVisibility">script.globalsearch</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="widget">default-widget</property>
+			<property name="background">default-bg</property>
+		</item>
+		<item id="11">
+			<label>$LOCALIZE[10002]</label>
+			<icon>DefaultShortcut.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(pictures,return)</onclick>
+			<property name="id">$NUMBER[11]</property>
+			<property name="name">pictures</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(pictures,return)</property>
+			<property name="path">return</property>
+			<property name="submenuVisibility">pictures</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="widget">default-widget</property>
+			<property name="background">default-bg</property>
+		</item>
+		<item id="12">
+			<label>5</label>
+			<icon>DefaultIconSettings.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(Settings)</onclick>
+			<property name="id">$NUMBER[12]</property>
+			<property name="name">settings</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(Settings)</property>
+			<property name="path">ActivateWindow(Settings)</property>
+			<property name="submenuVisibility">settings</property>
+			<property name="hasSubmenu">True</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="background">default-bg</property>
+			<property name="widget">settings</property>
+			<property name="widgetLabel">$LOCALIZE[5]</property>
+			<property name="widgetType">custom</property>
+			<property name="widgetTarget">videos</property>
+			<property name="widgetSource">system</property>
+		</item>
+		<item id="13">
+			<label>$LOCALIZE[31174]</label>
+			<icon>DefaultIconPower.png</icon>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>ActivateWindow(shutdownmenu)</onclick>
+			<property name="id">$NUMBER[13]</property>
+			<property name="name">shutdownmenu</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(shutdownmenu)</property>
+			<property name="path">ActivateWindow(shutdownmenu)</property>
+			<property name="submenuVisibility">shutdownmenu</property>
+			<property name="widgetStyle">Panel</property>
+			<property name="widget">default-widget</property>
+			<property name="background">default-bg</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-mainmenu-submenu">
+		<item id="1">
+			<label>22020</label>
+			<label2>32017</label2>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>ActivateWindow(TVGuide)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">tvguide</property>
+			<property name="menu">livetv</property>
+			<property name="action">ActivateWindow(TVGuide)</property>
+			<property name="path">ActivateWindow(TVGuide)</property>
+			<property name="submenuVisibility">tvguide</property>
+			<property name="parent">livetv</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),livetv)</visible>
+		</item>
+		<item id="2">
+			<label>19163</label>
+			<label2>32017</label2>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>ActivateWindow(TVRecordings)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">tvrecordings</property>
+			<property name="menu">livetv</property>
+			<property name="action">ActivateWindow(TVRecordings)</property>
+			<property name="path">ActivateWindow(TVRecordings)</property>
+			<property name="submenuVisibility">tvrecordings</property>
+			<property name="parent">livetv</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),livetv)</visible>
+		</item>
+		<item id="3">
+			<label>19040</label>
+			<label2>32017</label2>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>ActivateWindow(TVTimers)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">tvtimers</property>
+			<property name="menu">livetv</property>
+			<property name="action">ActivateWindow(TVTimers)</property>
+			<property name="path">ActivateWindow(TVTimers)</property>
+			<property name="submenuVisibility">tvtimers</property>
+			<property name="parent">livetv</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),livetv)</visible>
+		</item>
+		<item id="4">
+			<label>31326</label>
+			<label2>32017</label2>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>ActivateWindow(TVTimerRules)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">tvtimerrules</property>
+			<property name="menu">livetv</property>
+			<property name="action">ActivateWindow(TVTimerRules)</property>
+			<property name="path">ActivateWindow(TVTimerRules)</property>
+			<property name="submenuVisibility">tvtimerrules</property>
+			<property name="parent">livetv</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),livetv)</visible>
+		</item>
+		<item id="5">
+			<label>137</label>
+			<label2>32017</label2>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>ActivateWindow(TVSearch)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">tvsearch</property>
+			<property name="menu">livetv</property>
+			<property name="action">ActivateWindow(TVSearch)</property>
+			<property name="path">ActivateWindow(TVSearch)</property>
+			<property name="submenuVisibility">tvsearch</property>
+			<property name="parent">livetv</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),livetv)</visible>
+		</item>
+		<item id="6">
+			<label>$LOCALIZE[31606]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[6]</property>
+			<property name="name">tmdb-tmdb-suche</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-tmdb-suche</property>
+			<property name="parent">tvshows</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tvshows)</visible>
+		</item>
+		<item id="7">
+			<label>$LOCALIZE[31611]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[7]</property>
+			<property name="name">tmdb-netflix-neueste-serien</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-netflix-neueste-serien</property>
+			<property name="parent">tvshows</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tvshows)</visible>
+		</item>
+		<item id="8">
+			<label>$LOCALIZE[31612]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[8]</property>
+			<property name="name">tmdb-amazon-neueste-serien</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-amazon-neueste-serien</property>
+			<property name="parent">tvshows</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tvshows)</visible>
+		</item>
+		<item id="9">
+			<label>$LOCALIZE[31609]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[9]</property>
+			<property name="name">tmdb-disney-plus</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-disney-plus</property>
+			<property name="parent">tvshows</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tvshows)</visible>
+		</item>
+		<item id="10">
+			<label>$LOCALIZE[31610]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[10]</property>
+			<property name="name">tmdb-apple-tv-plus</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-apple-tv-plus</property>
+			<property name="parent">tvshows</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tvshows)</visible>
+		</item>
+		<item id="11">
+			<label>31314</label>
+			<icon>DefaultRecentlyAddedEpisodes.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</onclick>
+			<property name="id">$NUMBER[11]</property>
+			<property name="name">tvshows-recentlyaddedepisodes</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</property>
+			<property name="path">videodb://recentlyaddedepisodes/</property>
+			<property name="submenuVisibility">tvshows-recentlyaddedepisodes</property>
+			<property name="parent">tvshows</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tvshows)</visible>
+		</item>
+		<item id="12">
+			<label>575</label>
+			<icon>DefaultFolder.png</icon>
+			<onclick>ActivateWindow(Videos,library://video/tvshows/inprogressshows.xml/,return)</onclick>
+			<property name="id">$NUMBER[12]</property>
+			<property name="name">tvshows-inprogress</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,library://video/tvshows/inprogressshows.xml/,return)</property>
+			<property name="path">library://video/tvshows/inprogressshows.xml/</property>
+			<property name="submenuVisibility">tvshows-inprogress</property>
+			<property name="parent">tvshows</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tvshows)</visible>
+		</item>
+		<item id="13">
+			<label>135</label>
+			<icon>DefaultGenre.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://tvshows/genres/,return)</onclick>
+			<property name="id">$NUMBER[13]</property>
+			<property name="name">tvshows-genres</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,videodb://tvshows/genres/,return)</property>
+			<property name="path">videodb://tvshows/genres/</property>
+			<property name="submenuVisibility">tvshows-genres</property>
+			<property name="parent">tvshows</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tvshows)</visible>
+		</item>
+		<item id="14">
+			<label>14022</label>
+			<icon>DefaultVideo.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://tvshows/)</onclick>
+			<property name="id">$NUMBER[14]</property>
+			<property name="name">tvshows-library</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,videodb://tvshows/)</property>
+			<property name="path">videodb://tvshows/</property>
+			<property name="submenuVisibility">tvshows-library</property>
+			<property name="parent">tvshows</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),tvshows)</visible>
+		</item>
+		<item id="15">
+			<label>$LOCALIZE[31606]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[15]</property>
+			<property name="name">tmdb-tmdbsuche</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-tmdbsuche</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="16">
+			<label>$LOCALIZE[31607]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[16]</property>
+			<property name="name">tmdb-netflix-neueste-filme</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-netflix-neueste-filme</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="17">
+			<label>$LOCALIZE[31608]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[17]</property>
+			<property name="name">tmdb-amazon-neueste-filme</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-amazon-neueste-filme</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="18">
+			<label>$LOCALIZE[31609]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[18]</property>
+			<property name="name">tmdb-disney-plus</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-disney-plus</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="19">
+			<label>$LOCALIZE[31610]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[19]</property>
+			<property name="name">tmdb-apple-tv-plus</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-apple-tv-plus</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="20">
+			<label>$LOCALIZE[342]</label>
+			<icon>DefaultShortcut.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://movies/)</onclick>
+			<property name="id">$NUMBER[20]</property>
+			<property name="name">all</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,videodb://movies/)</property>
+			<property name="path">videodb://movies/</property>
+			<property name="submenuVisibility">all</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="21">
+			<label>31314</label>
+			<icon>DefaultFolder.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://recentlyaddedmovies/,return)</onclick>
+			<property name="id">$NUMBER[21]</property>
+			<property name="name">recentlyadded</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,videodb://recentlyaddedmovies/,return)</property>
+			<property name="path">videodb://recentlyaddedmovies/</property>
+			<property name="submenuVisibility">recentlyadded</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="22">
+			<label>20434</label>
+			<icon>special://skin/extras/icons/set.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://movies/sets/,return)</onclick>
+			<property name="id">$NUMBER[22]</property>
+			<property name="name">sets</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,videodb://movies/sets/,return)</property>
+			<property name="path">videodb://movies/sets/</property>
+			<property name="submenuVisibility">sets</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="23">
+			<label>135</label>
+			<icon>DefaultGenre.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://movies/genres/,return)</onclick>
+			<property name="id">$NUMBER[23]</property>
+			<property name="name">genres</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,videodb://movies/genres/,return)</property>
+			<property name="path">videodb://movies/genres/</property>
+			<property name="submenuVisibility">genres</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="24">
+			<label>14022</label>
+			<icon>DefaultVideo.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://movies/)</onclick>
+			<property name="id">$NUMBER[24]</property>
+			<property name="name">library</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,videodb://movies/)</property>
+			<property name="path">videodb://movies/</property>
+			<property name="submenuVisibility">library</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="25">
+			<label>31946</label>
+			<icon>UpdateVideoLibrary.png</icon>
+			<onclick>UpdateLibrary(video,,true)</onclick>
+			<property name="id">$NUMBER[25]</property>
+			<property name="name">updatevideolibrary</property>
+			<property name="menu">movies</property>
+			<property name="action">UpdateLibrary(video,,true)</property>
+			<property name="path">UpdateLibrary(video,,true)</property>
+			<property name="submenuVisibility">updatevideolibrary</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="26">
+			<label>31947</label>
+			<icon>special://skin/extras/icons/wand.png</icon>
+			<onclick>CleanLibrary(video,true)</onclick>
+			<property name="id">$NUMBER[26]</property>
+			<property name="name">cleanvideolibary</property>
+			<property name="menu">movies</property>
+			<property name="action">CleanLibrary(video,true)</property>
+			<property name="path">CleanLibrary(video,true)</property>
+			<property name="submenuVisibility">cleanvideolibary</property>
+			<property name="parent">movies</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),movies)</visible>
+		</item>
+		<item id="27">
+			<label>589</label>
+			<label2>Common menu item</label2>
+			<icon>special://skin/extras/icons/musicdisc.png</icon>
+			<onclick>PlayerControl(PartyMode)</onclick>
+			<property name="id">$NUMBER[27]</property>
+			<property name="name">partymode</property>
+			<property name="menu">music</property>
+			<property name="action">PlayerControl(PartyMode)</property>
+			<property name="path">PlayerControl(PartyMode)</property>
+			<property name="submenuVisibility">partymode</property>
+			<property name="parent">music</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),music)</visible>
+		</item>
+		<item id="28">
+			<label>31314</label>
+			<label2>Music</label2>
+			<icon>DefaultMusicRecentlyAdded.png</icon>
+			<onclick>ActivateWindow(music,musicdb://recentlyaddedalbums/,return)</onclick>
+			<property name="id">$NUMBER[28]</property>
+			<property name="name">recentlyadded</property>
+			<property name="menu">music</property>
+			<property name="action">ActivateWindow(music,musicdb://recentlyaddedalbums/,return)</property>
+			<property name="path">musicdb://recentlyaddedalbums/</property>
+			<property name="submenuVisibility">recentlyadded</property>
+			<property name="parent">music</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),music)</visible>
+		</item>
+		<item id="29">
+			<label>135</label>
+			<label2>Music</label2>
+			<icon>DefaultShortcut.png</icon>
+			<onclick>ActivateWindow(Music,"library://music/genres.xml/",return)</onclick>
+			<property name="id">$NUMBER[29]</property>
+			<property name="name">genres</property>
+			<property name="menu">music</property>
+			<property name="action">ActivateWindow(Music,"library://music/genres.xml/",return)</property>
+			<property name="path">library://music/genres.xml/</property>
+			<property name="submenuVisibility">genres</property>
+			<property name="parent">music</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),music)</visible>
+		</item>
+		<item id="30">
+			<label>14022</label>
+			<label2>Custom item</label2>
+			<icon>DefaultMusicAlbums.png</icon>
+			<onclick>ActivateWindow(Music,root)</onclick>
+			<property name="id">$NUMBER[30]</property>
+			<property name="name">music</property>
+			<property name="menu">music</property>
+			<property name="action">ActivateWindow(Music,root)</property>
+			<property name="path">root</property>
+			<property name="submenuVisibility">music</property>
+			<property name="parent">music</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),music)</visible>
+		</item>
+		<item id="31">
+			<label>31946</label>
+			<label2>Kodi Command</label2>
+			<icon>UpdateMusicLibrary.png</icon>
+			<onclick>UpdateLibrary(music,,true)</onclick>
+			<property name="id">$NUMBER[31]</property>
+			<property name="name">updatelibrary</property>
+			<property name="menu">music</property>
+			<property name="action">UpdateLibrary(music,,true)</property>
+			<property name="path">UpdateLibrary(music,,true)</property>
+			<property name="submenuVisibility">updatelibrary</property>
+			<property name="parent">music</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),music)</visible>
+		</item>
+		<item id="32">
+			<label>31947</label>
+			<label2>Kodi Command</label2>
+			<icon>UpdateMusicLibrary.png</icon>
+			<onclick>CleanLibrary(music,true)</onclick>
+			<property name="id">$NUMBER[32]</property>
+			<property name="name">cleanlibrary</property>
+			<property name="menu">music</property>
+			<property name="action">CleanLibrary(music,true)</property>
+			<property name="path">CleanLibrary(music,true)</property>
+			<property name="submenuVisibility">cleanlibrary</property>
+			<property name="parent">music</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),music)</visible>
+		</item>
+		<item id="33">
+			<label>589</label>
+			<label2>Common menu item</label2>
+			<icon>DefaultMusicVideos.png</icon>
+			<onclick>PlayerControl(PartyMode(Video))</onclick>
+			<property name="id">$NUMBER[33]</property>
+			<property name="name">partymode</property>
+			<property name="menu">musicvideos</property>
+			<property name="action">PlayerControl(PartyMode(Video))</property>
+			<property name="path">PlayerControl(PartyMode(Video))</property>
+			<property name="submenuVisibility">partymode</property>
+			<property name="parent">musicvideos</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),musicvideos)</visible>
+		</item>
+		<item id="34">
+			<label>31314</label>
+			<label2>Videos</label2>
+			<icon>DefaultRecentlyAddedEpisodes.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://recentlyaddedmusicvideos/,return)</onclick>
+			<property name="id">$NUMBER[34]</property>
+			<property name="name">recentmusicvideos</property>
+			<property name="menu">musicvideos</property>
+			<property name="action">ActivateWindow(Videos,videodb://recentlyaddedmusicvideos/,return)</property>
+			<property name="path">videodb://recentlyaddedmusicvideos/</property>
+			<property name="submenuVisibility">recentmusicvideos</property>
+			<property name="parent">musicvideos</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),musicvideos)</visible>
+		</item>
+		<item id="35">
+			<label>135</label>
+			<label2>TV shows</label2>
+			<icon>DefaultGenre.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://musicvideos/genres/,return)</onclick>
+			<property name="id">$NUMBER[35]</property>
+			<property name="name">genres</property>
+			<property name="menu">musicvideos</property>
+			<property name="action">ActivateWindow(Videos,videodb://musicvideos/genres/,return)</property>
+			<property name="path">videodb://musicvideos/genres/</property>
+			<property name="submenuVisibility">genres</property>
+			<property name="parent">musicvideos</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),musicvideos)</visible>
+		</item>
+		<item id="36">
+			<label>14022</label>
+			<label2>Custom item</label2>
+			<icon>DefaultVideo.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://musicvideos/)</onclick>
+			<property name="id">$NUMBER[36]</property>
+			<property name="name">musicvideos</property>
+			<property name="menu">musicvideos</property>
+			<property name="action">ActivateWindow(Videos,videodb://musicvideos/)</property>
+			<property name="path">videodb://musicvideos/</property>
+			<property name="submenuVisibility">musicvideos</property>
+			<property name="parent">musicvideos</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),musicvideos)</visible>
+		</item>
+		<item id="37">
+			<label>1037</label>
+			<icon>special://skin/extras/icons/addon.png</icon>
+			<onclick>ActivateWindow(Videos,addons://sources/video/,return)</onclick>
+			<property name="id">$NUMBER[37]</property>
+			<property name="name">video-addons</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(Videos,addons://sources/video/,return)</property>
+			<property name="path">addons://sources/video/</property>
+			<property name="submenuVisibility">video-addons</property>
+			<property name="parent">addons</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+		</item>
+		<item id="38">
+			<label>1038</label>
+			<label2>Music</label2>
+			<icon>special://skin/extras/icons/addon.png</icon>
+			<onclick>ActivateWindow(MusicLibrary,Addons,return)</onclick>
+			<property name="id">$NUMBER[38]</property>
+			<property name="name">music-addons</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(MusicLibrary,Addons,return)</property>
+			<property name="path">Addons</property>
+			<property name="submenuVisibility">music-addons</property>
+			<property name="parent">addons</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+		</item>
+		<item id="39">
+			<label>1039</label>
+			<label2>Pictures</label2>
+			<icon>DefaultAddonPicture.png</icon>
+			<onclick>ActivateWindow(Pictures,Addons,return)</onclick>
+			<property name="id">$NUMBER[39]</property>
+			<property name="name">picture-addons</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(Pictures,Addons,return)</property>
+			<property name="path">Addons</property>
+			<property name="submenuVisibility">picture-addons</property>
+			<property name="parent">addons</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+		</item>
+		<item id="40">
+			<label>1043</label>
+			<label2>Programs</label2>
+			<icon>special://skin/extras/icons/program.png</icon>
+			<onclick>ActivateWindow(Programs,Addons,return)</onclick>
+			<property name="id">$NUMBER[40]</property>
+			<property name="name">program-addons</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(Programs,Addons,return)</property>
+			<property name="path">Addons</property>
+			<property name="submenuVisibility">program-addons</property>
+			<property name="parent">addons</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+		</item>
+		<item id="41">
+			<label>19033</label>
+			<label2>Common menu item</label2>
+			<icon>special://skin/extras/icons/info.png</icon>
+			<onclick>ActivateWindow(systeminfo)</onclick>
+			<property name="id">$NUMBER[41]</property>
+			<property name="name">systeminfo</property>
+			<property name="menu">settings</property>
+			<property name="action">ActivateWindow(systeminfo)</property>
+			<property name="path">ActivateWindow(systeminfo)</property>
+			<property name="submenuVisibility">systeminfo</property>
+			<property name="parent">settings</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),settings)</visible>
+		</item>
+		<item id="42">
+			<label>7</label>
+			<label2>Common menu item</label2>
+			<icon>special://skin/extras/icons/file.png</icon>
+			<onclick>ActivateWindow(FileManager)</onclick>
+			<property name="id">$NUMBER[42]</property>
+			<property name="name">filemanager</property>
+			<property name="menu">settings</property>
+			<property name="action">ActivateWindow(FileManager)</property>
+			<property name="path">ActivateWindow(FileManager)</property>
+			<property name="submenuVisibility">filemanager</property>
+			<property name="parent">settings</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),settings)</visible>
+		</item>
+		<item id="43">
+			<label>14111</label>
+			<label2>Common menu item</label2>
+			<icon>special://skin/extras/icons/warning.png</icon>
+			<onclick>ActivateWindow(EventLog,events://,return)</onclick>
+			<property name="id">$NUMBER[43]</property>
+			<property name="name">eventlog</property>
+			<property name="menu">settings</property>
+			<property name="action">ActivateWindow(EventLog,events://,return)</property>
+			<property name="path">events://</property>
+			<property name="submenuVisibility">eventlog</property>
+			<property name="parent">settings</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),settings)</visible>
+		</item>
+		<item id="44">
+			<label>13009</label>
+			<label2>Kodi Command</label2>
+			<icon>Quit.png</icon>
+			<onclick>Quit</onclick>
+			<property name="id">$NUMBER[44]</property>
+			<property name="name">quit</property>
+			<property name="menu">settings</property>
+			<property name="action">Quit</property>
+			<property name="path">Quit</property>
+			<property name="submenuVisibility">quit</property>
+			<property name="parent">settings</property>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),settings)</visible>
+		</item>
+	</include>
+	<include name="skinshortcuts-livetv">
+		<item id="1">
+			<label>22020</label>
+			<label2>32017</label2>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>ActivateWindow(TVGuide)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">tvguide</property>
+			<property name="menu">livetv</property>
+			<property name="action">ActivateWindow(TVGuide)</property>
+			<property name="path">ActivateWindow(TVGuide)</property>
+			<property name="submenuVisibility">tvguide</property>
+		</item>
+		<item id="2">
+			<label>19163</label>
+			<label2>32017</label2>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>ActivateWindow(TVRecordings)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">tvrecordings</property>
+			<property name="menu">livetv</property>
+			<property name="action">ActivateWindow(TVRecordings)</property>
+			<property name="path">ActivateWindow(TVRecordings)</property>
+			<property name="submenuVisibility">tvrecordings</property>
+		</item>
+		<item id="3">
+			<label>19040</label>
+			<label2>32017</label2>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>ActivateWindow(TVTimers)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">tvtimers</property>
+			<property name="menu">livetv</property>
+			<property name="action">ActivateWindow(TVTimers)</property>
+			<property name="path">ActivateWindow(TVTimers)</property>
+			<property name="submenuVisibility">tvtimers</property>
+		</item>
+		<item id="4">
+			<label>31326</label>
+			<label2>32017</label2>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>ActivateWindow(TVTimerRules)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">tvtimerrules</property>
+			<property name="menu">livetv</property>
+			<property name="action">ActivateWindow(TVTimerRules)</property>
+			<property name="path">ActivateWindow(TVTimerRules)</property>
+			<property name="submenuVisibility">tvtimerrules</property>
+		</item>
+		<item id="5">
+			<label>137</label>
+			<label2>32017</label2>
+			<icon>DefaultTVShows.png</icon>
+			<onclick>ActivateWindow(TVSearch)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">tvsearch</property>
+			<property name="menu">livetv</property>
+			<property name="action">ActivateWindow(TVSearch)</property>
+			<property name="path">ActivateWindow(TVSearch)</property>
+			<property name="submenuVisibility">tvsearch</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-tvshows">
+		<item id="1">
+			<label>$LOCALIZE[31606]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">tmdb-tmdb-suche</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-tmdb-suche</property>
+		</item>
+		<item id="2">
+			<label>$LOCALIZE[31611]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">tmdb-netflix-neueste-serien</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-netflix-neueste-serien</property>
+		</item>
+		<item id="3">
+			<label>$LOCALIZE[31612]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">tmdb-amazon-neueste-serien</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-amazon-neueste-serien</property>
+		</item>
+		<item id="4">
+			<label>$LOCALIZE[31609]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">tmdb-disney-plus</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-disney-plus</property>
+		</item>
+		<item id="5">
+			<label>$LOCALIZE[31610]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">tmdb-apple-tv-plus</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-apple-tv-plus</property>
+		</item>
+		<item id="6">
+			<label>31314</label>
+			<icon>DefaultRecentlyAddedEpisodes.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</onclick>
+			<property name="id">$NUMBER[6]</property>
+			<property name="name">tvshows-recentlyaddedepisodes</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</property>
+			<property name="path">videodb://recentlyaddedepisodes/</property>
+			<property name="submenuVisibility">tvshows-recentlyaddedepisodes</property>
+		</item>
+		<item id="7">
+			<label>575</label>
+			<icon>DefaultFolder.png</icon>
+			<onclick>ActivateWindow(Videos,library://video/tvshows/inprogressshows.xml/,return)</onclick>
+			<property name="id">$NUMBER[7]</property>
+			<property name="name">tvshows-inprogress</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,library://video/tvshows/inprogressshows.xml/,return)</property>
+			<property name="path">library://video/tvshows/inprogressshows.xml/</property>
+			<property name="submenuVisibility">tvshows-inprogress</property>
+		</item>
+		<item id="8">
+			<label>135</label>
+			<icon>DefaultGenre.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://tvshows/genres/,return)</onclick>
+			<property name="id">$NUMBER[8]</property>
+			<property name="name">tvshows-genres</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,videodb://tvshows/genres/,return)</property>
+			<property name="path">videodb://tvshows/genres/</property>
+			<property name="submenuVisibility">tvshows-genres</property>
+		</item>
+		<item id="9">
+			<label>14022</label>
+			<icon>DefaultVideo.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://tvshows/)</onclick>
+			<property name="id">$NUMBER[9]</property>
+			<property name="name">tvshows-library</property>
+			<property name="menu">tvshows</property>
+			<property name="action">ActivateWindow(Videos,videodb://tvshows/)</property>
+			<property name="path">videodb://tvshows/</property>
+			<property name="submenuVisibility">tvshows-library</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-movies">
+		<item id="1">
+			<label>$LOCALIZE[31606]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/search.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">tmdb-tmdbsuche</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-tmdbsuche</property>
+		</item>
+		<item id="2">
+			<label>$LOCALIZE[31607]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">tmdb-netflix-neueste-filme</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-netflix-neueste-filme</property>
+		</item>
+		<item id="3">
+			<label>$LOCALIZE[31608]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>special://skin/extras/icons/video.png</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">tmdb-amazon-neueste-filme</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-amazon-neueste-filme</property>
+		</item>
+		<item id="4">
+			<label>$LOCALIZE[31609]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f7rwgEs15tFwyR9NPQ5vpzxTj19Q.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">tmdb-disney-plus</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=337&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-disney-plus</property>
+		</item>
+		<item id="5">
+			<label>$LOCALIZE[31610]</label>
+			<icon>DefaultShortcut.png</icon>
+			<thumb>image://https%3a%2f%2fimage.tmdb.org%2ft%2fp%2foriginal%2f6uhKBfmtzFqOcLousHwZuzcrScK.jpg/</thumb>
+			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">tmdb-apple-tv-plus</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</property>
+			<property name="path">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_watch_providers=350&amp;watch_region=DE&amp;with_id=True&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
+			<property name="submenuVisibility">tmdb-apple-tv-plus</property>
+		</item>
+		<item id="6">
+			<label>$LOCALIZE[342]</label>
+			<icon>DefaultShortcut.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://movies/)</onclick>
+			<property name="id">$NUMBER[6]</property>
+			<property name="name">all</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,videodb://movies/)</property>
+			<property name="path">videodb://movies/</property>
+			<property name="submenuVisibility">all</property>
+		</item>
+		<item id="7">
+			<label>31314</label>
+			<icon>DefaultFolder.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://recentlyaddedmovies/,return)</onclick>
+			<property name="id">$NUMBER[7]</property>
+			<property name="name">recentlyadded</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,videodb://recentlyaddedmovies/,return)</property>
+			<property name="path">videodb://recentlyaddedmovies/</property>
+			<property name="submenuVisibility">recentlyadded</property>
+		</item>
+		<item id="8">
+			<label>20434</label>
+			<icon>special://skin/extras/icons/set.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://movies/sets/,return)</onclick>
+			<property name="id">$NUMBER[8]</property>
+			<property name="name">sets</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,videodb://movies/sets/,return)</property>
+			<property name="path">videodb://movies/sets/</property>
+			<property name="submenuVisibility">sets</property>
+		</item>
+		<item id="9">
+			<label>135</label>
+			<icon>DefaultGenre.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://movies/genres/,return)</onclick>
+			<property name="id">$NUMBER[9]</property>
+			<property name="name">genres</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,videodb://movies/genres/,return)</property>
+			<property name="path">videodb://movies/genres/</property>
+			<property name="submenuVisibility">genres</property>
+		</item>
+		<item id="10">
+			<label>14022</label>
+			<icon>DefaultVideo.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://movies/)</onclick>
+			<property name="id">$NUMBER[10]</property>
+			<property name="name">library</property>
+			<property name="menu">movies</property>
+			<property name="action">ActivateWindow(Videos,videodb://movies/)</property>
+			<property name="path">videodb://movies/</property>
+			<property name="submenuVisibility">library</property>
+		</item>
+		<item id="11">
+			<label>31946</label>
+			<icon>UpdateVideoLibrary.png</icon>
+			<onclick>UpdateLibrary(video,,true)</onclick>
+			<property name="id">$NUMBER[11]</property>
+			<property name="name">updatevideolibrary</property>
+			<property name="menu">movies</property>
+			<property name="action">UpdateLibrary(video,,true)</property>
+			<property name="path">UpdateLibrary(video,,true)</property>
+			<property name="submenuVisibility">updatevideolibrary</property>
+		</item>
+		<item id="12">
+			<label>31947</label>
+			<icon>special://skin/extras/icons/wand.png</icon>
+			<onclick>CleanLibrary(video,true)</onclick>
+			<property name="id">$NUMBER[12]</property>
+			<property name="name">cleanvideolibary</property>
+			<property name="menu">movies</property>
+			<property name="action">CleanLibrary(video,true)</property>
+			<property name="path">CleanLibrary(video,true)</property>
+			<property name="submenuVisibility">cleanvideolibary</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-music">
+		<item id="1">
+			<label>589</label>
+			<label2>Common menu item</label2>
+			<icon>special://skin/extras/icons/musicdisc.png</icon>
+			<onclick>PlayerControl(PartyMode)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">partymode</property>
+			<property name="menu">music</property>
+			<property name="action">PlayerControl(PartyMode)</property>
+			<property name="path">PlayerControl(PartyMode)</property>
+			<property name="submenuVisibility">partymode</property>
+		</item>
+		<item id="2">
+			<label>31314</label>
+			<label2>Music</label2>
+			<icon>DefaultMusicRecentlyAdded.png</icon>
+			<onclick>ActivateWindow(music,musicdb://recentlyaddedalbums/,return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">recentlyadded</property>
+			<property name="menu">music</property>
+			<property name="action">ActivateWindow(music,musicdb://recentlyaddedalbums/,return)</property>
+			<property name="path">musicdb://recentlyaddedalbums/</property>
+			<property name="submenuVisibility">recentlyadded</property>
+		</item>
+		<item id="3">
+			<label>135</label>
+			<label2>Music</label2>
+			<icon>DefaultShortcut.png</icon>
+			<onclick>ActivateWindow(Music,"library://music/genres.xml/",return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">genres</property>
+			<property name="menu">music</property>
+			<property name="action">ActivateWindow(Music,"library://music/genres.xml/",return)</property>
+			<property name="path">library://music/genres.xml/</property>
+			<property name="submenuVisibility">genres</property>
+		</item>
+		<item id="4">
+			<label>14022</label>
+			<label2>Custom item</label2>
+			<icon>DefaultMusicAlbums.png</icon>
+			<onclick>ActivateWindow(Music,root)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">music</property>
+			<property name="menu">music</property>
+			<property name="action">ActivateWindow(Music,root)</property>
+			<property name="path">root</property>
+			<property name="submenuVisibility">music</property>
+		</item>
+		<item id="5">
+			<label>31946</label>
+			<label2>Kodi Command</label2>
+			<icon>UpdateMusicLibrary.png</icon>
+			<onclick>UpdateLibrary(music,,true)</onclick>
+			<property name="id">$NUMBER[5]</property>
+			<property name="name">updatelibrary</property>
+			<property name="menu">music</property>
+			<property name="action">UpdateLibrary(music,,true)</property>
+			<property name="path">UpdateLibrary(music,,true)</property>
+			<property name="submenuVisibility">updatelibrary</property>
+		</item>
+		<item id="6">
+			<label>31947</label>
+			<label2>Kodi Command</label2>
+			<icon>UpdateMusicLibrary.png</icon>
+			<onclick>CleanLibrary(music,true)</onclick>
+			<property name="id">$NUMBER[6]</property>
+			<property name="name">cleanlibrary</property>
+			<property name="menu">music</property>
+			<property name="action">CleanLibrary(music,true)</property>
+			<property name="path">CleanLibrary(music,true)</property>
+			<property name="submenuVisibility">cleanlibrary</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-musicvideos">
+		<item id="1">
+			<label>589</label>
+			<label2>Common menu item</label2>
+			<icon>DefaultMusicVideos.png</icon>
+			<onclick>PlayerControl(PartyMode(Video))</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">partymode</property>
+			<property name="menu">musicvideos</property>
+			<property name="action">PlayerControl(PartyMode(Video))</property>
+			<property name="path">PlayerControl(PartyMode(Video))</property>
+			<property name="submenuVisibility">partymode</property>
+		</item>
+		<item id="2">
+			<label>31314</label>
+			<label2>Videos</label2>
+			<icon>DefaultRecentlyAddedEpisodes.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://recentlyaddedmusicvideos/,return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">recentmusicvideos</property>
+			<property name="menu">musicvideos</property>
+			<property name="action">ActivateWindow(Videos,videodb://recentlyaddedmusicvideos/,return)</property>
+			<property name="path">videodb://recentlyaddedmusicvideos/</property>
+			<property name="submenuVisibility">recentmusicvideos</property>
+		</item>
+		<item id="3">
+			<label>135</label>
+			<label2>TV shows</label2>
+			<icon>DefaultGenre.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://musicvideos/genres/,return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">genres</property>
+			<property name="menu">musicvideos</property>
+			<property name="action">ActivateWindow(Videos,videodb://musicvideos/genres/,return)</property>
+			<property name="path">videodb://musicvideos/genres/</property>
+			<property name="submenuVisibility">genres</property>
+		</item>
+		<item id="4">
+			<label>14022</label>
+			<label2>Custom item</label2>
+			<icon>DefaultVideo.png</icon>
+			<onclick>ActivateWindow(Videos,videodb://musicvideos/)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">musicvideos</property>
+			<property name="menu">musicvideos</property>
+			<property name="action">ActivateWindow(Videos,videodb://musicvideos/)</property>
+			<property name="path">videodb://musicvideos/</property>
+			<property name="submenuVisibility">musicvideos</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-addons">
+		<item id="1">
+			<label>1037</label>
+			<icon>special://skin/extras/icons/addon.png</icon>
+			<onclick>ActivateWindow(Videos,addons://sources/video/,return)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">video-addons</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(Videos,addons://sources/video/,return)</property>
+			<property name="path">addons://sources/video/</property>
+			<property name="submenuVisibility">video-addons</property>
+		</item>
+		<item id="2">
+			<label>1038</label>
+			<label2>Music</label2>
+			<icon>special://skin/extras/icons/addon.png</icon>
+			<onclick>ActivateWindow(MusicLibrary,Addons,return)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">music-addons</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(MusicLibrary,Addons,return)</property>
+			<property name="path">Addons</property>
+			<property name="submenuVisibility">music-addons</property>
+		</item>
+		<item id="3">
+			<label>1039</label>
+			<label2>Pictures</label2>
+			<icon>DefaultAddonPicture.png</icon>
+			<onclick>ActivateWindow(Pictures,Addons,return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">picture-addons</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(Pictures,Addons,return)</property>
+			<property name="path">Addons</property>
+			<property name="submenuVisibility">picture-addons</property>
+		</item>
+		<item id="4">
+			<label>1043</label>
+			<label2>Programs</label2>
+			<icon>special://skin/extras/icons/program.png</icon>
+			<onclick>ActivateWindow(Programs,Addons,return)</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">program-addons</property>
+			<property name="menu">addons</property>
+			<property name="action">ActivateWindow(Programs,Addons,return)</property>
+			<property name="path">Addons</property>
+			<property name="submenuVisibility">program-addons</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-settings">
+		<item id="1">
+			<label>19033</label>
+			<label2>Common menu item</label2>
+			<icon>special://skin/extras/icons/info.png</icon>
+			<onclick>ActivateWindow(systeminfo)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">systeminfo</property>
+			<property name="menu">settings</property>
+			<property name="action">ActivateWindow(systeminfo)</property>
+			<property name="path">ActivateWindow(systeminfo)</property>
+			<property name="submenuVisibility">systeminfo</property>
+		</item>
+		<item id="2">
+			<label>7</label>
+			<label2>Common menu item</label2>
+			<icon>special://skin/extras/icons/file.png</icon>
+			<onclick>ActivateWindow(FileManager)</onclick>
+			<property name="id">$NUMBER[2]</property>
+			<property name="name">filemanager</property>
+			<property name="menu">settings</property>
+			<property name="action">ActivateWindow(FileManager)</property>
+			<property name="path">ActivateWindow(FileManager)</property>
+			<property name="submenuVisibility">filemanager</property>
+		</item>
+		<item id="3">
+			<label>14111</label>
+			<label2>Common menu item</label2>
+			<icon>special://skin/extras/icons/warning.png</icon>
+			<onclick>ActivateWindow(EventLog,events://,return)</onclick>
+			<property name="id">$NUMBER[3]</property>
+			<property name="name">eventlog</property>
+			<property name="menu">settings</property>
+			<property name="action">ActivateWindow(EventLog,events://,return)</property>
+			<property name="path">events://</property>
+			<property name="submenuVisibility">eventlog</property>
+		</item>
+		<item id="4">
+			<label>13009</label>
+			<label2>Kodi Command</label2>
+			<icon>Quit.png</icon>
+			<onclick>Quit</onclick>
+			<property name="id">$NUMBER[4]</property>
+			<property name="name">quit</property>
+			<property name="menu">settings</property>
+			<property name="action">Quit</property>
+			<property name="path">Quit</property>
+			<property name="submenuVisibility">quit</property>
+		</item>
+	</include>
+	<include name="skinshortcuts-template-GenericWidgetVertical">
+		<control type="panel" id="700">
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),livetv) | String.IsEqual(Container(9000).ListItem.Property(name),tvshows) | String.IsEqual(Container(9000).ListItem.Property(name),movies) | String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+			<left>494</left>
+			<height>780</height>
+			<width>1400</width>
+			<onleft>9000</onleft>
+			<onback>9000</onback>
+			<include content="WidgetItemLayout">
+				<param name="id">700</param>
+			</include>
+			<content limit="$INFO[Container(9000).ListItem.Property(widgetLimit)]" sortby="$INFO[Container(9000).ListItem.Property(widgetSortBy)]" sortorder="$INFO[Container(9000).ListItem.Property(widgetSort)]" target="$INFO[Container(9000).ListItem.Property(widgetTarget)]">$INFO[Container(9000).ListItem.Property(widgetPath)]</content>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-GenericWidgetHorizontal">
+		<control type="panel" id="701">
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),livetv) | String.IsEqual(Container(9000).ListItem.Property(name),tvshows) | String.IsEqual(Container(9000).ListItem.Property(name),movies) | String.IsEqual(Container(9000).ListItem.Property(name),addons)</visible>
+			<left>85</left>
+			<width>1750</width>
+			<height>780</height>
+			<ondown>9000</ondown>
+			<onback>9000</onback>
+			<include content="WidgetItemLayout">
+				<param name="id">701</param>
+			</include>
+			<content limit="$INFO[Container(9000).ListItem.Property(widgetLimit)]" sortby="$INFO[Container(9000).ListItem.Property(widgetSortBy)]" sortorder="$INFO[Container(9000).ListItem.Property(widgetSort)]" target="$INFO[Container(9000).ListItem.Property(widgetTarget)]">$INFO[Container(9000).ListItem.Property(widgetPath)]</content>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-SettingsWidgetVertical">
+		<control type="panel" id="702">
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),settings)</visible>
+			<left>494</left>
+			<height>780</height>
+			<width>1400</width>
+			<onleft>9000</onleft>
+			<onback>9000</onback>
+			<preloaditems>2</preloaditems>
+			<viewtype label="21371">list</viewtype>
+			<scrolltime tween="quadratic" easing="out">300</scrolltime>
+			<itemlayout height="260" width="350" condition="!Skin.HasSetting(Enable.HorizontalMenu)">
+				<include content="ItemBorder" />
+				<control type="label">
+					<left>20</left>
+					<right>20</right>
+					<top>197</top>
+					<height>50</height>
+					<label>$VAR[WidgetThumbnailLabel]</label>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>180</height>
+					<aspectratio scalediffuse="false" align="center" aligny="center">keep</aspectratio>
+					<texture background="true" fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>180</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+			</itemlayout>
+			<focusedlayout height="260" width="350" condition="!Skin.HasSetting(Enable.HorizontalMenu)">
+				<include content="ItemFocusBorder" />
+				<control type="label">
+					<left>20</left>
+					<right>20</right>
+					<top>197</top>
+					<height>50</height>
+					<label>$VAR[WidgetThumbnailLabel]</label>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>180</height>
+					<aspectratio scalediffuse="false" align="center" aligny="center">keep</aspectratio>
+					<texture background="true" fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+				</control>
+			</focusedlayout>
+			<itemlayout height="390" width="350" condition="Skin.HasSetting(Enable.HorizontalMenu)">
+				<include content="ItemBorder" />
+				<control type="label">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<label>$VAR[WidgetThumbnailLabel]</label>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<aspectratio scalediffuse="false" align="center" aligny="center">keep</aspectratio>
+					<texture background="true" fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+			</itemlayout>
+			<focusedlayout height="390" width="350" condition="Skin.HasSetting(Enable.HorizontalMenu)">
+				<include content="ItemFocusBorder" />
+				<control type="label">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<label>$VAR[WidgetThumbnailLabel]</label>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<aspectratio scalediffuse="false" align="center" aligny="center">keep</aspectratio>
+					<texture background="true" fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+				</control>
+			</focusedlayout>
+			<include>SettingsListContents</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-SettingsWidgetHorizontal">
+		<control type="panel" id="703">
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),settings)</visible>
+			<left>85</left>
+			<width>1750</width>
+			<height>780</height>
+			<ondown>9000</ondown>
+			<onback>9000</onback>
+			<preloaditems>2</preloaditems>
+			<viewtype label="21371">list</viewtype>
+			<scrolltime tween="quadratic" easing="out">300</scrolltime>
+			<itemlayout height="260" width="350" condition="!Skin.HasSetting(Enable.HorizontalMenu)">
+				<include content="ItemBorder" />
+				<control type="label">
+					<left>20</left>
+					<right>20</right>
+					<top>197</top>
+					<height>50</height>
+					<label>$VAR[WidgetThumbnailLabel]</label>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>180</height>
+					<aspectratio scalediffuse="false" align="center" aligny="center">keep</aspectratio>
+					<texture background="true" fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>180</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+			</itemlayout>
+			<focusedlayout height="260" width="350" condition="!Skin.HasSetting(Enable.HorizontalMenu)">
+				<include content="ItemFocusBorder" />
+				<control type="label">
+					<left>20</left>
+					<right>20</right>
+					<top>197</top>
+					<height>50</height>
+					<label>$VAR[WidgetThumbnailLabel]</label>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>180</height>
+					<aspectratio scalediffuse="false" align="center" aligny="center">keep</aspectratio>
+					<texture background="true" fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+				</control>
+			</focusedlayout>
+			<itemlayout height="390" width="350" condition="Skin.HasSetting(Enable.HorizontalMenu)">
+				<include content="ItemBorder" />
+				<control type="label">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<label>$VAR[WidgetThumbnailLabel]</label>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<aspectratio scalediffuse="false" align="center" aligny="center">keep</aspectratio>
+					<texture background="true" fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+			</itemlayout>
+			<focusedlayout height="390" width="350" condition="Skin.HasSetting(Enable.HorizontalMenu)">
+				<include content="ItemFocusBorder" />
+				<control type="label">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<label>$VAR[WidgetThumbnailLabel]</label>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<aspectratio scalediffuse="false" align="center" aligny="center">keep</aspectratio>
+					<texture background="true" fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+				</control>
+			</focusedlayout>
+			<include>SettingsListContents</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-WeatherWidgetVertical">
+		<control type="group">
+			<visible>false</visible>
+			<control type="panel" id="704">
+				<include content="WeatherWidgetContents">
+					<param name="id">701</param>
+					<param name="left">494</param>
+					<param name="width">1400</param>
+				</include>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container(9000).ListItem.Property(widget),weather-forecast)</visible>
+				<description>Weather Widget</description>
+				<top>0</top>
+				<left>493</left>
+				<width>1400</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder" />
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[19107]</label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="multiimage">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<imagepath>$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</imagepath>
+					<timeperimage>70</timeperimage>
+					<fadetime>1</fadetime>
+					<randomize>false</randomize>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+					<control type="label">
+						<description>weather alerts</description>
+						<width>auto</width>
+						<left>270</left>
+						<height>216</height>
+						<font>font16</font>
+						<label>[COLOR=Alert]$LOCALIZE[31290][/COLOR]</label>
+						<visible>!String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>900</left>
+					<top>40</top>
+					<width>438</width>
+					<itemgap>5</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[405]: [/COLOR]$INFO[Window(weather).Property(Current.Dewpoint)]$INFO[System.TemperatureUnits]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunrise)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] [LOWERCASE]$INFO[Window(weather).Property(Today.Sunset)][/LOWERCASE]</label>
+						<width>438</width>
+						<height>35</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-WeatherWidgetHorizontal">
+		<control type="group">
+			<visible>false</visible>
+			<control type="panel" id="705">
+				<visible>false</visible>
+				<include content="WeatherWidgetContents">
+					<param name="id">705</param>
+					<param name="left">85</param>
+					<param name="width">1750</param>
+				</include>
+			</control>
+			<control type="group">
+				<description>Weather Widget</description>
+				<visible>String.IsEqual(Container(9000).ListItem.Property(widget),weather-forecast)</visible>
+				<top>0</top>
+				<left>85</left>
+				<width>1750</width>
+				<height>390</height>
+				<top>370</top>
+				<include content="ItemBorder" />
+				<control type="image">
+					<left>10</left>
+					<top>10</top>
+					<right>10</right>
+					<bottom>10</bottom>
+					<texture colordiffuse="BorderDiffuse" border="5">listselect_fo.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<right>20</right>
+					<height>310</height>
+					<texture colordiffuse="ItemDiffuse" border="5">thumbnail_bg.png</texture>
+				</control>
+				<control type="image">
+					<top>20</top>
+					<left>20</left>
+					<right>20</right>
+					<height>310</height>
+					<texture border="5">overlays/diffuse-overlay.png</texture>
+					<visible>Skin.HasSetting(Enable.HighlightFocused)</visible>
+				</control>
+				<control type="grouplist">
+					<left>20</left>
+					<right>20</right>
+					<top>327</top>
+					<height>50</height>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[31204]</label>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$LOCALIZE[19107]</label>
+						<visible>!String.IsEmpty(Window(weather).Property(Location))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<font>font13</font>
+						<label>$INFO[Window(weather).Property(Location)]</label>
+					</control>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$INFO[Window(weather).Property(Current.RemoteIcon)]</texture>
+					<visible>Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>40</top>
+					<height>270</height>
+					<aspectratio scalediffuse="false" align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</texture>
+					<visible>!Skin.HasSetting(Enable.RemoteWeatherIcons)</visible>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<left>350</left>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<description>current temp Value</description>
+						<width>auto</width>
+						<height>270</height>
+						<font>WeatherTempFont</font>
+						<label>$INFO[Window(weather).Property(Current.Temperature)]</label>
+					</control>
+					<control type="label">
+						<description>current temp Value Units</description>
+						<left>270</left>
+						<width>auto</width>
+						<height>216</height>
+						<font>font16</font>
+						<label>$INFO[System.TemperatureUnits]</label>
+					</control>
+				</control>
+				<control type="label">
+					<description>current condition label</description>
+					<top>210</top>
+					<left>350</left>
+					<width>800</width>
+					<height>60</height>
+					<label>$VAR[WeatherCurrentConditions]</label>
+					<scroll>true</scroll>
+					<font>font30</font>
+				</control>
+				<control type="grouplist">
+					<left>1250</left>
+					<top>60</top>
+					<width>438</width>
+					<itemgap>20</itemgap>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[406]: [/COLOR]$INFO[Window(weather).Property(Current.Humidity)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<label>[COLOR=LabelTextColor]$LOCALIZE[404]:[/COLOR] $INFO[Window(weather).Property(Current.Wind)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunrise))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33027]:[/COLOR] $INFO[Window(weather).Property(Today.Sunrise)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+					<control type="label">
+						<visible>!String.IsEmpty(Window(weather).Property(Today.Sunset))</visible>
+						<label>[COLOR=LabelTextColor]$LOCALIZE[33028]:[/COLOR] $INFO[Window(weather).Property(Today.Sunset)]</label>
+						<width>438</width>
+						<height>40</height>
+						<align>right</align>
+						<font>font14</font>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-testwidget">
+		<control type="grouplist">
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),weather) | String.IsEqual(Container(9000).ListItem.Property(name),favorites) | String.IsEqual(Container(9000).ListItem.Property(name),livetv) | String.IsEqual(Container(9000).ListItem.Property(name),tvshows) | String.IsEqual(Container(9000).ListItem.Property(name),movies) | String.IsEqual(Container(9000).ListItem.Property(name),music) | String.IsEqual(Container(9000).ListItem.Property(name),musicvideos) | String.IsEqual(Container(9000).ListItem.Property(name),games) | String.IsEqual(Container(9000).ListItem.Property(name),addons) | String.IsEqual(Container(9000).ListItem.Property(name),script.globalsearch) | String.IsEqual(Container(9000).ListItem.Property(name),pictures) | String.IsEqual(Container(9000).ListItem.Property(name),settings) | String.IsEqual(Container(9000).ListItem.Property(name),shutdownmenu)</visible>
+			<left>500</left>
+			<top>100</top>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>REAL: $INFO[Container(9000).ListItem.Property(widgetArt)]</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>VAR: $VAR[WidgetTest]</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>widget: $INFO[Container(9000).ListItem.Property(widget)]</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>widgetLabel: $INFO[Container(9000).ListItem.Property(widgetLabel)]</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>widgetPath: "$INFO[Container(9000).ListItem.Property(widgetPath)]"</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>widgetLayout: $INFO[Container(9000).ListItem.Property(widgetLayout)]</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>widgetType: $INFO[Container(9000).ListItem.Property(widgetType)]</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>widgetSource: $INFO[Container(9000).ListItem.Property(widgetSource)]</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>widgetArt: $INFO[Container(9000).ListItem.Property(widgetArt)]</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>widgetLimit: $INFO[Container(9000).ListItem.Property(widgetLimit)]</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+			<control type="label">
+				<left>85</left>
+				<width>1500</width>
+				<height>40</height>
+				<label>Infoline: $INFO[Container(9000).ListItem.Property(infoLine)]</label>
+				<font>font12</font>
+				<textcolor>NormalTextColor</textcolor>
+			</control>
+		</control>
+	</include>
+</includes>
