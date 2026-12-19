@@ -1,3 +1,16 @@
+2026.12.18.1
+* Anpassung an Skin Shortcuts 3.0.7 beta2 (mindestens 3.0.6): veraltetes Attribut title durch heading ersetzt
+* Menü-Editor und Skin-Einstellungen lösen beim Schließen keinen zweiten Menü-Aufbau mehr aus; alte v2-Aufrufe entfernt
+* Schnellstartmenü: Zahnrad öffnet wieder ein eigenes Menü für eigene Einträge
+* Menü-Editor: "Hintergrund ändern" funktioniert wieder (Bild, Ordner, Playlist, Film-/Serien-Fanart, Wetter); eigener Standardhintergrund wird auf dem Startbildschirm wieder verwendet
+* Lade-Spinner in höherer Auflösung neu gezeichnet; Video-Info zeigt beim Öffnen wieder den ausgewählten Spinner
+* Lade-Spinner sind jetzt echt animiert (vorher zeigte Kodi nur das erste Bild); zusätzliche Drehung entfernt
+* Icons, Spinner, Genre-Bilder und Überlagerungen in Textures.xbt gepackt; neue Auswahlfenster mit Vorschau für Ladeanimation und Hintergrund-Überlagerung
+* Fehlende Bilder ergänzt (Widget-Auswahl, Menüs, ungarische Altersfreigaben), tote Playlist-Ordner entfernt; Albumwand ohne Playlist-Datei, Ordner extras entfällt
+* Fehlerbehebungen: in Kodi entfernte Bedingungen ersetzt (Suchleiste, Videotext-Knopf, Studio-Logos, Wetterkarten, Timer-Regeln), Wetter-Symbol in der Widget-Auswahl, doppelte Control-ID im Menü-Editor
+* Systeminfo-Widgets (Übersicht, Laufzeit, Akku, Netzwerk, Video, CPU, Speicher, Speicherplatz, TV, Version) funktionieren jetzt: Kacheln mit aktuellen Werten und Balken, Klick öffnet die Systeminformationen
+* Neues Widget "Eigenes Widget": Einträge (z. B. Dateimanager, FTP-Server, Add-ons) im Menü-Editor selbst zusammenstellen; neue Auswahlgruppe "Netzwerk und FTP"
+
 2026.12.18
 * Widget-Auswahl: eigener Widget-Pfad und Widget-Name per Tastatur eingebbar; Menü-Navigation berücksichtigt den eigenen Pfad
 
