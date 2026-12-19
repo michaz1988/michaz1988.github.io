@@ -1,3 +1,10 @@
+2026.12.18.1
+- FTP-Server: Fenster öffnet sich nach „Im Hintergrund“ oder „Abbrechen“ nicht mehr erneut, wenn es über Skin-Menü oder Favorit gestartet wurde.
+- FTP-Server schreibt nicht mehr laufend Startmeldungen ins Kodi-Log.
+- Toten Code der FTP-Oberfläche entfernt (ForceWindow).
+- Speedtest: Abbrechen reagiert sofort und hängt nicht mehr, Anzeige läuft während der Messung mit.
+- Speedtest: Messkern auf das Nötige gekürzt (Python-2-, Kommandozeilen- und alte XML-Serverlisten-Reste entfernt).
+
 2026.12.18
 - Alle sichtbaren Texte und Logmeldungen in Sprachdateien (strings.po) ausgelagert: Englisch als Basis, Deutsch als Übersetzung.
 - FTP-Oberfläche, Menüs, Dialoge und Repo-Test verwenden jetzt String-IDs.
