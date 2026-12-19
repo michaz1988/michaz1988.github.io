@@ -164,7 +164,7 @@
 					<fadetime>400</fadetime>
 				</control>
 			</focusedlayout>
-			<content>special://skin/extras/albumwall.xsp</content>
+			<content sortby="random" sortorder="ascending">musicdb://albums/</content>
 		</control>
 	</control> 
 

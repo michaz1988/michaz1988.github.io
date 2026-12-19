@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Auswahl aus Textures.xbt (Kodi kann die XBT unter Android/Linux nicht ueber special:// durchsuchen) -->
+<window id="1142" type="dialog">
+    <defaultcontrol always="true">50</defaultcontrol>
+    <include>Animation.Dialog</include>
+    <controls>
+        <control type="group">
+            <left>195</left>
+            <top>95</top>
+            <include content="DialogBackgroundCommons">
+                <param name="DialogBackgroundWidth" value="1530" />
+                <param name="DialogBackgroundHeight" value="890" />
+                <param name="DialogHeaderLabel" value="31276" />
+                <param name="DialogHeaderId" value="" />
+            </include>
+            <control type="panel" id="50">
+                <left>45</left>
+                <top>90</top>
+                <width>1440</width>
+                <height>760</height>
+                <onleft>50</onleft>
+                <onright>50</onright>
+                <onup>50</onup>
+                <ondown>50</ondown>
+                <viewtype label="535">icon</viewtype>
+                <scrolltime tween="quadratic" easing="out">200</scrolltime>
+                <itemlayout width="240" height="190">
+                    <control type="image">
+                        <left>10</left>
+                        <top>10</top>
+                        <width>220</width>
+                        <height>130</height>
+                        <aspectratio>stretch</aspectratio>
+                        <texture>$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>5</left>
+                        <top>145</top>
+                        <width>230</width>
+                        <height>40</height>
+                        <align>center</align>
+                        <font>font13</font>
+                        <textcolor>TitleTextColor</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <left>190</left>
+                        <top>15</top>
+                        <width>30</width>
+                        <height>30</height>
+                        <texture colordiffuse="SelectedColor">icons/overlaywatched.png</texture>
+                        <visible>String.IsEqual(Skin.String(CustomOverlay),ListItem.Property(pfad))</visible>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="240" height="190">
+                    <control type="image">
+                        <width>240</width>
+                        <height>190</height>
+                        <texture colordiffuse="FocusColor" border="5">listselect_fo.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>10</left>
+                        <top>10</top>
+                        <width>220</width>
+                        <height>130</height>
+                        <aspectratio>stretch</aspectratio>
+                        <texture>$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>5</left>
+                        <top>145</top>
+                        <width>230</width>
+                        <height>40</height>
+                        <align>center</align>
+                        <font>font13</font>
+                        <textcolor>TitleTextColor</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <left>190</left>
+                        <top>15</top>
+                        <width>30</width>
+                        <height>30</height>
+                        <texture colordiffuse="SelectedColor">icons/overlaywatched.png</texture>
+                        <visible>String.IsEqual(Skin.String(CustomOverlay),ListItem.Property(pfad))</visible>
+                    </control>
+                </focusedlayout>
+                <content>
+                    <item>
+                        <label>black-50</label>
+                        <icon>overlays/black-50.png</icon>
+                        <property name="pfad">overlays/black-50.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/black-50.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>black-70</label>
+                        <icon>overlays/black-70.png</icon>
+                        <property name="pfad">overlays/black-70.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/black-70.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>black-80</label>
+                        <icon>overlays/black-80.png</icon>
+                        <property name="pfad">overlays/black-80.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/black-80.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>black-90</label>
+                        <icon>overlays/black-90.png</icon>
+                        <property name="pfad">overlays/black-90.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/black-90.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>black</label>
+                        <icon>overlays/black.png</icon>
+                        <property name="pfad">overlays/black.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/black.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>canvas-40</label>
+                        <icon>overlays/canvas-40.png</icon>
+                        <property name="pfad">overlays/canvas-40.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/canvas-40.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>canvas-50</label>
+                        <icon>overlays/canvas-50.png</icon>
+                        <property name="pfad">overlays/canvas-50.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/canvas-50.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>canvas-51</label>
+                        <icon>overlays/canvas-51.png</icon>
+                        <property name="pfad">overlays/canvas-51.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/canvas-51.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>canvas-61</label>
+                        <icon>overlays/canvas-61.png</icon>
+                        <property name="pfad">overlays/canvas-61.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/canvas-61.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>canvas-70</label>
+                        <icon>overlays/canvas-70.png</icon>
+                        <property name="pfad">overlays/canvas-70.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/canvas-70.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray10-80</label>
+                        <icon>overlays/gray10-80.png</icon>
+                        <property name="pfad">overlays/gray10-80.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray10-80.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray10-85</label>
+                        <icon>overlays/gray10-85.png</icon>
+                        <property name="pfad">overlays/gray10-85.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray10-85.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray10-90</label>
+                        <icon>overlays/gray10-90.png</icon>
+                        <property name="pfad">overlays/gray10-90.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray10-90.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray20-80</label>
+                        <icon>overlays/gray20-80.png</icon>
+                        <property name="pfad">overlays/gray20-80.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray20-80.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray20-85</label>
+                        <icon>overlays/gray20-85.png</icon>
+                        <property name="pfad">overlays/gray20-85.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray20-85.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray20-90</label>
+                        <icon>overlays/gray20-90.png</icon>
+                        <property name="pfad">overlays/gray20-90.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray20-90.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray30-80</label>
+                        <icon>overlays/gray30-80.png</icon>
+                        <property name="pfad">overlays/gray30-80.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray30-80.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray30-85</label>
+                        <icon>overlays/gray30-85.png</icon>
+                        <property name="pfad">overlays/gray30-85.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray30-85.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray30-90</label>
+                        <icon>overlays/gray30-90.png</icon>
+                        <property name="pfad">overlays/gray30-90.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray30-90.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray40-80</label>
+                        <icon>overlays/gray40-80.png</icon>
+                        <property name="pfad">overlays/gray40-80.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray40-80.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray40-85</label>
+                        <icon>overlays/gray40-85.png</icon>
+                        <property name="pfad">overlays/gray40-85.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray40-85.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray40-90</label>
+                        <icon>overlays/gray40-90.png</icon>
+                        <property name="pfad">overlays/gray40-90.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray40-90.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray50-80</label>
+                        <icon>overlays/gray50-80.png</icon>
+                        <property name="pfad">overlays/gray50-80.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray50-80.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray50-85</label>
+                        <icon>overlays/gray50-85.png</icon>
+                        <property name="pfad">overlays/gray50-85.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray50-85.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>gray50-90</label>
+                        <icon>overlays/gray50-90.png</icon>
+                        <property name="pfad">overlays/gray50-90.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/gray50-90.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>grid</label>
+                        <icon>overlays/grid.png</icon>
+                        <property name="pfad">overlays/grid.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/grid.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>honeycomb</label>
+                        <icon>overlays/honeycomb.png</icon>
+                        <property name="pfad">overlays/honeycomb.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/honeycomb.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>old-photo-1</label>
+                        <icon>overlays/old-photo-1.png</icon>
+                        <property name="pfad">overlays/old-photo-1.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/old-photo-1.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>old-photo-2</label>
+                        <icon>overlays/old-photo-2.png</icon>
+                        <property name="pfad">overlays/old-photo-2.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/old-photo-2.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>white-60</label>
+                        <icon>overlays/white-60.png</icon>
+                        <property name="pfad">overlays/white-60.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/white-60.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>white-80</label>
+                        <icon>overlays/white-80.png</icon>
+                        <property name="pfad">overlays/white-80.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/white-80.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>white-85</label>
+                        <icon>overlays/white-85.png</icon>
+                        <property name="pfad">overlays/white-85.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/white-85.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>white-90</label>
+                        <icon>overlays/white-90.png</icon>
+                        <property name="pfad">overlays/white-90.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/white-90.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>white</label>
+                        <icon>overlays/white.png</icon>
+                        <property name="pfad">overlays/white.png</property>
+                        <onclick>Skin.SetString(CustomOverlay,overlays/white.png)</onclick>
+                        <onclick>Dialog.Close(1142)</onclick>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[20153]</label>
+                        <icon>DefaultFolder.png</icon>
+                        <onclick>Dialog.Close(1142,true)</onclick>
+                        <onclick>Skin.SetImage(CustomOverlay)</onclick>
+                    </item>
+                </content>
+            </control>
+        </control>
+    </controls>
+</window>

@@ -53,7 +53,7 @@
 		<value condition="$EXP[isMovieGenre] + !String.isEmpty(Skin.String(MovieGenreIcons.path))">$INFO[Skin.String(MovieGenreIcons.path)]$INFO[ListItem.Label]$INFO[Skin.String(MovieGenreIcons.ext)]</value>
 		<value condition="$EXP[isTVGenre]    + !String.isEmpty(Skin.String(TVGenreIcons.path))">$INFO[Skin.String(TVGenreIcons.path)]$INFO[ListItem.Label]$INFO[Skin.String(TVGenreIcons.ext)]</value>
 		<value condition="$EXP[isMusicGenre] + !String.isEmpty(Skin.String(MusicGenreIcons.path))">$INFO[Skin.String(MusicGenreIcons.path)]$INFO[ListItem.Label]$INFO[Skin.String(MusicGenreIcons.ext)]</value>
-		<value condition="$EXP[isMovieGenre]|$EXP[isTVGenre]">$INFO[ListItem.Label,special://skin/extras/videogenre/,.png]</value>
+		<value condition="$EXP[isMovieGenre]|$EXP[isTVGenre]">$INFO[ListItem.Label,extras/videogenre/,.png]</value>
 	</variable>
 	<variable name="CustomIconPath">
 		<value condition="$EXP[isMovieGenre] + !String.isEmpty(Skin.String(CustomMovieGenreIcons.path))">$INFO[Skin.String(CustomMovieGenreIcons.path)]$INFO[ListItem.Label]</value>

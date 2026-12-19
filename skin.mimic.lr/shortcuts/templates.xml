@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates>
    <template include="GenericWidgetVertical" build="true" menu="mainmenu">
-      <condition>widgetPath</condition>
+      <condition>widgetPath + !widgetPath~skinshortcuts-</condition>
       <controls>
          <control type="panel" id="700">
             <skinshortcuts>visibility</skinshortcuts>
@@ -24,7 +24,7 @@
       </controls>
    </template>
    <template include="GenericWidgetHorizontal" build="true" menu="mainmenu">
-      <condition>widgetPath</condition>
+      <condition>widgetPath + !widgetPath~skinshortcuts-</condition>
       <controls>
          <control type="panel" id="701">
             <skinshortcuts>visibility</skinshortcuts>
@@ -617,105 +617,115 @@
          </control>
       </controls>
    </template>
-   <template include="testwidget"
-      build="true"
-      menu="mainmenu"
-      templateonly="false">
+   <!-- SYSTEMINFO-WIDGETS (Aufbau und Inhalte in xml/Includes_SystemWidgets.xml) -->
+   <template include="SystemContent" build="true" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-template-SystemContent</condition>
       <controls>
-         <control type="grouplist">
+         <control type="panel" id="710">
             <skinshortcuts>visibility</skinshortcuts>
-            <left>500</left>
-            <top>100</top>
-            <!-- <visible>String.IsEqual(Container(9000).ListItem.Property(widget),$PROPERTY[widget])</visible> -->
-            <!-- for $PROPERTY[widgetLabel] -->
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>REAL: $INFO[Container(9000).ListItem.Property(widgetArt)]</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>VAR: $VAR[WidgetTest]</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>widget: $INFO[Container(9000).ListItem.Property(widget)]</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>widgetLabel: $INFO[Container(9000).ListItem.Property(widgetLabel)]</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>widgetPath: "$INFO[Container(9000).ListItem.Property(widgetPath)]"</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>widgetLayout: $INFO[Container(9000).ListItem.Property(widgetLayout)]</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>widgetType: $INFO[Container(9000).ListItem.Property(widgetType)]</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>widgetSource: $INFO[Container(9000).ListItem.Property(widgetSource)]</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>widgetArt: $INFO[Container(9000).ListItem.Property(widgetArt)]</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>widgetLimit: $INFO[Container(9000).ListItem.Property(widgetLimit)]</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
-            <control type="label">
-               <left>85</left>
-               <width>1500</width>
-               <height>40</height>
-               <label>Infoline: $INFO[Container(9000).ListItem.Property(infoLine)]</label>
-               <font>font12</font>
-               <textcolor>NormalTextColor</textcolor>
-            </control>
+            <include>SystemWidgetPanel</include>
+            <include>SystemContentItems</include>
+         </control>
+      </controls>
+   </template>
+   <template include="SystemUptime" build="true" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-template-SystemUptime</condition>
+      <controls>
+         <control type="panel" id="711">
+            <skinshortcuts>visibility</skinshortcuts>
+            <include>SystemWidgetPanel</include>
+            <include>SystemUptimeItems</include>
+         </control>
+      </controls>
+   </template>
+   <template include="SystemBattery" build="true" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-template-SystemBattery</condition>
+      <controls>
+         <control type="panel" id="712">
+            <skinshortcuts>visibility</skinshortcuts>
+            <include>SystemWidgetPanel</include>
+            <include>SystemBatteryItems</include>
+         </control>
+      </controls>
+   </template>
+   <template include="SystemNetwork" build="true" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-template-SystemNetwork</condition>
+      <controls>
+         <control type="panel" id="713">
+            <skinshortcuts>visibility</skinshortcuts>
+            <include>SystemWidgetPanel</include>
+            <include>SystemNetworkItems</include>
+         </control>
+      </controls>
+   </template>
+   <template include="SystemVideo" build="true" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-template-SystemVideo</condition>
+      <controls>
+         <control type="panel" id="714">
+            <skinshortcuts>visibility</skinshortcuts>
+            <include>SystemWidgetPanel</include>
+            <include>SystemVideoItems</include>
+         </control>
+      </controls>
+   </template>
+   <template include="SystemCPU" build="true" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-template-SystemCPU</condition>
+      <controls>
+         <control type="panel" id="715">
+            <skinshortcuts>visibility</skinshortcuts>
+            <include>SystemWidgetPanel</include>
+            <include>SystemCPUItems</include>
+         </control>
+      </controls>
+   </template>
+   <template include="SystemMemory" build="true" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-template-SystemMemory</condition>
+      <controls>
+         <control type="panel" id="716">
+            <skinshortcuts>visibility</skinshortcuts>
+            <include>SystemWidgetPanel</include>
+            <include>SystemMemoryItems</include>
+         </control>
+      </controls>
+   </template>
+   <template include="SystemStorage" build="true" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-template-SystemStorage</condition>
+      <controls>
+         <control type="panel" id="717">
+            <skinshortcuts>visibility</skinshortcuts>
+            <include>SystemWidgetPanel</include>
+            <include>SystemStorageItems</include>
+         </control>
+      </controls>
+   </template>
+   <template include="SystemPVR" build="true" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-template-SystemPVR</condition>
+      <controls>
+         <control type="panel" id="718">
+            <skinshortcuts>visibility</skinshortcuts>
+            <include>SystemWidgetPanel</include>
+            <include>SystemPVRItems</include>
+         </control>
+      </controls>
+   </template>
+   <template include="SystemVersion" build="true" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-template-SystemVersion</condition>
+      <controls>
+         <control type="panel" id="719">
+            <skinshortcuts>visibility</skinshortcuts>
+            <include>SystemWidgetPanel</include>
+            <include>SystemVersionItems</include>
+         </control>
+      </controls>
+   </template>
+   <!-- EIGENES WIDGET: ein Panel je Menüpunkt, Einträge aus skinshortcuts-<Menüpunkt>-customwidget -->
+   <template include="CustomWidget" menu="mainmenu">
+      <condition>widgetPath~skinshortcuts-customwidget + customWidget</condition>
+      <controls>
+         <control type="panel" id="$MATH[index + 720]">
+            <skinshortcuts>visibility</skinshortcuts>
+            <include>CustomWidgetPanel</include>
+            <content>$INCLUDE[skinshortcuts-$PROPERTY[name]-customwidget]</content>
          </control>
       </controls>
    </template>

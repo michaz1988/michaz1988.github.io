@@ -4,6 +4,56 @@
     <allowoverlay>no</allowoverlay>
     <onload condition="String.IsEmpty(Skin.String(musicvis.background))">Skin.SetString(musicvis.background,fanart)</onload>
     <onload condition="!System.HasAddon(script.tv.show.next.aired)">Skin.SetBool(Disable.NextAired)</onload>
+    <!-- alte Dateipfade auf die Eintraege in Textures.xbt umstellen -->
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Arrows.png)">Skin.SetString(busyloader,extras/spinners/arrows.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Balls.png)">Skin.SetString(busyloader,extras/spinners/balls.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Blocks.png)">Skin.SetString(busyloader,extras/spinners/blocks.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Fading Line.png)">Skin.SetString(busyloader,extras/spinners/fading line.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Floating Rays.png)">Skin.SetString(busyloader,extras/spinners/floating rays.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Ovals.png)">Skin.SetString(busyloader,extras/spinners/ovals.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Radioactive.png)">Skin.SetString(busyloader,extras/spinners/radioactive.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Segments.png)">Skin.SetString(busyloader,extras/spinners/segments.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Skype.png)">Skin.SetString(busyloader,extras/spinners/skype.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Snake.png)">Skin.SetString(busyloader,extras/spinners/snake.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Snakes Chasing.png)">Skin.SetString(busyloader,extras/spinners/snakes chasing.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Sun.png)">Skin.SetString(busyloader,extras/spinners/sun.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Time Machine.png)">Skin.SetString(busyloader,extras/spinners/time machine.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Triplex.png)">Skin.SetString(busyloader,extras/spinners/triplex.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(busyloader),special://skin/extras/spinners/Twirl.png)">Skin.SetString(busyloader,extras/spinners/twirl.gif)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/black-50.png)">Skin.SetString(CustomOverlay,overlays/black-50.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/black-70.png)">Skin.SetString(CustomOverlay,overlays/black-70.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/black-80.png)">Skin.SetString(CustomOverlay,overlays/black-80.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/black-90.png)">Skin.SetString(CustomOverlay,overlays/black-90.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/black.png)">Skin.SetString(CustomOverlay,overlays/black.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/canvas-40.png)">Skin.SetString(CustomOverlay,overlays/canvas-40.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/canvas-50.png)">Skin.SetString(CustomOverlay,overlays/canvas-50.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/canvas-51.png)">Skin.SetString(CustomOverlay,overlays/canvas-51.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/canvas-61.png)">Skin.SetString(CustomOverlay,overlays/canvas-61.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/canvas-70.png)">Skin.SetString(CustomOverlay,overlays/canvas-70.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray10-80.png)">Skin.SetString(CustomOverlay,overlays/gray10-80.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray10-85.png)">Skin.SetString(CustomOverlay,overlays/gray10-85.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray10-90.png)">Skin.SetString(CustomOverlay,overlays/gray10-90.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray20-80.png)">Skin.SetString(CustomOverlay,overlays/gray20-80.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray20-85.png)">Skin.SetString(CustomOverlay,overlays/gray20-85.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray20-90.png)">Skin.SetString(CustomOverlay,overlays/gray20-90.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray30-80.png)">Skin.SetString(CustomOverlay,overlays/gray30-80.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray30-85.png)">Skin.SetString(CustomOverlay,overlays/gray30-85.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray30-90.png)">Skin.SetString(CustomOverlay,overlays/gray30-90.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray40-80.png)">Skin.SetString(CustomOverlay,overlays/gray40-80.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray40-85.png)">Skin.SetString(CustomOverlay,overlays/gray40-85.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray40-90.png)">Skin.SetString(CustomOverlay,overlays/gray40-90.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray50-80.png)">Skin.SetString(CustomOverlay,overlays/gray50-80.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray50-85.png)">Skin.SetString(CustomOverlay,overlays/gray50-85.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/gray50-90.png)">Skin.SetString(CustomOverlay,overlays/gray50-90.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/grid.png)">Skin.SetString(CustomOverlay,overlays/grid.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/honeycomb.png)">Skin.SetString(CustomOverlay,overlays/honeycomb.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/old-photo-1.png)">Skin.SetString(CustomOverlay,overlays/old-photo-1.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/old-photo-2.png)">Skin.SetString(CustomOverlay,overlays/old-photo-2.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/white-60.png)">Skin.SetString(CustomOverlay,overlays/white-60.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/white-80.png)">Skin.SetString(CustomOverlay,overlays/white-80.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/white-85.png)">Skin.SetString(CustomOverlay,overlays/white-85.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/white-90.png)">Skin.SetString(CustomOverlay,overlays/white-90.png)</onload>
+    <onload condition="String.IsEqual(Skin.String(CustomOverlay),special://skin/overlays/white.png)">Skin.SetString(CustomOverlay,overlays/white.png)</onload>
     <controls>
         <control type="button" id="10">
             <description>trigger</description>

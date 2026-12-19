@@ -91,7 +91,7 @@
          </widget> -->
          <widget name="sets-movies"
             label="$LOCALIZE[20434]"
-            icon="logos/kodi-sets.png"
+            icon="DefaultSets.png"
             type="sets"
             target="videos"
             visible="Library.HasContent(MovieSets)">
@@ -99,10 +99,10 @@
          </widget>
          <group name="movies-skininfo"
             label="$INFO[System.AddonTitle(script.skin.info.service)]"
-            icon="logos/skininfo-logo.png">
+            icon="extras/icons/info.png">
             <widget name="recommended-movies"
                label="$ADDON[script.skin.info.service 32623]"
-               icon="logos/skininfo-logo.png"
+               icon="extras/icons/info.png"
                type="movies"
                target="videos"
                source="addon"
@@ -111,10 +111,10 @@
             </widget>
             <group name="movies-seasonal"
                label="$ADDON[script.skin.info.service 32622]"
-               icon="logos/skininfo-logo.png">
+               icon="extras/icons/info.png">
                <widget name="seasonal-christmas"
                   label="$ADDON[script.skin.info.service 32642]"
-                  icon="logos/skininfo-logo.png"
+                  icon="extras/icons/info.png"
                   type="movies"
                   target="videos"
                   source="addon"
@@ -123,7 +123,7 @@
                </widget>
                <widget name="seasonal-halloween"
                   label="$ADDON[script.skin.info.service 32643]"
-                  icon="logos/skininfo-logo.png"
+                  icon="extras/icons/info.png"
                   type="movies"
                   target="videos"
                   source="addon"
@@ -132,7 +132,7 @@
                </widget>
                <widget name="seasonal-valentines"
                   label="$ADDON[script.skin.info.service 32644]"
-                  icon="logos/skininfo-logo.png"
+                  icon="extras/icons/info.png"
                   type="movies"
                   target="videos"
                   source="addon"
@@ -141,7 +141,7 @@
                </widget>
                <widget name="seasonal-thanksgiving"
                   label="$ADDON[script.skin.info.service 32645]"
-                  icon="logos/skininfo-logo.png"
+                  icon="extras/icons/info.png"
                   type="movies"
                   target="videos"
                   source="addon"
@@ -150,7 +150,7 @@
                </widget>
                <widget name="seasonal-starwars"
                   label="$ADDON[script.skin.info.service 32646]"
-                  icon="logos/skininfo-logo.png"
+                  icon="extras/icons/info.png"
                   type="movies"
                   target="videos"
                   source="addon"
@@ -159,7 +159,7 @@
                </widget>
                <widget name="seasonal-startrek"
                   label="$ADDON[script.skin.info.service 32647]"
-                  icon="logos/skininfo-logo.png"
+                  icon="extras/icons/info.png"
                   type="movies"
                   target="videos"
                   source="addon"
@@ -168,7 +168,7 @@
                </widget>
                <widget name="seasonal-newyear"
                   label="$ADDON[script.skin.info.service 32648]"
-                  icon="logos/skininfo-logo.png"
+                  icon="extras/icons/info.png"
                   type="movies"
                   target="videos"
                   source="addon"
@@ -177,7 +177,7 @@
                </widget>
                <widget name="seasonal-easter"
                   label="$ADDON[script.skin.info.service 32649]"
-                  icon="logos/skininfo-logo.png"
+                  icon="extras/icons/info.png"
                   type="movies"
                   target="videos"
                   source="addon"
@@ -186,7 +186,7 @@
                </widget>
                <widget name="seasonal-independence"
                   label="$ADDON[script.skin.info.service 32650]"
-                  icon="logos/skininfo-logo.png"
+                  icon="extras/icons/info.png"
                   type="movies"
                   target="videos"
                   source="addon"
@@ -196,10 +196,10 @@
             </group>
             <group name="movies-discover"
                label="$ADDON[script.skin.info.service 32619]"
-               icon="logos/skininfo-logo.png">
+               icon="extras/icons/info.png">
                <widget name="sis-tmdb-trending-movies"
                   label="$ADDON[script.skin.info.service 32627]"
-                  icon="logos/tmdb-logo.png"
+                  icon="tmdb.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -207,7 +207,7 @@
                </widget>
                <widget name="sis-tmdb-popular-movies"
                   label="$ADDON[script.skin.info.service 32628]"
-                  icon="logos/tmdb-logo.png"
+                  icon="tmdb.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -215,7 +215,7 @@
                </widget>
                <widget name="sis-tmdb-top-rated-movies"
                   label="$ADDON[script.skin.info.service 32629]"
-                  icon="logos/tmdb-logo.png"
+                  icon="tmdb.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -223,7 +223,7 @@
                </widget>
                <widget name="sis-tmdb-now-playing-movies"
                   label="$ADDON[script.skin.info.service 32630]"
-                  icon="logos/tmdb-logo.png"
+                  icon="tmdb.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -231,7 +231,7 @@
                </widget>
                <widget name="sis-tmdb-upcoming-movies"
                   label="$ADDON[script.skin.info.service 32631]"
-                  icon="logos/tmdb-logo.png"
+                  icon="tmdb.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -239,7 +239,7 @@
                </widget>
                <widget name="sis-trakt-trending-movies"
                   label="$ADDON[script.skin.info.service 32634]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -247,7 +247,7 @@
                </widget>
                <widget name="sis-trakt-popular-movies"
                   label="$ADDON[script.skin.info.service 32635]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -255,7 +255,7 @@
                </widget>
                <widget name="sis-trakt-anticipated-movies"
                   label="$ADDON[script.skin.info.service 32636]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -263,7 +263,7 @@
                </widget>
                <widget name="sis-trakt-watched-movies"
                   label="$ADDON[script.skin.info.service 32637]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -271,7 +271,7 @@
                </widget>
                <widget name="sis-trakt-collected-movies"
                   label="$ADDON[script.skin.info.service 32638]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -279,7 +279,7 @@
                </widget>
                <widget name="sis-trakt-boxoffice-movies"
                   label="$ADDON[script.skin.info.service 32639]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -287,7 +287,7 @@
                </widget>
                <widget name="sis-trakt-recommendations-movies"
                   label="$ADDON[script.skin.info.service 32640]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="movies"
                   target="videos"
                   source="addon">
@@ -413,10 +413,10 @@
          </widget> -->
          <group name="tvshows-skininfo"
             label="$INFO[System.AddonTitle(script.skin.info.service)]"
-            icon="logos/skininfo-logo.png">
+            icon="extras/icons/info.png">
             <widget name="recommended-tvshows"
                label="$ADDON[script.skin.info.service 32624]"
-               icon="logos/skininfo-logo.png"
+               icon="extras/icons/info.png"
                type="tvshows"
                target="videos"
                source="addon"
@@ -425,10 +425,10 @@
             </widget>
             <group name="tvshows-discover"
                label="$ADDON[script.skin.info.service 32619]"
-               icon="logos/skininfo-logo.png">
+               icon="extras/icons/info.png">
                <widget name="sis-tmdb-trending-tvshows"
                   label="$ADDON[script.skin.info.service 32627]"
-                  icon="logos/tmdb-logo.png"
+                  icon="tmdb.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -436,7 +436,7 @@
                </widget>
                <widget name="sis-tmdb-popular-tvshows"
                   label="$ADDON[script.skin.info.service 32628]"
-                  icon="logos/tmdb-logo.png"
+                  icon="tmdb.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -444,7 +444,7 @@
                </widget>
                <widget name="sis-tmdb-top-rated-tvshows"
                   label="$ADDON[script.skin.info.service 32629]"
-                  icon="logos/tmdb-logo.png"
+                  icon="tmdb.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -452,7 +452,7 @@
                </widget>
                <widget name="sis-tmdb-airing-today-tvshows"
                   label="$ADDON[script.skin.info.service 32632]"
-                  icon="logos/tmdb-logo.png"
+                  icon="tmdb.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -460,7 +460,7 @@
                </widget>
                <widget name="sis-tmdb-on-the-air-tvshows"
                   label="$ADDON[script.skin.info.service 32633]"
-                  icon="logos/tmdb-logo.png"
+                  icon="tmdb.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -468,7 +468,7 @@
                </widget>
                <widget name="sis-trakt-trending-tvshows"
                   label="$ADDON[script.skin.info.service 32634]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -476,7 +476,7 @@
                </widget>
                <widget name="sis-trakt-popular-tvshows"
                   label="$ADDON[script.skin.info.service 32635]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -484,7 +484,7 @@
                </widget>
                <widget name="sis-trakt-anticipated-tvshows"
                   label="$ADDON[script.skin.info.service 32636]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -492,7 +492,7 @@
                </widget>
                <widget name="sis-trakt-watched-tvshows"
                   label="$ADDON[script.skin.info.service 32637]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -500,7 +500,7 @@
                </widget>
                <widget name="sis-trakt-collected-tvshows"
                   label="$ADDON[script.skin.info.service 32638]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -508,7 +508,7 @@
                </widget>
                <widget name="sis-trakt-recommendations-tvshows"
                   label="$ADDON[script.skin.info.service 32640]"
-                  icon="logos/trakt-logo.png"
+                  icon="trakt.png"
                   type="tvshows"
                   target="videos"
                   source="addon">
@@ -556,10 +556,10 @@
          </widget> -->
          <group name="episodes-skininfo"
             label="$INFO[System.AddonTitle(script.skin.info.service)]"
-            icon="logos/skininfo-logo.png">
+            icon="extras/icons/info.png">
             <widget name="nextup-episodes"
                label="$ADDON[script.skin.info.service 32620]"
-               icon="logos/skininfo-logo.png"
+               icon="extras/icons/info.png"
                type="tvshows"
                target="videos"
                source="addon"
@@ -568,7 +568,7 @@
             </widget>
             <widget name="recent-episodes-grouped"
                label="$ADDON[script.skin.info.service 32621]"
-               icon="logos/skininfo-logo.png"
+               icon="extras/icons/info.png"
                type="episodes"
                target="videos"
                source="addon"
@@ -821,13 +821,13 @@
       <group name="systeminfo-widgets" label="$LOCALIZE[130]">
          <widget name="system-info"
             label="$LOCALIZE[130]"
-            icon="homewidgets/systeminfo/square/system.png"
+            icon="DefaultIconSettings.png"
             type="system">
             <path>$INCLUDE[skinshortcuts-template-SystemContent]</path>
          </widget>
          <widget name="system-uptime"
             label="$LOCALIZE[12390]"
-            icon="homewidgets/systeminfo/square/uptime.png"
+            icon="extras/icons/clock.png"
             type="system">
             <path>$INCLUDE[skinshortcuts-template-SystemUptime]</path>
          </widget>
@@ -839,13 +839,13 @@
          </widget>
          <widget name="system-network"
             label="$LOCALIZE[705]"
-            icon="homewidgets/systeminfo/square/connected.png"
+            icon="DefaultNetwork.png"
             type="system">
             <path>$INCLUDE[skinshortcuts-template-SystemNetwork]</path>
          </widget>
          <widget name="system-video"
             label="$LOCALIZE[13280]"
-            icon="homewidgets/systeminfo/square/video.png"
+            icon="extras/icons/screensaver.png"
             type="system">
             <path>$INCLUDE[skinshortcuts-template-SystemVideo]</path>
          </widget>
@@ -863,19 +863,19 @@
          </widget>
          <widget name="system-storage"
             label="$LOCALIZE[154]"
-            icon="homewidgets/systeminfo/square/storage.png"
+            icon="extras/icons/harddisk.png"
             type="system">
             <path>$INCLUDE[skinshortcuts-template-SystemStorage]</path>
          </widget>
          <widget name="system-pvr"
             label="$LOCALIZE[19020]"
-            icon="homewidgets/systeminfo/square/pvr.png"
+            icon="extras/icons/satellite.png"
             type="system">
             <path>$INCLUDE[skinshortcuts-template-SystemPVR]</path>
          </widget>
          <widget name="system-version"
             label="$LOCALIZE[19114]"
-            icon="homewidgets/systeminfo/square/system.png"
+            icon="DefaultIconSettings.png"
             type="system">
             <path>$INCLUDE[skinshortcuts-template-SystemVersion]</path>
          </widget>
@@ -884,7 +884,7 @@
       <!-- <group name="weather-widgets" label="$LOCALIZE[12600]"> -->
          <widget name="weather-forecast"
             label="$LOCALIZE[10508]"
-            icon="$VAR[WeatherIconsPathVar]$INFO[Weather.FanartCode]$VAR[WeatherIconsExtVar]"
+            icon="$VAR[WeatherIconVar]$INFO[Weather.FanartCode]$VAR[WeatherIconExtVar]"
             type="custom"
             visible="!String.IsEmpty(Weather.Plugin)">
             <!-- <path>$INCLUDE[skinshortcuts-template-WeatherForecastContent]</path> -->
@@ -892,7 +892,7 @@
          </widget>
          <widget name="settings"
             label="$LOCALIZE[5]"
-            icon="settings.png"
+            icon="DefaultIconSettings.png"
             type="custom"
             >
             <path></path>
@@ -980,5 +980,12 @@
       </group>
    </group>
    <!-- Custom Widgets -->
+   <widget name="customwidget"
+      label="$LOCALIZE[31695]"
+      icon="extras/icons/widget.png"
+      type="custom"
+      slot="widget">
+      <path>$INCLUDE[skinshortcuts-customwidget]</path>
+   </widget>
    <!-- Eigene Pfade: Buttons 506/507 in properties.xml (Texteingabe) -->
 </widgets>

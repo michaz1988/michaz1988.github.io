@@ -880,7 +880,7 @@
 							<top>115</top>
 							<width>480</width>
 							<height>270</height>
-							<texture background="true" fallback="citristex/fallback_ws.jpg">$VAR[FanartIconVar]</texture>
+							<texture background="true" fallback="special://skin/backgrounds/default_bg.jpg">$VAR[FanartIconVar]</texture>
 							<aspectratio>stretch</aspectratio>
 							<bordertexture border="5" colordiffuse="BorderDiffuse">listselect_fo.png</bordertexture>
 							<bordersize>5</bordersize>

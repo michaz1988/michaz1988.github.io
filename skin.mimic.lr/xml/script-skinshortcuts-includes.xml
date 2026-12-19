@@ -15,7 +15,6 @@
 			<property name="submenuVisibility">weather</property>
 			<property name="widgetStyle">Panel</property>
 			<property name="widget">default-widget</property>
-			<property name="background">default-bg</property>
 		</item>
 		<item id="2">
 			<label>1036</label>
@@ -31,7 +30,6 @@
 			<property name="submenuVisibility">favorites</property>
 			<property name="widgetStyle">Panel</property>
 			<property name="widget">default-widget</property>
-			<property name="background">default-bg</property>
 		</item>
 		<item id="3">
 			<label>$LOCALIZE[31502]</label>
@@ -47,7 +45,6 @@
 			<property name="submenuVisibility">livetv</property>
 			<property name="hasSubmenu">True</property>
 			<property name="widgetStyle">Panel</property>
-			<property name="background">default-bg</property>
 			<property name="widget">pvr-tv-allchannels</property>
 			<property name="widgetLabel">$LOCALIZE[19287]</property>
 			<property name="widgetPath">pvr://channels/tv/*?view=all</property>
@@ -68,7 +65,6 @@
 			<property name="submenuVisibility">tvshows</property>
 			<property name="hasSubmenu">True</property>
 			<property name="widgetStyle">Panel</property>
-			<property name="background">default-bg</property>
 			<property name="widget">tmdb-trend-tv</property>
 			<property name="widgetLabel">$LOCALIZE[31620]</property>
 			<property name="widgetPath">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
@@ -94,9 +90,9 @@
 			<property name="widgetPath">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</property>
 			<property name="widgetType">movies</property>
 			<property name="widgetTarget">videos</property>
-			<property name="backgroundLabel">Movie Fanart</property>
-			<property name="backgroundPath">$INFO[Window(Home).Property(MovieFanart)]</property>
-			<property name="backgroundType">property</property>
+			<property name="backgroundLabel">$LOCALIZE[31680]</property>
+			<property name="backgroundPath">videodb://movies/titles/</property>
+			<property name="backgroundType">live</property>
 		</item>
 		<item id="6">
 			<label>10502</label>
@@ -112,7 +108,6 @@
 			<property name="hasSubmenu">True</property>
 			<property name="widgetStyle">Panel</property>
 			<property name="widget">default-widget</property>
-			<property name="background">default-bg</property>
 		</item>
 		<item id="7">
 			<label>20389</label>
@@ -128,7 +123,6 @@
 			<property name="hasSubmenu">True</property>
 			<property name="widgetStyle">Panel</property>
 			<property name="widget">default-widget</property>
-			<property name="background">default-bg</property>
 		</item>
 		<item id="8">
 			<label>15016</label>
@@ -144,7 +138,6 @@
 			<property name="submenuVisibility">games</property>
 			<property name="widgetStyle">Panel</property>
 			<property name="widget">default-widget</property>
-			<property name="background">default-bg</property>
 		</item>
 		<item id="9">
 			<label>24001</label>
@@ -159,7 +152,6 @@
 			<property name="submenuVisibility">addons</property>
 			<property name="hasSubmenu">True</property>
 			<property name="widgetStyle">Panel</property>
-			<property name="background">default-bg</property>
 			<property name="widget">videoaddons-widget</property>
 			<property name="widgetLabel">$LOCALIZE[1037]</property>
 			<property name="widgetPath">addons://sources/video/</property>
@@ -180,7 +172,6 @@
 			<property name="submenuVisibility">script.globalsearch</property>
 			<property name="widgetStyle">Panel</property>
 			<property name="widget">default-widget</property>
-			<property name="background">default-bg</property>
 		</item>
 		<item id="11">
 			<label>$LOCALIZE[10002]</label>
@@ -195,7 +186,6 @@
 			<property name="submenuVisibility">pictures</property>
 			<property name="widgetStyle">Panel</property>
 			<property name="widget">default-widget</property>
-			<property name="background">default-bg</property>
 		</item>
 		<item id="12">
 			<label>5</label>
@@ -210,7 +200,6 @@
 			<property name="submenuVisibility">settings</property>
 			<property name="hasSubmenu">True</property>
 			<property name="widgetStyle">Panel</property>
-			<property name="background">default-bg</property>
 			<property name="widget">settings</property>
 			<property name="widgetLabel">$LOCALIZE[5]</property>
 			<property name="widgetType">custom</property>
@@ -230,7 +219,6 @@
 			<property name="submenuVisibility">shutdownmenu</property>
 			<property name="widgetStyle">Panel</property>
 			<property name="widget">default-widget</property>
-			<property name="background">default-bg</property>
 		</item>
 	</include>
 	<include name="skinshortcuts-mainmenu-submenu">
@@ -307,7 +295,7 @@
 		<item id="6">
 			<label>$LOCALIZE[31606]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
+			<thumb>extras/icons/search.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[6]</property>
 			<property name="name">tmdb-tmdb-suche</property>
@@ -321,7 +309,7 @@
 		<item id="7">
 			<label>$LOCALIZE[31611]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/video.png</thumb>
+			<thumb>extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[7]</property>
 			<property name="name">tmdb-netflix-neueste-serien</property>
@@ -335,7 +323,7 @@
 		<item id="8">
 			<label>$LOCALIZE[31612]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/video.png</thumb>
+			<thumb>extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[8]</property>
 			<property name="name">tmdb-amazon-neueste-serien</property>
@@ -429,7 +417,7 @@
 		<item id="15">
 			<label>$LOCALIZE[31606]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
+			<thumb>extras/icons/search.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[15]</property>
 			<property name="name">tmdb-tmdbsuche</property>
@@ -443,7 +431,7 @@
 		<item id="16">
 			<label>$LOCALIZE[31607]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/video.png</thumb>
+			<thumb>extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[16]</property>
 			<property name="name">tmdb-netflix-neueste-filme</property>
@@ -457,7 +445,7 @@
 		<item id="17">
 			<label>$LOCALIZE[31608]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/video.png</thumb>
+			<thumb>extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[17]</property>
 			<property name="name">tmdb-amazon-neueste-filme</property>
@@ -524,7 +512,7 @@
 		</item>
 		<item id="22">
 			<label>20434</label>
-			<icon>special://skin/extras/icons/set.png</icon>
+			<icon>extras/icons/set.png</icon>
 			<onclick>ActivateWindow(Videos,videodb://movies/sets/,return)</onclick>
 			<property name="id">$NUMBER[22]</property>
 			<property name="name">sets</property>
@@ -563,7 +551,7 @@
 		</item>
 		<item id="25">
 			<label>31946</label>
-			<icon>UpdateVideoLibrary.png</icon>
+			<icon>extras/icons/refresh.png</icon>
 			<onclick>UpdateLibrary(video,,true)</onclick>
 			<property name="id">$NUMBER[25]</property>
 			<property name="name">updatevideolibrary</property>
@@ -576,7 +564,7 @@
 		</item>
 		<item id="26">
 			<label>31947</label>
-			<icon>special://skin/extras/icons/wand.png</icon>
+			<icon>extras/icons/wand.png</icon>
 			<onclick>CleanLibrary(video,true)</onclick>
 			<property name="id">$NUMBER[26]</property>
 			<property name="name">cleanvideolibary</property>
@@ -590,7 +578,7 @@
 		<item id="27">
 			<label>589</label>
 			<label2>Common menu item</label2>
-			<icon>special://skin/extras/icons/musicdisc.png</icon>
+			<icon>extras/icons/musicdisc.png</icon>
 			<onclick>PlayerControl(PartyMode)</onclick>
 			<property name="id">$NUMBER[27]</property>
 			<property name="name">partymode</property>
@@ -646,7 +634,7 @@
 		<item id="31">
 			<label>31946</label>
 			<label2>Kodi Command</label2>
-			<icon>UpdateMusicLibrary.png</icon>
+			<icon>extras/icons/refresh.png</icon>
 			<onclick>UpdateLibrary(music,,true)</onclick>
 			<property name="id">$NUMBER[31]</property>
 			<property name="name">updatelibrary</property>
@@ -660,7 +648,7 @@
 		<item id="32">
 			<label>31947</label>
 			<label2>Kodi Command</label2>
-			<icon>UpdateMusicLibrary.png</icon>
+			<icon>extras/icons/refresh.png</icon>
 			<onclick>CleanLibrary(music,true)</onclick>
 			<property name="id">$NUMBER[32]</property>
 			<property name="name">cleanlibrary</property>
@@ -729,7 +717,7 @@
 		</item>
 		<item id="37">
 			<label>1037</label>
-			<icon>special://skin/extras/icons/addon.png</icon>
+			<icon>extras/icons/addon.png</icon>
 			<onclick>ActivateWindow(Videos,addons://sources/video/,return)</onclick>
 			<property name="id">$NUMBER[37]</property>
 			<property name="name">video-addons</property>
@@ -743,7 +731,7 @@
 		<item id="38">
 			<label>1038</label>
 			<label2>Music</label2>
-			<icon>special://skin/extras/icons/addon.png</icon>
+			<icon>extras/icons/addon.png</icon>
 			<onclick>ActivateWindow(MusicLibrary,Addons,return)</onclick>
 			<property name="id">$NUMBER[38]</property>
 			<property name="name">music-addons</property>
@@ -771,7 +759,7 @@
 		<item id="40">
 			<label>1043</label>
 			<label2>Programs</label2>
-			<icon>special://skin/extras/icons/program.png</icon>
+			<icon>extras/icons/program.png</icon>
 			<onclick>ActivateWindow(Programs,Addons,return)</onclick>
 			<property name="id">$NUMBER[40]</property>
 			<property name="name">program-addons</property>
@@ -785,7 +773,7 @@
 		<item id="41">
 			<label>19033</label>
 			<label2>Common menu item</label2>
-			<icon>special://skin/extras/icons/info.png</icon>
+			<icon>extras/icons/info.png</icon>
 			<onclick>ActivateWindow(systeminfo)</onclick>
 			<property name="id">$NUMBER[41]</property>
 			<property name="name">systeminfo</property>
@@ -799,7 +787,7 @@
 		<item id="42">
 			<label>7</label>
 			<label2>Common menu item</label2>
-			<icon>special://skin/extras/icons/file.png</icon>
+			<icon>extras/icons/file.png</icon>
 			<onclick>ActivateWindow(FileManager)</onclick>
 			<property name="id">$NUMBER[42]</property>
 			<property name="name">filemanager</property>
@@ -813,7 +801,7 @@
 		<item id="43">
 			<label>14111</label>
 			<label2>Common menu item</label2>
-			<icon>special://skin/extras/icons/warning.png</icon>
+			<icon>extras/icons/warning.png</icon>
 			<onclick>ActivateWindow(EventLog,events://,return)</onclick>
 			<property name="id">$NUMBER[43]</property>
 			<property name="name">eventlog</property>
@@ -827,7 +815,7 @@
 		<item id="44">
 			<label>13009</label>
 			<label2>Kodi Command</label2>
-			<icon>Quit.png</icon>
+			<icon>DefaultIconPower.png</icon>
 			<onclick>Quit</onclick>
 			<property name="id">$NUMBER[44]</property>
 			<property name="name">quit</property>
@@ -837,6 +825,19 @@
 			<property name="submenuVisibility">quit</property>
 			<property name="parent">settings</property>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(name),settings)</visible>
+		</item>
+	</include>
+	<include name="skinshortcuts-quicknav">
+		<item id="1">
+			<label>$LOCALIZE[10000]</label>
+			<icon>extras/icons/home.png</icon>
+			<onclick>ActivateWindow(Home)</onclick>
+			<property name="id">$NUMBER[1]</property>
+			<property name="name">home</property>
+			<property name="menu">quicknav</property>
+			<property name="action">ActivateWindow(Home)</property>
+			<property name="path">ActivateWindow(Home)</property>
+			<property name="submenuVisibility">home</property>
 		</item>
 	</include>
 	<include name="skinshortcuts-livetv">
@@ -905,7 +906,7 @@
 		<item id="1">
 			<label>$LOCALIZE[31606]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
+			<thumb>extras/icons/search.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[1]</property>
 			<property name="name">tmdb-tmdb-suche</property>
@@ -917,7 +918,7 @@
 		<item id="2">
 			<label>$LOCALIZE[31611]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/video.png</thumb>
+			<thumb>extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[2]</property>
 			<property name="name">tmdb-netflix-neueste-serien</property>
@@ -929,7 +930,7 @@
 		<item id="3">
 			<label>$LOCALIZE[31612]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/video.png</thumb>
+			<thumb>extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[3]</property>
 			<property name="name">tmdb-amazon-neueste-serien</property>
@@ -1011,7 +1012,7 @@
 		<item id="1">
 			<label>$LOCALIZE[31606]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/search.png</thumb>
+			<thumb>extras/icons/search.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[1]</property>
 			<property name="name">tmdb-tmdbsuche</property>
@@ -1023,7 +1024,7 @@
 		<item id="2">
 			<label>$LOCALIZE[31607]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/video.png</thumb>
+			<thumb>extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[2]</property>
 			<property name="name">tmdb-netflix-neueste-filme</property>
@@ -1035,7 +1036,7 @@
 		<item id="3">
 			<label>$LOCALIZE[31608]</label>
 			<icon>DefaultShortcut.png</icon>
-			<thumb>special://skin/extras/icons/video.png</thumb>
+			<thumb>extras/icons/video.png</thumb>
 			<onclick>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</onclick>
 			<property name="id">$NUMBER[3]</property>
 			<property name="name">tmdb-amazon-neueste-filme</property>
@@ -1092,7 +1093,7 @@
 		</item>
 		<item id="8">
 			<label>20434</label>
-			<icon>special://skin/extras/icons/set.png</icon>
+			<icon>extras/icons/set.png</icon>
 			<onclick>ActivateWindow(Videos,videodb://movies/sets/,return)</onclick>
 			<property name="id">$NUMBER[8]</property>
 			<property name="name">sets</property>
@@ -1125,7 +1126,7 @@
 		</item>
 		<item id="11">
 			<label>31946</label>
-			<icon>UpdateVideoLibrary.png</icon>
+			<icon>extras/icons/refresh.png</icon>
 			<onclick>UpdateLibrary(video,,true)</onclick>
 			<property name="id">$NUMBER[11]</property>
 			<property name="name">updatevideolibrary</property>
@@ -1136,7 +1137,7 @@
 		</item>
 		<item id="12">
 			<label>31947</label>
-			<icon>special://skin/extras/icons/wand.png</icon>
+			<icon>extras/icons/wand.png</icon>
 			<onclick>CleanLibrary(video,true)</onclick>
 			<property name="id">$NUMBER[12]</property>
 			<property name="name">cleanvideolibary</property>
@@ -1150,7 +1151,7 @@
 		<item id="1">
 			<label>589</label>
 			<label2>Common menu item</label2>
-			<icon>special://skin/extras/icons/musicdisc.png</icon>
+			<icon>extras/icons/musicdisc.png</icon>
 			<onclick>PlayerControl(PartyMode)</onclick>
 			<property name="id">$NUMBER[1]</property>
 			<property name="name">partymode</property>
@@ -1198,7 +1199,7 @@
 		<item id="5">
 			<label>31946</label>
 			<label2>Kodi Command</label2>
-			<icon>UpdateMusicLibrary.png</icon>
+			<icon>extras/icons/refresh.png</icon>
 			<onclick>UpdateLibrary(music,,true)</onclick>
 			<property name="id">$NUMBER[5]</property>
 			<property name="name">updatelibrary</property>
@@ -1210,7 +1211,7 @@
 		<item id="6">
 			<label>31947</label>
 			<label2>Kodi Command</label2>
-			<icon>UpdateMusicLibrary.png</icon>
+			<icon>extras/icons/refresh.png</icon>
 			<onclick>CleanLibrary(music,true)</onclick>
 			<property name="id">$NUMBER[6]</property>
 			<property name="name">cleanlibrary</property>
@@ -1273,7 +1274,7 @@
 	<include name="skinshortcuts-addons">
 		<item id="1">
 			<label>1037</label>
-			<icon>special://skin/extras/icons/addon.png</icon>
+			<icon>extras/icons/addon.png</icon>
 			<onclick>ActivateWindow(Videos,addons://sources/video/,return)</onclick>
 			<property name="id">$NUMBER[1]</property>
 			<property name="name">video-addons</property>
@@ -1285,7 +1286,7 @@
 		<item id="2">
 			<label>1038</label>
 			<label2>Music</label2>
-			<icon>special://skin/extras/icons/addon.png</icon>
+			<icon>extras/icons/addon.png</icon>
 			<onclick>ActivateWindow(MusicLibrary,Addons,return)</onclick>
 			<property name="id">$NUMBER[2]</property>
 			<property name="name">music-addons</property>
@@ -1309,7 +1310,7 @@
 		<item id="4">
 			<label>1043</label>
 			<label2>Programs</label2>
-			<icon>special://skin/extras/icons/program.png</icon>
+			<icon>extras/icons/program.png</icon>
 			<onclick>ActivateWindow(Programs,Addons,return)</onclick>
 			<property name="id">$NUMBER[4]</property>
 			<property name="name">program-addons</property>
@@ -1323,7 +1324,7 @@
 		<item id="1">
 			<label>19033</label>
 			<label2>Common menu item</label2>
-			<icon>special://skin/extras/icons/info.png</icon>
+			<icon>extras/icons/info.png</icon>
 			<onclick>ActivateWindow(systeminfo)</onclick>
 			<property name="id">$NUMBER[1]</property>
 			<property name="name">systeminfo</property>
@@ -1335,7 +1336,7 @@
 		<item id="2">
 			<label>7</label>
 			<label2>Common menu item</label2>
-			<icon>special://skin/extras/icons/file.png</icon>
+			<icon>extras/icons/file.png</icon>
 			<onclick>ActivateWindow(FileManager)</onclick>
 			<property name="id">$NUMBER[2]</property>
 			<property name="name">filemanager</property>
@@ -1347,7 +1348,7 @@
 		<item id="3">
 			<label>14111</label>
 			<label2>Common menu item</label2>
-			<icon>special://skin/extras/icons/warning.png</icon>
+			<icon>extras/icons/warning.png</icon>
 			<onclick>ActivateWindow(EventLog,events://,return)</onclick>
 			<property name="id">$NUMBER[3]</property>
 			<property name="name">eventlog</property>
@@ -1359,7 +1360,7 @@
 		<item id="4">
 			<label>13009</label>
 			<label2>Kodi Command</label2>
-			<icon>Quit.png</icon>
+			<icon>DefaultIconPower.png</icon>
 			<onclick>Quit</onclick>
 			<property name="id">$NUMBER[4]</property>
 			<property name="name">quit</property>
@@ -1905,99 +1906,77 @@
 			</control>
 		</control>
 	</include>
-	<include name="skinshortcuts-template-testwidget">
-		<control type="grouplist">
-			<visible>String.IsEqual(Container(9000).ListItem.Property(name),weather) | String.IsEqual(Container(9000).ListItem.Property(name),favorites) | String.IsEqual(Container(9000).ListItem.Property(name),livetv) | String.IsEqual(Container(9000).ListItem.Property(name),tvshows) | String.IsEqual(Container(9000).ListItem.Property(name),movies) | String.IsEqual(Container(9000).ListItem.Property(name),music) | String.IsEqual(Container(9000).ListItem.Property(name),musicvideos) | String.IsEqual(Container(9000).ListItem.Property(name),games) | String.IsEqual(Container(9000).ListItem.Property(name),addons) | String.IsEqual(Container(9000).ListItem.Property(name),script.globalsearch) | String.IsEqual(Container(9000).ListItem.Property(name),pictures) | String.IsEqual(Container(9000).ListItem.Property(name),settings) | String.IsEqual(Container(9000).ListItem.Property(name),shutdownmenu)</visible>
-			<left>500</left>
-			<top>100</top>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>REAL: $INFO[Container(9000).ListItem.Property(widgetArt)]</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>VAR: $VAR[WidgetTest]</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>widget: $INFO[Container(9000).ListItem.Property(widget)]</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>widgetLabel: $INFO[Container(9000).ListItem.Property(widgetLabel)]</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>widgetPath: "$INFO[Container(9000).ListItem.Property(widgetPath)]"</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>widgetLayout: $INFO[Container(9000).ListItem.Property(widgetLayout)]</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>widgetType: $INFO[Container(9000).ListItem.Property(widgetType)]</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>widgetSource: $INFO[Container(9000).ListItem.Property(widgetSource)]</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>widgetArt: $INFO[Container(9000).ListItem.Property(widgetArt)]</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>widgetLimit: $INFO[Container(9000).ListItem.Property(widgetLimit)]</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
-			<control type="label">
-				<left>85</left>
-				<width>1500</width>
-				<height>40</height>
-				<label>Infoline: $INFO[Container(9000).ListItem.Property(infoLine)]</label>
-				<font>font12</font>
-				<textcolor>NormalTextColor</textcolor>
-			</control>
+	<include name="skinshortcuts-template-SystemContent">
+		<control type="panel" id="710">
+			<visible>false</visible>
+			<include>SystemWidgetPanel</include>
+			<include>SystemContentItems</include>
 		</control>
+	</include>
+	<include name="skinshortcuts-template-SystemUptime">
+		<control type="panel" id="711">
+			<visible>false</visible>
+			<include>SystemWidgetPanel</include>
+			<include>SystemUptimeItems</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-SystemBattery">
+		<control type="panel" id="712">
+			<visible>false</visible>
+			<include>SystemWidgetPanel</include>
+			<include>SystemBatteryItems</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-SystemNetwork">
+		<control type="panel" id="713">
+			<visible>false</visible>
+			<include>SystemWidgetPanel</include>
+			<include>SystemNetworkItems</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-SystemVideo">
+		<control type="panel" id="714">
+			<visible>false</visible>
+			<include>SystemWidgetPanel</include>
+			<include>SystemVideoItems</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-SystemCPU">
+		<control type="panel" id="715">
+			<visible>false</visible>
+			<include>SystemWidgetPanel</include>
+			<include>SystemCPUItems</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-SystemMemory">
+		<control type="panel" id="716">
+			<visible>false</visible>
+			<include>SystemWidgetPanel</include>
+			<include>SystemMemoryItems</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-SystemStorage">
+		<control type="panel" id="717">
+			<visible>false</visible>
+			<include>SystemWidgetPanel</include>
+			<include>SystemStorageItems</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-SystemPVR">
+		<control type="panel" id="718">
+			<visible>false</visible>
+			<include>SystemWidgetPanel</include>
+			<include>SystemPVRItems</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-SystemVersion">
+		<control type="panel" id="719">
+			<visible>false</visible>
+			<include>SystemWidgetPanel</include>
+			<include>SystemVersionItems</include>
+		</control>
+	</include>
+	<include name="skinshortcuts-template-CustomWidget">
+		<description>Automatically generated - no menu items matched this template (see log)</description>
 	</include>
 </includes>

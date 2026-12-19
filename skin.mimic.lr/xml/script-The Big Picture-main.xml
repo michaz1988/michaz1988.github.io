@@ -33,9 +33,8 @@
             <top>510</top>
             <width>60</width>
             <height>60</height>
-            <texture colordiffuse="TitleTextColor" fallback="special://skin/extras/spinners/Sun.png">$INFO[Skin.String(busyloader)]</texture>
+            <texture colordiffuse="TitleTextColor" fallback="extras/spinners/sun.gif">$INFO[Skin.String(busyloader)]</texture>
             <aspectratio>keep</aspectratio>
-            <animation effect="rotate" start="360" end="0" center="auto" time="2000" loop="true"  condition="!Skin.HasSetting(Disable.Animations)">conditional</animation>
             <animation effect="fade" start="0" end="100" time="400" delay="720">WindowOpen</animation>
             <visible>[!Integer.IsGreater(Container(100).NumPages,0) | ![Container(100).OnNext | Container(100).OnPrevious]]</visible>
         </control>

@@ -255,7 +255,7 @@
 					<texturefocus colordiffuse="FocusColor">osd/button_bg.png</texturefocus>
 					<texturenofocus colordiffuse="22ffffff">osd/button_bg.png</texturenofocus>
 					<label>$VAR[Icon-Record]</label>
- 					<textcolor>red</textcolor>
+ 					<textcolor>FFFF0000</textcolor>
 					<align>center</align>
 					<width>64</width>
 					<height>64</height>
@@ -343,7 +343,7 @@
 					<height>64</height>
 					<font>IconNormal</font>
 					<onclick>ActivateWindow(Teletext)</onclick>
-					<visible>Pvr.HasTxt</visible>
+					<visible>VideoPlayer.HasTeletext</visible>
 				</control>
 
 

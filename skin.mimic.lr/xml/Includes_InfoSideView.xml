@@ -152,10 +152,9 @@
 			</control>
 			<control type="label">
 				<visible>
-					!String.IsEmpty(ListItem.MusicCodec) 
-					| !String.IsEmpty(ListItem.Bitrate) 
+					!String.IsEmpty(ListItem.Bitrate) 
 				</visible>
-				<label>$INFO[ListItem.MusicCodec,,]$INFO[ListItem.Bitrate, ,kbps]</label>
+				<label>$INFO[ListItem.Bitrate,,kbps]</label>
 				<height>20</height>
 				<font>font12</font>
 				<align>left</align>

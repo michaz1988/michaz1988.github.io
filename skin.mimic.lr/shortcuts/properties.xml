@@ -15,6 +15,8 @@
    <property name="widgetPath" type="text" templateonly="false"/>
    <property name="widgetLabel" type="text" templateonly="false"/>
    <property name="widgetSource" templateonly="false"/>
+   <!-- Background -->
+   <property name="background" type="background" templateonly="false"/>
    <!-- Widget Layout -->
    <property name="widgetLayout" requires="widgetPath">
       <options>
@@ -137,21 +139,21 @@
          <button id="309"
             property="widget"
             rename="true"
-            title="$LOCALIZE[31361]"/>
-         <button id="506" property="widgetPath" type="text" title="$LOCALIZE[31645]"/>
-         <button id="507" property="widgetLabel" type="text" title="$LOCALIZE[31646]"/>
+            heading="$LOCALIZE[31361]"/>
+         <button id="506" property="widgetPath" type="text" heading="$LOCALIZE[31645]"/>
+         <button id="507" property="widgetLabel" type="text" heading="$LOCALIZE[31646]"/>
          <!-- Widget style options -->
          <button id="501"
             property="widgetLayout"
-            title="$LOCALIZE[31364]"
+            heading="$LOCALIZE[31364]"
             xxshowNone="false"/>
          <button id="502"
             property="widgetArt"
-            title="$LOCALIZE[39123]"
+            heading="$LOCALIZE[39123]"
             xxshowNone="false"/>
-         <button id="503" property="widgetSortby" title="$LOCALIZE[31155]"/>
-         <button id="504" property="widgetSort" title="$LOCALIZE[580]"/>
-         <button id="505" property="widgetLimit" title="$LOCALIZE[31061]"/>
+         <button id="503" property="widgetSortby" heading="$LOCALIZE[31155]"/>
+         <button id="504" property="widgetSort" heading="$LOCALIZE[580]"/>
+         <button id="505" property="widgetLimit" heading="$LOCALIZE[31061]"/>
          <!-- <button id="1002" property="widgetBack" title="$LOCALIZE[31702]" showNone="false" /> -->
          <!-- <button id="1003" property="widgetTitle" title="$LOCALIZE[31703]" /> -->
          <!-- <button id="1008" property="widgetCase" title="$LOCALIZE[31707]" /> -->
@@ -162,10 +164,10 @@
 			<button id="1023" property="widgetDisableFanart" type="toggle" requires="widgetStyle" title="$LOCALIZE[31444]" /> -->
       </group>
       <!-- Non-widget buttons -->
-      <!-- <button id="310" property="background" type="background" title="$LOCALIZE[31053]" /> -->
+      <button id="310" property="background" heading="$LOCALIZE[31027]"/>
       <button id="510"
          property="InfoLine"
-         title="$LOCALIZE[31053]"
+         heading="$LOCALIZE[31053]"
          showIcons="false"/>
       <!-- <button id="519" property="widgetLiveTV" type="toggle" title="$LOCALIZE[31273]" />  -->
    </buttons>

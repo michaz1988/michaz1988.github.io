@@ -22,16 +22,24 @@
       <value condition="!String.IsEmpty(Skin.String(CustomBackground))">$INFO[Skin.String(CustomBackground)]</value>
       <value>$INFO[Window(home).Property(fakelabel)]</value>
    </variable>
+   <expression name="HomeSubmenuBackgroundList">[String.IsEqual(Container(9010).ListItem.Property(backgroundType),live) | String.IsEqual(Container(9010).ListItem.Property(backgroundType),playlist)]</expression>
+   <variable name="HomeSubmenuBackgroundListVar">
+      <value condition="$EXP[HomeSubmenuBackgroundList]">$INFO[Container(9010).ListItem.Property(backgroundPath)]</value>
+   </variable>
+   <expression name="HomeMainmenuBackgroundList">[String.IsEqual(Container(9000).ListItem.Property(backgroundType),live) | String.IsEqual(Container(9000).ListItem.Property(backgroundType),playlist)]</expression>
+   <variable name="HomeMainmenuBackgroundListVar">
+      <value condition="$EXP[HomeMainmenuBackgroundList]">$INFO[Container(9000).ListItem.Property(backgroundPath)]</value>
+   </variable>
    <variable name="HomeBackgroundVar">
       <value condition="!String.IsEmpty(Skin.String(CustomHomeSlideshow))">$INFO[Skin.String(CustomHomeSlideshow)]</value>
       <!-- Sub menu backgrounds -->
-      <value condition="String.IsEqual(Container(9010).ListItem.Property(background),weatherBackground)">$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value>
-      <value condition="String.IsEqual(Container(9010).ListItem.Property(background),playlistBackground)">$INFO[Container(9033).ListItem.Art(fanart)]</value>
-      <value condition="!String.IsEmpty(Container(9010).ListItem.Property(background))">$INFO[Container(9010).ListItem.Property(background)]</value>
+      <value condition="String.IsEqual(Container(9010).ListItem.Property(background),weatherBackground) + !String.IsEmpty(Skin.String(weatherfanart.path))">$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value>
+      <value condition="$EXP[HomeSubmenuBackgroundList] + !String.IsEmpty(Container(9033).ListItem.Art(fanart))">$INFO[Container(9033).ListItem.Art(fanart)]</value>
+      <value condition="!$EXP[HomeSubmenuBackgroundList] + !String.IsEqual(Container(9010).ListItem.Property(background),weatherBackground) + !String.IsEmpty(Container(9010).ListItem.Property(backgroundPath))">$INFO[Container(9010).ListItem.Property(backgroundPath)]</value>
       <!-- Main menu backgrounds -->
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(background),weatherBackground)">$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(background),playlistBackground)">$INFO[Container(9034).ListItem.Art(fanart)]</value>
-      <value condition="!String.IsEmpty(Container(9000).ListItem.Property(background))">$INFO[Container(9000).ListItem.Property(background)]</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(background),weatherBackground) + !String.IsEmpty(Skin.String(weatherfanart.path))">$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value>
+      <value condition="$EXP[HomeMainmenuBackgroundList] + !String.IsEmpty(Container(9034).ListItem.Art(fanart))">$INFO[Container(9034).ListItem.Art(fanart)]</value>
+      <value condition="!$EXP[HomeMainmenuBackgroundList] + !String.IsEqual(Container(9000).ListItem.Property(background),weatherBackground) + !String.IsEmpty(Container(9000).ListItem.Property(backgroundPath))">$INFO[Container(9000).ListItem.Property(backgroundPath)]</value>
       <!-- Custom background -->
       <value condition="!String.IsEmpty(Skin.String(CustomBackground))">$INFO[Skin.String(CustomBackground)]</value>
       <value>special://skin/backgrounds/default_bg.jpg</value>
@@ -404,24 +412,24 @@
    </variable>
    <variable name="SeekLabelVar">
       <value condition="Player.Paused + !Player.Caching">$LOCALIZE[112]</value>
-      <value condition="Player.Playing + !Player.Seeking + !Player.DisplayAfterSeek 
+      <value condition="Player.Playing + !Player.Seeking + !Player.HasPerformedSeek(3) 
 	  | [Player.Paused + !Player.Caching]">$INFO[System.Time]$INFO[Player.FinishTime, - ,]</value>
       <value condition="[Player.Paused + Player.Caching] + !Player.Seeking 
-	  + !Player.DisplayAfterSeek">$INFO[Player.CacheLevel,$LOCALIZE[15107] ,%]</value>
+	  + !Player.HasPerformedSeek(3)">$INFO[Player.CacheLevel,$LOCALIZE[15107] ,%]</value>
       <value condition="!String.IsEmpty(Player.SeekStepSize) + ![Player.Forwarding 
 	  | Player.Rewinding]">$LOCALIZE[31046] $INFO[Player.SeekStepSize]</value>
-      <value condition="Player.DisplayAfterSeek + ![Player.Forwarding 
+      <value condition="Player.HasPerformedSeek(3) + ![Player.Forwarding 
 	  | Player.Rewinding]">$LOCALIZE[31046] $INFO[Player.SeekOffset]</value>
-      <value condition="!Player.DisplayAfterSeek + Player.Seeking">$LOCALIZE[31046]</value>
+      <value condition="!Player.HasPerformedSeek(3) + Player.Seeking">$LOCALIZE[31046]</value>
    </variable>
    <variable name="MusicSeekLabelVar">
-      <value condition="Player.Playing + !Player.Seeking + !Player.DisplayAfterSeek">$INFO[System.Time]</value>
+      <value condition="Player.Playing + !Player.Seeking + !Player.HasPerformedSeek(3)">$INFO[System.Time]</value>
       <value condition="Player.Paused + !Player.Caching">$LOCALIZE[112]</value>
       <value condition="!String.IsEmpty(Player.SeekStepSize) + ![Player.Forwarding 
 	  | Player.Rewinding]">$LOCALIZE[31046] $INFO[Player.SeekStepSize]</value>
-      <value condition="Player.DisplayAfterSeek + ![Player.Forwarding 
+      <value condition="Player.HasPerformedSeek(3) + ![Player.Forwarding 
 	  | Player.Rewinding]">$LOCALIZE[31046] $INFO[Player.SeekOffset]</value>
-      <value condition="!Player.DisplayAfterSeek + Player.Seeking">$LOCALIZE[31046]</value>
+      <value condition="!Player.HasPerformedSeek(3) + Player.Seeking">$LOCALIZE[31046]</value>
    </variable>
    <variable name="VideoPlayerForwardRewindVar">
       <value condition="Player.Forwarding2x | Player.Rewinding2x">2x</value>
@@ -474,6 +482,7 @@
       <value condition="Control.HasFocus(306)">$LOCALIZE[31243]</value>
       <value condition="Control.HasFocus(307)">$LOCALIZE[31126]</value>
       <value condition="Control.HasFocus(309)">$LOCALIZE[31149]</value>
+      <value condition="Control.HasFocus(508)">$LOCALIZE[31696]</value>
       <value condition="Control.HasFocus(310)">$LOCALIZE[31925]</value>
       <value condition="Control.HasFocus(311)">$LOCALIZE[31334]</value>
       <value condition="Control.HasFocus(312)">$LOCALIZE[31340]</value>
@@ -691,7 +700,7 @@
       <value condition="Container.Content(years)">DefaultYear.png</value>
       <value condition="Window.IsActive(music) + Container.Content(genres)">DefaultMusicGenres.png</value>
       <value condition="Window.IsActive(videos) + Container.Content(genres) + !String.isEmpty(Skin.String(MovieGenreIcons.path))">$INFO[Skin.String(MovieGenreIcons.path)]$INFO[ListItem.Label]$INFO[Skin.String(MovieGenreIcons.ext)]</value>
-      <value condition="Window.IsActive(videos) + Container.Content(genres)">$INFO[ListItem.Label,special://skin/extras/videogenre/,.png]</value>
+      <value condition="Window.IsActive(videos) + Container.Content(genres)">$INFO[ListItem.Label,extras/videogenre/,.png]</value>
       <value condition="Window.IsActive(videos) + Container.Content(countries) + System.HasAddon(resource.images.moviecountryicons.maps)">$INFO[ListItem.Label,resource://resource.images.moviecountryicons.maps/,.png]</value>
       <value condition="String.IsEqual(Control.GetLabel(10102),fanart) + !String.IsEmpty(ListItem.Art(fanart)) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets)]">$INFO[ListItem.Art(fanart)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10102),landscape) + !String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
@@ -708,7 +717,7 @@
       <value condition="Container.Content(years)">DefaultYear.png</value>
       <value condition="Window.IsActive(music) + Container.Content(genres)">DefaultMusicGenres.png</value>
       <value condition="Window.IsActive(videos) + Container.Content(genres) + !String.isEmpty(Skin.String(MovieGenreIcons.path))">$INFO[Skin.String(MovieGenreIcons.path)]$INFO[ListItem.Label]$INFO[Skin.String(MovieGenreIcons.ext)]</value>
-      <value condition="Window.IsActive(videos) + Container.Content(genres)">$INFO[ListItem.Label,special://skin/extras/videogenre/,.png]</value>
+      <value condition="Window.IsActive(videos) + Container.Content(genres)">$INFO[ListItem.Label,extras/videogenre/,.png]</value>
       <value condition="Window.IsActive(videos) + Container.Content(countries) + System.HasAddon(resource.images.moviecountryicons.maps)">$INFO[ListItem.Label,resource://resource.images.moviecountryicons.maps/,.png]</value>
       <value condition="String.IsEqual(Control.GetLabel(10103),fanart) + !String.IsEmpty(ListItem.Art(fanart)) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets)]">$INFO[ListItem.Art(fanart)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10103),landscape) + !String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
@@ -724,7 +733,7 @@
       <value condition="Container.Content(years)">DefaultYear.png</value>
       <value condition="Window.IsActive(music) + Container.Content(genres)">DefaultMusicGenres.png</value>
       <value condition="Window.IsActive(videos) + Container.Content(genres) + !String.isEmpty(Skin.String(MovieGenreIcons.path))">$INFO[Skin.String(MovieGenreIcons.path)]$INFO[ListItem.Label]$INFO[Skin.String(MovieGenreIcons.ext)]</value>
-      <value condition="Window.IsActive(videos) + Container.Content(genres)">$INFO[ListItem.Label,special://skin/extras/videogenre/,.png]</value>
+      <value condition="Window.IsActive(videos) + Container.Content(genres)">$INFO[ListItem.Label,extras/videogenre/,.png]</value>
       <value condition="Window.IsActive(videos) + Container.Content(countries) + System.HasAddon(resource.images.moviecountryicons.maps)">$INFO[ListItem.Label,resource://resource.images.moviecountryicons.maps/,.png]</value>
       <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
       <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
@@ -905,7 +914,7 @@
       <value condition="String.IsEqual(Container(9000).ListItem.Property(defaultID),musicvideos) + !Library.HasContent(MusicVideos)">$LOCALIZE[31273]</value>
       <!--<value condition="String.IsEqual(Container(9000).ListItem.Property(defaultID),favorites) + !Integer.IsGreater(Window(favouritesbrowser).Container(450).NumItems,0)">No favourites 
 			found. You can add any item from media views to this list by using the context menu.</value> -->
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(defaultID),weather) + IsEmpty(Weather.Plugin)">$LOCALIZE[31274]</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(defaultID),weather) + String.IsEmpty(Weather.Plugin)">$LOCALIZE[31274]</value>
    </variable>
    <variable name="CommonBackgroundOverlay">
       <value condition="!String.IsEmpty(Skin.String(CustomOverlay))">$INFO[Skin.String(CustomOverlay)]</value>

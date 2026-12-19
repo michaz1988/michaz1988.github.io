@@ -43,7 +43,7 @@
 					</include>
 
 					<control type="image">
-						<visible>Skin.HasSetting(Enable.ZoomRadar) + !isEmpty(ListItem.Property(Area))</visible>
+						<visible>Skin.HasSetting(Enable.ZoomRadar) + !String.IsEmpty(ListItem.Property(Area))</visible>
 						<top>20</top>
 						<bottom>60</bottom>
 						<left>20</left>
@@ -52,7 +52,7 @@
 						<aspectratio scalediffuse="false">scale</aspectratio>
 					</control>
 					<control type="image">
-						<visible>!Skin.HasSetting(Enable.ZoomRadar) + !isEmpty(ListItem.Property(Area))</visible>
+						<visible>!Skin.HasSetting(Enable.ZoomRadar) + !String.IsEmpty(ListItem.Property(Area))</visible>
 						<top>20</top>
 						<bottom>60</bottom>
 						<left>20</left>
@@ -62,7 +62,7 @@
 					</control>
 
 					<control type="image">
-						<visible>!Skin.HasSetting(Enable.ZoomRadar) + !isEmpty(ListItem.Property(Layer))</visible>
+						<visible>!Skin.HasSetting(Enable.ZoomRadar) + !String.IsEmpty(ListItem.Property(Layer))</visible>
 						<top>20</top>
 						<bottom>60</bottom>
 						<left>20</left>
@@ -71,7 +71,7 @@
 						<aspectratio scalediffuse="false">keep</aspectratio>
 					</control>
 					<control type="image">
-						<visible>Skin.HasSetting(Enable.ZoomRadar) + !isEmpty(ListItem.Property(Layer))</visible>
+						<visible>Skin.HasSetting(Enable.ZoomRadar) + !String.IsEmpty(ListItem.Property(Layer))</visible>
 						<top>20</top>
 						<bottom>60</bottom>
 						<left>20</left>
@@ -81,7 +81,7 @@
 					</control>
 
 					<control type="image">
-						<visible>!isEmpty(ListItem.Property(Legend))</visible>
+						<visible>!String.IsEmpty(ListItem.Property(Legend))</visible>
 						<top>700</top>
 						<width>1390</width>
 						<height>60</height>
@@ -105,7 +105,7 @@
 					</include>
 
 					<control type="image">
-						<visible>!Skin.HasSetting(Enable.ZoomRadar) + !isEmpty(ListItem.Property(Area))</visible>
+						<visible>!Skin.HasSetting(Enable.ZoomRadar) + !String.IsEmpty(ListItem.Property(Area))</visible>
 						<top>20</top>
 						<bottom>60</bottom>
 						<left>20</left>
@@ -116,7 +116,7 @@
 						<aspectratio scalediffuse="false">keep</aspectratio>
 					</control>
 					<control type="image">
-						<visible>Skin.HasSetting(Enable.ZoomRadar) + !isEmpty(ListItem.Property(Area))</visible>
+						<visible>Skin.HasSetting(Enable.ZoomRadar) + !String.IsEmpty(ListItem.Property(Area))</visible>
 						<top>20</top>
 						<bottom>60</bottom>
 						<left>20</left>
@@ -127,7 +127,7 @@
 						<aspectratio scalediffuse="false">scale</aspectratio>
 					</control>
 					<control type="image">
-						<visible>!Skin.HasSetting(Enable.ZoomRadar) + !isEmpty(ListItem.Property(Layer))</visible>
+						<visible>!Skin.HasSetting(Enable.ZoomRadar) + !String.IsEmpty(ListItem.Property(Layer))</visible>
 						<top>20</top>
 						<bottom>60</bottom>
 						<left>20</left>
@@ -136,7 +136,7 @@
 						<aspectratio scalediffuse="false">keep</aspectratio>
 					</control>
 					<control type="image">
-						<visible>Skin.HasSetting(Enable.ZoomRadar) + !isEmpty(ListItem.Property(Layer))</visible>
+						<visible>Skin.HasSetting(Enable.ZoomRadar) + !String.IsEmpty(ListItem.Property(Layer))</visible>
 						<top>20</top>
 						<bottom>60</bottom>
 						<left>20</left>
@@ -146,7 +146,7 @@
 					</control>
 
 					<control type="image">
-						<visible>!isEmpty(ListItem.Property(Legend))</visible>
+						<visible>!String.IsEmpty(ListItem.Property(Legend))</visible>
 						<top>700</top>
 						<width>1390</width>
 						<height>60</height>

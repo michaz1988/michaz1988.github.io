@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog" id="1134">
    <defaultcontrol always="true">31319</defaultcontrol>
-   <onunload>RunScript(script.skinshortcuts,type=buildxml&amp;mode=single&amp;options=clonewidgets&amp;mainmenuID=9000&amp;group=mainmenu|quicknav)</onunload>
    <allowoverlay>no</allowoverlay>
    <coordinates>
       <system>1</system>
@@ -183,7 +182,7 @@
                <font>IconNormal</font>
                <label>$VAR[Icon-Delete]</label>
             </control>
-            <control type="label" id="501">
+            <control type="label">
                <width>200</width>
                <height>90</height>
                <align>center</align>
@@ -238,6 +237,7 @@
                <font>font15</font>
                <label>$LOCALIZE[31080]</label>
                <!--                     <visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible> -->
+               <visible>String.IsEmpty(Window.Property(disableSubmenus)) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
             </control>
             <control type="button" id="306">
                <description>Edit Icon</description>
@@ -255,8 +255,9 @@
                <textoffsetx>30</textoffsetx>
                <font>font15</font>
                <label>$ADDON[script.skinshortcuts 32045]</label>
-               <label2>$INFO[Container(211).ListItem.Property(backgroundName)]</label2>
+               <label2>$INFO[Container(211).ListItem.Property(backgroundLabel)]</label2>
                <!--                     <visible>Window.IsVisible(SkinSettings.xml)</visible> -->
+               <visible>String.IsEmpty(Window.Property(disableBackgrounds)) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
             </control>
             <control type="button" id="309">
                <description>Change widget</description>
@@ -267,6 +268,17 @@
                <label>$LOCALIZE[31361]</label>
                <label2>$INFO[Container(211).ListItem.Property(widgetLabel)]</label2>
                <!--                     <visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible> -->
+               <visible>String.IsEmpty(Window.Property(disableWidgets)) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
+            </control>
+
+            <control type="button" id="508">
+               <description>Eigenes Widget bearbeiten</description>
+               <width>1316</width>
+               <height>90</height>
+               <textoffsetx>30</textoffsetx>
+               <font>font15</font>
+               <label>- $LOCALIZE[31696]</label>
+               <visible>String.IsEmpty(Window.Property(disableWidgets)) + String.IsEmpty(Window.Property(skinshortcuts-dialog)) + String.IsEqual(Container(211).ListItem.Property(widget),customwidget)</visible>
             </control>
 
             <control type="button" id="506">
@@ -277,6 +289,7 @@
                <font>font15</font>
                <label>- $LOCALIZE[31645]</label>
                <label2>$INFO[Container(211).ListItem.Property(widgetPath)]</label2>
+               <visible>String.IsEmpty(Window.Property(disableWidgets)) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
             </control>
 
             <control type="button" id="507">
@@ -287,6 +300,7 @@
                <font>font15</font>
                <label>- $LOCALIZE[31646]</label>
                <label2>$INFO[Container(211).ListItem.Property(widgetLabel)]</label2>
+               <visible>String.IsEmpty(Window.Property(disableWidgets)) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
             </control>
 
             <control type="button" id="501">
@@ -297,6 +311,7 @@
                <font>font15</font>
                <label>- $LOCALIZE[31364]</label> 
                <label2>$INFO[Container(211).ListItem.Property(widgetLayoutLabel)]</label2>
+               <visible>String.IsEmpty(Window.Property(disableWidgets)) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
             </control>
 
             <control type="button" id="502">
@@ -307,6 +322,7 @@
                <font>font15</font>
                <label>- $LOCALIZE[39123]</label>
                <label2>$INFO[Container(211).ListItem.Property(widgetArtLabel)]</label2>
+               <visible>String.IsEmpty(Window.Property(disableWidgets)) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
             </control>
 
 
@@ -335,6 +351,7 @@
                <!-- <enable>!String.IsEqual(Container(211).ListItem.Property(widget),weather) + !String.IsEqual(Container(211).ListItem.Property(widget),settings) + !String.IsEqual(Container(211).ListItem.Property(widget),Playlists)</enable> -->
                <!-- <onclick>SetProperty(chooseProperty,widgetSortBy)</onclick>
                <onclick>SendClick(404)</onclick> -->
+               <visible>String.IsEmpty(Window.Property(disableWidgets)) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
             </control>
             <control type="button" id="504">
                <description>Widget sort direction</description>
@@ -348,6 +365,7 @@
                <!-- <enable>!String.IsEqual(Container(211).ListItem.Property(widgetName),weather) + !String.IsEqual(Container(211).ListItem.Property(widgetName),settings) + !String.IsEqual(Container(211).ListItem.Property(widgetName),Playlists)</enable> -->
                <!-- <onclick>SetProperty(chooseProperty,widgetSortDirection)</onclick> -->
                <!-- <onclick>SendClick(404)</onclick> -->
+               <visible>String.IsEmpty(Window.Property(disableWidgets)) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
             </control>
             <control type="button" id="505">
                <description>Widget limit items</description>
@@ -361,6 +379,7 @@
                <!-- <enable>!String.IsEqual(Container(211).ListItem.Property(widget),weather) + !String.IsEqual(Container(211).ListItem.Property(widget),settings) + !String.IsEqual(Container(211).ListItem.Property(widget),systeminfo)</enable> -->
                <!-- <onclick>SetProperty(chooseProperty,widgetLimit)</onclick> -->
                <!-- <onclick>SendClick(404)</onclick> -->
+               <visible>String.IsEmpty(Window.Property(disableWidgets)) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
             </control>
             <control type="button" id="510">
                <description>Choose infoline</description>
@@ -373,6 +392,7 @@
                <!--                     <visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible> -->
                <!-- <onclick>SetProperty(chooseProperty,InfoLine)</onclick> -->
                <!-- <onclick>SendClick(404)</onclick> -->
+               <visible>!String.IsEqual(Window.Property(menuname),quicknav) + String.IsEmpty(Window.Property(skinshortcuts-dialog))</visible>
             </control>
          </control>
       </control>

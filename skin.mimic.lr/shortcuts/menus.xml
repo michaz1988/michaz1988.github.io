@@ -2,7 +2,7 @@
    <menu name="mainmenu" container="9000">
       <!-- <allow> is optional, all attributes default to true -->
       <allow widgets="true" backgrounds="true" submenus="true"/>
-      <defaults widget="default-widget" background="default-bg">
+      <defaults widget="default-widget">
          <action when="before">Dialog.Close(all,true)</action>
          <property name="widgetStyle">Panel</property>
       </defaults>
@@ -83,25 +83,34 @@
          <action>ActivateWindow(shutdownmenu)</action>
       </item>
    </menu>
+   <!-- Schnellstartmenü: eigene Einträge, Zahnrad in QuicknavMenu (includes.xml) -->
+   <menu name="quicknav">
+      <allow widgets="false" backgrounds="false" submenus="false"/>
+      <item name="home">
+         <label>$LOCALIZE[10000]</label>
+         <icon>extras/icons/home.png</icon>
+         <action>ActivateWindow(Home)</action>
+      </item>
+   </menu>
    <submenu name="movies">
       <allow widgets="true"/>
       <item name="tmdb-tmdbsuche">
          <label>$LOCALIZE[31606]</label>
          <icon>DefaultShortcut.png</icon>
          <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=movie&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-         <thumb>special://skin/extras/icons/search.png</thumb>
+         <thumb>extras/icons/search.png</thumb>
       </item>
       <item name="tmdb-netflix-neueste-filme">
          <label>$LOCALIZE[31607]</label>
          <icon>DefaultShortcut.png</icon>
          <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-         <thumb>special://skin/extras/icons/video.png</thumb>
+         <thumb>extras/icons/video.png</thumb>
       </item>
       <item name="tmdb-amazon-neueste-filme">
          <label>$LOCALIZE[31608]</label>
          <icon>DefaultShortcut.png</icon>
          <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=release_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-         <thumb>special://skin/extras/icons/video.png</thumb>
+         <thumb>extras/icons/video.png</thumb>
       </item>
       <item name="tmdb-disney-plus">
          <label>$LOCALIZE[31609]</label>
@@ -132,7 +141,7 @@
       <!-- 		</item> -->
       <item name="sets">
          <label>20434</label>
-         <icon>special://skin/extras/icons/set.png</icon>
+         <icon>extras/icons/set.png</icon>
          <action>ActivateWindow(Videos,videodb://movies/sets/,return)</action>
       </item>
       <item name="genres">
@@ -147,12 +156,12 @@
       </item>
       <item name="updatevideolibrary">
          <label>31946</label>
-         <icon>UpdateVideoLibrary.png</icon>
+         <icon>extras/icons/refresh.png</icon>
          <action>UpdateLibrary(video,,true)</action>
       </item>
       <item name="cleanvideolibary">
          <label>31947</label>
-         <icon>special://skin/extras/icons/wand.png</icon>
+         <icon>extras/icons/wand.png</icon>
          <action>CleanLibrary(video,true)</action>
       </item>
    </submenu>
@@ -160,28 +169,28 @@
       <item name="systeminfo">
          <label>19033</label>
          <label2>Common menu item</label2>
-         <icon>special://skin/extras/icons/info.png</icon>
+         <icon>extras/icons/info.png</icon>
          <thumb />
          <action>ActivateWindow(systeminfo)</action>
       </item>
       <item name="filemanager">
          <label>7</label>
          <label2>Common menu item</label2>
-         <icon>special://skin/extras/icons/file.png</icon>
+         <icon>extras/icons/file.png</icon>
          <thumb />
          <action>ActivateWindow(FileManager)</action>
       </item>
       <item name="eventlog">
          <label>14111</label>
          <label2>Common menu item</label2>
-         <icon>special://skin/extras/icons/warning.png</icon>
+         <icon>extras/icons/warning.png</icon>
          <thumb />
          <action>ActivateWindow(EventLog,events://,return)</action>
       </item>
       <item name="quit">
          <label>13009</label>
          <label2>Kodi Command</label2>
-         <icon>Quit.png</icon>
+         <icon>DefaultIconPower.png</icon>
          <thumb />
          <action>Quit</action>
       </item>
@@ -230,7 +239,7 @@
       <item name="partymode">
          <label>589</label>
          <label2>Common menu item</label2>
-         <icon>special://skin/extras/icons/musicdisc.png</icon>
+         <icon>extras/icons/musicdisc.png</icon>
          <thumb />
          <action>PlayerControl(PartyMode)</action>
       </item>
@@ -258,14 +267,14 @@
       <item name="updatelibrary">
          <label>31946</label>
          <label2>Kodi Command</label2>
-         <icon>UpdateMusicLibrary.png</icon>
+         <icon>extras/icons/refresh.png</icon>
          <thumb />
          <action>UpdateLibrary(music,,true)</action>
       </item>
       <item name="cleanlibrary">
          <label>31947</label>
          <label2>Kodi Command</label2>
-         <icon>UpdateMusicLibrary.png</icon>
+         <icon>extras/icons/refresh.png</icon>
          <thumb />
          <action>CleanLibrary(music,true)</action>
       </item>
@@ -309,19 +318,19 @@
          <label>$LOCALIZE[31606]</label>
          <icon>DefaultShortcut.png</icon>
          <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_id=None&amp;tmdb_type=tv&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-         <thumb>special://skin/extras/icons/search.png</thumb>
+         <thumb>extras/icons/search.png</thumb>
       </item>
       <item name="tmdb-netflix-neueste-serien">
          <label>$LOCALIZE[31611]</label>
          <icon>DefaultShortcut.png</icon>
          <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=8&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-         <thumb>special://skin/extras/icons/video.png</thumb>
+         <thumb>extras/icons/video.png</thumb>
       </item>
       <item name="tmdb-amazon-neueste-serien">
          <label>$LOCALIZE[31612]</label>
          <icon>DefaultShortcut.png</icon>
          <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;tmdb_id=None&amp;with_id=True&amp;with_separator=AND&amp;sort_by=first_air_date.desc&amp;watch_region=DE&amp;with_watch_providers=9&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",return)</action>
-         <thumb>special://skin/extras/icons/video.png</thumb>
+         <thumb>extras/icons/video.png</thumb>
       </item>
       <item name="tmdb-disney-plus">
          <label>$LOCALIZE[31609]</label>
@@ -361,7 +370,7 @@
       <item name="video-addons">
          <defaultID>1037</defaultID>
          <label>1037</label>
-         <icon>special://skin/extras/icons/addon.png</icon>
+         <icon>extras/icons/addon.png</icon>
          <thumb />
          <action>ActivateWindow(Videos,addons://sources/video/,return)</action>
       </item>
@@ -369,7 +378,7 @@
          <defaultID>1038</defaultID>
          <label>1038</label>
          <label2>Music</label2>
-         <icon>special://skin/extras/icons/addon.png</icon>
+         <icon>extras/icons/addon.png</icon>
          <thumb />
          <action>ActivateWindow(MusicLibrary,Addons,return)</action>
       </item>
@@ -385,7 +394,7 @@
          <defaultID>1043</defaultID>
          <label>1043</label>
          <label2>Programs</label2>
-         <icon>special://skin/extras/icons/program.png</icon>
+         <icon>extras/icons/program.png</icon>
          <thumb />
          <action>ActivateWindow(Programs,Addons,return)</action>
       </item>
@@ -452,7 +461,7 @@
          <shortcut name="coreelec"
             label="CoreELEC"
             type="$LOCALIZE[10001]"
-            icon="DefaultCoreELEC.png"
+            icon="DefaultIconSettings.png"
             visible="System.HasAddon(service.coreelec.settings)">
             <action>RunAddon(service.coreelec.settings)</action>
          </shortcut>
@@ -824,10 +833,6 @@
                <action>ActivateWindow(Videos,special://videoplaylists/,return)</action>
             </shortcut>
             <content source="playlists" target="video"/>
-            <content source="playlists"
-               target="video"
-               path="special://skin/extras/playlists/"
-               folder="Skin Playlists"/>
          </group>
       </group>
       <!-- Music Library -->
@@ -952,10 +957,6 @@
                <action>ActivateWindow(Music,special://musicplaylists/,return)</action>
             </shortcut>
             <content source="playlists" target="music"/>
-            <content source="playlists"
-               target="music"
-               path="special://skin/extras/playlists/"
-               folder="Skin Playlists"/>
          </group>
       </group>
       <!-- Video Library Nodes -->
@@ -998,6 +999,19 @@
                <action>ActivateWindow(Pictures,return)</action>
             </shortcut>
          </group>
+      </group>
+      <!-- Netzwerk und FTP -->
+      <group name="network-ftp" label="$LOCALIZE[31698]" icon="extras/icons/ftp.png">
+         <input label="$LOCALIZE[20173]"
+            type="text"
+            for="path"
+            icon="extras/icons/ftp.png"/>
+         <shortcut name="network-file-manager"
+            label="$LOCALIZE[7]"
+            type="$LOCALIZE[31698]"
+            icon="DefaultRemovableDisk.png">
+            <action>ActivateWindow(FileManager)</action>
+         </shortcut>
       </group>
       <!-- Add-ons -->
       <group name="addons" label="$LOCALIZE[24001]" icon="DefaultAddon.png">
@@ -1148,7 +1162,7 @@
          <shortcut name="coreelec-settings"
             label="CoreELEC"
             type="$LOCALIZE[10001]"
-            icon="DefaultCoreELEC.png"
+            icon="DefaultIconSettings.png"
             visible="System.HasAddon(service.coreelec.settings)">
             <action>RunAddon(service.coreelec.settings)</action>
          </shortcut>
@@ -1214,13 +1228,16 @@
       </group>
    </groupingsx>
    <icons>
-      <source label="Skin Icons">special://skin/extras/icons/</source>
       <source label="Browse...">browse</source>
    </icons>
    <!-- <dialogs>
       <subdialog buttonID="800" mode="widget1" setfocus="309"/>
       <subdialog buttonID="801" mode="widget2" setfocus="309" suffix=".2"/>
    </dialogs> -->
+   <!-- Eigenes Widget: Einträge bearbeiten -->
+   <dialogs>
+      <subdialog buttonID="508" menu="{customWidget}"/>
+   </dialogs>
    <overrides>
       <action replace="ActivateWindow(favourites)">ActivateWindow(favouritesbrowser)</action>
    </overrides>

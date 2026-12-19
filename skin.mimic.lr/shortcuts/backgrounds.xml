@@ -1,47 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <backgrounds>
-  <!-- Property-based (info label) -->
-  <background name="movie-fanart" label="Movie Fanart" type="property" visible="Library.HasContent(movies)">
-    <path>$INFO[Window(Home).Property(MovieFanart)]</path>
-    <icon>DefaultMovies.png</icon>
-  </background>
-
-  <!-- Static image -->
-  <background name="default" label="Default" type="static">
-    <path>special://skin/backgrounds/default.jpg</path>
-    <icon>DefaultPicture.png</icon>
-  </background>
-
-  <!-- Browse for single image -->
-  <background name="custom" label="Custom Image" type="browse">
-    <source label="Skin Backgrounds">special://skin/backgrounds/</source>
-    <source label="Browse...">browse</source>
-  </background>
-
-  <!-- Browse for folder (slideshow) -->
-  <background name="folder" label="Image Folder" type="multi">
-    <source label="My Backgrounds">special://profile/backgrounds/</source>
-    <source label="Browse...">browse</source>
-  </background>
-
-  <!-- Playlist-based -->
-  <background name="playlist" label="Playlist Images" type="playlist">
-    <source label="Video Playlists">special://profile/playlists/video/</source>
-  </background>
-
-  <!-- Live (dynamic library content) -->
-  <background name="live-movies" label="Random Movies" type="live" visible="Library.HasContent(movies)">
-    <path>random movies</path>
-  </background>
-
-  <!-- Live playlist -->
-  <background name="live-playlist" label="Live Playlist" type="live-playlist">
-    <source label="Video Playlists">special://profile/playlists/video/</source>
-  </background>
-
-  <!-- Group -->
-  <group name="library" label="Library Fanart" icon="DefaultVideo.png" visible="Library.HasContent(movies)">
-    <background name="movie-fanart-library" label="Movie Fanart" type="property">
-      <path>$INFO[Window(Home).Property(MovieFanart)]</path>
-    </background>
-  </group>
+   <!-- Auswertung in HomeBackgroundVar (variables.xml): backgroundPath, bei live/playlist
+        das Fanart aus den versteckten Listen 9033/9034 in Home.xml -->
+   <background name="default" label="$LOCALIZE[571]" type="static">
+      <path>special://skin/backgrounds/default_bg.jpg</path>
+      <icon>DefaultPicture.png</icon>
+   </background>
+   <background name="custom" label="$LOCALIZE[31023]" type="browse">
+      <icon>DefaultPicture.png</icon>
+      <source label="$LOCALIZE[31678]">special://skin/backgrounds/</source>
+      <source label="$LOCALIZE[31679]">browse</source>
+   </background>
+   <background name="folder" label="$LOCALIZE[31022]" type="multi">
+      <icon>DefaultFolder.png</icon>
+   </background>
+   <background name="playlist" label="$LOCALIZE[31194]" type="playlist">
+      <icon>DefaultVideoPlaylists.png</icon>
+      <source label="$LOCALIZE[31194]">special://profile/playlists/video/</source>
+   </background>
+   <background name="movie-fanart" label="$LOCALIZE[31680]" type="live" visible="Library.HasContent(movies)">
+      <path>videodb://movies/titles/</path>
+      <icon>DefaultMovies.png</icon>
+   </background>
+   <background name="tvshow-fanart" label="$LOCALIZE[31681]" type="live" visible="Library.HasContent(tvshows)">
+      <path>videodb://tvshows/titles/</path>
+      <icon>DefaultTVShows.png</icon>
+   </background>
+   <background name="weatherBackground" label="$LOCALIZE[31682]" type="property" visible="!String.IsEmpty(Skin.String(weatherfanart.path))">
+      <path>$INFO[Skin.String(weatherfanart.path)]</path>
+      <icon>DefaultAddonWeather.png</icon>
+   </background>
 </backgrounds>

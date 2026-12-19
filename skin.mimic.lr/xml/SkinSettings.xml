@@ -6,8 +6,6 @@
     <onload>ClearProperty(MediaMenu,Home)</onload>
     <onunload>ClearProperty(MediaMenu,Home)</onunload>
     <onunload>ClearProperty(Window.HasSettings,Home)</onunload>
-    <onunload>
-        RunScript(script.skinshortcuts,type=buildxml&amp;mode=single&amp;options=clonewidgets&amp;mainmenuID=9000&amp;group=mainmenu|quicknav)</onunload>
     <controls>
         <include>CommonBackground</include>
         <control type="image">
@@ -463,7 +461,7 @@
                         <include>SkinSettingsButtonDefaults</include>
                         <label>31276</label>
                         <label2>$INFO[Skin.String(CustomOverlay)]</label2>
-                        <onclick>Skin.SetImage(CustomOverlay,special://skin/overlays)</onclick>
+                        <onclick>ActivateWindow(1142)</onclick>
                     </control>
                     <control type="button" id="204">
                         <include>SkinSettingsButtonDefaults</include>
@@ -556,7 +554,7 @@
                         <include>SkinSettingsButtonDefaults</include>
                         <label>31130</label>
                         <label2>$INFO[Skin.String(busyloader)]</label2>
-                        <onclick>Skin.SetImage(busyloader,special://skin/extras/spinners)</onclick>
+                        <onclick>ActivateWindow(1141)</onclick>
                     </control>
                     <control type="radiobutton" id="307">
                         <include>SkinSettingsButtonDefaults</include>

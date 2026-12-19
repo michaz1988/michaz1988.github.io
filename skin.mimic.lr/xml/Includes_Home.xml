@@ -3,6 +3,7 @@
    <!-- <include file="Includes_Widget.xml"/> -->
    <include file="MyWeather-includes-data.xml"/>
    <include file="Includes_GenreIcons.xml"/>
+   <include file="Includes_SystemWidgets.xml"/>
    <include name="HomeVertical">
       <control type="group">
          <top>120</top>
@@ -22,6 +23,7 @@
          <include>skinshortcuts-template-GenericWidgetVertical</include>
          <include>skinshortcuts-template-SettingsWidgetVertical</include>
          <include>skinshortcuts-template-WeatherWidgetVertical</include>
+         <include>SystemWidgets</include>
          <!-- <include>skinshortcuts-template-testwidget</include> -->
       </control>
       <include condition="system.getbool(lookandfeel.enablerssfeeds)">rssfeed</include>
@@ -77,6 +79,7 @@
          <include>skinshortcuts-template-GenericWidgetHorizontal</include>
          <include>skinshortcuts-template-SettingsWidgetHorizontal</include>
          <include>skinshortcuts-template-WeatherWidgetHorizontal</include>
+         <include>SystemWidgets</include>
          <!-- </control> -->
       </control>
       <include condition="system.getbool(lookandfeel.enablerssfeeds)">rssfeed</include>

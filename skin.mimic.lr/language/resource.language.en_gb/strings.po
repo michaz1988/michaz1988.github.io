@@ -1240,6 +1240,26 @@ msgctxt "#31511"
 msgid "Channel Options"
 msgstr "#empty strings from id 31512 to 31549"
 
+msgctxt "#31678"
+msgid "Skin backgrounds"
+msgstr ""
+
+msgctxt "#31679"
+msgid "Browse for image"
+msgstr ""
+
+msgctxt "#31680"
+msgid "Movie fanart (slideshow)"
+msgstr ""
+
+msgctxt "#31681"
+msgid "TV show fanart (slideshow)"
+msgstr ""
+
+msgctxt "#31682"
+msgid "Weather fanart"
+msgstr ""
+
 msgctxt "#31901"
 msgid "36 Hour Forecast"
 msgstr ""
@@ -1559,4 +1579,36 @@ msgstr ""
 
 msgctxt "#31646"
 msgid "Custom widget name"
+msgstr ""
+
+msgctxt "#31690"
+msgid "Core"
+msgstr ""
+
+msgctxt "#31691"
+msgid "Operating system"
+msgstr ""
+
+msgctxt "#31692"
+msgid "CPU temperature"
+msgstr ""
+
+msgctxt "#31693"
+msgid "GPU temperature"
+msgstr ""
+
+msgctxt "#31694"
+msgid "Build date"
+msgstr ""
+
+msgctxt "#31695"
+msgid "Own widget (put together yourself)"
+msgstr ""
+
+msgctxt "#31696"
+msgid "Edit entries of own widget"
+msgstr ""
+
+msgctxt "#31698"
+msgid "Network and FTP"
 msgstr ""

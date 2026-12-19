@@ -393,8 +393,8 @@
                <textwidth>352</textwidth>
                <include>ButtonCommonValues</include>
                <label>19138</label>
-               <onclick condition="IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVTimerRules)</onclick>
-               <onclick condition="!IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioTimerRules)</onclick>
+               <onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVTimerRules)</onclick>
+               <onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioTimerRules)</onclick>
             </control>
             <control type="button" id="103">
                <description>Timers</description>
@@ -1042,7 +1042,7 @@
                <width>130</width>
                <height>$PARAM[height]</height>
                <texture fallback="blank.png">resource://resource.images.studios.white/$INFO[ListItem.Studio,,.png]</texture>
-               <visible>!IsEmpty(ListItem.Studio)</visible>
+               <visible>!String.IsEmpty(ListItem.Studio)</visible>
             </control>
          </control>
       </control>
@@ -1148,7 +1148,7 @@
             </focusedlayout>
             <content>
                <include condition="!Skin.HasSetting(Disable.MainQuicknav)">skinshortcuts-mainmenu</include>
-               <include>skinshortcuts-group-quicknav</include>
+               <include>skinshortcuts-quicknav</include>
             </content>
          </control>
          <control type="button" id="9014">
@@ -1172,7 +1172,7 @@
             <ondown>SetFocus(9013,0)</ondown>
             <onclick condition="Window.IsActive(SkinSettings.xml)">ClearProperty(MediaMenu,Home)</onclick>
             <onclick condition="Window.IsActive(SkinSettings.xml)">SetFocus(9000)</onclick>
-            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=quicknav)</onclick>
+            <onclick>RunScript(script.skinshortcuts,type=manage&amp;menu=quicknav)</onclick>
          </control>
       </control>
    </include>

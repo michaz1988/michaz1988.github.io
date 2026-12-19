@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+   <!-- Systeminfo-Widgets: Vorlagen in shortcuts/templates.xml, Inhalte hier -->
+   <include name="SystemWidgets">
+      <include>skinshortcuts-template-CustomWidget</include>
+      <include>skinshortcuts-template-SystemContent</include>
+      <include>skinshortcuts-template-SystemUptime</include>
+      <include>skinshortcuts-template-SystemBattery</include>
+      <include>skinshortcuts-template-SystemNetwork</include>
+      <include>skinshortcuts-template-SystemVideo</include>
+      <include>skinshortcuts-template-SystemCPU</include>
+      <include>skinshortcuts-template-SystemMemory</include>
+      <include>skinshortcuts-template-SystemStorage</include>
+      <include>skinshortcuts-template-SystemPVR</include>
+      <include>skinshortcuts-template-SystemVersion</include>
+   </include>
+   <variable name="SystemCpuVar">
+      <value condition="System.Platform.Windows | System.Platform.Darwin">$INFO[System.CPUUsage]</value>
+      <value>$INFO[System.CPUFrequency]</value>
+   </variable>
+   <include name="SystemWidgetPanelVertical">
+      <left>494</left>
+      <width>1400</width>
+      <onleft>9000</onleft>
+   </include>
+   <include name="SystemWidgetPanelHorizontal">
+      <left>85</left>
+      <width>1750</width>
+      <ondown>9000</ondown>
+   </include>
+   <include name="SystemWidgetPanel">
+      <include>SystemWidgetPanelBase</include>
+      <itemlayout height="260" width="350">
+         <include content="ItemBorder"></include>
+         <include>SystemWidgetTile</include>
+      </itemlayout>
+      <focusedlayout height="260" width="350">
+         <include content="ItemFocusBorder"></include>
+         <include>SystemWidgetTile</include>
+      </focusedlayout>
+   </include>
+   <include name="SystemWidgetPanelBase">
+      <include condition="!Skin.HasSetting(Enable.HorizontalMenu)">SystemWidgetPanelVertical</include>
+      <include condition="Skin.HasSetting(Enable.HorizontalMenu)">SystemWidgetPanelHorizontal</include>
+      <height>780</height>
+      <onback>9000</onback>
+      <preloaditems>2</preloaditems>
+      <viewtype label="21371">list</viewtype>
+      <scrolltime tween="quadratic" easing="out">300</scrolltime>
+   </include>
+   <include name="SystemWidgetTile">
+      <control type="label">
+         <left>20</left>
+         <right>20</right>
+         <top>197</top>
+         <height>50</height>
+         <align>center</align>
+         <label>$INFO[ListItem.Label]</label>
+      </control>
+      <control type="image">
+         <left>20</left>
+         <top>30</top>
+         <right>20</right>
+         <height>56</height>
+         <aspectratio align="center" aligny="center">keep</aspectratio>
+         <texture>$INFO[ListItem.Icon]</texture>
+      </control>
+      <control type="label">
+         <visible>String.IsEmpty(ListItem.Property(lang))</visible>
+         <left>25</left>
+         <right>25</right>
+         <top>95</top>
+         <height>80</height>
+         <align>center</align>
+         <font>font14</font>
+         <textcolor>TitleTextColor</textcolor>
+         <label>$INFO[ListItem.Label2]</label>
+      </control>
+      <control type="textbox">
+         <visible>!String.IsEmpty(ListItem.Property(lang))</visible>
+         <left>25</left>
+         <top>93</top>
+         <width>300</width>
+         <height>100</height>
+         <align>center</align>
+         <aligny>center</aligny>
+         <font>font12</font>
+         <textcolor>TitleTextColor</textcolor>
+         <label>$INFO[ListItem.Label2]</label>
+      </control>
+      <control type="progress">
+         <visible>String.IsEqual(ListItem.Property(balken),cpu) + System.SupportsCPUUsage</visible>
+         <left>35</left>
+         <top>183</top>
+         <width>280</width>
+         <height>8</height>
+         <info>System.CPUUsage</info>
+      </control>
+      <control type="progress">
+         <visible>String.IsEqual(ListItem.Property(balken),memory)</visible>
+         <left>35</left>
+         <top>183</top>
+         <width>280</width>
+         <height>8</height>
+         <info>System.Memory(used)</info>
+      </control>
+      <control type="progress">
+         <visible>String.IsEqual(ListItem.Property(balken),storage)</visible>
+         <left>35</left>
+         <top>183</top>
+         <width>280</width>
+         <height>8</height>
+         <info>System.UsedSpace</info>
+      </control>
+      <control type="progress">
+         <visible>String.IsEqual(ListItem.Property(balken),battery)</visible>
+         <left>35</left>
+         <top>183</top>
+         <width>280</width>
+         <height>8</height>
+         <info>System.BatteryLevel</info>
+      </control>
+   </include>
+   <include name="SystemWidgetItem">
+      <param name="visible" default="true"/>
+      <param name="balken" default=""/>
+      <param name="messwert" default=""/>
+      <param name="lang" default=""/>
+      <definition>
+         <item>
+            <label>$PARAM[label]</label>
+            <label2>$PARAM[wert]</label2>
+            <icon>$PARAM[icon]</icon>
+            <property name="balken">$PARAM[balken]</property>
+            <property name="messwert">$PARAM[messwert]</property>
+            <property name="lang">$PARAM[lang]</property>
+            <visible>$PARAM[visible]</visible>
+            <onclick>ActivateWindow(systeminfo)</onclick>
+         </item>
+      </definition>
+   </include>
+   <include name="SystemContentItems">
+      <content>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31691]"/>
+            <param name="wert" value="$INFO[System.OSVersionInfo]"/>
+            <param name="icon" value="extras/icons/program.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="CPU"/>
+            <param name="wert" value="$VAR[SystemCpuVar]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/cpu.png"/>
+            <param name="balken" value="cpu"/>
+            <param name="messwert" value="$INFO[System.CPUUsage]"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[158]"/>
+            <param name="wert" value="$INFO[System.Memory(free)]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/memory.png"/>
+            <param name="balken" value="memory"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[154]"/>
+            <param name="wert" value="$INFO[System.FreeSpace]"/>
+            <param name="icon" value="extras/icons/harddisk.png"/>
+            <param name="balken" value="storage"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[12395]"/>
+            <param name="wert" value="$INFO[System.BatteryLevel]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/battery_100.png"/>
+            <param name="visible" value="!String.IsEmpty(System.BatteryLevel)"/>
+            <param name="balken" value="battery"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[150]"/>
+            <param name="wert" value="$INFO[Network.IPAddress]"/>
+            <param name="icon" value="DefaultNetwork.png"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[169]"/>
+            <param name="wert" value="$INFO[System.ScreenResolution]"/>
+            <param name="icon" value="extras/icons/tv.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="GPU"/>
+            <param name="wert" value="$INFO[System.VideoEncoderInfo]"/>
+            <param name="icon" value="extras/icons/screensaver.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[12390]"/>
+            <param name="wert" value="$INFO[System.Uptime]"/>
+            <param name="icon" value="extras/icons/clock.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[19114]"/>
+            <param name="wert" value="$INFO[System.BuildVersion]"/>
+            <param name="icon" value="extras/icons/info.png"/>
+            <param name="lang" value="1"/>
+         </include>
+      </content>
+   </include>
+   <include name="SystemUptimeItems">
+      <content>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[12390]"/>
+            <param name="wert" value="$INFO[System.Uptime]"/>
+            <param name="icon" value="extras/icons/clock.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[12394]"/>
+            <param name="wert" value="$INFO[System.TotalUptime]"/>
+            <param name="icon" value="extras/icons/timer.png"/>
+            <param name="lang" value="1"/>
+         </include>
+      </content>
+   </include>
+   <include name="SystemBatteryItems">
+      <content>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[12395]"/>
+            <param name="wert" value="$INFO[System.BatteryLevel]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/battery_100.png"/>
+            <param name="visible" value="!String.IsEmpty(System.BatteryLevel)"/>
+            <param name="balken" value="battery"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[12395]"/>
+            <param name="wert" value="$LOCALIZE[10005]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/battery_100.png"/>
+            <param name="visible" value="String.IsEmpty(System.BatteryLevel)"/>
+            <param name="lang" value="1"/>
+         </include>
+      </content>
+   </include>
+   <include name="SystemNetworkItems">
+      <content>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[705]"/>
+            <param name="wert" value="$INFO[Network.LinkState]"/>
+            <param name="icon" value="DefaultNetwork.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="Internet"/>
+            <param name="wert" value="$INFO[System.InternetState]"/>
+            <param name="icon" value="extras/icons/web.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[150]"/>
+            <param name="wert" value="$INFO[Network.IPAddress]"/>
+            <param name="icon" value="DefaultNetwork.png"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[149]"/>
+            <param name="wert" value="$INFO[Network.MacAddress]"/>
+            <param name="icon" value="DefaultNetwork.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[13159]"/>
+            <param name="wert" value="$INFO[Network.SubnetMask]"/>
+            <param name="icon" value="DefaultNetwork.png"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[13160]"/>
+            <param name="wert" value="$INFO[Network.GatewayAddress]"/>
+            <param name="icon" value="DefaultNetwork.png"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[13161]"/>
+            <param name="wert" value="$INFO[Network.DNS1Address]"/>
+            <param name="icon" value="DefaultNetwork.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[20307]"/>
+            <param name="wert" value="$INFO[Network.DNS2Address]"/>
+            <param name="icon" value="DefaultNetwork.png"/>
+            <param name="lang" value="1"/>
+         </include>
+      </content>
+   </include>
+   <include name="SystemVideoItems">
+      <content>
+         <include content="SystemWidgetItem">
+            <param name="label" value="GPU"/>
+            <param name="wert" value="$INFO[System.VideoEncoderInfo]"/>
+            <param name="icon" value="extras/icons/screensaver.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[169]"/>
+            <param name="wert" value="$INFO[System.ScreenResolution]"/>
+            <param name="icon" value="extras/icons/tv.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31693]"/>
+            <param name="wert" value="$INFO[System.GPUTemperature]"/>
+            <param name="icon" value="extras/icons/warning.png"/>
+            <param name="visible" value="!String.IsEqual(System.GPUTemperature,$LOCALIZE[10005])"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="HDR"/>
+            <param name="wert" value="$INFO[System.SupportedHDRTypes]"/>
+            <param name="icon" value="extras/icons/wand.png"/>
+            <param name="visible" value="!String.IsEmpty(System.SupportedHDRTypes)"/>
+            <param name="lang" value="1"/>
+         </include>
+      </content>
+   </include>
+   <include name="SystemCPUItems">
+      <content>
+         <include content="SystemWidgetItem">
+            <param name="label" value="CPU"/>
+            <param name="wert" value="$VAR[SystemCpuVar]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/cpu.png"/>
+            <param name="balken" value="cpu"/>
+            <param name="messwert" value="$INFO[System.CPUUsage]"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31692]"/>
+            <param name="wert" value="$INFO[System.CPUTemperature]"/>
+            <param name="icon" value="extras/icons/warning.png"/>
+            <param name="visible" value="!String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31690] 1"/>
+            <param name="wert" value="$INFO[System.CoreUsage(0),,%]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/cpu.png"/>
+            <param name="visible" value="System.SupportsCPUUsage + System.HasCoreID(0)"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31690] 2"/>
+            <param name="wert" value="$INFO[System.CoreUsage(1),,%]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/cpu.png"/>
+            <param name="visible" value="System.SupportsCPUUsage + System.HasCoreID(1)"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31690] 3"/>
+            <param name="wert" value="$INFO[System.CoreUsage(2),,%]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/cpu.png"/>
+            <param name="visible" value="System.SupportsCPUUsage + System.HasCoreID(2)"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31690] 4"/>
+            <param name="wert" value="$INFO[System.CoreUsage(3),,%]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/cpu.png"/>
+            <param name="visible" value="System.SupportsCPUUsage + System.HasCoreID(3)"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31690] 5"/>
+            <param name="wert" value="$INFO[System.CoreUsage(4),,%]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/cpu.png"/>
+            <param name="visible" value="System.SupportsCPUUsage + System.HasCoreID(4)"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31690] 6"/>
+            <param name="wert" value="$INFO[System.CoreUsage(5),,%]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/cpu.png"/>
+            <param name="visible" value="System.SupportsCPUUsage + System.HasCoreID(5)"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31690] 7"/>
+            <param name="wert" value="$INFO[System.CoreUsage(6),,%]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/cpu.png"/>
+            <param name="visible" value="System.SupportsCPUUsage + System.HasCoreID(6)"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31690] 8"/>
+            <param name="wert" value="$INFO[System.CoreUsage(7),,%]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/cpu.png"/>
+            <param name="visible" value="System.SupportsCPUUsage + System.HasCoreID(7)"/>
+         </include>
+      </content>
+   </include>
+   <include name="SystemMemoryItems">
+      <content>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[20162]"/>
+            <param name="wert" value="$INFO[System.Memory(used)]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/memory.png"/>
+            <param name="balken" value="memory"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[158]"/>
+            <param name="wert" value="$INFO[System.Memory(free)]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/memory.png"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[20161]"/>
+            <param name="wert" value="$INFO[System.Memory(total)]"/>
+            <param name="icon" value="homewidgets/systeminfo/square/memory.png"/>
+         </include>
+      </content>
+   </include>
+   <include name="SystemStorageItems">
+      <content>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[20162]"/>
+            <param name="wert" value="$INFO[System.UsedSpacePercent]"/>
+            <param name="icon" value="extras/icons/harddisk.png"/>
+            <param name="balken" value="storage"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[160]"/>
+            <param name="wert" value="$INFO[System.FreeSpace]"/>
+            <param name="icon" value="extras/icons/harddisk.png"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[20162]"/>
+            <param name="wert" value="$INFO[System.UsedSpace]"/>
+            <param name="icon" value="extras/icons/harddisk.png"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[20161]"/>
+            <param name="wert" value="$INFO[System.TotalSpace]"/>
+            <param name="icon" value="extras/icons/harddisk.png"/>
+         </include>
+      </content>
+   </include>
+   <include name="SystemPVRItems">
+      <content>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[19166]"/>
+            <param name="wert" value="$LOCALIZE[19055]"/>
+            <param name="icon" value="extras/icons/satellite.png"/>
+            <param name="visible" value="!System.HasPVRAddon"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[19012]"/>
+            <param name="wert" value="$INFO[PVR.BackendName]"/>
+            <param name="icon" value="extras/icons/satellite.png"/>
+            <param name="visible" value="System.HasPVRAddon"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[19114]"/>
+            <param name="wert" value="$INFO[PVR.BackendVersion]"/>
+            <param name="icon" value="extras/icons/info.png"/>
+            <param name="visible" value="System.HasPVRAddon"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[19115]"/>
+            <param name="wert" value="$INFO[PVR.BackendHost]"/>
+            <param name="icon" value="DefaultNetwork.png"/>
+            <param name="visible" value="System.HasPVRAddon"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[19116]"/>
+            <param name="wert" value="$INFO[PVR.BackendDiskSpace]"/>
+            <param name="icon" value="extras/icons/harddisk.png"/>
+            <param name="visible" value="System.HasPVRAddon"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[19019]"/>
+            <param name="wert" value="$INFO[PVR.BackendChannels]"/>
+            <param name="icon" value="extras/icons/tv.png"/>
+            <param name="visible" value="System.HasPVRAddon"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[19163]"/>
+            <param name="wert" value="$INFO[PVR.BackendRecordings]"/>
+            <param name="icon" value="extras/icons/videocamera.png"/>
+            <param name="visible" value="System.HasPVRAddon"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[19025]"/>
+            <param name="wert" value="$INFO[PVR.BackendTimers]"/>
+            <param name="icon" value="extras/icons/timer.png"/>
+            <param name="visible" value="System.HasPVRAddon"/>
+         </include>
+      </content>
+   </include>
+   <include name="SystemVersionItems">
+      <content>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[19114]"/>
+            <param name="wert" value="$INFO[System.BuildVersion]"/>
+            <param name="icon" value="extras/icons/info.png"/>
+            <param name="lang" value="1"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31694]"/>
+            <param name="wert" value="$INFO[System.BuildDate]"/>
+            <param name="icon" value="extras/icons/calendar.png"/>
+         </include>
+         <include content="SystemWidgetItem">
+            <param name="label" value="$LOCALIZE[31691]"/>
+            <param name="wert" value="$INFO[System.OSVersionInfo]"/>
+            <param name="icon" value="extras/icons/program.png"/>
+            <param name="lang" value="1"/>
+         </include>
+      </content>
+   </include>
+   <!-- Eigenes Widget: Einträge stellt der Nutzer im Menü-Editor zusammen -->
+   <include name="CustomWidgetPanel">
+      <include>SystemWidgetPanelBase</include>
+      <itemlayout height="260" width="350">
+         <include content="ItemBorder"></include>
+         <include>CustomWidgetTile</include>
+      </itemlayout>
+      <focusedlayout height="260" width="350">
+         <include content="ItemFocusBorder"></include>
+         <include>CustomWidgetTile</include>
+      </focusedlayout>
+   </include>
+   <include name="CustomWidgetTile">
+      <control type="label">
+         <left>20</left>
+         <right>20</right>
+         <top>197</top>
+         <height>50</height>
+         <align>center</align>
+         <label>$INFO[ListItem.Label]</label>
+      </control>
+      <control type="image">
+         <left>30</left>
+         <top>35</top>
+         <right>30</right>
+         <height>150</height>
+         <aspectratio scalediffuse="false" align="center" aligny="center">keep</aspectratio>
+         <texture background="true" fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+      </control>
+   </include>
+</includes>

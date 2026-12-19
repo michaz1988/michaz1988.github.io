@@ -19,7 +19,7 @@
 				<top>60</top>
 				<width>1150</width>
 				<height>1020</height>
-				<control type="image"><left>535</left><top>230</top><width>80</width><height>80</height><aspectratio>keep</aspectratio><visible>Container(690).IsUpdating</visible><animation effect="rotate" end="-360" center="auto" time="1200" loop="true" reversible="false" condition="Container(690).IsUpdating">Conditional</animation><texture colordiffuse="TitleTextColor" fallback="special://skin/extras/spinners/Balls.png">$INFO[Skin.String(busyloader)]</texture></control>
+				<control type="image"><left>535</left><top>230</top><width>80</width><height>80</height><aspectratio>keep</aspectratio><visible>Container(690).IsUpdating</visible><texture colordiffuse="TitleTextColor" fallback="extras/spinners/balls.gif">$INFO[Skin.String(busyloader)]</texture></control>
 				<control type="image">
 					<description>Hintergrund hinter Text und Listen</description>
 					<left>-15</left>
@@ -723,8 +723,8 @@
 			</control>
 			<control type="list" id="692"><left>-4000</left><top>0</top><width>10</width><height>10</height><visible>[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]</visible><itemlayout width="10" height="10" /><focusedlayout width="10" height="10" /><content>$VAR[TmdbList692]</content></control>
 			<control type="list" id="690"><left>-4000</left><top>0</top><width>10</width><height>10</height><visible>[$EXP[isMovie] | $EXP[isTvshow] | String.IsEqual(ListItem.DBTYPE,season) | $EXP[isEpisode]]</visible><itemlayout width="10" height="10" /><focusedlayout width="10" height="10" /><content>plugin://plugin.video.themoviedb.helper/?info=details&amp;$VAR[TmdbParams]$VAR[TmdbEpisodeParams]</content></control>
-			<control type="image"><left>535</left><top>700</top><width>80</width><height>80</height><aspectratio>keep</aspectratio><visible>Container(690).IsUpdating + ![ControlGroup(9000).HasFocus(700) | Control.HasFocus(600) | ControlGroup(9000).HasFocus(701) | Control.HasFocus(601) | ControlGroup(9000).HasFocus(702) | Control.HasFocus(602) | ControlGroup(9000).HasFocus(703) | Control.HasFocus(603) | ControlGroup(9000).HasFocus(704) | Control.HasFocus(604) | ControlGroup(9000).HasFocus(705) | Control.HasFocus(605) | ControlGroup(9000).HasFocus(706) | Control.HasFocus(606) | ControlGroup(9000).HasFocus(707) | Control.HasFocus(607) | ControlGroup(9000).HasFocus(555) | Control.HasFocus(5050)]</visible><animation effect="rotate" end="-360" center="auto" time="1200" loop="true" reversible="false" condition="Container(690).IsUpdating">Conditional</animation><texture colordiffuse="TitleTextColor" fallback="special://skin/extras/spinners/Balls.png">$INFO[Skin.String(busyloader)]</texture></control>
-			<control type="image"><left>535</left><top>750</top><width>80</width><height>80</height><aspectratio>keep</aspectratio><visible>[ControlGroup(9000).HasFocus(700) + [Container(600).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(701) + [Container(601).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(702) + [Container(602).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(703) + [Container(603).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(704) + [Container(604).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(705) + [Container(605).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(706) + [Container(606).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(707) + [Container(607).IsUpdating | Container(690).IsUpdating]]</visible><animation effect="rotate" end="-360" center="auto" time="1200" loop="true" reversible="false" condition="Container(690).IsUpdating | Container(600).IsUpdating | Container(601).IsUpdating | Container(602).IsUpdating | Container(603).IsUpdating | Container(604).IsUpdating | Container(605).IsUpdating | Container(606).IsUpdating | Container(607).IsUpdating">Conditional</animation><texture colordiffuse="TitleTextColor" fallback="special://skin/extras/spinners/Balls.png">$INFO[Skin.String(busyloader)]</texture></control>
+			<control type="image"><left>535</left><top>700</top><width>80</width><height>80</height><aspectratio>keep</aspectratio><visible>Container(690).IsUpdating + ![ControlGroup(9000).HasFocus(700) | Control.HasFocus(600) | ControlGroup(9000).HasFocus(701) | Control.HasFocus(601) | ControlGroup(9000).HasFocus(702) | Control.HasFocus(602) | ControlGroup(9000).HasFocus(703) | Control.HasFocus(603) | ControlGroup(9000).HasFocus(704) | Control.HasFocus(604) | ControlGroup(9000).HasFocus(705) | Control.HasFocus(605) | ControlGroup(9000).HasFocus(706) | Control.HasFocus(606) | ControlGroup(9000).HasFocus(707) | Control.HasFocus(607) | ControlGroup(9000).HasFocus(555) | Control.HasFocus(5050)]</visible><texture colordiffuse="TitleTextColor" fallback="extras/spinners/balls.gif">$INFO[Skin.String(busyloader)]</texture></control>
+			<control type="image"><left>535</left><top>750</top><width>80</width><height>80</height><aspectratio>keep</aspectratio><visible>[ControlGroup(9000).HasFocus(700) + [Container(600).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(701) + [Container(601).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(702) + [Container(602).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(703) + [Container(603).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(704) + [Container(604).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(705) + [Container(605).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(706) + [Container(606).IsUpdating | Container(690).IsUpdating]] | [ControlGroup(9000).HasFocus(707) + [Container(607).IsUpdating | Container(690).IsUpdating]]</visible><texture colordiffuse="TitleTextColor" fallback="extras/spinners/balls.gif">$INFO[Skin.String(busyloader)]</texture></control>
 			<control type="label">
 				<left>-3</left>
 				<top>576</top>
@@ -1022,13 +1022,12 @@
 				<texture colordiffuse="F0000000">colors/black.png</texture>
 			</control>
 			<control type="image">
-				<left>780</left>
-				<top>360</top>
-				<width>360</width>
-				<height>360</height>
+				<left>864</left>
+				<top>444</top>
+				<width>192</width>
+				<height>192</height>
 				<aspectratio>keep</aspectratio>
-				<animation effect="rotate" start="0" end="-360" center="auto" time="1100" loop="true" reversible="false" condition="true">Conditional</animation>
-				<texture colordiffuse="TitleTextColor">ladeanzeige.png</texture>
+				<texture colordiffuse="TitleTextColor" fallback="extras/spinners/balls.gif">$INFO[Skin.String(busyloader)]</texture>
 			</control>
 		</control>
 		<control type="label" id="9940">
