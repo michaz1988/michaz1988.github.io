@@ -17,6 +17,7 @@ dialog = xbmcgui.Dialog()
 monitor = xbmc.Monitor()
 WINDOW_HOME = xbmcgui.Window(10000)
 FTP_SERVER_PORT_PROPERTY = 'plugin.video.tools.ftp.port'
+FTP_CLOSED_PROPERTY = 'plugin.video.tools.ftp.closed'
 
 def localize(id):
 	return xbmc.getLocalizedString(id)
@@ -34,75 +35,6 @@ def convert_size(num, suffix='B'):
 		num /= 1024.0
 	return "%.02f %s%s" % (num, 'G', suffix)
 
-class ForceWindowThread(threading.Thread):
-
-    def __init__(self, fw):
-        threading.Thread.__init__(self)
-        self.fw = fw
-        self.daemon = True
-        self.start()
-
-    def run(self):
-        while (not monitor.abortRequested() and self.fw.currentWindow and
-               get('Locked') == 'true'):
-            winId = xbmcgui.getCurrentWindowId()
-            if winId < 13000 or winId >= 14000:
-                self.fw.onAction(None)
-            if monitor.waitForAbort(0.1):
-                break
-
-        return
-
-
-class ForceWindow(object):
-    currentWindow = 0
-    last = 0
-
-    def onAction(self, action):
-        winId = xbmcgui.getCurrentWindowId()
-        xbmc.log('Current window %s, currentWindow window %s' % (winId, self.currentWindow))
-        if self.currentWindow and self.currentWindow != winId:
-            xbmc.log('Forcing window from %s to %s' % (winId, self.currentWindow))
-            xbmc.executebuiltin('ReplaceWindow(%s)' % self.currentWindow)
-
-    def onClose(self):
-        if xbmcgui.getCurrentWindowId() == self.currentWindow:
-            self.currentWindow = 0
-
-    def create(self, cls, *args, **kwargs):
-        xbmc.log('Creating window %r' % cls)
-        diff = 0.5 - (time.time() - self.last)
-        if diff > 0:
-            time.sleep(diff)
-        self.last = time.time()
-        setProperties = kwargs.pop('setProperties', None)
-        window = cls.create(*args, **kwargs)
-        if setProperties:
-            for key, value in list(setProperties.items()):
-                window.setProperty(key, value)
-
-        lastWindow = self.showNotModal(window)
-        try:
-            return window.doModal()
-        finally:
-            self.closeNotModal(lastWindow)
-
-        del window
-        return
-
-    def showNotModal(self, window=None):
-        lastWindow = self.currentWindow
-        if window is not None:
-            self.currentWindow = 0
-            window.show()
-        self.currentWindow = xbmcgui.getCurrentWindowId()
-        if get('Locked') == 'true':
-            ForceWindowThread(self)
-        return lastWindow
-
-    def closeNotModal(self, lastWindow):
-        self.currentWindow = lastWindow
-
 class FtpThread(threading.Thread):
 
     def __init__(self, server, port):
@@ -115,8 +47,8 @@ class FtpThread(threading.Thread):
         try:
             while (not monitor.abortRequested() and
                    get(FTP_SERVER_PORT_PROPERTY) == self.port):
-                self.server.serve_forever(
-                    timeout=0.5, blocking=False, handle_exit=False)
+                # serve_forever() würde bei jedem Durchlauf den Start loggen
+                self.server.ioloop.loop(0.5, False)
         except Exception as e:
             xbmc.log('Failed running FTP server: %r' % e, xbmc.LOGERROR)
         finally:
@@ -197,11 +129,10 @@ class FtpWindow(xbmcgui.WindowXML):
     def onAction(self, action):
         if action.getId() in (xbmcgui.ACTION_PREVIOUS_MENU, xbmcgui.ACTION_NAV_BACK):
             self.onClick(self.CANCEL_BUTTON_ID)
-            return
-        ForceWindow().onAction(action)
 
     def close(self):
-        ForceWindow().onClose()
+        # vor dem Schließen setzen: Kodi lädt den Ordner dahinter sofort neu
+        WINDOW_HOME.setProperty(FTP_CLOSED_PROPERTY, str(time.time()))
         super(FtpWindow, self).close()
 
     def doModal(self):
@@ -211,9 +142,22 @@ class FtpWindow(xbmcgui.WindowXML):
             if self.server and not self.run_in_background:
                 self.server.close_all()
 
+def ftp_recently_closed(seconds=5):
+    try:
+        return 0 <= time.time() - float(get(FTP_CLOSED_PROPERTY)) < seconds
+    except ValueError:
+        return False
+
 def show():
+    # Ladeanzeige abwarten, sonst bricht Dialog.Close das Laden des Ordners ab
+    for _ in range(50):
+        if not xbmc.getCondVisibility(
+                'Window.IsActive(busydialog) | Window.IsActive(busydialognocancel)'):
+            break
+        if monitor.waitForAbort(0.1):
+            return
     xbmc.executebuiltin('Dialog.Close(all,true)')
-    ForceWindow().create(FtpWindow)
+    FtpWindow.create().doModal()
 
 class Downloader:
 	def __init__(self):

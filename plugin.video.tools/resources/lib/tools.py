@@ -468,7 +468,15 @@ def buffer():
 @plugin.route('/ftp')
 def ftp():
 	from resources.lib import scripts
-	scripts.show()
+	if plugin.handle < 0:
+		scripts.show()
+		return
+	# Als Ordner geöffnet (z. B. Skin-Menü oder Favorit): Kodi lädt den Ordner
+	# neu, sobald das FTP-Fenster schließt. Deshalb das Tools-Menü auflisten und
+	# das Fenster getrennt starten, aber nicht direkt nach dem Schließen.
+	index()
+	if not scripts.ftp_recently_closed():
+		xbmc.executebuiltin('RunPlugin(%s)' % plugin.url_for(ftp))
     
 @plugin.route('/beenden')
 def beenden():

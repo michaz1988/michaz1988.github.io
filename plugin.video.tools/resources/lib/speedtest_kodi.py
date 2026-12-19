@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kodi user interface for the bundled speedtest-cli engine."""
+"""Kodi-Oberfläche für den Speedtest."""
 
 import threading
 from resources.lib.strings import L
@@ -7,105 +7,95 @@ from resources.lib.strings import L
 import xbmc
 import xbmcgui
 
-from resources.lib import speedtest as speedtest_cli
+from resources.lib.speedtest import Cancelled, Speedtest
 
 
 TITLE = 'Speedtest'
 
 
-class TestCancelled(Exception):
-	pass
+class _Worker(threading.Thread):
+	"""Misst im Hintergrund, damit der Dialog jederzeit auf Abbrechen reagiert."""
 
+	def __init__(self):
+		super().__init__()
+		self.shutdown_event = threading.Event()
+		self.status = (0, L(30220))
+		self.result = None
+		self.error = None
 
-def _update(progress, percent, message, shutdown_event):
-	if progress.iscanceled():
-		shutdown_event.set()
-		raise TestCancelled()
-	progress.update(percent, message)
+	def run(self):
+		try:
+			self.result = self._measure()
+		except Cancelled:
+			pass
+		except Exception as error:
+			self.error = error
 
+	def _transfer_callback(self, start_percent, span, label):
+		def callback(fraction, speed):
+			self.status = (start_percent + int(span * fraction),
+						   L(30229) % (label, speed / 1000000.0))
+		return callback
 
-def _transfer_callback(progress, start_percent, span, label, shutdown_event):
-	finished = [0]
+	def _measure(self):
+		self.status = (2, L(30221))
+		test = Speedtest(timeout=10, shutdown_event=self.shutdown_event)
 
-	def callback(index, total, start=False, end=False, transferred=None,
-				 elapsed=None):
-		if not end:
-			return
-		finished[0] += 1
-		message = label
-		if transferred is not None and elapsed:
-			speed = float(transferred) * 8.0 / float(elapsed) / 1000000.0
-			message = L(30229) % (label, speed)
-		percent = start_percent + int(span * finished[0] / max(total, 1))
-		_update(progress, percent, message, shutdown_event)
+		self.status = (8, L(30223) % test.client.get('isp', L(30222)))
+		test.get_servers()
 
-	return callback
+		self.status = (15, L(30224))
+		server = test.get_best_server()
+		name = server.get('name', L(30225))
+		sponsor = server.get('sponsor', L(30225))
+
+		download = test.download(self._transfer_callback(
+			20, 43, L(30226) % (sponsor, name)))
+		upload = test.upload(self._transfer_callback(
+			65, 33, L(30227) % (sponsor, name)))
+
+		self.status = (100, L(30228))
+		return {
+			'download': download / 1000000.0,
+			'upload': upload / 1000000.0,
+			'ping': server['latency'],
+			'server': name,
+			'sponsor': sponsor,
+		}
 
 
 def run_test():
+	"""Liefert das Ergebnis oder None, wenn abgebrochen wurde."""
+	monitor = xbmc.Monitor()
 	progress = xbmcgui.DialogProgress()
-	shutdown_event = threading.Event()
-	progress.create(TITLE, L(30220))
-
+	worker = _Worker()
+	progress.create(TITLE, worker.status[1])
 	try:
-		_update(progress, 2, L(30221), shutdown_event)
-		test = speedtest_cli.Speedtest(
-			timeout=10,
-			secure=True,
-			shutdown_event=shutdown_event,
-		)
-
-		client = test.config.get('client', {})
-		isp = client.get('isp', L(30222))
-		_update(progress, 8, L(30223) % isp, shutdown_event)
-		test.get_servers()
-
-		_update(progress, 15, L(30224), shutdown_event)
-		server = test.get_best_server()
-		server_name = server.get('name', L(30225))
-		sponsor = server.get('sponsor', L(30225))
-		ping = float(server.get('latency', 0))
-
-		download_label = L(30226) % (sponsor, server_name)
-		_update(progress, 20, download_label, shutdown_event)
-		download_callback = _transfer_callback(
-			progress, 20, 43, download_label, shutdown_event
-		)
-		test.download(callback=download_callback)
-
-		upload_label = L(30227) % (sponsor, server_name)
-		_update(progress, 65, upload_label, shutdown_event)
-		upload_callback = _transfer_callback(
-			progress, 65, 33, upload_label, shutdown_event
-		)
-		test.upload(callback=upload_callback, pre_allocate=False)
-
-		_update(progress, 100, L(30228), shutdown_event)
-		results = test.results
-		return {
-			'download': results.download / 1000.0 / 1000.0,
-			'upload': results.upload / 1000.0 / 1000.0,
-			'ping': ping,
-			'server': server_name,
-			'sponsor': sponsor,
-		}
+		worker.start()
+		while worker.is_alive():
+			if progress.iscanceled() or monitor.waitForAbort(0.1):
+				return None
+			progress.update(*worker.status)
 	finally:
-		shutdown_event.set()
+		worker.shutdown_event.set()
 		progress.close()
+	if worker.error:
+		raise worker.error
+	return worker.result
 
 
 def main():
 	try:
 		result = run_test()
-	except TestCancelled:
-		xbmc.log(L(30231), xbmc.LOGINFO)
-		return
 	except Exception as error:
 		xbmc.log(L(30232) % error, xbmc.LOGERROR)
 		xbmcgui.Dialog().ok(
 			TITLE,
 			L(30230) % error,
 		)
+		return
+	if result is None:
+		xbmc.log(L(30231), xbmc.LOGINFO)
 		return
 
 	xbmcgui.Dialog().ok(
@@ -122,6 +112,3 @@ def main():
 		),
 	)
 
-
-if __name__ == '__main__':
-	main()
