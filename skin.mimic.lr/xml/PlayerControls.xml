@@ -51,7 +51,8 @@
                     <label>$VAR[Icon-PreviousTrack]</label>
                     <align>center</align>
                     <font>IconNormal</font>
-                    <onclick>PlayerControl(Previous)</onclick>
+                    <onclick condition="String.IsEmpty(Window(Home).Property(plugin.video.vavooto.live_active))">PlayerControl(Previous)</onclick>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(plugin.video.vavooto.live_active))">SetProperty(plugin.video.vavooto.live_cmd,prev,home)</onclick>
                 </control>
                 <control type="button" id="601">
                     <texturefocus colordiffuse="FocusColor">osd/button_bg.png</texturefocus>
@@ -105,7 +106,8 @@
                     <label>$VAR[Icon-NextTrack]</label>
                     <align>center</align>
                     <font>IconNormal</font>
-                    <onclick>PlayerControl(Next)</onclick>
+                    <onclick condition="String.IsEmpty(Window(Home).Property(plugin.video.vavooto.live_active))">PlayerControl(Next)</onclick>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(plugin.video.vavooto.live_active))">SetProperty(plugin.video.vavooto.live_cmd,next,home)</onclick>
                 </control>
                 <control type="button" id="704">
                     <texturefocus colordiffuse="FocusColor">osd/button_bg.png</texturefocus>

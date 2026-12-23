@@ -116,7 +116,7 @@
 						<width>1060</width>
 						<height>50</height>
  						<font>font16</font> 
- 						<color>NormalTextColor</color> 
+ 						<textcolor>NormalTextColor</textcolor> 
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 					<control type="label">

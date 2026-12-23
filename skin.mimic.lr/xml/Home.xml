@@ -13,7 +13,7 @@
             delay="7000"
             repeat="7000">!Skin.HasSetting(Disable.AutoScroll)
                 +
-                $EXP[HomeSubmenuBackgroundList]</autoscroll>
+                Control.IsVisible(9033)</autoscroll>
          <visible>$EXP[HomeSubmenuBackgroundList]</visible>
       </control>
       <control type="wraplist" id="9034">
@@ -23,7 +23,7 @@
             delay="7000"
             repeat="7000">!Skin.HasSetting(Disable.AutoScroll)
                 +
-                $EXP[HomeMainmenuBackgroundList]</autoscroll>
+                Control.IsVisible(9034)</autoscroll>
          <visible>$EXP[HomeMainmenuBackgroundList]</visible>
       </control>
       <control type="multiimage">

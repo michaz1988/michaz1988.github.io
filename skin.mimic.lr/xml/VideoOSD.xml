@@ -160,8 +160,9 @@
 					<label>$VAR[Icon-PreviousTrack]</label>
 					<align>center</align>
 					<font>IconNormal</font>
-					<onclick>PlayerControl(Previous)</onclick>
-					<visible>!VideoPlayer.Content(livetv)</visible>
+					<onclick condition="String.IsEmpty(Window(Home).Property(plugin.video.vavooto.live_active))">PlayerControl(Previous)</onclick>
+					<onclick condition="!String.IsEmpty(Window(Home).Property(plugin.video.vavooto.live_active))">SetProperty(plugin.video.vavooto.live_cmd,prev,home)</onclick>
+					<visible>!VideoPlayer.Content(livetv) | !String.IsEmpty(Window(Home).Property(plugin.video.vavooto.live_active))</visible>
 				</control>
 
 
@@ -233,8 +234,9 @@
 					<label>$VAR[Icon-NextTrack]</label>
 					<align>center</align>
 					<font>IconNormal</font>
-					<onclick>PlayerControl(Next)</onclick>
-					<visible>!VideoPlayer.Content(livetv)</visible>
+					<onclick condition="String.IsEmpty(Window(Home).Property(plugin.video.vavooto.live_active))">PlayerControl(Next)</onclick>
+					<onclick condition="!String.IsEmpty(Window(Home).Property(plugin.video.vavooto.live_active))">SetProperty(plugin.video.vavooto.live_cmd,next,home)</onclick>
+					<visible>!VideoPlayer.Content(livetv) | !String.IsEmpty(Window(Home).Property(plugin.video.vavooto.live_active))</visible>
 				</control>
 
 
@@ -398,7 +400,7 @@
 		</control>
 		
 		<control type="label" id="799">
-		<sedcription>hidden control to hold rule for tempo change</sedcription>
+		<description>hidden control to hold rule for tempo change</description>
 		<label>$VAR[TempoRule]</label>
 		<visible>false</visible>		
 		</control>

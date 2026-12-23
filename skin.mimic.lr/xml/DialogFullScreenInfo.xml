@@ -52,13 +52,13 @@
 					<visible>VideoPlayer.IsStereoscopic</visible>
 				</control>
 
-				<control type="image">
+				<control type="image" id="800012">
 					<aspectratio>keep</aspectratio>
 					<colordiffuse>TitleTextColor</colordiffuse>
 					<height>90</height>
 					<width>200</width>
 					<texture>$VAR[VideoPlayerSourceFlagVar,flags/source/,.png]</texture>
-					<visible>!String.IsEmpty(VideoPlayerSourceFlagVar)</visible>
+					<visible>!String.IsEmpty(Control.GetLabel(800012))</visible>
 				</control>
 				<control type="image">
 					<aspectratio>keep</aspectratio>
@@ -181,7 +181,7 @@
 					<width>1600</width>
 					<height>65</height>
 					<font>font16</font>
-					<color>AltTextColor</color>
+					<textcolor>AltTextColor</textcolor>
 					<label>$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre, • ]</label>
 					<visible>VideoPlayer.Content(movies) | VideoPlayer.Content(musicvideos)</visible>
 				</control>
@@ -189,7 +189,7 @@
 					<width>1600</width>
 					<height>65</height>
 					<font>font16</font>
-					<color>TitleTextColor</color>
+					<textcolor>TitleTextColor</textcolor>
 					<label>$INFO[VideoPlayer.TVShowTitle]</label>
 					<visible>VideoPlayer.Content(episodes)</visible>
 				</control>
@@ -199,7 +199,7 @@
 					<font>font14_textbox</font>
 					<aligny>top</aligny>
 					<include>AutoscrollDefault</include>
-					<color>NormalTextColor</color>
+					<textcolor>NormalTextColor</textcolor>
 					<label>[COLOR=TitleTextColor]$INFO[VideoPlayer.Tagline,, ][/COLOR]$INFO[VideoPlayer.Plot]</label>
 				</control>
 			</control>
