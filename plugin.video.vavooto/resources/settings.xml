@@ -18,9 +18,7 @@
   </category>
   <category label="VAVOO">
     <setting default="true" id="vavoo" type="bool" label="30014"/>
-    <setting default="false" id="vavoo_hls_proxy" type="bool" label="30015" visible="eq(-1,true)"/>
-    <setting default="true" id="vavoo_proxy_prefetch" type="bool" label="30016" visible="eq(-1,true)"/>
-    <setting label="30017" type="action" visible="eq(-3,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=choose)"/>
+    <setting label="30017" type="action" visible="eq(-1,true)" action="RunPlugin(plugin://plugin.video.vavooto/?action=choose)"/>
   </category>
   <category label="STALKER">
     <setting default="true" id="stalker" type="bool" label="30018"/>

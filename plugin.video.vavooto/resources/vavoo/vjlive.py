@@ -6,6 +6,11 @@ import threading
 # anderen Sender, ueberschreibt dessen Aufruf die Kennung, und der Waechter des
 # alten Senders beendet sich, statt im Hintergrund weiterzuwechseln.
 _LIVE_SESSION_PROPERTY = "%s.live_session" % addonID
+# Fernsteuerung durch den Skin (Mimic-LR): Solange ACTIVE gesetzt ist, schreiben die
+# OSD-Tasten "vor"/"zurueck" next bzw. prev in COMMAND, statt PlayerControl zu rufen.
+# ACTIVE enthaelt die Sitzungskennung, damit nur der eigene Waechter sie loescht.
+_LIVE_ACTIVE_PROPERTY = "%s.live_active" % addonID
+_LIVE_COMMAND_PROPERTY = "%s.live_cmd" % addonID
 
 chanicons = ['13thstreet.png', '3sat.png', 'animalplanet.png', 'anixe.png', 'ard.png', 'ardalpha.png', 'arte.png', 'atv.png', 'atv2.png', 'automotorsport.png', 'axnblack.png', 'axnwhite.png', 'br.png', 'cartoonito.png', 'cartoonnetwork.png', 'comedycentral.png', 'curiositychannel.png', 'fix&foxi.png', 'dazn1.png', 'dazn2.png', 'deluxemusic.png', 'nationalgeographic.png', 'dmax.png', 'eurosport1.png', 'eurosport2.png', 'nickjunior.png', 'superrtl.png', 'heimatkanal.png', 'history.png', 'hr.png', 'jukebox.png', 'kabel1doku.png', 'pro7.png', 'pro7maxx.png', 'pro7fun.png', 'rtl2.png', 'kika.png', 'kinowelt.png', 'mdr.png', 'universaltv.png', 'discovery.png', 'mtv.png', 'n24doku.png', 'natgeowild.png', 'sky1.png', 'ndr.png', 'nickelodeon.png', 'nitro.png', 'romancetv.png', 'ntv.png', 'one.png', 'orf1.png', 'orf2.png', 'orf3.png', 'orfsportplus.png', 'phoenix.png', 'geotv.png', 'puls24.png', 'puls4.png', 'rbb.png', 'ric.png', 'motorvision.png', 'rtl.png', 'rtlcrime.png', 'rtlliving.png', 'kabel1.png', 'rtlpassion.png', 'rtlup.png', 'sat1.png', 'sat1emotions.png', 'sat1gold.png', 'servustv.png', 'silverline.png', 'sixx.png', 'skyatlantic.png', 'skycinemaaction.png', 'skycinemaclassics.png', 'skycinemafamily.png', 'skycinemahighlights.png', 'skycinemapremieren.png', 'skycrime.png', 'skydocumentaries.png', 'skykrimi.png', 'skynature.png', 'skyreplay.png', 'skyshowcase.png', 'spiegelgeschichte.png', 'kabel1classics.png', 'sport1.png', 'sportdigital.png', 'swr.png', 'syfy.png', 'tagesschau24.png', 'tele5.png', 'tlc.png', 'toggoplus.png', 'crime+investigation.png', 'vox.png', 'voxup.png', 'warnertvcomedy.png', 'warnertvfilm.png', 'warnertvserie.png', 'wdr.png', 'welt.png', 'weltderwunder.png', 'zdf.png', 'zdfinfo.png', 'zdfneo.png', 'zeeone.png', 'skycinemathriller.png']
 
@@ -256,9 +261,6 @@ def resolve_link(link):
 			streamurl, hdrs = resolve_vavoo_live(link, timeout=10, retries=1)
 			if streamurl and test_m3u8(streamurl, headers=hdrs, verify=False):
 				log("function resolve_link Status: OK")
-				if getSetting("vavoo_hls_proxy") == "true":
-					from vavoo.live_proxy import get_vavoo_proxy_url
-					return get_vavoo_proxy_url(streamurl, link), None
 				return streamurl, _header_string(hdrs)
 		except Exception as exc:
 			log(L(30515) % (channel, source, exc))
@@ -293,9 +295,10 @@ def get_stalker_channels(genres=False):
 	if genres == False: genres = get_stalker_groups()
 	elif not genres: genres = get_genres()
 	chan = complete_stalker_groups(chan, genres)
+	genre_set = {str(g) for g in (genres or [])}
 	sta_channels = {}
 	for item in chan:
-		if item["tv_genre_id"] not in genres: continue
+		if str(item.get("tv_genre_id")) not in genre_set: continue
 		name = item["name"].upper()
 		if any(ele in name for ele in ["***", "###", "---"]): continue
 		name = filterout(name).strip()
@@ -470,7 +473,8 @@ def livePlay(name, type=None, group=None, retry='0', idx=None):
 	live_player = None
 	# Monitor-Schleife haelt zusaetzlich den Plugin-Prozess (und damit den lokalen
 	# HLS-Proxy-Thread) am Leben, solange die Wiedergabe laeuft.
-	if want_retry or url_is_proxy:
+	# Bei mehreren Quellen braucht auch der Wechsel per OSD-Taste den Waechter.
+	if want_retry or url_is_proxy or n > 1:
 		from vavoo.player import LivePlayer
 		live_player = LivePlayer()
 	o, url = _live_listitem(name, url, headers, i, n, get_stream_source(m[i]))
@@ -638,55 +642,77 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 			return "cancelled"
 		return None
 
+	def check_playback():
+		# Nur waehrend der Wiedergabe: Befehl der OSD-Tasten abholen.
+		reason = check()
+		if reason:
+			return reason
+		command = home.getProperty(_LIVE_COMMAND_PROPERTY)
+		if command:
+			home.clearProperty(_LIVE_COMMAND_PROPERTY)
+			if command in steps:
+				return command
+		return None
+
+	steps = {"next": 1, "prev": -1}
 	reasons = {"stalled": L(30168), "ended": L(30169), "startup_failed": L(30170)}
+	home.clearProperty(_LIVE_COMMAND_PROPERTY)
+	home.setProperty(_LIVE_ACTIVE_PROPERTY, session)
 	try:
 		while True:
 			# Waehrend die naechste Quelle startet, bleibt der Dialog offen und kann
 			# abgebrochen werden; beim ersten Bild schliesst er sich.
 			result = live_player.wait_for_failure(
 				stall_seconds=stall_seconds, startup_seconds=startup_seconds,
-				check=check, on_started=close_dialog)
+				check=check_playback, on_started=close_dialog)
+			manual = result in steps
 			if result == "cancelled":
 				log(L(30729) % name)
 				close_dialog()
 				_close_proxy_session(state["url"])
 				live_player.stop_and_settle()
 				return
-			if result not in reasons:
+			if not manual and result not in reasons:
 				# "stopped" / "replaced" / "abort" -> Nutzer hat beendet oder gewechselt.
 				# Proxy-Session freigeben, damit Kodi den alten Stream sofort schliesst.
 				log(L(30528) % result)
 				_close_proxy_session(state["url"])
 				return
-			# Ein Nutzer-Stopp kann Kodi beim Schliessen lange blockieren; sein Event
-			# kommt dann erst nach dem Stillstand-Urteil. Vor jedem Wechsel daher
-			# ausstehende Events abholen und bei einem Stopp nichts mehr tun.
-			if live_player.user_stop_pending():
+			if live_player.user_stop_pending(0.2):
 				log(L(30529) % (name, result))
 				_close_proxy_session(state["url"])
 				return
-			if not (want_retry and attempt < max_retries):
+			if (not manual and not want_retry and result != "ended" and live_player.isPlaying()
+					and not (live_player.ended or live_player.error)):
+				# Ohne Auto-Retry nur haengen lassen und fuer die OSD-Tasten weiter wachen.
+				continue
+			if not manual and not (want_retry and attempt < max_retries):
 				log(L(30730) % result)
 				close_dialog()
-				if want_retry and n > 1:
+				_close_proxy_session(state["url"])
+				if want_retry:
 					dialog.notification("VAVOO.TO", L(30175), xbmcgui.NOTIFICATION_WARNING, 3000)
 				return
 
-			# Ab hier wird die alte Quelle nicht mehr gebraucht: Session sofort beenden.
-			# War das Urteil in Wahrheit ein Nutzer-Stopp, haengt Kodi beim Schliessen,
-			# bis ffmpeg das naechste Live-Segment liest; die 410 auf das naechste
-			# Neuladen der Playlist beendet das frueher.
+			# Zustand vor dem Trennen der Proxy-Session merken: das 410/shutdown kann
+			# ffmpeg sofort beenden, bevor onPlayBackEnded in Python ankommt.
+			was_active = live_player.isPlaying() or live_player.ended or live_player.error
 			_close_proxy_session(state["url"])
-			attempt += 1
-			failed = L(30171) % (i + 1, n, get_stream_source(m[i]), reasons[result])
-			show_dialog(L(30172) % failed)
+			if manual:
+				# Wunsch des Nutzers, kein Fehlversuch: Zaehler beginnt neu.
+				attempt = 0
+				step = steps[result]
+				failed = L(30213)
+				show_dialog(failed)
+			else:
+				attempt += 1
+				step = 1
+				failed = L(30171) % (i + 1, n, get_stream_source(m[i]), reasons[result])
+				show_dialog(L(30172) % failed)
 			# Das Oeffnen des Dialogs wartet, bis Kodi einen laufenden Stopp fertig
 			# geschlossen hat; erst danach kommt dessen Event an. Das Stillstand-Urteil
 			# kann waehrend dieser Blockade gefallen sein -> hier erneut pruefen.
-			# Ist der Player ohne eigenes stop() und ohne Ende-/Fehler-Event weg, war
-			# es ebenfalls ein Stopp von aussen.
-			if live_player.user_stop_pending(1.0) or not (
-					live_player.isPlaying() or live_player.ended or live_player.error):
+			if live_player.user_stop_pending(0.5) or not (manual or was_active):
 				log(L(30530) % (name, result))
 				close_dialog()
 				return
@@ -704,7 +730,7 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 
 			url = headers = None
 			for _ in range(n):
-				i = (i + 1) % n
+				i = (i + step) % n
 				src = get_stream_source(m[i])
 				log(L(30531) % (result, i + 1, n, src, attempt, max_retries))
 				show_dialog(L(30174) % (failed, i + 1, n, src))
@@ -729,11 +755,15 @@ def _watch_live(live_player, name, m, i, n, attempt, max_retries, want_retry, se
 			live_player.reset()
 			log(L(30728) % play_url.split("|", 1)[0])
 			state["url"] = play_url
+			home.clearProperty(_LIVE_COMMAND_PROPERTY)
 			live_player.play(play_url, o)
 	except Exception:
 		log(L(30732) % (name, format_exc()))
 	finally:
 		close_dialog()
+		if home.getProperty(_LIVE_ACTIVE_PROPERTY) == session:
+			home.clearProperty(_LIVE_ACTIVE_PROPERTY)
+			home.clearProperty(_LIVE_COMMAND_PROPERTY)
 
 def az_letter(name):
 	"""Gruppe in der A-Z-Liste: Anfangsbuchstabe, sonst "#"."""

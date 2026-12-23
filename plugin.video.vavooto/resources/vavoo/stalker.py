@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 import re
-import unicodedata
 
 from vavoo.utils import *
 
@@ -27,18 +26,7 @@ def _stalker_net_error(exc):
 		"[errno 104]", "[errno 110]", "[errno 101]", "remotedisconnected", "read timed out",
 	))
 
-def _is_german_language_group(title):
-	raw_title = str(title)
-	if any(flag in raw_title for flag in ("🇦🇹", "🇩🇪", "🇨🇭")):
-		return True
-	normalized_title = unicodedata.normalize("NFKD", raw_title)
-	normalized_title = normalized_title.encode("ascii", "ignore").decode("ascii").casefold()
-	tokens = set(re.findall(r"[a-z0-9]+", normalized_title))
-	return bool(tokens.intersection({
-		"at", "austria", "austrian", "osterreich",
-		"de", "deutsch", "deutschland", "german", "germany",
-		"ch", "schweiz", "swiss", "switzerland", "dach",
-	}))
+_is_german_language_group = is_german_language_group
 
 # Fenster-Property fuer das Stalker-Token; mit Addon-Kennung, damit andere Addons sie nicht ueberschreiben
 _TOKEN_PROPERTY = "%s.stalker_token" % addonID
@@ -358,7 +346,8 @@ class StalkerPortal:
 		Liste (sta_genres) - check() holt sie dagegen immer frisch."""
 		if cached:
 			cacheOk, g = get_cache("sta_genres")
-			if cacheOk and isinstance(g, dict) and g: return g
+			if cacheOk and isinstance(g, dict) and g:
+				return dict(sorted(g.items(), key=lambda item: ascii_group_title(item[0]).casefold()))
 		groups = self.make_request_with_retries({"type": "itv", "action": "get_genres"}, retries=2, timeout=10)
 		if groups == "IP BLOCKED":
 			return "IP BLOCKED"
@@ -367,7 +356,7 @@ class StalkerPortal:
 		for i in groups:
 			if i.get("title") and i.get("id") and i.get("id") != "*":
 				categories[i.get("title")] = i.get("id")
-		categories = dict(sorted(categories.items()))
+		categories = dict(sorted(categories.items(), key=lambda item: ascii_group_title(item[0]).casefold()))
 		if categories: set_cache("sta_genres", categories, _stalk_cache())
 		return categories
 
@@ -565,8 +554,8 @@ def get_genres():
 	if not isinstance(gruppen, dict) or not gruppen:
 		log(L(30502))
 		return []
-	for title, groupid in  gruppen.items():
-		titles.append(title.encode("utf-8", "ignore").decode("ascii", "ignore"))
+	for title, groupid in gruppen.items():
+		titles.append(ascii_group_title(title))
 		ids.append(groupid)
 	chosen = _preselected_group_ids(gruppen)
 	preselect = [index for index, groupid in enumerate(ids) if str(groupid) in chosen]
@@ -578,16 +567,28 @@ def get_genres():
 	return []
 
 def get_stalker_groups():
-	"""Gespeicherte Gruppenauswahl laden; passt keine Gruppe zum aktuellen Portal,
-	Auswahl verwerfen und ueber den Gruppen-Dialog neu abfragen."""
+	"""Gespeicherte Gruppenauswahl laden; fehlt sie oder passt keine Gruppe zum
+	aktuellen Portal, deutschsprachige Gruppen automatisch uebernehmen und nur
+	ohne automatischen Treffer den Gruppen-Dialog oeffnen."""
+	portal = StalkerPortal(get_cache_or_setting("stalkerurl"), get_cache_or_setting("mac"))
+	portal_genres = portal.genres(cached=True)
+	if isinstance(portal_genres, dict) and portal_genres:
+		cacheOk, chosen = get_cache("stalker_groups")
+		if cacheOk and chosen:
+			chosen_ids = {str(g) for g in chosen}
+			valid = [gid for gid in portal_genres.values() if str(gid) in chosen_ids]
+			if valid:
+				return valid
+			log(L(30510))
+			del_cache("stalker_groups")
+		auto_ids = _preselected_group_ids(portal_genres)
+		if auto_ids:
+			auto_groups = [gid for gid in portal_genres.values() if str(gid) in auto_ids]
+			set_cache("stalker_groups", auto_groups)
+			return auto_groups
+		return get_genres()
 	cacheOk, chosen = get_cache("stalker_groups")
 	if cacheOk and chosen:
-		gOk, portal_genres = get_cache("sta_genres")
-		if gOk and isinstance(portal_genres, dict) and portal_genres:
-			if not (set(str(g) for g in chosen) & set(str(gid) for gid in portal_genres.values())):
-				log(L(30510))
-				del_cache("stalker_groups")
-				return get_genres()
 		return chosen
 	return get_genres()
 

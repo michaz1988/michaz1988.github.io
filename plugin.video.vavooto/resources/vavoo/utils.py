@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import xbmcgui, xbmcaddon, sys, xbmc, os, time, json, xbmcplugin, requests, re, uuid
+import xbmcgui, xbmcaddon, sys, xbmc, os, time, json, xbmcplugin, requests, re, uuid, unicodedata
 # Viele Namen hier nutzen erst die anderen Module (from vavoo.utils import *).
 import urllib3, base64, random, xbmcvfs
 try:
@@ -738,6 +738,50 @@ def del_cache(key):
 		log(f"Delete {key}")
 	except Exception:
 		pass
+
+_SMALL_CAP_RE = re.compile(r"^LATIN LETTER SMALL CAPITAL ([A-Z]{1,2})$")
+_STYLIZED_CHAR_CACHE = {"\u00df": "ss", "\u1e9e": "SS"}
+
+def _fold_stylized_char(ch):
+	cached = _STYLIZED_CHAR_CACHE.get(ch)
+	if cached is not None:
+		return cached
+	cp = ord(ch)
+	if 0x1F150 <= cp <= 0x1F169:
+		res = chr(ord("A") + cp - 0x1F150)
+	elif 0x1F170 <= cp <= 0x1F189:
+		res = chr(ord("A") + cp - 0x1F170)
+	elif cp == 0x1F1A5:
+		res = "d"
+	elif 0xE0041 <= cp <= 0xE005A:
+		res = chr(ord("A") + cp - 0xE0041)
+	elif 0xE0061 <= cp <= 0xE007A:
+		res = chr(ord("a") + cp - 0xE0061)
+	else:
+		m = _SMALL_CAP_RE.match(unicodedata.name(ch, ""))
+		res = m.group(1) if m else ch
+	_STYLIZED_CHAR_CACHE[ch] = res
+	return res
+
+def ascii_group_title(title):
+	raw = str(title or "")
+	folded = "".join(ch if ord(ch) < 128 else _fold_stylized_char(ch) for ch in raw)
+	clean = unicodedata.normalize("NFKD", folded).encode("ascii", "ignore").decode("ascii").strip()
+	return clean if clean else raw.strip()
+
+_GERMAN_GROUP_TOKENS = frozenset({
+	"at", "austria", "austrian", "osterreich",
+	"de", "deutsch", "deutschland", "german", "germany",
+	"ch", "schweiz", "swiss", "switzerland", "dach",
+})
+
+def is_german_language_group(title):
+	raw_title = str(title or "")
+	if any(flag in raw_title for flag in ("🇦🇹", "🇩🇪", "🇨🇭")):
+		return True
+	normalized_title = ascii_group_title(raw_title).casefold()
+	tokens = set(re.findall(r"[a-z0-9]+", normalized_title))
+	return bool(tokens & _GERMAN_GROUP_TOKENS)
 
 def filterout(name):
 	if addon.getSetting("filter") == "true":

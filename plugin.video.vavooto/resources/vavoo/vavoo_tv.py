@@ -31,16 +31,19 @@ def vavoo_groups():
 			groups = cached
 	return groups, md5(json.dumps(groups).encode("utf-8")).hexdigest()
 
+def _auto_vavoo_groups(all_groups=None):
+	if all_groups is None:
+		all_groups, _ = vavoo_groups()
+	return [g for g in all_groups if is_german_language_group(g)]
+
 def choose():
 	groups, hash = vavoo_groups()
 	cacheOk, b = get_cache("groups")
-	preselect = []
-	if cacheOk:
-		oldgroups = []
-		for a in b:
-			if a in groups: oldgroups.append(a)
-		preselect = [groups.index(oldgroup) for oldgroup in oldgroups]
-	indicies = selectDialog(groups, L(30179), True, preselect)
+	oldgroups = [a for a in (b or []) if a in groups] if cacheOk and isinstance(b, list) else []
+	if not oldgroups:
+		oldgroups = _auto_vavoo_groups(groups)
+	preselect = [groups.index(oldgroup) for oldgroup in oldgroups]
+	indicies = selectDialog([ascii_group_title(g) for g in groups], L(30179), True, preselect)
 	if not indicies:
 		return []
 	group = [groups[i] for i in indicies]
@@ -73,8 +76,14 @@ def new_vav_channels(group, signature=None):
 	return items
 
 def get_vav_channels(groups=False):
-	if groups == False: cacheOk, groups = get_cache("groups")
-	if not groups: groups = choose()
+	if groups == False:
+		cacheOk, groups = get_cache("groups")
+		if not cacheOk or not groups:
+			groups = _auto_vavoo_groups()
+			if groups:
+				set_cache("groups", groups)
+	if not groups:
+		groups = choose()
 	if not groups:
 		return {}
 	cacheOk, chan = get_cache("vav_channels")

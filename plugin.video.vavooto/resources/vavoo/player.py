@@ -103,20 +103,7 @@ class LivePlayer(player):
     def onPlayBackStopped(self):
         self.stopped = True
 
-    def _speed(self):
-        try:
-            query = json.dumps({
-                "jsonrpc": "2.0",
-                "method": "Player.GetProperties",
-                "params": {"playerid": 1, "properties": ["speed"]},
-                "id": 1,
-            })
-            result = json.loads(xbmc.executeJSONRPC(query))
-            return result.get("result", {}).get("speed", 1)
-        except Exception:
-            return 1
-
-    def _confirm_stall(self, grace, check=None):
+    def _confirm_stall(self, grace, check=None, last_time=None):
         """Vor einem Stillstand-Urteil kurz auf onPlayBackStopped/Ended warten.
 
         Beim Druck auf Stopp friert getTime() ein bzw. isPlayingVideo() wird False,
@@ -140,6 +127,16 @@ class LivePlayer(player):
                 return "stopped"
             if self.ended or self.error:
                 return "ended"
+            if last_time is not None and self.isPlayingVideo():
+                try:
+                    now_time = self.getTime()
+                except Exception:
+                    now_time = None
+                if now_time is not None:
+                    if now_time - last_time > 0.1:
+                        return "resumed"
+                    if now_time < last_time - 0.2:
+                        last_time = now_time
             if rounds <= 0:
                 return "stalled"
             rounds -= 1
@@ -190,36 +187,6 @@ class LivePlayer(player):
             if self.isPlayingVideo():
                 try:
                     current = self.getTime()
-                    if last_time is None:
-                        last_time = current
-                    elif current - last_time > 0.1:
-                        last_time = current
-                        last_progress = time.time()
-                        if not progressed:
-                            progressed = True
-                            if not self.own_file:
-                                self.own_file = self._playing_file()
-                            if on_started:
-                                try:
-                                    on_started()
-                                except Exception:
-                                    log(format_exc())
-                    elif progressed and time.time() - last_progress >= stall_seconds:
-                        frozen = time.time() - last_progress
-                        if self._speed() == 0:
-                            # Pause: getTime() steht absichtlich. Stillstand-Uhr anhalten
-                            # und nach dem Fortsetzen Anlaufzeit geben, bis wieder Bild kommt.
-                            last_progress = time.time() + PAUSE_RESUME_GRACE
-                        else:
-                            result = self._confirm_stall(1.0, check)
-                            if result != "stalled" or self.isPlayingVideo():
-                                if result == "stalled":
-                                    xbmc.log(L(30709)
-                                        % (frozen, getCondVisibility("Player.Caching")), xbmc.LOGINFO)
-                                return result
-                            # Player waehrend der Wartezeit verschwunden -> wie unten behandeln
-                    elif not progressed and time.time() - started >= startup_seconds:
-                        return "startup_failed"
                 except Exception:
                     # Nach dem ersten Bild wirft getTime() meist, weil Kodi den Player
                     # gerade schliesst (Nutzer-Stopp). Das ist kein Fehlstart: die
@@ -227,6 +194,46 @@ class LivePlayer(player):
                     # auf das Stopp-Event.
                     if not progressed and time.time() - started >= startup_seconds:
                         return "startup_failed"
+                    monitor.waitForAbort(0.1)
+                    continue
+
+                if last_time is None:
+                    last_time = current
+                elif current - last_time > 0.1:
+                    last_time = current
+                    last_progress = time.time()
+                    if not progressed:
+                        progressed = True
+                        if not self.own_file:
+                            self.own_file = self._playing_file()
+                        if on_started:
+                            try:
+                                on_started()
+                            except Exception:
+                                log(format_exc())
+                elif current < last_time - 0.2:
+                    last_time = current
+                elif progressed and time.time() - last_progress >= stall_seconds:
+                    if getCondV("Player.Paused"):
+                        # Pause: getTime() steht absichtlich. Stillstand-Uhr anhalten
+                        # und nach dem Fortsetzen Anlaufzeit geben, bis wieder Bild kommt.
+                        last_progress = time.time() + PAUSE_RESUME_GRACE
+                    else:
+                        result = self._confirm_stall(1.0, check, last_time)
+                        if result == "resumed":
+                            try:
+                                last_time = self.getTime()
+                            except Exception:
+                                pass
+                            last_progress = time.time()
+                        elif result != "stalled" or self.isPlayingVideo():
+                            if result == "stalled":
+                                xbmc.log(L(30709)
+                                    % (time.time() - last_progress, getCondV("Player.Caching")), xbmc.LOGINFO)
+                            return result
+                        # Player waehrend der Wartezeit verschwunden -> wie unten behandeln
+                elif not progressed and time.time() - started >= startup_seconds:
+                    return "startup_failed"
             elif progressed:
                 # lief schon, Bild jetzt ohne Event weg -> meist Nutzer-Stopp, dessen
                 # Event noch unterwegs ist; daher laenger auf das Event warten.

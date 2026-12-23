@@ -1,3 +1,10 @@
+2026.12.23
+- LIVE-TV: Mit dem Skin Mimic-LR (ab 2026.12.23) wechseln die OSD-Tasten „Zurück" und „Weiter" den Stream des laufenden Senders, im Kreis und auch bei Wiedergabe über die Kodi-TV-Kanalliste.
+- LIVE-TV: Erkennung hängender Streams repariert; Pausen und kurze Aussetzer lösen keinen falschen Streamwechsel mehr aus.
+- LIVE-TV: Deutschsprachige Gruppen (DE/AT/CH) werden automatisch übernommen; die Gruppenauswahl erscheint beim ersten Start nur noch, wenn keine gefunden wird.
+- STALKER TV: Gruppennamen mit Sonderbuchstaben (z. B. „ᴅᴇ • SPORT") werden erkannt, richtig angezeigt und einsortiert.
+- VAVOO: Lokaler HLS-Proxy samt Einstellungen entfernt, die Streams laufen direkt.
+
 2026.12.18
 - Alle sichtbaren Texte und Logmeldungen in Sprachdateien (strings.po) ausgelagert: Englisch als Basis, Deutsch als Übersetzung.
 - Einstellungen, Menüs, Dialoge und Benachrichtigungen verwenden jetzt String-IDs.

@@ -71,14 +71,6 @@ msgctxt "#30014"
 msgid "Use VAVOO TV"
 msgstr "VAVOO TV verwenden"
 
-msgctxt "#30015"
-msgid "Use VAVOO HLS proxy (more stable playback)"
-msgstr "VAVOO-HLS-Proxy verwenden (stabilere Wiedergabe)"
-
-msgctxt "#30016"
-msgid "VAVOO proxy: prefetch segments (buffer against dropouts)"
-msgstr "VAVOO-Proxy: Segmente vorausladen (Puffer gegen Aussetzer)"
-
 msgctxt "#30017"
 msgid "VAVOO channel group selection"
 msgstr "VAVOO-Kanalgruppen-Auswahl"
@@ -655,6 +647,10 @@ msgctxt "#30212"
 msgid "Swiss TV"
 msgstr "Schweizer TV"
 
+msgctxt "#30213"
+msgid "Stream change by button."
+msgstr "Streamwechsel per Taste."
+
 msgctxt "#30500"
 msgid "LiteTV Nydus %s: no player URL found in the embed page"
 msgstr "LiteTV Nydus %s: keine Player-URL in der Embed-Seite gefunden"
@@ -787,21 +783,9 @@ msgctxt "#30532"
 msgid "Live HLS proxy server could not be started on any port"
 msgstr "Live HLS Proxy Server konnte auf keinem Port gestartet werden"
 
-msgctxt "#30533"
-msgid "VAVOO proxy: source re-resolved"
-msgstr "VAVOO Proxy: Quelle neu aufgeloest"
-
 msgctxt "#30534"
 msgid "Proxy server error:\n%s"
 msgstr "Proxy Server-Fehler:\n%s"
-
-msgctxt "#30535"
-msgid "Proxy passthrough error"
-msgstr "Proxy Passthrough Fehler"
-
-msgctxt "#30536"
-msgid "Segment stream error"
-msgstr "Segment-Stream Fehler"
 
 msgctxt "#30537"
 msgid "Upstream error"
@@ -842,14 +826,6 @@ msgstr "Stalker TS Proxy: PTS-Suche nach Timeout fortgesetzt"
 msgctxt "#30546"
 msgid "Nydus segment error"
 msgstr "Nydus Segment Fehler"
-
-msgctxt "#30547"
-msgid "VAVOO proxy re-resolve failed"
-msgstr "VAVOO Proxy Re-Resolve fehlgeschlagen"
-
-msgctxt "#30548"
-msgid "VAVOO proxy segment download failed"
-msgstr "VAVOO Proxy Segment-Download fehlgeschlagen"
 
 msgctxt "#30549"
 msgid "Stalker TS proxy re-resolve failed"
@@ -927,14 +903,6 @@ msgctxt "#30700"
 msgid "Proxy session %s ended (%s open connections closed)"
 msgstr "Proxy-Session %s beendet (%s offene Verbindungen getrennt)"
 
-msgctxt "#30701"
-msgid "VAVOO proxy: playlist frozen (seq=%s) -> re-resolve"
-msgstr "VAVOO Proxy: Playlist eingefroren (seq=%s) -> Re-Resolve"
-
-msgctxt "#30702"
-msgid "VAVOO proxy priming failed:\n%s"
-msgstr "VAVOO Proxy Priming fehlgeschlagen:\n%s"
-
 msgctxt "#30703"
 msgid "Stalker TS proxy: temporary link re-resolved"
 msgstr "Stalker TS Proxy: temporaeren Link neu aufgeloest"
@@ -946,10 +914,6 @@ msgstr "Stalker TS Proxy: Upstream-Ende, Reconnect %s (%s)"
 msgctxt "#30705"
 msgid "Live HLS proxy server started on port %s"
 msgstr "Live HLS Proxy Server gestartet auf Port %s"
-
-msgctxt "#30706"
-msgid "VAVOO proxy session setup failed:\n%s"
-msgstr "VAVOO Proxy Session-Setup fehlgeschlagen:\n%s"
 
 msgctxt "#30707"
 msgid "Stalker TS proxy session setup failed:\n%s"

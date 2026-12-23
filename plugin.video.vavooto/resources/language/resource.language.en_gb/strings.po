@@ -71,14 +71,6 @@ msgctxt "#30014"
 msgid "Use VAVOO TV"
 msgstr ""
 
-msgctxt "#30015"
-msgid "Use VAVOO HLS proxy (more stable playback)"
-msgstr ""
-
-msgctxt "#30016"
-msgid "VAVOO proxy: prefetch segments (buffer against dropouts)"
-msgstr ""
-
 msgctxt "#30017"
 msgid "VAVOO channel group selection"
 msgstr ""
@@ -655,6 +647,10 @@ msgctxt "#30212"
 msgid "Swiss TV"
 msgstr ""
 
+msgctxt "#30213"
+msgid "Stream change by button."
+msgstr ""
+
 msgctxt "#30500"
 msgid "LiteTV Nydus %s: no player URL found in the embed page"
 msgstr ""
@@ -787,20 +783,8 @@ msgctxt "#30532"
 msgid "Live HLS proxy server could not be started on any port"
 msgstr ""
 
-msgctxt "#30533"
-msgid "VAVOO proxy: source re-resolved"
-msgstr ""
-
 msgctxt "#30534"
 msgid "Proxy server error:\n%s"
-msgstr ""
-
-msgctxt "#30535"
-msgid "Proxy passthrough error"
-msgstr ""
-
-msgctxt "#30536"
-msgid "Segment stream error"
 msgstr ""
 
 msgctxt "#30537"
@@ -841,14 +825,6 @@ msgstr ""
 
 msgctxt "#30546"
 msgid "Nydus segment error"
-msgstr ""
-
-msgctxt "#30547"
-msgid "VAVOO proxy re-resolve failed"
-msgstr ""
-
-msgctxt "#30548"
-msgid "VAVOO proxy segment download failed"
 msgstr ""
 
 msgctxt "#30549"
@@ -927,14 +903,6 @@ msgctxt "#30700"
 msgid "Proxy session %s ended (%s open connections closed)"
 msgstr ""
 
-msgctxt "#30701"
-msgid "VAVOO proxy: playlist frozen (seq=%s) -> re-resolve"
-msgstr ""
-
-msgctxt "#30702"
-msgid "VAVOO proxy priming failed:\n%s"
-msgstr ""
-
 msgctxt "#30703"
 msgid "Stalker TS proxy: temporary link re-resolved"
 msgstr ""
@@ -945,10 +913,6 @@ msgstr ""
 
 msgctxt "#30705"
 msgid "Live HLS proxy server started on port %s"
-msgstr ""
-
-msgctxt "#30706"
-msgid "VAVOO proxy session setup failed:\n%s"
 msgstr ""
 
 msgctxt "#30707"
