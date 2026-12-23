@@ -1,3 +1,9 @@
+2026.12.23
+* Tasten "Zurück" und "Weiter" (Video-OSD, Player-Steuerung, Medienleiste) wechseln bei VAVOO.TO (ab 2026.12.23) den Stream des laufenden Senders, auch bei Wiedergabe über die TV-Kanalliste
+* Startbildschirm: automatischer Wechsel der Hintergrundbilder funktioniert wieder
+* Video-Info im Vollbild: Textfarben werden wieder angewendet, keine Lücke mehr bei unbekannter Quelle
+* Wetter: Textfarbe in der Detailvorhersage korrigiert
+
 2026.12.18.1
 * Anpassung an Skin Shortcuts 3.0.7 beta2 (mindestens 3.0.6): veraltetes Attribut title durch heading ersetzt
 * Menü-Editor und Skin-Einstellungen lösen beim Schließen keinen zweiten Menü-Aufbau mehr aus; alte v2-Aufrufe entfernt

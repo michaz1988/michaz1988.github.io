@@ -75,7 +75,7 @@
     </extension>
 </addon>
 
-<addon id="plugin.video.vavooto" name="VAVOO.TO" version="2026.12.18" provider-name="kasi,michaz">
+<addon id="plugin.video.vavooto" name="VAVOO.TO" version="2026.12.23" provider-name="kasi,michaz">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="script.module.requests"/>
@@ -447,7 +447,7 @@
     </extension>
 </addon>
 
-<addon id="skin.mimic.lr" name="Mimic-LR" version="2026.12.18.1" provider-name="Randall">
+<addon id="skin.mimic.lr" name="Mimic-LR" version="2026.12.23" provider-name="Randall">
 	<requires>
 		<import addon="xbmc.gui" version="5.18.0" />
 		<import addon="script.skinshortcuts" version="3.0.6" />
