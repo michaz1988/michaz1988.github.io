@@ -68,6 +68,10 @@ HAWK_BATCH_SIZE = 20
 SKY_LOGO_BASE = "https://de.imageservice.sky.com/logo"
 IMAGE_BASE = "https://de.imageservice.sky.com/pd-image"
 ENTITY_SEARCH_BASE = "https://entity.de.search.sky.com"
+# Live-Sport (services.waysToWatch.liveSportsUrl der Sky-Go-Konfiguration), maximal 255 Treffer je Seite.
+LIVE_SPORT_GENRE = "sch:1dada770-673d-3368-84ae-281e83c87900"
+LIVE_SPORT_PAGE_SIZE = 255
+SPORT_GENRE = 4
 
 # Sky-Sendergenre (Feld "sg" in /services) aus features.tvguide.filterGenres.
 SERVICE_GENRES = {
@@ -104,6 +108,9 @@ AUDIO_STEREO_MAP = {
 	"DS": "surround",
 	"S": "stereo",
 }
+
+# Sky kennzeichnet eigene Live-Übertragungen im Titel, z. B. "Live NBA: ...".
+RE_LIVE_TITLE = re.compile(r"live\s", re.I)
 
 # Sky-Synopsis-Muster für Episodentitel und abschließende Produktions-/Cast-Angaben.
 RE_EPISODE_PREFIX = re.compile(r"^(.+?)\s+-\s+\d+\.\s*Staffel,\s*Folge\s*\d+:\s*(.+)$", re.S)
@@ -361,6 +368,43 @@ def enrich_from_entity_search(session, headers, events_by_sid, bouquet=BOUQUET, 
 	return details
 
 
+def fetch_live_sport(session, headers, bouquet=BOUQUET, sub_bouquet=SUBBOUQUET):
+	"""Kommende Live-Sport-Ausstrahlungen als {(sid, Startzeit)}; Wiederholungen sind nicht enthalten."""
+	start = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
+	live = set()
+	page = received = 0
+	while True:
+		page += 1
+		# Das Leerzeichen in "live sport" muss als %20 kodiert sein, mit "+" bleibt die Antwort leer.
+		url = (
+			f"{ENTITY_SEARCH_BASE}/entity/search/v1/skygo/sports-home-genre/{bouquet}/{sub_bouquet}"
+			f"/skyq/genre/{LIVE_SPORT_GENRE}?order=start&tag=live%20sport&page={page}"
+			f"&limit={LIVE_SPORT_PAGE_SIZE}&start={start}&src=linear"
+		)
+		try:
+			data = get_json(session, url, headers, attempts=3, timeout=30)
+		except RuntimeError as exc:
+			print(f"Live-Sport nicht vollständig abrufbar: {exc}", file=sys.stderr)
+			break
+		programmes = data.get("programmes") or []
+		received += len(programmes)
+		for prog in programmes:
+			for airing in (prog.get("waystowatch") or {}).get("linear") or []:
+				if airing.get("sid") is not None and airing.get("st") is not None:
+					live.add((str(airing["sid"]), int(airing["st"])))
+		if not programmes or received >= int(data.get("tc") or 0):
+			break
+	print(f"Live-Sport: {len(live)} Ausstrahlungen", file=sys.stderr)
+	return live
+
+
+def is_live(event, sid, live_sport):
+	"""Live laut Sky-Live-Sport-Liste oder (auch für laufende/vergangene Sendungen) laut Sport-Titel."""
+	if (str(sid), int(event["st"])) in live_sport:
+		return True
+	return event.get("eg") == SPORT_GENRE and bool(RE_LIVE_TITLE.match(str(event.get("t") or "")))
+
+
 def xmltv_time(unix_seconds):
 	return datetime.fromtimestamp(int(unix_seconds), timezone.utc).strftime("%Y%m%d%H%M%S")
 
@@ -379,6 +423,7 @@ def build(ids, days, territory=TERRITORY, image_type=IMAGE_TYPE, image_width=IMA
 	day_list = [now + timedelta(days=i) for i in range(-past_days, days)]
 	events_by_sid = fetch_schedules(session, headers, ids, day_list)
 	entity_details = enrich_from_entity_search(session, headers, events_by_sid) if enrich else {}
+	live_sport = fetch_live_sport(session, headers)
 
 	lines = ['<?xml version="1.0" encoding="UTF-8" ?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n']
 	lines.append('<tv generator-info-name="sky_guide.py" source-info-name="awk.epgsky.com">\n')
@@ -444,9 +489,12 @@ def build(ids, days, territory=TERRITORY, image_type=IMAGE_TYPE, image_width=IMA
 			lines.append(f'\t\t<title lang="de">{escape(title_raw)}</title>\n')
 			if meta["subtitle"]:
 				lines.append(f'\t\t<sub-title lang="de">{escape(meta["subtitle"])}</sub-title>\n')
+			live = is_live(e, sid_str, live_sport)
 			desc = sy_raw
 			if series_sy:
 				desc = f"{sy_raw}\n\nÜber die Serie: {series_sy}".strip()
+			if live:
+				desc = f"LIVE\n{desc}".strip()
 			if desc:
 				lines.append(f'\t\t<desc lang="de">{escape(desc)}</desc>\n')
 			if meta["directors"] or meta["actors"]:
@@ -461,6 +509,8 @@ def build(ids, days, territory=TERRITORY, image_type=IMAGE_TYPE, image_width=IMA
 			genre = event_category(e.get("eg"), e.get("esg"), svc_genre)
 			if genre:
 				lines.append(f'\t\t<category lang="de">{escape(genre)}</category>\n')
+			if live:
+				lines.append('\t\t<category lang="de">Live</category>\n')
 			if language:
 				lines.append(f'\t\t<orig-language>{escape(language)}</orig-language>\n')
 			if INCLUDE_IMAGES and puuid:
