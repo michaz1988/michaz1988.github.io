@@ -1,0 +1,6 @@
+2026.12.24
+- Neu: Untermenüs aus frühen Betas von Skin Shortcuts 3 reparieren, auch aus der Sicherung, die Skin Shortcuts selbst angelegt hat.
+
+2026.12.23
+- Erste Version: überträgt Menüs, Untermenüs, Widgets, Hintergründe und Symbole von Skin Shortcuts 1.x/2.x nach 3.x.
+- Quelle: laufende Installation, Ordner oder Backup-ZIP. Vorhandene Daten werden vorher gesichert und lassen sich wiederherstellen.

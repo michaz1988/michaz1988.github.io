@@ -1,0 +1,156 @@
+# Skin Shortcuts Migration strings
+msgid ""
+msgstr ""
+"Project-Id-Version: script.skinshortcuts.migrate\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "Addon Summary"
+msgid "Transfers old Skin Shortcuts menus and widgets to version 3"
+msgstr "Überträgt alte Skin-Shortcuts-Menüs und -Widgets nach Version 3"
+
+msgctxt "Addon Description"
+msgid "Converts the user data of Skin Shortcuts 1.x/2.x (*.DATA.xml and *.properties) to the format of version 3: main menu, submenus, widgets, backgrounds and icons. The source is the running Kodi installation, a folder or a backup ZIP. The previous version 3 data is backed up and can be restored. Submenus from early version 3 betas can be repaired."
+msgstr "Wandelt die Benutzerdaten von Skin Shortcuts 1.x/2.x (*.DATA.xml und *.properties) in das Format von Version 3 um: Hauptmenü, Untermenüs, Widgets, Hintergründe und Symbole. Quelle ist die laufende Kodi-Installation, ein Ordner oder eine Backup-ZIP. Vorhandene Daten der Version 3 werden vorher gesichert und lassen sich wiederherstellen. Untermenüs aus frühen Betas der Version 3 lassen sich reparieren."
+
+msgctxt "#30001"
+msgid "This Kodi installation"
+msgstr "Diese Kodi-Installation"
+
+msgctxt "#30002"
+msgid "Backup or build as ZIP file..."
+msgstr "Backup oder Build als ZIP-Datei ..."
+
+msgctxt "#30003"
+msgid "Folder..."
+msgstr "Ordner ..."
+
+msgctxt "#30004"
+msgid "Restore the data from before a transfer..."
+msgstr "Daten von vor einer Übertragung wiederherstellen ..."
+
+msgctxt "#30005"
+msgid "Repair submenus of an early version 3..."
+msgstr "Untermenüs einer frühen Version 3 reparieren ..."
+
+msgctxt "#30006"
+msgid "Recover submenus from the Skin Shortcuts backup..."
+msgstr "Untermenüs aus der Sicherung von Skin Shortcuts zurückholen ..."
+
+msgctxt "#30010"
+msgid "The active skin %s does not support Skin Shortcuts 3. Please switch to the new version of the skin first."
+msgstr "Der aktive Skin %s unterstützt Skin Shortcuts 3 nicht. Bitte zuerst zur neuen Version des Skins wechseln."
+
+msgctxt "#30011"
+msgid "No old Skin Shortcuts menus were found here."
+msgstr "Hier wurden keine alten Skin-Shortcuts-Menüs gefunden."
+
+msgctxt "#30012"
+msgid "The transfer failed: %s"
+msgstr "Die Übertragung ist fehlgeschlagen: %s"
+
+msgctxt "#30013"
+msgid "Reading ZIP file..."
+msgstr "ZIP-Datei wird gelesen ..."
+
+msgctxt "#30014"
+msgid "Several profiles found"
+msgstr "Mehrere Profile gefunden"
+
+msgctxt "#30015"
+msgid "Which skin do the menus come from?"
+msgstr "Von welchem Skin stammen die Menüs?"
+
+msgctxt "#30016"
+msgid "Preview - nothing has been changed yet"
+msgstr "Vorschau - noch wurde nichts geändert"
+
+msgctxt "#30017"
+msgid "Transfer menus and widgets now?"
+msgstr "Menüs und Widgets jetzt übertragen?"
+
+msgctxt "#30018"
+msgid "Transfer menus and widgets now? They replace the current menus of this skin. The current state is backed up first."
+msgstr "Menüs und Widgets jetzt übertragen? Sie ersetzen die aktuellen Menüs dieses Skins. Der jetzige Stand wird vorher gesichert."
+
+msgctxt "#30019"
+msgid "Menus and widgets transferred"
+msgstr "Menüs und Widgets übertragen"
+
+msgctxt "#30020"
+msgid "Menus"
+msgstr "Menüs"
+
+msgctxt "#30021"
+msgid "%d items"
+msgstr "%d Einträge"
+
+msgctxt "#30022"
+msgid "Widgets"
+msgstr "Widgets"
+
+msgctxt "#30023"
+msgid "widget of the skin"
+msgstr "Widget des Skins"
+
+msgctxt "#30024"
+msgid "taken over with its path"
+msgstr "mit eigenem Pfad übernommen"
+
+msgctxt "#30025"
+msgid "own widget from the submenu"
+msgstr "eigenes Widget aus dem Untermenü"
+
+msgctxt "#30026"
+msgid "Previous state restored"
+msgstr "Früherer Stand wiederhergestellt"
+
+msgctxt "#30030"
+msgid "Not transferred"
+msgstr "Nicht übertragen"
+
+msgctxt "#30031"
+msgid "Menu without a matching item"
+msgstr "Menü ohne zugehörigen Eintrag"
+
+msgctxt "#30032"
+msgid "Unreadable file"
+msgstr "Datei nicht lesbar"
+
+msgctxt "#30033"
+msgid "Picture missing, default is used"
+msgstr "Bild fehlt, Standard wird verwendet"
+
+msgctxt "#30034"
+msgid "Widget unknown to the skin"
+msgstr "Widget, das der Skin nicht kennt"
+
+msgctxt "#30035"
+msgid "Background unknown to the skin"
+msgstr "Hintergrund, den der Skin nicht kennt"
+
+msgctxt "#30036"
+msgid "Setting unknown to the skin"
+msgstr "Einstellung, die der Skin nicht kennt"
+
+msgctxt "#30040"
+msgid "Repaired submenus"
+msgstr "Reparierte Untermenüs"
+
+msgctxt "#30041"
+msgid "%d changes"
+msgstr "%d Änderungen"
+
+msgctxt "#30042"
+msgid "Repair the submenus now? The current state is backed up first."
+msgstr "Untermenüs jetzt reparieren? Der jetzige Stand wird vorher gesichert."
+
+msgctxt "#30043"
+msgid "Take over the menus from the backup? They replace the current menus of this skin, including changes made since then. The current state is backed up first."
+msgstr "Menüs aus der Sicherung übernehmen? Sie ersetzen die aktuellen Menüs dieses Skins, auch seitdem gemachte Änderungen. Der jetzige Stand wird vorher gesichert."
+
+msgctxt "#30044"
+msgid "Submenus repaired"
+msgstr "Untermenüs repariert"

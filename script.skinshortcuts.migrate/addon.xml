@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.skinshortcuts.migrate" name="Skin Shortcuts Migration" version="2026.12.24" provider-name="Michaz">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.skinshortcuts" version="3.0.0"/>
+        <import addon="script.module.unidecode" version="1.1.1" optional="true"/>
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Transfers old Skin Shortcuts menus and widgets to version 3</summary>
+        <description lang="en_GB">Converts the user data of Skin Shortcuts 1.x/2.x (*.DATA.xml and *.properties) to the format of version 3: main menu, submenus, widgets, backgrounds and icons. The source is the running Kodi installation, a folder or a backup ZIP. The previous version 3 data is backed up and can be restored. Submenus from early version 3 betas can be repaired.</description>
+        <platform>all</platform>
+        <license>GPL-2.0-only</license>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>
