@@ -1,3 +1,6 @@
+2026.12.28
+- STALKER TV: Verwendet primär den Chrome User-Agent für Portal-Anfragen und die Endpunkterkennung (xpcom.common.js) und fällt bei Fehlschlag automatisch auf den MAG User-Agent zurück.
+
 2026.12.23
 - LIVE-TV: Mit dem Skin Mimic-LR (ab 2026.12.23) wechseln die OSD-Tasten „Zurück" und „Weiter" den Stream des laufenden Senders, im Kreis und auch bei Wiedergabe über die Kodi-TV-Kanalliste.
 - LIVE-TV: Erkennung hängender Streams repariert; Pausen und kurze Aussetzer lösen keinen falschen Streamwechsel mehr aus.
