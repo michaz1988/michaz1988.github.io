@@ -7,6 +7,7 @@ from vavoo.utils import *
 # lesen die Lade-Adresse aus der portaleigenen Seite. Die ajax_loader-Zeile aus
 # xpcom.common.js / common.js liefert den Datei-Teil, meist /portal.php.
 _AJAX_LOADER_RE = re.compile(r'''ajax_?loader\s*[=:]\s*[^;\n]*?["']([^"';\n]*?(?:load|portal)\.php)["']''', re.I)
+MAG_UA = "Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 4 rev: 2721 Mobile Safari/533.3"
 
 def _portal_base(url):
 	"""scheme://host:port der Portal-URL."""
@@ -109,12 +110,11 @@ class StalkerPortal:
 		home.setProperty(_TOKEN_PROPERTY, json.dumps(self.__token.__dict__))
 
 	def generate_headers(self, include_auth=True, custom_headers=None):
-		# Header wie der Player 'IPTV Stalker' beim angemeldeten STB-Request:
-		# MAG254-Kennung, Accept-Charset, kein Pragma, Token NUR in Authorization
-		# (nicht im Cookie).
+		# Primaer Chrome-UA (BROWSER_UA) wegen Cloudflare/WAF, MAG_UA als Fallback;
+		# Accept-Charset, kein Pragma, Token NUR in Authorization (nicht im Cookie).
 		headers = {}
 		headers["Accept"] = "*/*"
-		headers["User-Agent"] = 'Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 4 rev: 2721 Mobile Safari/533.3'
+		headers["User-Agent"] = BROWSER_UA
 		headers["Referer"] = self.url
 		headers["Accept-Language"] = "en-US,*"
 		headers["Accept-Charset"] = "UTF-8,*;q=0.8"
@@ -167,17 +167,17 @@ class StalkerPortal:
 					blocked = False
 					failed = True
 					neterr = _stalker_net_error(e)
-				if failed and self.headers.get("User-Agent") != BROWSER_UA:
+				if failed and self.headers.get("User-Agent") != MAG_UA:
 					log(L(30512))
-					chrome_headers = dict(self.headers)
-					chrome_headers["User-Agent"] = BROWSER_UA
+					mag_headers = dict(self.headers)
+					mag_headers["User-Agent"] = MAG_UA
 					try:
-						response = request("GET", self.portal_url, params=params, headers=chrome_headers, timeout=timeout, retries=0)
+						response = request("GET", self.portal_url, params=params, headers=mag_headers, timeout=timeout, retries=0)
 						a = response.text
 						blocked = response.status_code == 403 or "IP adresiniz engellenmistir." in a
 						failed = response.status_code >= 400 or blocked or "js" not in a
 						if not failed:
-							self.headers = chrome_headers
+							self.headers = mag_headers
 							neterr = False
 					except Exception as e:
 						log(L(30711) % repr(e)[:150])
@@ -691,31 +691,43 @@ def _endpoint_from_portal_js(c_root, headers=None):
 	if not path.endswith("/"):
 		path += "/"
 	# Nur xpcom.common.js: das ist die Standarddatei des Stalker/Ministra-Clients.
-	try:
-		r = request("GET", base + path + "xpcom.common.js", headers=headers, timeout=5, retries=0)
-	except Exception as exc:
-		# Transportfehler kann auch bei lebendem Host auftreten (JS langsam/gesperrt,
-		# /portal.php aber erreichbar) -> nicht als tot werten, Aufrufer prueft /portal.php.
-		log(L(30511) % repr(exc)[:120])
-		return None, "NETWORK"
-	code = getattr(r, "status_code", 0)
-	text = getattr(r, "text", "") or ""
-	if code == 403 or "IP adresiniz engellenmistir." in text:
-		return None, "BLOCKED"
-	if code != 200 or not text:
-		return None, "NOFILE"
-	m = _AJAX_LOADER_RE.search(text)
-	if not m:
-		return None, "NOFILE"
-	suffix = m.group(1).strip()
-	if suffix.lower().startswith(("http://", "https://")):
-		ep = suffix
-	elif suffix.startswith("/"):
-		ep = base + suffix
-	else:
-		ep = base + path + suffix
-	log(L(30503) % ep)
-	return ep, "OK"
+	header_candidates = [headers]
+	if (headers or {}).get("User-Agent") != MAG_UA:
+		mag_headers = dict(headers) if headers else {}
+		mag_headers["User-Agent"] = MAG_UA
+		header_candidates.append(mag_headers)
+	reason = "NOFILE"
+	for cand_headers in header_candidates:
+		try:
+			r = request("GET", base + path + "xpcom.common.js", headers=cand_headers, timeout=5, retries=0)
+		except Exception as exc:
+			# Transportfehler kann auch bei lebendem Host auftreten (JS langsam/gesperrt,
+			# /portal.php aber erreichbar) -> nicht als tot werten, Aufrufer prueft /portal.php.
+			log(L(30511) % repr(exc)[:120])
+			reason = "NETWORK"
+			continue
+		code = getattr(r, "status_code", 0)
+		text = getattr(r, "text", "") or ""
+		if code == 403 or "IP adresiniz engellenmistir." in text:
+			reason = "BLOCKED"
+			continue
+		if code != 200 or not text:
+			reason = "NOFILE"
+			continue
+		m = _AJAX_LOADER_RE.search(text)
+		if not m:
+			reason = "NOFILE"
+			continue
+		suffix = m.group(1).strip()
+		if suffix.lower().startswith(("http://", "https://")):
+			ep = suffix
+		elif suffix.startswith("/"):
+			ep = base + suffix
+		else:
+			ep = base + path + suffix
+		log(L(30503) % ep)
+		return ep, "OK"
+	return None, reason
 
 def discover_endpoint(url, maclist, prog=None):
 	"""Ermittelt die Lade-Adresse wie der Player 'IPTV Stalker': die Portal-URL

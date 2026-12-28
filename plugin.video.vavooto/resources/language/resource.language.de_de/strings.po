@@ -700,8 +700,8 @@ msgid "Portal JS unreachable: %s"
 msgstr "Portal-JS nicht erreichbar: %s"
 
 msgctxt "#30512"
-msgid "Second attempt with Chrome user agent"
-msgstr "Zweiter Versuch mit Chrome User-Agent"
+msgid "Second attempt with MAG user agent"
+msgstr "Zweiter Versuch mit MAG User-Agent"
 
 msgctxt "#30513"
 msgid "Stalker check: portal/login OK, but no test stream playable (%s)"

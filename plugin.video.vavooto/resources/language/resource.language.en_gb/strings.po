@@ -700,7 +700,7 @@ msgid "Portal JS unreachable: %s"
 msgstr ""
 
 msgctxt "#30512"
-msgid "Second attempt with Chrome user agent"
+msgid "Second attempt with MAG user agent"
 msgstr ""
 
 msgctxt "#30513"
