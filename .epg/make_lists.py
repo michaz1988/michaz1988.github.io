@@ -40,6 +40,16 @@ HEADERS = {
 BLOGGER_LIST_INDEX_URL = (
     "https://ikracccam.blogspot.com/p/stalker-and-iptv-link.html"
 )
+BLOGGER_IPTV_PAGE_URL = (
+    "https://ikracccam.blogspot.com/p/link-iptv-ikra.html"
+)
+BLOGGER_STALKER_PAGE_URL = (
+    "https://ikracccam.blogspot.com/p/link-stalker-ikra.html"
+)
+BLOGGER_STALKER_FALLBACK_PAGE_URL = (
+    "https://ikracccam.blogspot.com/p/link-stalcker-google-drive.html"
+)
+DRIVE_FILE_ID_PATTERN = re.compile(r"/d/([A-Za-z0-9_-]+)")
 BLOGGER_DRIVE_LINK_PATTERN = re.compile(
     r'<div\b[^>]*class=["\'][^"\']*titre-content-'
     r'(?P<kind>iptv|stalker)[^"\']*["\'][^>]*>.*?'
@@ -48,12 +58,25 @@ BLOGGER_DRIVE_LINK_PATTERN = re.compile(
 )
 
 
+def normalize_drive_download_url(url):
+    """Convert a Google Drive /d/<id> share URL into a direct download URL."""
+    url = html.unescape(url).strip()
+    if "drive.google.com" in url:
+        match = DRIVE_FILE_ID_PATTERN.search(url)
+        if match:
+            return (
+                "https://drive.google.com/uc?export=download&id="
+                + match.group(1)
+            )
+    return url
+
+
 def extract_blogger_drive_links(content):
     """Extract the typed Google Drive links from Blogger page HTML."""
     links = {}
     for match in BLOGGER_DRIVE_LINK_PATTERN.finditer(content):
         kind = match.group("kind").lower()
-        url = html.unescape(match.group("url"))
+        url = normalize_drive_download_url(match.group("url"))
         if kind in links and links[kind] != url:
             raise RuntimeError("Multiple %s Google Drive links found" % kind)
         links[kind] = url
@@ -69,12 +92,13 @@ def blogger_page_key(url):
 def get_blogger_drive_links(page_url=BLOGGER_LIST_INDEX_URL):
     """Return typed Drive links, including mobile-page and feed fallbacks."""
     errors = []
+    links = {}
     mobile_separator = "&" if "?" in page_url else "?"
     for candidate_url in (page_url, page_url + mobile_separator + "m=1"):
         try:
             response = requests.get(candidate_url, headers=HEADERS, timeout=20)
             response.raise_for_status()
-            links = extract_blogger_drive_links(response.text)
+            links.update(extract_blogger_drive_links(response.text))
             missing = {"iptv", "stalker"} - set(links)
             if not missing:
                 return links
@@ -105,7 +129,7 @@ def get_blogger_drive_links(page_url=BLOGGER_LIST_INDEX_URL):
             }:
                 continue
             content = entry.get("content", {}).get("$t", "")
-            links = extract_blogger_drive_links(content)
+            links.update(extract_blogger_drive_links(content))
             missing = {"iptv", "stalker"} - set(links)
             if not missing:
                 return links
@@ -118,6 +142,23 @@ def get_blogger_drive_links(page_url=BLOGGER_LIST_INDEX_URL):
             errors.append("%s: matching page missing" % feed_url)
     except (requests.RequestException, ValueError) as exc:
         errors.append("Blogger feed: %s" % exc)
+
+    for kind, fallback_urls in (
+        ("iptv", (BLOGGER_IPTV_PAGE_URL,)),
+        (
+            "stalker",
+            (BLOGGER_STALKER_PAGE_URL, BLOGGER_STALKER_FALLBACK_PAGE_URL),
+        ),
+    ):
+        if kind in links:
+            continue
+        try:
+            links[kind] = get_blogger_hidden_link_any(fallback_urls)
+        except RuntimeError as exc:
+            errors.append("%s fallback: %s" % (kind, exc))
+
+    if {"iptv", "stalker"}.issubset(links):
+        return links
 
     raise RuntimeError(
         "Could not obtain Blogger Google Drive links: " + "; ".join(errors)
@@ -132,10 +173,10 @@ def get_blogger_hidden_link(page_url):
             response = requests.get(page_url + suffix, headers=HEADERS, timeout=20)
             response.raise_for_status()
             node = BeautifulSoup(response.content, "html.parser").select_one(
-                "div.titre-content.hidden-link p"
+                "div.titre-content p"
             )
             if node and node.get_text(strip=True):
-                return node.get_text(strip=True)
+                return normalize_drive_download_url(node.get_text(strip=True))
             errors.append(
                 "%s: link missing (%d bytes)" %
                 (response.url, len(response.content))
@@ -160,9 +201,9 @@ def get_blogger_hidden_link(page_url):
                 continue
             node = BeautifulSoup(
                 entry.get("content", {}).get("$t", ""), "html.parser"
-            ).select_one("div.titre-content.hidden-link p")
+            ).select_one("div.titre-content p")
             if node and node.get_text(strip=True):
-                return node.get_text(strip=True)
+                return normalize_drive_download_url(node.get_text(strip=True))
         errors.append("%s: matching page/link missing" % feed_url)
     except (requests.RequestException, ValueError) as exc:
         errors.append("Blogger feed: %s" % exc)
@@ -170,6 +211,17 @@ def get_blogger_hidden_link(page_url):
     raise RuntimeError(
         "Could not obtain Blogger download link: " + "; ".join(errors)
     )
+
+
+def get_blogger_hidden_link_any(page_urls):
+    """Return the first obtainable hidden download link from candidate URLs."""
+    errors = []
+    for page_url in page_urls:
+        try:
+            return get_blogger_hidden_link(page_url)
+        except RuntimeError as exc:
+            errors.append(str(exc))
+    raise RuntimeError("; ".join(errors))
 
 
 def get_boto(bucket_name, object_key):
@@ -248,24 +300,29 @@ def get_public_stbemu_rows():
 
 def add_blogger_stalker_list(mac_list, weekstamp, link=None):
     if link is None:
-        link = get_blogger_hidden_link(
-            "https://ikracccam.blogspot.com/p/link-stalcker-google-drive.html"
-        )
+        link = get_blogger_hidden_link_any((
+            BLOGGER_STALKER_PAGE_URL,
+            BLOGGER_STALKER_FALLBACK_PAGE_URL,
+        ))
     response = requests.get(link, headers=HEADERS, timeout=30)
     response.raise_for_status()
     pattern = re.compile(
         r"URL:\s*(?P<url>\S+)\s*.*?"
         r"MAC:\s*(?P<mac>(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2})\s*.*?"
-        r"Expire:\s*(?P<expire>[A-Za-z]+\s+\d{1,2},\s+\d{4},\s+"
-        r"\d{1,2}:\d{2}\s*(?:am|pm)|unknown|unlimited)",
+        r"Expire:[ \t]*(?P<expire>[^\r\n]*)",
         re.IGNORECASE | re.DOTALL,
     )
-    for match in pattern.finditer(response.text):
-        try:
-            if weekstamp > datetime.timestamp(parse(match.group("expire"))):
-                continue
-        except (TypeError, ValueError, OverflowError):
-            pass
+    for block in re.split(r"(?m)(?=^URL:\s*)", response.text):
+        match = pattern.search(block)
+        if not match:
+            continue
+        expire = match.group("expire").strip()
+        if expire:
+            try:
+                if weekstamp > datetime.timestamp(parse(expire)):
+                    continue
+            except (TypeError, ValueError, OverflowError):
+                pass
         add_stbemu_mac(mac_list, match.group("url"), match.group("mac"))
 
 
@@ -306,17 +363,16 @@ def add_optional_stalker_page(mac_list, now, weekstamp):
 def collect_xtream_list(weekstamp, link=None):
     entries = []
     if link is None:
-        link = get_blogger_hidden_link(
-            "https://ikracccam.blogspot.com/p/link-stalker-ikra.html"
-        )
+        link = get_blogger_hidden_link(BLOGGER_IPTV_PAGE_URL)
     response = requests.get(link, headers=HEADERS, timeout=30)
     response.raise_for_status()
     pattern = re.compile(
         r"^(https?://[^/\s?#]+)/+get\.php\?"
-        r"(username=[^&]+&password=[^&]+)(?:&type=m3u)?$"
+        r"(username=[^&]+&password=[^&]+)(?:&type=m3u(?:_plus)?)?$",
+        re.IGNORECASE,
     )
     for url in response.text.strip().splitlines():
-        match = pattern.match(url)
+        match = pattern.match(url.strip())
         if match:
             entries.append({
                 "url": match.group(1).rstrip("/"),
