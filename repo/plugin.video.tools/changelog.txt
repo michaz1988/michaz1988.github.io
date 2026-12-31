@@ -1,3 +1,13 @@
+2026.12.30
+- Beide Build-Varianten überspringen Temp-Ordner auf allen Verzeichnisebenen. Backups bleiben unverändert.
+- Öffentliche und private Builds lassen plattformabhängige Add-ons und Ordner ohne lesbare addon.xml aus. Backups behalten diese Add-ons.
+- Backups behalten die Bibliotheksdatenbanken. Builds enthalten weiterhin nur die vorgesehenen Add-on-Datenbanken.
+- Wiederherstellung findet das erstellte Backup auch außerhalb von Android und fragt vor dem Ersetzen des Profils nach.
+- Puffer über Kodi-Einstellungen ab Version 21. Ältere Versionen behalten vorhandene XML-Einstellungen. Abbruch speichert nichts.
+- Repo-Test prüft mehrere Indexadressen und meldet HTTP- und Verbindungsfehler getrennt.
+- Build-Download nutzt eine temporäre Datei und prüft das Archiv vor der Installation.
+- Kodi-Einstellungen verwenden die korrekten Listentypen und melden fehlgeschlagene Änderungen. Manuelles Leeren des Caches entfernt den Löschmarker.
+
 2026.12.18.1
 - FTP-Server: Fenster öffnet sich nach „Im Hintergrund“ oder „Abbrechen“ nicht mehr erneut, wenn es über Skin-Menü oder Favorit gestartet wurde.
 - FTP-Server schreibt nicht mehr laufend Startmeldungen ins Kodi-Log.

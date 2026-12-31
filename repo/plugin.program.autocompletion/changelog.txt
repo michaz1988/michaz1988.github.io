@@ -1,3 +1,18 @@
+2026.12.31
+
+- Require script.module.autocompletion 2026.12.31 (fixes Bing and Hebrew suggestions).
+- Use the date as version number.
+
+2.1.5
+
+- Set the online suggestion cache size in MB (default 50 MB).
+
+2.1.4
+
+- Apply suggestions via a separate script and preserve special characters (PRs #7 and #8).
+- Support library and installed add-on sources. Avoid caching results across keyboards.
+- Skip hidden or closed keyboards and fix language setting visibility.
+
 1.0.1
 
 - cleanup, take over some listitem work from AutoCompletion lib
