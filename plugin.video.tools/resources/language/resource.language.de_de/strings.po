@@ -20,20 +20,20 @@ msgid "Buffer fix:\nOptimal buffer for your system:	   %s bytes   /   %s MB\nHow
 msgstr "Buffer-Fix:\nOptimaler Buffer bei deinem System:	   %s Byte   /   %s MB\nWie willst du optimieren?"
 
 msgctxt "#30101"
-msgid "Buffer set to %s MB.\nKodi will now quit so the setting takes effect. Please restart."
-msgstr "Buffer wurde auf %s MB eingestellt.\nKodi wird beendet, damit die Einstellung wirksam wird. Bitte neu starten."
+msgid "Buffer set to %s MB. Restart Kodi after it closes."
+msgstr "Puffer auf %s MB eingestellt. Bitte Kodi nach dem Beenden neu starten."
 
 msgctxt "#30102"
-msgid "Buffer set manually.\nKodi will now quit so the setting takes effect. Please restart."
-msgstr "Buffer wurde manuell eingestellt.\nKodi wird beendet, damit die Einstellung wirksam wird. Bitte neu starten."
+msgid "Buffer set manually. Restart Kodi after it closes."
+msgstr "Puffer manuell eingestellt. Bitte Kodi nach dem Beenden neu starten."
 
 msgctxt "#30103"
 msgid "Automatic"
 msgstr "Automatisch"
 
 msgctxt "#30104"
-msgid "Enter manually"
-msgstr "Selbst eingeben"
+msgid "Set manually"
+msgstr "Manuell einstellen"
 
 msgctxt "#30105"
 msgid "Cancel"
@@ -157,7 +157,7 @@ msgstr "407 Proxy-Authentifizierung erforderlich"
 
 msgctxt "#30135"
 msgid "408 Request Timeout"
-msgstr "408 Zeitplan anfordern"
+msgstr "408 Zeitüberschreitung der Anfrage"
 
 msgctxt "#30136"
 msgid "409 Conflict"
@@ -344,8 +344,8 @@ msgid "Saved to:\n%s"
 msgstr "Gespeichert unter:\n%s"
 
 msgctxt "#30182"
-msgid "Is the backup in:\n%s"
-msgstr "Ist Backup in:\n%s"
+msgid "Restore this backup and replace the current profile? Existing add-on files can be overwritten.\n%s"
+msgstr "Dieses Backup wiederherstellen und das aktuelle Profil ersetzen? Vorhandene Add-on-Dateien können überschrieben werden.\n%s"
 
 msgctxt "#30183"
 msgid "Replacing user data ..."
@@ -365,7 +365,7 @@ msgstr "Build installieren"
 
 msgctxt "#30187"
 msgid "Apply Kodi settings"
-msgstr "Kodi-Einstellugen setzen"
+msgstr "Kodi-Einstellungen setzen"
 
 msgctxt "#30188"
 msgid "Show IP"
@@ -400,8 +400,8 @@ msgid "Local IP: %s"
 msgstr "Lokale IP: %s"
 
 msgctxt "#30196"
-msgid "Remove all thumbnails?"
-msgstr "Alle Thumbnails entfernen?"
+msgid "Remove all thumbnails and cached add-on packages?"
+msgstr "Alle Vorschaubilder und zwischengespeicherten Add-on-Pakete entfernen?"
 
 msgctxt "#30197"
 msgid "Settings applied. Restart Kodi for the PVR settings to take effect."
@@ -440,8 +440,8 @@ msgid "Invalid path in backup: %s"
 msgstr "Ungültiger Pfad im Backup: %s"
 
 msgctxt "#30206"
-msgid "The backup must contain the folders addons and userdata."
-msgstr "Das Backup muss die Ordner addons und userdata enthalten."
+msgid "The backup must contain addons and userdata folders and at least one profile file."
+msgstr "Das Backup muss die Ordner addons und userdata sowie mindestens eine Profildatei enthalten."
 
 msgctxt "#30207"
 msgid "Old backup data could not be removed: %s"
@@ -582,3 +582,51 @@ msgstr "Das Build-Archiv ist leer."
 msgctxt "#30241"
 msgid "Enter buffer in bytes"
 msgstr "Buffer in Bytes eingeben"
+
+msgctxt "#30242"
+msgid "Repository index missing or invalid"
+msgstr "Repository-Index fehlt oder ist ungültig"
+
+msgctxt "#30243"
+msgid "No repositories found."
+msgstr "Keine Repositorys gefunden."
+
+msgctxt "#30244"
+msgid "Buffer set to %s MB."
+msgstr "Puffer auf %s MB eingestellt."
+
+msgctxt "#30245"
+msgid "Enter a whole number between 0 and 4294967295 bytes."
+msgstr "Bitte eine ganze Zahl zwischen 0 und 4294967295 Byte eingeben."
+
+msgctxt "#30246"
+msgid "Could not apply cache settings.\n%s"
+msgstr "Puffereinstellungen konnten nicht übernommen werden.\n%s"
+
+msgctxt "#30247"
+msgid "Incomplete download."
+msgstr "Download unvollständig."
+
+msgctxt "#30248"
+msgid "Build installation failed.\n%s"
+msgstr "Build-Installation fehlgeschlagen.\n%s"
+
+msgctxt "#30249"
+msgid "The IPTV Simple settings could not be applied.\n%s"
+msgstr "Die Einstellungen für IPTV Simple konnten nicht übernommen werden.\n%s"
+
+msgctxt "#30250"
+msgid "These Kodi settings could not be applied.\n%s"
+msgstr "Diese Kodi-Einstellungen konnten nicht übernommen werden.\n%s"
+
+msgctxt "#30251"
+msgid "No active IPTV Simple instance found."
+msgstr "Keine aktive IPTV-Simple-Instanz gefunden."
+
+msgctxt "#30252"
+msgid "Cache cleanup failed.\n%s"
+msgstr "Cache konnte nicht vollständig geleert werden.\n%s"
+
+msgctxt "#30253"
+msgid "Build skipped %s because addon.xml could not be read. %s"
+msgstr "Build überspringt %s, weil die addon.xml nicht gelesen werden konnte. %s"

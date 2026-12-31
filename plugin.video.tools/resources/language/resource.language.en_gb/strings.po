@@ -20,11 +20,11 @@ msgid "Buffer fix:\nOptimal buffer for your system:	   %s bytes   /   %s MB\nHow
 msgstr ""
 
 msgctxt "#30101"
-msgid "Buffer set to %s MB.\nKodi will now quit so the setting takes effect. Please restart."
+msgid "Buffer set to %s MB. Restart Kodi after it closes."
 msgstr ""
 
 msgctxt "#30102"
-msgid "Buffer set manually.\nKodi will now quit so the setting takes effect. Please restart."
+msgid "Buffer set manually. Restart Kodi after it closes."
 msgstr ""
 
 msgctxt "#30103"
@@ -32,7 +32,7 @@ msgid "Automatic"
 msgstr ""
 
 msgctxt "#30104"
-msgid "Enter manually"
+msgid "Set manually"
 msgstr ""
 
 msgctxt "#30105"
@@ -344,7 +344,7 @@ msgid "Saved to:\n%s"
 msgstr ""
 
 msgctxt "#30182"
-msgid "Is the backup in:\n%s"
+msgid "Restore this backup and replace the current profile? Existing add-on files can be overwritten.\n%s"
 msgstr ""
 
 msgctxt "#30183"
@@ -400,7 +400,7 @@ msgid "Local IP: %s"
 msgstr ""
 
 msgctxt "#30196"
-msgid "Remove all thumbnails?"
+msgid "Remove all thumbnails and cached add-on packages?"
 msgstr ""
 
 msgctxt "#30197"
@@ -440,7 +440,7 @@ msgid "Invalid path in backup: %s"
 msgstr ""
 
 msgctxt "#30206"
-msgid "The backup must contain the folders addons and userdata."
+msgid "The backup must contain addons and userdata folders and at least one profile file."
 msgstr ""
 
 msgctxt "#30207"
@@ -581,4 +581,52 @@ msgstr ""
 
 msgctxt "#30241"
 msgid "Enter buffer in bytes"
+msgstr ""
+
+msgctxt "#30242"
+msgid "Repository index missing or invalid"
+msgstr ""
+
+msgctxt "#30243"
+msgid "No repositories found."
+msgstr ""
+
+msgctxt "#30244"
+msgid "Buffer set to %s MB."
+msgstr ""
+
+msgctxt "#30245"
+msgid "Enter a whole number between 0 and 4294967295 bytes."
+msgstr ""
+
+msgctxt "#30246"
+msgid "Could not apply cache settings.\n%s"
+msgstr ""
+
+msgctxt "#30247"
+msgid "Incomplete download."
+msgstr ""
+
+msgctxt "#30248"
+msgid "Build installation failed.\n%s"
+msgstr ""
+
+msgctxt "#30249"
+msgid "The IPTV Simple settings could not be applied.\n%s"
+msgstr ""
+
+msgctxt "#30250"
+msgid "These Kodi settings could not be applied.\n%s"
+msgstr ""
+
+msgctxt "#30251"
+msgid "No active IPTV Simple instance found."
+msgstr ""
+
+msgctxt "#30252"
+msgid "Cache cleanup failed.\n%s"
+msgstr ""
+
+msgctxt "#30253"
+msgid "Build skipped %s because addon.xml could not be read. %s"
 msgstr ""

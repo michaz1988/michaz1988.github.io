@@ -1,9 +1,16 @@
 # -*- coding: utf-8 -*-
-import io, os, re, shutil, sys, tempfile, threading, time, zipfile
+import json
+import os
+import shutil
+import tempfile
+import threading
+import time
+import zipfile
+import zlib
 from resources.lib.strings import L
 
 import requests
-import xbmc, xbmcaddon, xbmcgui, xbmcplugin
+import xbmc, xbmcaddon, xbmcgui
 from resources.lib.pyftpdlib.authorizers import DummyAuthorizer
 from resources.lib.pyftpdlib.handlers import FTPHandler
 from resources.lib.pyftpdlib.servers import FTPServer
@@ -29,11 +36,11 @@ def xbmcNotify(heading, message, icon=xbmcgui.NOTIFICATION_ERROR):
 	dialog.notification(heading=heading, message=message, icon=icon)
 
 def convert_size(num, suffix='B'):
-	for unit in ['', 'K', 'M', 'G']:
+	for unit in ['', 'K', 'M', 'G', 'T']:
 		if abs(num) < 1024.0:
 			return "%3.02f %s%s" % (num, unit, suffix)
 		num /= 1024.0
-	return "%.02f %s%s" % (num, 'G', suffix)
+	return "%.02f %s%s" % (num, 'P', suffix)
 
 class FtpThread(threading.Thread):
 
@@ -159,43 +166,36 @@ def show():
     xbmc.executebuiltin('Dialog.Close(all,true)')
     FtpWindow.create().doModal()
 
-class Downloader:
-	def __init__(self):
-		self.progress_dialog = xbmcgui.DialogProgress()
-		
-	def download(self, url, place=None):
-		self.progress_dialog.create("TOOLS", L(30212))
-		self.progress_dialog.update(0)
-		f = io.BytesIO() if place == None else open(place, 'wb')
-		response = requests.get(url, headers={'user-agent': 'Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36'' (KHTML, like Gecko) Chrome/35.0.1916.153 Safari''/537.36 SE 2.X MetaSr 1.0'}, stream=True)
-		total = response.headers.get('content-length')
-		if total is None:
-			f.write(response.content)
-		else:
+def _download(url, target):
+	progress = xbmcgui.DialogProgress()
+	progress.create('TOOLS', L(30212))
+	try:
+		with requests.get(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Encoding': 'identity'},
+						  stream=True, timeout=(10, 30)) as response:
+			response.raise_for_status()
+			length = response.headers.get('content-length', '')
+			total = int(length) if length.isdigit() and not response.headers.get('content-encoding') else 0
 			downloaded = 0
-			total = int(total)
-			start_time = time.time()
-			mb = 1024*1024
-			for chunk in response.iter_content(chunk_size=max(int(total/512), mb)):
+			start = time.monotonic()
+			for chunk in response.iter_content(chunk_size=128 * 1024):
+				if monitor.abortRequested() or progress.iscanceled():
+					return False
+				target.write(chunk)
 				downloaded += len(chunk)
-				f.write(chunk)
-				done = int(100 * downloaded / total)
-				kbps_speed = downloaded / (time.time() - start_time)
-				if kbps_speed > 0 and not done >= 100:
-					eta = (total - downloaded) / kbps_speed
-				else:
-					eta = 0
-				kbps_speed = kbps_speed / 1024
-				type_speed = 'KB'
-				if kbps_speed >= 1024:
-					kbps_speed = kbps_speed / 1024
-					type_speed = 'MB'
-				line1 = '[COLOR %s][B]Size:[/B] [COLOR %s]%.02f[/COLOR] MB of [COLOR %s]%.02f[/COLOR] MB[/COLOR]' % ('white', 'limegreen', downloaded / mb, 'limegreen', total / mb)
-				line2 = '[COLOR %s][B]Speed:[/B] [COLOR %s]%.02f [/COLOR]%s/s ' % ('white', 'limegreen', kbps_speed, type_speed)
-				div = divmod(eta, 60)
-				line3 = '[B]ETA:[/B] [COLOR %s]%02d:%02d[/COLOR][/COLOR]' % ('limegreen', div[0], div[1])
-				self.progress_dialog.update(done, line1+"\n"+line2+"\n"+line3)
-		return f
+				speed = downloaded / max(time.monotonic() - start, 0.001)
+				line = convert_size(downloaded)
+				if total:
+					line += ' / ' + convert_size(total)
+					eta = int(max(total - downloaded, 0) / max(speed, 1))
+					line += '   ETA %02d:%02d' % divmod(eta, 60)
+				progress.update(min(100, downloaded * 100 // total) if total else 0,
+								line + '\n' + convert_size(speed) + '/s')
+			if total and downloaded != total:
+				raise ValueError(L(30247))
+			return not progress.iscanceled() and not monitor.abortRequested()
+	finally:
+		progress.close()
+
 
 class Unpacker:
 	def __init__(self):
@@ -205,14 +205,14 @@ class Unpacker:
 	def _destination(output_path, member):
 		name = member.filename.replace('\\', '/')
 		normalized = os.path.normpath(name)
-		output_root = os.path.abspath(output_path)
+		output_root = os.path.realpath(output_path)
 		destination = os.path.abspath(os.path.join(output_root, normalized))
 		mode = (member.external_attr >> 16) & 0o170000
 		if (
 			name.startswith('/')
-			or normalized == '..'
-			or normalized.startswith('..' + os.sep)
-			or os.path.commonpath((output_root, destination)) != output_root
+			or '..' in name.split('/')
+			or normalized in ('', '.')
+			or os.path.commonpath((output_root, os.path.realpath(destination))) != output_root
 			or mode == 0o120000
 		):
 			raise ValueError(L(30210) % member.filename)
@@ -248,6 +248,10 @@ class Unpacker:
 				if not items:
 					raise ValueError(L(30240))
 				destinations = [self._destination(_out, item) for item in items]
+				if zin.testzip() is not None:
+					raise zipfile.BadZipFile(L(30247))
+				if self.progress_dialog.iscanceled() or monitor.abortRequested():
+					return False
 				nFiles = float(len(items))
 				zipsize = convert_size(sum(item.file_size for item in items))
 				for item, destination in zip(items, destinations):
@@ -263,67 +267,33 @@ class Unpacker:
 		finally:
 			self.progress_dialog.close()
 
-def xml_data_advSettings_New(size):
-	xml_data="""<advancedsettings>
-	  <cache>
-		<memorysize>%s</memorysize> 
-		<buffermode>1</buffermode>
-		<readfactor>4.0</readfactor>
-	  </cache>
-	  <epg>
-		<displayupdatepopup>false</displayupdatepopup>
-	</epg>
-</advancedsettings>""" % size
-	return xml_data
-
-def advancedSettings():
-	XML_FILE   =  translatePath(os.path.join('special://home/userdata' , 'advancedsettings.xml'))
-	FREEMEM	=  xbmc.getInfoLabel("System.FreeMemory")
-	BUFFER_F   =  re.sub('[^0-9]','',FREEMEM)
-	BUFFER_F   = int(BUFFER_F) / 3 *0.9
-	BUFFERSIZE = BUFFER_F * 1024 * 1024
-	choice = dialog.yesno('Tool',L(30100) % (str(BUFFERSIZE), str(BUFFER_F)), yeslabel=L(30103),nolabel=L(30104))
-	if choice == 1: 
-		with open(XML_FILE, "w") as f:
-			xml_data = xml_data_advSettings_New(str(BUFFERSIZE))
-			f.write(xml_data)
-			dialog.ok('Kodi',L(30101) % str(int(BUFFER_F)))
-	elif choice == 0:
-		BUFFERSIZE = _get_keyboard( default=str(BUFFERSIZE), heading=L(30241))
-		with open(XML_FILE, "w") as f:
-			xml_data = xml_data_advSettings_New(str(BUFFERSIZE))
-			f.write(xml_data)
-			dialog.ok('Tools',L(30102))
-	os._exit(1)
-
-def _get_keyboard( default="", heading="", hidden=False ):
-	""" shows a keyboard and returns a value """
-	keyboard = xbmc.Keyboard( default, heading, hidden )
-	keyboard.doModal()
-	if ( keyboard.isConfirmed() ):
-		return str( keyboard.getText())
-	return default
-	
 def get_packages():
+	home = translatePath('special://home')
+	try:
+		with tempfile.TemporaryFile(dir=translatePath('special://temp')) as data:
+			if not _download(addon.getSetting('build'), data):
+				return False
+			data.seek(0)
+			if not Unpacker().unpack(data, home):
+				return False
+	except (requests.RequestException, OSError, ValueError, zipfile.BadZipFile, zlib.error, EOFError, RuntimeError) as error:
+		# Request errors can include the configured URL and its credentials.
+		detail = type(error).__name__ if isinstance(error, requests.RequestException) else str(error)
+		xbmc.log(L(30248) % detail, xbmc.LOGERROR)
+		dialog.ok('TOOLS', L(30248) % detail)
+		return False
+
 	xbmc.executebuiltin('InstallAddon(pvr.iptvsimple)')
 	xbmc.executebuiltin('SendClick(11)')
-	build = xbmcaddon.Addon().getSetting('build')
-	xbmcplugin.setSetting(int(sys.argv[1]), "newinstalled", "true")
-	data = Downloader().download(build)
-	home = translatePath('special://home')
-	if Unpacker().unpack(data, home) == True:
-		xbmc.executebuiltin('UpdateLocalAddons')
-		time.sleep(1)
-		addonlist=["pvr.iptvsimple", "inputstream.adaptive", "inputstream.ffmpegdirect", "inputstream.rtmp"]
-		home_path = os.path.join(home,'addons')
-		for dirname in os.listdir(home_path):
-			if os.path.isdir(os.path.join(home_path,dirname)):
-				if not 'packages' in str(dirname):
-					if not 'temp' in str(dirname):
-						addonlist.append(dirname)
-		for addon in addonlist:
-			xbmc.executeJSONRPC('{{"jsonrpc":"2.0","id":1,"method":"Addons.SetAddonEnabled","params":{{"addonid":"{}","enabled":true}}}}'.format(addon))
-		#open(translatePath('special://home/update'), 'w')
-		return True
-	return False
-		
+	xbmc.executebuiltin('UpdateLocalAddons')
+	time.sleep(1)
+	addons = ['pvr.iptvsimple', 'inputstream.adaptive', 'inputstream.ffmpegdirect', 'inputstream.rtmp']
+	for entry in os.scandir(os.path.join(home, 'addons')):
+		if entry.is_dir() and os.path.isfile(os.path.join(entry.path, 'addon.xml')):
+			addons.append(entry.name)
+	for addon_id in dict.fromkeys(addons):
+		xbmc.executeJSONRPC(json.dumps({
+			'jsonrpc': '2.0', 'id': 1, 'method': 'Addons.SetAddonEnabled',
+			'params': {'addonid': addon_id, 'enabled': True},
+		}))
+	return True

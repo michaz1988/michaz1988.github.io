@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
+from contextlib import closing
+import json
 import os
-from resources.lib.strings import L
+import re
 import shutil
+import tempfile
 import time
 import zipfile
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import requests
 import routing
@@ -15,54 +19,57 @@ from xbmcplugin import addDirectoryItem as add
 from xbmcplugin import endOfDirectory as end
 from xbmcvfs import translatePath
 
+from resources.lib.strings import L
+
 plugin = routing.Plugin()
 
-guisettings ={
-	"lookandfeel.skin": '"skin.mimic.lr"',
-	"services.webserverpassword": '"kodi"',
-	"locale.language": '"resource.language.de_de"',
-	"locale.keyboardlayouts": '"German QWERTZ"',
-	"locale.activekeyboardlayout": '"German QWERTZ"',
-	"locale.country": '"Deutschland"',
-	"filelists.showparentdiritems": "false",
-	"filelists.ignorethewhensorting": "false",
-	"filelists.showhidden": "true",
-	"filelists.allowfiledeletion": "true",
+guisettings = {
+	"lookandfeel.skin": 'skin.mimic.lr',
+	"services.webserverpassword": 'kodi',
+	"locale.language": 'resource.language.de_de',
+	"locale.keyboardlayouts": ['German QWERTZ'],
+	"locale.activekeyboardlayout": 'German QWERTZ',
+	"locale.country": 'Deutschland',
+	"filelists.showparentdiritems": False,
+	"filelists.ignorethewhensorting": False,
+	"filelists.showhidden": True,
+	"filelists.allowfiledeletion": True,
 	"myvideos.selectaction": 2,
 	"epg.epgupdate": 120,
 	"epg.futuredaystodisplay": 2,
-	"myvideos.usetags": "true",
-	"myvideos.stackvideos": "true",
-	"videolibrary.groupmoviesets": "true",
-	"videolibrary.showemptytvshows": "false",
+	"myvideos.usetags": True,
+	"myvideos.stackvideos": True,
+	"videolibrary.groupmoviesets": True,
+	"videolibrary.showemptytvshows": False,
 	"videolibrary.tvshowsselectfirstunwatcheditem": 2,
-	"videoplayer.autoplaynextitem": '"1,2"',
-	"videoplayer.seeksteps": '"-180,-60,-30,-10,10,30,60,180"',
+	"videoplayer.autoplaynextitem": [1, 2],
+	"videoplayer.seeksteps": [-180, -60, -30, -10, 10, 30, 60, 180],
 	"videoplayer.adjustrefreshrate": 2,
-	"videoplayer.usedisplayasclock": "false",
-	"videoplayer.teletextenabled": "false",
-	"locale.audiolanguage": '"default"',
-	"videoplayer.preferdefaultflag": "false",
-	"locale.subtitlelanguage": '"forced_only"',
-	"subtitles.languages": '"German"',
-	"subtitles.downloadfirst": "true",
-	"subtitles.tv": '"service.subtitles.opensubtitles-com"',
-	"subtitles.movie": '"service.subtitles.opensubtitles-com"',
-	"pvrmanager.usebackendchannelnumbers": "true",
-	"pvrmanager.preselectplayingchannel": "true",
-	"pvrplayback.confirmchannelswitch": "false",
-	"pvrplayback.signalquality": "false",
-	"pvrplayback.enableradiords": "false",
-	"services.webserver": "true",
-	"services.esallinterfaces": "true",
+	"videoplayer.usedisplayasclock": False,
+	"videoplayer.teletextenabled": False,
+	"locale.audiolanguage": 'default',
+	"videoplayer.preferdefaultflag": False,
+	"locale.subtitlelanguage": 'forced_only',
+	"subtitles.languages": ['German'],
+	"subtitles.downloadfirst": True,
+	"subtitles.tv": 'service.subtitles.opensubtitles-com',
+	"subtitles.movie": 'service.subtitles.opensubtitles-com',
+	"pvrmanager.usebackendchannelnumbers": True,
+	"pvrmanager.preselectplayingchannel": True,
+	"pvrplayback.confirmchannelswitch": False,
+	"pvrplayback.signalquality": False,
+	"pvrplayback.enableradiords": False,
+	"services.webserver": True,
+	"services.esallinterfaces": True,
 	"audiooutput.streamsilence": 1,
-	"audiooutput.streamnoise": "true",
+	"audiooutput.streamnoise": True,
 	"audiooutput.guisoundmode": 0,
 	"audiooutput.guisoundvolume": 100,
 	"powermanagement.shutdowntime": 30,
-	"addons.unknownsources": "true",
-	"system.playlistspath": '"special://profile/playlists/"',
-	"addons.updatemode": 1}
+	"addons.unknownsources": True,
+	"system.playlistspath": 'special://profile/playlists/',
+	"addons.updatemode": 1,
+}
 
 pvrsettings ={
 	"m3uUrl": "https://michaz1988.github.io/tv.m3u",
@@ -83,7 +90,7 @@ def _set_pvr_settings():
 		addon = xbmcaddon.Addon('pvr.iptvsimple')
 		for key, value in pvrsettings.items():
 			addon.setSetting(key, value)
-		return False
+		return True
 
 	updated = False
 	for settings_file in instance_files:
@@ -111,9 +118,10 @@ def _remove_path(path):
 	elif os.path.lexists(path):
 		os.remove(path)
 
-def _archive_destination(profile_path, archive_name):
+def _archive_destination(archive_name):
 	if xbmc.getCondVisibility('System.Platform.Android'):
 		return os.path.join('/storage/emulated/0/Download', archive_name)
+	profile_path = translatePath(xbmcaddon.Addon().getAddonInfo('profile'))
 	return os.path.join(profile_path, archive_name)
 
 def _shutdown_kodi():
@@ -131,22 +139,23 @@ def _extract_backup(archive_path, destination_path):
 		for member in members:
 			name = member.filename.replace('\\', '/')
 			normalized = os.path.normpath(name)
-			if normalized in ('', '.'):
-				continue
 			root = normalized.split(os.sep, 1)[0]
 			target = os.path.abspath(os.path.join(destination_root, normalized))
 			mode = (member.external_attr >> 16) & 0o170000
 			if (
 				name.startswith('/')
-				or normalized == '..'
-				or normalized.startswith('..' + os.sep)
+				or '..' in name.split('/')
+				or '\\' in member.filename
+				or (normalized in allowed_roots and not member.is_dir())
 				or os.path.commonpath((destination_root, target)) != destination_root
 				or root not in allowed_roots
 				or mode == 0o120000
 			):
 				raise ValueError(L(30205) % member.filename)
 			found_roots.add(root)
-		if found_roots != allowed_roots:
+		if found_roots != allowed_roots or not any(
+			m.filename.startswith('userdata/') and not m.is_dir() for m in members
+		):
 			raise ValueError(L(30206))
 		for member in members:
 			archive.extract(member, destination_path)
@@ -161,7 +170,12 @@ def _replace_userdata(source_path, destination_path, protected_path=None):
 	try:
 		shutil.copytree(source_path, new_path)
 		if protected_path:
-			shutil.copy2(protected_path, os.path.join(new_path, os.path.basename(protected_path)))
+			relative = os.path.relpath(protected_path, destination_path)
+			target = os.path.join(new_path, relative)
+			os.makedirs(os.path.dirname(target), exist_ok=True)
+			if os.path.isdir(target):
+				raise ValueError(L(30205) % relative)
+			shutil.copy2(protected_path, target)
 		os.replace(destination_path, old_path)
 		try:
 			os.replace(new_path, destination_path)
@@ -198,15 +212,9 @@ def _clean_python_cache(build_path):
 			if name.lower() in ('__pycache__', '__pyc', '__pyc__'):
 				shutil.rmtree(os.path.join(root, name))
 
-def _clean_databases(userdata_path):
-	database_path = os.path.join(userdata_path, 'Database')
-	if not os.path.isdir(database_path):
-		return
-	for name in os.listdir(database_path):
-		version = name[6:-3] if name.startswith('Addons') and name.endswith('.db') else ''
-		if version.isdigit() and int(version) >= 33:
-			continue
-		_remove_path(os.path.join(database_path, name))
+def _is_addons_db(name):
+	version = name[6:-3] if name.startswith('Addons') and name.endswith('.db') else ''
+	return version.isdigit() and int(version) >= 33
 
 def _is_official_addon_data(addon_id):
 	addon_id = addon_id.lower()
@@ -248,146 +256,218 @@ def _is_excluded_build_addon(addon_id):
 		}
 	)
 
-def _clean_build_addons(build_path):
-	addons_path = os.path.join(build_path, 'addons')
-	if not os.path.isdir(addons_path):
-		return
-	for addon_id in os.listdir(addons_path):
-		if _is_excluded_build_addon(addon_id):
-			_remove_path(os.path.join(addons_path, addon_id))
+_TEMP_DIRS = {'temp', 'tmp', '.temp', '.tmp', 'temporary'}
+_BINARY_EXTENSIONS = {
+	'kodi.pvrclient', 'xbmc.pvrclient', 'kodi.inputstream', 'kodi.vfs',
+	'kodi.audioencoder', 'kodi.audiodecoder', 'kodi.imagedecoder',
+	'kodi.gameclient', 'kodi.peripheral', 'xbmc.player.musicviz',
+}
+_NATIVE_FILE = re.compile(r'\.(?:so(?:\.\d+)*|dylib|dll|pyd|exe|bundle|xso)$', re.IGNORECASE)
 
-def _copy_build_sources(build_path, profile_path):
+
+def _platform_specific_addon(path):
+	"""Keep portable add-ons even if they depend on a separately installed PVR or inputstream."""
+	manifest = os.path.join(path, 'addon.xml')
+	try:
+		root = ET.parse(manifest).getroot()
+	except (OSError, ET.ParseError, LookupError, ValueError) as error:
+		# An incomplete installation cannot be verified or installed on the target.
+		xbmc.log(L(30253) % (os.path.basename(path), error), xbmc.LOGWARNING)
+		return True
+
+	for element in root.iter('platform'):
+		platforms = (element.text or '').lower().split()
+		if platforms and 'all' not in platforms:
+			return True
+	for extension in root.findall('extension'):
+		if extension.get('point', '').lower() in _BINARY_EXTENSIONS:
+			return True
+		if any(key.startswith('library_') and value for key, value in extension.items()):
+			return True
+		if _NATIVE_FILE.search(extension.get('library', '')):
+			return True
+	for dependency in root.findall('requires/import'):
+		if dependency.get('addon', '').lower().startswith('kodi.binary.'):
+			return True
+
+	# Python modules may ship a native library without declaring it in addon.xml.
+	for _, dirs, files in os.walk(path):
+		dirs[:] = [name for name in dirs if name.casefold() not in _TEMP_DIRS]
+		if any(_NATIVE_FILE.search(name) for name in files):
+			return True
+	return False
+
+
+def _copy_database(source, destination):
+	# A live SQLite database can have committed changes in its WAL file.
+	import sqlite3
+	uri = Path(source).resolve().as_uri() + '?mode=ro'
+	with closing(sqlite3.connect(uri, uri=True)) as db, closing(sqlite3.connect(destination)) as copy:
+		deadline = time.monotonic() + 15
+		def check_lock(status, remaining, total):
+			# SQLITE_BUSY and SQLITE_LOCKED are retried indefinitely by backup().
+			if status in (5, 6) and time.monotonic() >= deadline:
+				raise TimeoutError(os.path.basename(source))
+		db.backup(copy, progress=check_lock)
+	return destination
+
+def _copy_build_sources(build_path, profile_path, for_build):
 	tools_profile = os.path.normcase(os.path.normpath(profile_path))
 	addons_source = translatePath('special://home/addons')
 	normalized_addons_source = os.path.normcase(os.path.normpath(addons_source))
 
-	def ignore_packages(source, names):
-		if os.path.normcase(os.path.normpath(source)) == normalized_addons_source:
-			return {'packages'}.intersection(names)
-		return set()
+	profile = translatePath('special://profile')
+	profile_root = os.path.normcase(os.path.normpath(profile))
+	database_root = os.path.normcase(os.path.join(profile_root, 'Database'))
+
+	def copy_profile_file(source, destination):
+		if os.path.normcase(os.path.dirname(source)) == database_root and source.endswith('.db'):
+			return _copy_database(source, destination)
+		return shutil.copy2(source, destination)
+
+	def temp_directories(source, names):
+		if not for_build:
+			return set()
+		return {name for name in names if name.casefold() in _TEMP_DIRS
+				and os.path.isdir(os.path.join(source, name))}
+
+	def ignore_addons(source, names):
+		excluded = temp_directories(source, names)
+		if os.path.normcase(os.path.normpath(source)) != normalized_addons_source:
+			return excluded
+		excluded.add('packages')
+		if for_build:
+			for name in names:
+				path = os.path.join(source, name)
+				if name not in excluded and os.path.isdir(path):
+					if _is_excluded_build_addon(name) or _platform_specific_addon(path):
+						excluded.add(name)
+		return excluded
 
 	def ignore_build(source, names):
-		if os.path.normcase(os.path.normpath(source)) == tools_profile:
-			return {
-				'build',
-				'build.zip',
-				'build.zip.tmp',
-				'backup.zip',
-				'backup.zip.tmp',
-			}.intersection(names)
-		return set()
+		folder = os.path.normcase(os.path.normpath(source))
+		excluded = temp_directories(source, names)
+		if folder == os.path.normcase(os.path.dirname(build_path)):
+			excluded.add(os.path.basename(build_path))
+		if folder == profile_root:
+			excluded.update(('backup.zip', 'Thumbnails'))
+		if folder == database_root:
+			if for_build:
+				return {name for name in names if not _is_addons_db(name)}
+			return {name for name in names if name.endswith(('.db-wal', '.db-shm', '.db-journal'))
+					or (name.startswith('Textures') and name.endswith('.db'))}
+		if folder == tools_profile:
+			excluded.update(('build', 'build.zip', 'build.zip.tmp', 'backup.zip', 'backup.zip.tmp',
+							 'thumbnail_cleanup.marker'))
+		return excluded.intersection(names)
 
 	shutil.copytree(
 		addons_source,
 		os.path.join(build_path, 'addons'),
-		ignore=ignore_packages,
+		ignore=ignore_addons,
 	)
 	shutil.copytree(
-		translatePath('special://profile'),
+		profile,
 		os.path.join(build_path, 'userdata'),
 		ignore=ignore_build,
+		copy_function=copy_profile_file,
 	)
 
 def _zip_build(build_path, archive_path):
-	temporary_archive = archive_path + '.tmp'
-	_remove_path(temporary_archive)
-	with zipfile.ZipFile(temporary_archive, 'w', zipfile.ZIP_DEFLATED, allowZip64=True) as archive:
-		for top_level in ('addons', 'userdata'):
-			archive.writestr(top_level + '/', '')
-			folder = os.path.join(build_path, top_level)
-			for root, dirs, files in os.walk(folder):
-				for name in files:
-					path = os.path.join(root, name)
-					archive.write(path, os.path.relpath(path, build_path))
-	os.replace(temporary_archive, archive_path)
+	def fail_on_error(error):
+		raise error
 
-def _make_archive(title, archive_name, clean_build_addons=False, select_variant=True):
+	with tempfile.TemporaryDirectory(dir=os.path.dirname(archive_path)) as staging:
+		temporary_archive = os.path.join(staging, os.path.basename(archive_path))
+		with zipfile.ZipFile(temporary_archive, 'w', zipfile.ZIP_DEFLATED, allowZip64=True) as archive:
+			for top_level in ('addons', 'userdata'):
+				archive.writestr(top_level + '/', '')
+				folder = os.path.join(build_path, top_level)
+				for root, dirs, files in os.walk(folder, onerror=fail_on_error):
+					for name in files:
+						path = os.path.join(root, name)
+						archive.write(path, os.path.relpath(path, build_path))
+		os.replace(temporary_archive, archive_path)
+
+def _make_archive(title, archive_name, for_build=False):
 	choice = 1
-	if select_variant:
+	if for_build:
 		choice = Dialog().select(title, ['Official', 'Private', L(30105)])
 		if choice not in (0, 1):
 			return
 
 	profile_path = translatePath(xbmcaddon.Addon().getAddonInfo('profile'))
-	build_path = os.path.join(profile_path, 'build')
-	archive_path = os.path.join(profile_path, archive_name)
+	build_path = None
+	archive_path = _archive_destination(archive_name)
 	progress = DialogProgress()
 	progress.create(title, L(30171))
 	try:
-		_remove_path(build_path)
-		os.makedirs(build_path)
+		build_path = tempfile.mkdtemp(prefix='plugin.video.tools.build-', dir=translatePath('special://temp'))
 		progress.update(10, L(30177))
-		_copy_build_sources(build_path, profile_path)
+		_copy_build_sources(build_path, profile_path, for_build)
 		progress.update(65, L(30178))
 		_clean_python_cache(build_path)
 		userdata_path = os.path.join(build_path, 'userdata')
-		_clean_databases(userdata_path)
-		_remove_path(os.path.join(userdata_path, 'Thumbnails'))
 		if choice == 0:
 			_clean_official_addon_data(userdata_path)
 			_remove_path(os.path.join(userdata_path, 'favourites.xml'))
-		if clean_build_addons:
-			_clean_build_addons(build_path)
 		progress.update(80, L(30198) % archive_name)
+		os.makedirs(os.path.dirname(archive_path), exist_ok=True)
 		_zip_build(build_path, archive_path)
-		progress.update(95, L(30179))
-		final_path = _archive_destination(profile_path, archive_name)
-		if os.path.normcase(os.path.abspath(final_path)) != os.path.normcase(os.path.abspath(archive_path)):
-			os.makedirs(os.path.dirname(final_path), exist_ok=True)
-			shutil.move(archive_path, final_path)
 	except Exception as error:
-		xbmc.log('%s fehlgeschlagen: %s' % (title, error), xbmc.LOGERROR)
+		xbmc.log(L(30201) % error, xbmc.LOGERROR)
 		Dialog().ok(title, L(30201) % error)
 		return
 	finally:
 		try:
-			_remove_path(build_path)
-			_remove_path(archive_path + '.tmp')
+			if build_path:
+				_remove_path(build_path)
 		finally:
 			progress.close()
 
-	Dialog().ok(L(30180) % title.split()[0], L(30181) % final_path)
+	Dialog().ok(L(30180) % title, L(30181) % archive_path)
 
 @plugin.route('/make-backup')
 def make_backup():
-	_make_archive(L(30172), 'backup.zip', select_variant=False)
+	_make_archive(L(30172), 'backup.zip')
 
 @plugin.route('/make-build')
 def make_build():
-	_make_archive(L(30173), 'build.zip', clean_build_addons=True)
+	_make_archive(L(30173), 'build.zip', for_build=True)
 
 @plugin.route('/restore-backup')
 def restore_backup():
 	profile_path = translatePath('special://profile')
-	backup_path = _archive_destination(profile_path, 'backup.zip')
-	Dialog().ok(
-		L(30174),
-		L(30182) % backup_path,
-	)
+	backup_path = _archive_destination('backup.zip')
+	legacy_path = os.path.join(profile_path, 'backup.zip')
+	if not os.path.isfile(backup_path) and os.path.isfile(legacy_path):
+		backup_path = legacy_path
 	if not os.path.isfile(backup_path):
 		Dialog().ok(L(30174), L(30199) % backup_path)
 		return
+	if not Dialog().yesno(L(30174), L(30182) % backup_path):
+		return
 
-	restore_path = translatePath('special://temp/plugin.video.tools.restore')
+	restore_path = None
 	progress = DialogProgress()
 	progress.create(L(30174), L(30175))
 	try:
-		_remove_path(restore_path)
-		os.makedirs(restore_path)
+		restore_path = tempfile.mkdtemp(prefix='plugin.video.tools.restore-', dir=translatePath('special://temp'))
 		_extract_backup(backup_path, restore_path)
 		backup_userdata = os.path.join(restore_path, 'userdata')
 		backup_addons = os.path.join(restore_path, 'addons')
-		progress.update(40, L(30183))
-		protected_backup = None
-		if os.path.normcase(os.path.abspath(os.path.dirname(backup_path))) == os.path.normcase(os.path.abspath(profile_path)):
-			protected_backup = backup_path
-		_replace_userdata(backup_userdata, profile_path, protected_backup)
-		progress.update(75, L(30184))
+		if progress.iscanceled():
+			return
+		progress.update(40, L(30184))
 		shutil.copytree(
 			backup_addons,
 			translatePath('special://home/addons'),
 			dirs_exist_ok=True,
 		)
+		progress.update(75, L(30183))
+		profile_root = os.path.normcase(os.path.abspath(profile_path)) + os.sep
+		protected = os.path.normcase(os.path.abspath(backup_path)).startswith(profile_root)
+		_replace_userdata(backup_userdata, profile_path, backup_path if protected else None)
 		xbmc.executebuiltin('UpdateLocalAddons')
 		progress.update(100, L(30185))
 	except Exception as error:
@@ -396,7 +476,8 @@ def restore_backup():
 		return
 	finally:
 		try:
-			_remove_path(restore_path)
+			if restore_path:
+				_remove_path(restore_path)
 		finally:
 			progress.close()
 
@@ -426,7 +507,12 @@ def setmenu():
 	addonids = set()
 	for base_path in (translatePath('special://home/addons'),
 					  translatePath('special://xbmc/addons')):
-		for addonid in os.listdir(base_path):
+		try:
+			entries = os.listdir(base_path)
+		except OSError as error:
+			xbmc.log(L(30208) % (base_path, error), xbmc.LOGDEBUG)
+			continue
+		for addonid in entries:
 			settings_file = os.path.join(base_path, addonid, 'resources', 'settings.xml')
 			if os.path.isfile(settings_file):
 				addonids.add(addonid)
@@ -454,7 +540,8 @@ def speedtest():
 	
 @plugin.route('/repotest')
 def repotest():
-	from resources.lib import repotest
+	from resources.lib import repotest as repo_test
+	repo_test.main()
 
 @plugin.route('/ReloadSkin')
 def ReloadSkin():
@@ -462,8 +549,8 @@ def ReloadSkin():
 	
 @plugin.route('/buffer')
 def buffer():
-	from resources.lib import scripts
-	scripts.advancedSettings()
+	from resources.lib import buffer_settings
+	buffer_settings.main()
 		
 @plugin.route('/ftp')
 def ftp():
@@ -490,7 +577,9 @@ def showIp():
 	for label, url in (('IPv6', 'https://v6.ident.me/'),
 					   ('IPv4', 'https://v4.ident.me/')):
 		try:
-			address = requests.get(url, timeout=10).text.strip()
+			with requests.get(url, timeout=10) as response:
+				response.raise_for_status()
+				address = response.text.strip() or L(30200)
 		except requests.RequestException:
 			address = L(30200)
 		addresses.append('%s: %s' % (label, address))
@@ -500,11 +589,17 @@ def showIp():
 def cleanthumbs():
 	if not Dialog().yesno('TOOLS', L(30196)):
 		return
-	for folder in (translatePath('special://profile/Thumbnails/'),
-				   translatePath('special://home/addons/packages/')):
-		for root, dirs, files in os.walk(folder):
-			for name in files:
-				os.remove(os.path.join(root, name))
+	from resources.lib import thumbnail_cleanup
+	try:
+		for folder in (thumbnail_cleanup.THUMBNAIL_PATH, thumbnail_cleanup.PACKAGES_PATH):
+			path = os.path.normpath(translatePath(folder))
+			if os.path.isdir(path) and not os.path.islink(path):
+				for name in os.listdir(path):
+					_remove_path(os.path.join(path, name))
+		_remove_path(translatePath(thumbnail_cleanup.MARKER_PATH))
+	except OSError as error:
+		Dialog().ok('TOOLS', L(30252) % error)
+		return
 	Dialog().ok('TOOLS', L(30203))
 			
 @plugin.route('/bundle')
@@ -516,9 +611,22 @@ def bundle():
 		
 @plugin.route('/set_settings')
 def set_settings():
+	failed = []
 	for key, value in guisettings.items():
-		xbmc.executeJSONRPC('{"jsonrpc":"2.0", "method":"Settings.SetSettingValue", "params":{"setting":"%s", "value":%s}, "id":1}' % (key, value))
-	if _set_pvr_settings():
-		Dialog().ok('TOOLS', L(30197))
-
-plugin.run()
+		request = {'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.SetSettingValue',
+				   'params': {'setting': key, 'value': value}}
+		try:
+			result = json.loads(xbmc.executeJSONRPC(json.dumps(request)))
+			if result.get('result') is not True:
+				failed.append(key)
+		except (RuntimeError, ValueError):
+			failed.append(key)
+	messages = []
+	if failed:
+		messages.append(L(30250) % ', '.join(failed))
+	try:
+		if not _set_pvr_settings():
+			messages.append(L(30251))
+	except (RuntimeError, OSError, ET.ParseError, ValueError, LookupError) as error:
+		messages.append(L(30249) % error)
+	Dialog().ok('TOOLS', '\n'.join(messages) or L(30197))
