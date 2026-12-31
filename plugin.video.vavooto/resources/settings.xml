@@ -46,6 +46,7 @@
   <category label="DEBUG">
     <setting default="false" id="debug" type="bool" label="30037"/>
     <setting default="true" id="comp" type="bool" label="30038"/>
+    <setting default="50" id="cache_mb" type="slider" label="30048" range="10,10,1000" option="int"/>
     <setting label="30039" type="action" action="RunPlugin(plugin://plugin.video.vavooto/?action=clear)"/>
     <setting id="favs" type="text" default="[]" visible="false"/>
   </category>

@@ -195,6 +195,10 @@ msgctxt "#30047"
 msgid "Automatic"
 msgstr "Automatisch"
 
+msgctxt "#30048"
+msgid "Maximum cache size in MB"
+msgstr "Maximale Cache-Größe in MB"
+
 msgctxt "#30100"
 msgid "Movies"
 msgstr "Filme"

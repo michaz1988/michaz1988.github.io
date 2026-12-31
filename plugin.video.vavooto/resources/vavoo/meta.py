@@ -59,7 +59,7 @@ def mhub_item(vid):
 	if isinstance(data, dict) and data.get("id"):
 		set_cache(key, data, ITEM_CACHE_HOURS)
 		return data
-	return None
+	return get_cache(key, stale=True)[1] or None
 
 
 def imdb_id(vid):
@@ -118,7 +118,8 @@ def season_episodes(vid, season, item=None):
 	items = _sorted_episodes(data.get("items"))
 	if items:
 		set_cache(key, items, SEASON_CACHE_HOURS)
-	return items
+		return items
+	return get_cache(key, stale=True)[1] or []
 
 
 def _tmdb_season_request(tmdb_id, season, language):
@@ -153,7 +154,8 @@ def tmdb_season_episodes(vid, season):
 				own["overview"] = e["overview"]
 	if episodes:
 		set_cache(key, {str(k): v for k, v in episodes.items()}, ITEM_CACHE_HOURS)
-	return episodes
+		return episodes
+	return {int(k): v for k, v in (get_cache(key, stale=True)[1] or {}).items()}
 
 
 def _unique(names):

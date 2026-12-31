@@ -147,8 +147,14 @@ def request_json(method, url, retries=2, timeout=15, **kwargs):
 META_CACHE_HOURS = 24            # TMDb-Metadaten (vorher 75600 h = ~8,6 Jahre)
 CACHE_PROP_MAX = 64 * 1024       # groessere Werte nur in der DB, nicht als Fenster-Property
 CACHE_COMPRESS_MIN = 1024        # kleinere Werte lohnen keine Kompression
-CACHE_UNUSED_DAYS = 30           # Eintraege mit Ablaufdatum, die so lange nicht gelesen wurden, fliegen raus
-_ACCESS_UPDATE_INTERVAL = 86400  # last_access hoechstens einmal pro Tag schreiben
+DEFAULT_CACHE_MB = 50            # Groessenlimit, falls die Einstellung fehlt
+_ACCESS_UPDATE_INTERVAL = 3600   # last_access hoechstens einmal pro Stunde schreiben
+
+def _cache_limit():
+	"""Eingestellte Maximalgroesse der Cache-Datenbank in Bytes."""
+	try: size = int(float(addon.getSetting("cache_mb")))
+	except (TypeError, ValueError): size = DEFAULT_CACHE_MB
+	return max(10, min(size, 1000)) * 1024 * 1024
 
 def _cache_text(raw_data):
 	"""DB-Wert (zlib-BLOB oder Text) -> JSON-Text."""
@@ -179,6 +185,8 @@ def _db():
 	if con is None:
 		con = sqlite3.connect(cachedb, timeout=15, isolation_level=None)
 		try:
+			# Vor WAL setzen: wirkt nur bei neuer Datenbank, bestehende stellt clear(auto=True) um
+			con.execute("PRAGMA auto_vacuum=FULL")
 			con.execute("PRAGMA journal_mode=WAL")
 			con.execute("PRAGMA synchronous=NORMAL")
 		except sqlite3.Error:
@@ -195,6 +203,46 @@ def _db():
 
 def _db_write(key, expires, payload):
 	_db().execute("INSERT OR REPLACE INTO cache (key, expires, value, last_access) VALUES (?, ?, ?, ?)", (key, expires, payload, int(time.time())))
+
+def _trim_cache(keep=None):
+	"""Ab der eingestellten Groesse die am laengsten ungenutzten Eintraege loeschen.
+
+	Eintraege ohne Ablaufdatum (Suchverlauf, Gruppen, Portal/MAC) und der gerade
+	geschriebene Schluessel (keep) bleiben immer erhalten.
+	"""
+	con = _db()
+	page_size = con.execute("PRAGMA page_size").fetchone()[0]
+
+	def used_bytes():
+		pages = con.execute("PRAGMA page_count").fetchone()[0]
+		return (pages - con.execute("PRAGMA freelist_count").fetchone()[0]) * page_size
+
+	limit = _cache_limit()
+	used = used_bytes()
+	if used < limit: return
+	target = limit * 9 // 10  # Reserve, damit nicht jeder Schreibvorgang erneut aufraeumt
+	rows = con.execute("SELECT key, LENGTH(CAST(value AS BLOB)) FROM cache WHERE expires IS NOT NULL AND key IS NOT ? "
+		"ORDER BY last_access, rowid", (keep,)).fetchall()
+	# Verwaltungsaufwand der Datenbankseiten anteilig einrechnen, sonst fliegt zu viel raus
+	payload = con.execute("SELECT SUM(LENGTH(CAST(value AS BLOB))) FROM cache").fetchone()[0]
+	overhead = max(1.0, used / payload) if payload else 1.0
+	pos = 0
+	while pos < len(rows) and used > target:
+		batch, freed = [], 0
+		while pos < len(rows) and freed < used - target:
+			batch.append((rows[pos][0],))
+			freed += (rows[pos][1] or 0) * overhead
+			pos += 1
+		con.execute("BEGIN IMMEDIATE")
+		try:
+			con.executemany("DELETE FROM cache WHERE key = ?", batch)
+			con.execute("COMMIT")
+		except Exception:
+			con.execute("ROLLBACK")
+			raise
+		for (key,) in batch:
+			home.clearProperty(key)
+		used = used_bytes()
 
 def _encode_cache_text(text):
 	if len(text) >= CACHE_COMPRESS_MIN and addon.getSetting("comp") == "true":
@@ -232,18 +280,18 @@ def clear(auto=False):
 	try:
 		con = _db()
 		if auto:
-			now = int(time.time())
-			# Eintraege aus der Zeit vor last_access gelten ab jetzt als gelesen
-			con.execute("UPDATE cache SET last_access = ? WHERE last_access = 0", (now,))
-			where = "expires IS NOT NULL AND (expires < ? OR last_access < ?)"
-			args = (now, now - CACHE_UNUSED_DAYS * 86400)
-			keys = [k for (k,) in con.execute("SELECT key FROM cache WHERE " + where, args)]
-			con.execute("DELETE FROM cache WHERE " + where, args)
-		else:
-			keys = [k for (k,) in con.execute("SELECT key FROM cache")]
-			con.execute("DELETE FROM cache")
-			try: con.execute("VACUUM")
-			except sqlite3.Error: pass
+			_trim_cache()  # greift auch, wenn das Limit verkleinert wurde
+			if con.execute("PRAGMA auto_vacuum").fetchone()[0] != 1:
+				# Einmalig: danach schrumpft die Datei beim Loeschen von selbst
+				try:
+					con.execute("PRAGMA auto_vacuum=FULL")
+					con.execute("VACUUM")
+				except sqlite3.Error: pass  # Datenbank belegt: naechster Durchlauf
+			return
+		keys = [k for (k,) in con.execute("SELECT key FROM cache")]
+		con.execute("DELETE FROM cache")
+		try: con.execute("VACUUM")
+		except sqlite3.Error: pass
 		for key in keys:
 			home.clearProperty(key)
 	except Exception:
@@ -253,7 +301,7 @@ try:
 	_last_auto_clear = float(home.getProperty("%s.auto_clear_ts" % addonID) or 0)
 except (TypeError, ValueError):
 	_last_auto_clear = 0
-# Aufraeumen abgelaufener/ungenutzter Eintraege hoechstens alle 10 Minuten.
+# Groessenlimit unabhaengig von Schreibvorgaengen hoechstens alle 10 Minuten pruefen.
 if time.time() - _last_auto_clear > 600:
 	home.setProperty("%s.auto_clear_ts" % addonID, str(time.time()))
 	clear(auto=True)
@@ -677,10 +725,16 @@ def set_cache(key, value, timeout=False):
 	_set_cache_property(path, expires, text)
 	try:
 		_db_write(path, expires, _encode_cache_text(text))
+		_trim_cache(keep=path)
 	except Exception:
 		log(format_exc())
 
-def get_cache(key):
+def get_cache(key, stale=False):
+	"""(True, Wert) oder (False, None).
+
+	Abgelaufene Eintraege gelten als Fehltreffer, bleiben aber gespeichert, bis das
+	Groessenlimit greift. stale=True liefert sie trotzdem (Rueckfall bei Netzfehlern).
+	"""
 	path = convertPluginParams(key)
 	now = int(time.time())
 	keyfile = home.getProperty(path)
@@ -703,7 +757,8 @@ def get_cache(key):
 		return False, None
 	if row:
 		expires, raw, last_access = row
-		if expires is None or expires > now:
+		fresh = expires is None or expires > now
+		if fresh or stale:
 			try:
 				text = _cache_text(raw)
 				value = json.loads(text)
@@ -713,10 +768,9 @@ def get_cache(key):
 			if now - (last_access or 0) > _ACCESS_UPDATE_INTERVAL:
 				try: con.execute("UPDATE cache SET last_access = ? WHERE key = ?", (now, path))
 				except Exception: pass
-			_set_cache_property(path, expires, text)
+			if fresh: _set_cache_property(path, expires, text)
 			log(f"{key} from cache")
 			return True, value
-		del_cache(path)
 	return False, None
 
 def get_cache_or_setting(setting):
@@ -937,7 +991,8 @@ def get_meta(param):
 		try: data = request_json("GET", url, params=url_params, timeout=10, retries=1)
 		except Exception:
 			log(L(30720) % (url, format_exc()))
-			return {}
+			cacheOk, data = get_cache(cache_key, stale=True)
+			return data if cacheOk and isinstance(data, dict) else {}
 		if not isinstance(data, dict) or data.get("success") is False: return {}
 		set_cache(cache_key, data, META_CACHE_HOURS)
 		return data

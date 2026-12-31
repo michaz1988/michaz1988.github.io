@@ -1,3 +1,9 @@
+2026.12.30
+- Cache: Einträge werden nicht mehr nach Alter gelöscht, sondern erst, wenn die Datenbank die eingestellte Größe erreicht. Dann fliegen die am längsten ungenutzten zuerst raus, bis 10 % Reserve frei sind.
+- Cache: Neue Einstellung „Maximale Cache-Größe in MB" (Kategorie DEBUG, 10 bis 1000 MB, Standard 50 MB).
+- Cache: Suchverlauf, Gruppenauswahl und Portaldaten bleiben vom Aufräumen ausgenommen.
+- Filme & Serien: Sind mhub.mx oder TMDb nicht erreichbar, werden abgelaufene Metadaten aus dem Cache weiterverwendet.
+
 2026.12.28
 - STALKER TV: Verwendet primär den Chrome User-Agent für Portal-Anfragen und die Endpunkterkennung (xpcom.common.js) und fällt bei Fehlschlag automatisch auf den MAG User-Agent zurück.
 
