@@ -38,3 +38,11 @@ msgstr "Idioma de autocompletado"
 msgctxt "#32003"
 msgid "Autocompletion provider"
 msgstr "Proveedor para autocompletado"
+
+msgctxt "#32004"
+msgid "Maximum cache size (MB)"
+msgstr "Tamaño máximo de la caché (MB)"
+
+msgctxt "#32005"
+msgid "At the limit, the least recently used suggestions are removed. Suggestions do not expire with time."
+msgstr "Al alcanzar el límite se eliminan primero las sugerencias que llevan más tiempo sin usarse. Las sugerencias no caducan."

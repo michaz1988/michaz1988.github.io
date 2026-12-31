@@ -59,8 +59,8 @@
                     <dependencies>
                         <dependency type="visible">
                             <and>
-                                <condition operator="!is" setting="autocomplete_provider">local</condition>
-                                <condition operator="!is" setting="autocomplete_provider">bing</condition>
+                                <condition operator="!is" setting="autocomplete_provider">Local</condition>
+                                <condition operator="!is" setting="autocomplete_provider">Bing</condition>
                             </and>
                         </dependency>
                     </dependencies>
@@ -82,8 +82,18 @@
                         <heading>32002</heading>
                     </control>
                     <dependencies>
-                        <dependency type="visible" setting="autocomplete_provider">local</dependency>
+                        <dependency type="visible" setting="autocomplete_provider">Local</dependency>
                     </dependencies>
+                </setting>
+                <setting id="autocomplete_cache_mb" type="integer" label="32004" help="32005">
+                    <level>0</level>
+                    <default>50</default>
+                    <constraints>
+                        <minimum>1</minimum>
+                        <step>1</step>
+                        <maximum>1024</maximum>
+                    </constraints>
+                    <control type="edit" format="integer" />
                 </setting>
             </group>
         </category>

@@ -1,0 +1,59 @@
+2026.12.31
+
+- Fix Bing suggestions, which came back empty because of the short user agent.
+- Insert Hebrew suggestions in the right order. Kodi 19+ handles right-to-left text itself.
+- Replace a damaged cache database instead of leaving the cache disabled.
+- Simplify providers and cache handling.
+
+2.1.8
+
+- Match searches and suggestions without regard to case while preserving title spelling.
+- Remove the obsolete cache_days parameter.
+
+2.1.7
+
+- Keep suggestions until the SQLite size limit is reached. Evict least recently used entries first and preserve existing cache data during the upgrade.
+
+2.1.6
+
+- Store all online suggestion responses in autocomplete.db in the add-on profile.
+- Reuse responses for seven days and allow seven more days of offline fallback.
+- Prune old rows on writes. Existing text caches are left untouched.
+
+2.1.5
+
+- Use the default requests headers for TMDb without a second request on HTTP 403.
+
+2.1.4
+
+- Use Chrome for Android headers for TMDb and retry once with requests defaults on HTTP 403.
+
+2.1.3
+
+- Respect the requested limit and preserve previous words in dictionary suggestions.
+- Handle unavailable databases and network errors without logging queries.
+
+2.1.2
+
+- Support callers without the keyboard plugin (PR #3).
+- Suggest local library and installed add-on entries by context (PR #4).
+- Request Google and YouTube suggestions as JSON over HTTPS (PR #5).
+
+1.1.2
+
+- move some stuff out of this lib (to the places they belong to)
+
+1.1.1
+
+- fix wrong reference to extendedinfo script
+
+1.1.0
+
+- No results when keyboard with hidden input is active
+- big code rework
+- added bing as provider
+- fixed localdict provider
+
+1.0.0
+
+- Initial release
